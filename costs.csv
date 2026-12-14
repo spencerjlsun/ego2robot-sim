@@ -8,3 +8,15 @@ Vision,Whisking eggs,eggs,17.532,4807,0,907,5714,0.074736,Tool and end state
 Vision,Action classification,,37.256,7674,0,1392,9066,0.117072,11 classification windows in one request
 Vision,Cap transfer check 3,tallcap,21.722,6503,0,974,7477,0.090984,Accepted for frozen replay
 Vision,Cap transfer check 1,,89.31,3184,4224,4433,11841,0.2044816,"Flagged for review, no simulation"
+Unmetered,Drawer · refinement,drawer,60.658,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Drawer · refinement,drawer,60.8,,,,,,Attempt 2 disconnected. No usage returned.
+Refinement,Drawer · refinement,drawer,33.23,5118,0,612,5730,0.065424,Paired scene calibration
+Unmetered,Red cap · refinement,redcap,60.845,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Red cap · refinement,redcap,60.884,,,,,,Attempt 2 disconnected. No usage returned.
+Refinement,Red cap · refinement,redcap,77.66,699,5120,2349,8168,0.1016,Paired scene calibration
+Unmetered,Terminal insertion · refinement,insert,60.657,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Terminal insertion · refinement,insert,60.793,,,,,,Attempt 2 disconnected. No usage returned.
+Refinement,Terminal insertion · refinement,insert,128.36,587,5248,3628,9463,0.1519152,Paired scene calibration
+Unmetered,Mobile pickup · refinement,pick,60.824,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Mobile pickup · refinement,pick,60.838,,,,,,Attempt 2 disconnected. No usage returned.
+Refinement,Mobile pickup · refinement,pick,25.406,4474,0,836,5310,0.069232,Paired scene calibration
