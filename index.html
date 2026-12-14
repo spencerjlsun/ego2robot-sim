@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#101c20"><meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/cover.jpg">
 <link rel="stylesheet" href="study.css">
 <script src="catalog.js" defer></script><script src="viewer.js" defer></script>
-<link rel="stylesheet" href="costs.css">
+<link rel="stylesheet" href="costs.css?v=4">
 </head>
 <body>
 <section class="night" id="top">
 <header class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 42 34" width="40" aria-hidden="true"><path d="M12 3H3v28h9M30 3h9v28h-9M11 17h19m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>Ego2Robot</a>
-<nav><a href="#library">Cases <sup>15</sup></a><a href="#method">Method</a><a href="#costs">Costs</a><button id="watch">▶ &nbsp; Film</button><a class="paper" href="report.pdf?v=3" target="_blank" rel="noopener">Report ↗</a></nav></header>
+<nav><a href="#library">Cases <sup>15</sup></a><a href="#method">Method</a><a href="#costs">Costs</a><button id="watch">▶ &nbsp; Film</button><a class="paper" href="report.pdf?v=4" target="_blank" rel="noopener">Report ↗</a></nav></header>
 <main class="wrap">
 <div class="intro"><div><h1>From human video <span>to robot motion</span></h1>
 <p>Jianli Sun <b>·</b> Institute of Automation, Chinese Academy of Science</p></div>
@@ -47,78 +47,41 @@
 <div class="result"><div><div class="kicker">Measured in simulation</div><h3>Did the cap come free?</h3><p>Both runs command two 112° turns. Keeping the jaws closed during the wrist reset undoes the first turn. Releasing and regrasping lets the cap pass the modeled 201° release point.</p>
 <a class="textlink" href="?task=redcap">Watch the regrasp ↗</a> &nbsp; <a class="textlink" href="cap.csv" download>Angle data ↓</a></div>
 <div class="bars"><div class="mark">201°</div><div>Closed-jaw reset <strong>112.27°</strong></div><i></i><div>With regrasp <strong>218.41°</strong></div><i></i></div></div>
-<p class="fine">The four images show the first reconstruction pass. In the updated close views, source photographs cover 60.4% and 63.2% of the two cap scenes on average, excluding repaired areas and rendered objects. The estimates measure background coverage. The report explains the masking criteria and their limits.</p>
+<p class="fine">The four images show the first reconstruction pass. In the updated close views, source photographs cover 60.4% and 63.2% of the two cap scenes on average, excluding repaired areas and rendered objects.</p>
 <figure class="paperfig">
 <figcaption><div class="kicker">Inside the paper &nbsp; / &nbsp; Figure 1</div><h3>42 source frames to 180 robot samples</h3>
 <p>We locate the part relative to the slot, replace the supporting hand with a fixture and plan a vertical insertion. At sample 144 the jaws close to 23.53 mm on the part. The commanded opening is 21.60 mm.</p>
 <p>Source frame adapted from <a class="textlink" href="https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled">Humyn Labs</a> under CC BY 4.0.</p>
-<a class="textlink" href="?task=insert">Watch insertion ↗</a><a class="textlink" href="report.pdf?v=3">Read 3-page PDF ↗</a></figcaption>
+<a class="textlink" href="?task=insert">Watch insertion ↗</a><a class="textlink" href="report.pdf?v=4">Read 3-page PDF ↗</a></figcaption>
 <a href="retargeting.png" target="_blank" rel="noopener"><img loading="lazy" src="retargeting.png" alt="Source landmarks, two-pin fixture, Panda replay, source frame mapping and simulated jaw width. Open the full-size figure."></a>
 </figure>
 </div></section>
 <section id="costs" class="wrap part">
-<div class="title"><div><div class="kicker">03 &nbsp; / &nbsp; Resource use</div><h2>Processing costs</h2></div><a class="textlink" href="costs.csv" download>Download cost records · CSV ↓</a></div>
-<p class="lead">Seven vision requests returned usage data. The estimate covers event extraction, classification and two transfer checks. Local simulation and engineering time are tracked separately.</p>
+<div class="title"><div><div class="kicker">03 &nbsp; / &nbsp; Robot data generation</div><h2>Vision API costs</h2></div><a class="textlink" href="costs.csv?v=4" download="costs.csv">Download API usage · CSV ↓</a></div>
+<p class="lead">Four requests extracted manipulation events, one classified 11 action windows and two checked whether the cap routine could transfer to new recordings.</p>
 <div class="costrow">
-<div><strong>$1.05465</strong><span>Estimated API cost · 7 requests</span></div><div><strong>61,560</strong><span>Reported tokens · input and output</span></div><div><strong>359.71 s</strong><span>Sum of response times</span></div>
+<div><strong>$1.05465</strong><span>Estimated cost · 7 metered requests</span></div><div><strong>61,560</strong><span>Reported tokens · input and output</span></div><div><strong>359.71 s</strong><span>Sum of response times</span></div>
 </div>
-<div id="costtools" role="group" aria-label="Select cost records">
-<button aria-pressed="true" aria-controls="inference">Vision API</button><button aria-pressed="false" aria-controls="localtime">Local processing</button><button aria-pressed="false" aria-controls="engineering">Engineering</button>
-</div>
-<div id="inference" class="ctab">
+<div id="inference" class="api-records">
 <table aria-label="Successful GPT-6.3 Astra requests"><thead><tr><th scope="col">Vision request</th><th scope="col">Time (s)</th><th scope="col">Tokens</th><th scope="col">Est. USD</th></tr></thead>
 <tbody><tr><th scope="row"><a href="?task=insert">Terminal insertion</a></th><td>103.73</td><td>10,784</td><td><span class="pbar" style="--value:100.000%"></span>$0.2709</td></tr>
-<tr><th scope="row">Transfer to clip 1</th><td>89.31</td><td>11,841</td><td><span class="pbar" style="--value:75.488%"></span>$0.2045</td></tr>
+<tr><th scope="row">Cap transfer check 1</th><td>89.31</td><td>11,841</td><td><span class="pbar" style="--value:75.488%"></span>$0.2045</td></tr>
 <tr><th scope="row"><a href="?task=redcap">Red cap</a></th><td>55.87</td><td>9,283</td><td><span class="pbar" style="--value:62.880%"></span>$0.1703</td></tr>
 <tr><th scope="row"><a href="?task=close">Drawer extension</a></th><td>34.29</td><td>7,395</td><td><span class="pbar" style="--value:46.577%"></span>$0.1262</td></tr>
-<tr><th scope="row">Window classification</th><td>37.26</td><td>9,066</td><td><span class="pbar" style="--value:43.219%"></span>$0.1171</td></tr>
-<tr><th scope="row"><a href="?task=tallcap">Transfer to clip 3</a></th><td>21.72</td><td>7,477</td><td><span class="pbar" style="--value:33.588%"></span>$0.0910</td></tr>
+<tr><th scope="row">Action classification</th><td>37.26</td><td>9,066</td><td><span class="pbar" style="--value:43.219%"></span>$0.1171</td></tr>
+<tr><th scope="row"><a href="?task=tallcap">Cap transfer check 3</a></th><td>21.72</td><td>7,477</td><td><span class="pbar" style="--value:33.588%"></span>$0.0910</td></tr>
 <tr><th scope="row"><a href="?task=eggs">Whisking eggs</a></th><td>17.53</td><td>5,714</td><td><span class="pbar" style="--value:27.590%"></span>$0.0747</td></tr></tbody></table>
-<p>GPT-6.3 Astra ran at maximum effort. Clip 1 went to manual review. Clip 3 passed the checks for simulation. Classification covered 11 windows in a single request. Three other requests returned no usage data and their cost is unknown.</p>
 </div>
-<div id="localtime" class="ctab" hidden>
-<p>The local scripts used saved annotations or trajectories and made no model calls. Each timer covers the stages listed. A rendering pass alone takes a different amount of work from a full simulation. Hardware and labor costs are unpriced.</p>
-<table aria-label="Local processing time per case"><thead><tr><th scope="col">Case</th><th scope="col">Time</th><th scope="col">Included work</th></tr></thead><tbody><tr><th scope="row"><a href="?task=tray">Carry a loaded tray</a></th><td>18.63 s</td><td>Two views, simulation and export. Includes half the joint review.</td></tr>
-<tr><th scope="row"><a href="?task=nav">Navigate a living room</a></th><td>25.00 s</td><td>Virtual route, sensors, comparison and validation.</td></tr>
-<tr><th scope="row"><a href="?task=pick">Collect and carry three cups</a></th><td>34.20 s</td><td>Source preparation, simulation, videos and checks.</td></tr>
-<tr><th scope="row"><a href="?task=redcap">Twist off a red cap</a></th><td>26.36 s</td><td>Saved-state replay and video export only.</td></tr>
-<tr><th scope="row"><a href="?task=insert">Seat a terminal block</a></th><td>33.87 s</td><td>Three plans, physics, rendering, labels and checks.</td></tr>
-<tr><th scope="row"><a href="?task=drawer">Open a drawer and stow a block</a></th><td>17.50 s</td><td>Panda wide view and label export from saved states.</td></tr>
-<tr><th scope="row"><a href="?task=polish">Polish an inner bore</a></th><td>58.72 s</td><td>Planning, two views, checks and two perturbation trials.</td></tr>
-<tr><th scope="row"><a href="?task=bundles">Align a stack of cups</a></th><td>26.40 s</td><td>Two views, simulation and export. Includes half the joint review.</td></tr>
-<tr><th scope="row"><a href="?task=fruit">Place fruit in a bowl</a></th><td>10.43 s</td><td>Panda wide view and label export from saved states.</td></tr>
-<tr><th scope="row"><a href="?task=erase">Wipe a board</a></th><td>14.59 s</td><td>Panda wide view and label export from saved states.</td></tr>
-<tr><th scope="row"><a href="?task=tallcap">Transfer the cap routine</a></th><td>41.56 s</td><td>Saved-state replay and video export only.</td></tr>
-<tr><th scope="row"><a href="?task=cycle">Pack and unpack for ten cycles</a></th><td>232.10 s</td><td>Panda and KUKA, both views, source and comparison exports.</td></tr>
-<tr><th scope="row"><a href="?task=close">Extend the drawer sequence</a></th><td>37.58 s</td><td>Three plans, physics, rendering, stress trials and validation.</td></tr>
-<tr><th scope="row"><a href="?task=batter">Whisk batter and lift</a></th><td>17.49 s</td><td>Planning, physics, video and checks. Shared texture time split equally.</td></tr>
-<tr><th scope="row"><a href="?task=eggs">Beat eggs and pause</a></th><td>14.83 s</td><td>Planning, physics, video and checks. Shared texture time split equally.</td></tr></tbody></table>
-</div>
-<div id="engineering" class="ctab" hidden>
-<p>Historical engineering estimates include coding, checks, publishing and cache reads during four recorded work periods. Elapsed time includes waits. These are one-time development costs. The vision requests above and later edits to this paper are excluded.</p>
-<table aria-label="Archived engineering usage"><thead><tr><th scope="col">Work period</th><th scope="col">Elapsed</th><th scope="col">Tokens</th><th scope="col">Est. USD</th></tr></thead>
-<tbody><tr><th scope="row">First robot suite</th><td>26m 59 s</td><td>49,807,580</td><td>$28.87</td></tr>
-<tr><th scope="row">Expanded experiments</th><td>23m 06 s</td><td>39,933,747</td><td>$24.07</td></tr>
-<tr><th scope="row">Initial publication</th><td>28m 45 s</td><td>54,660,280</td><td>$31.73</td></tr>
-<tr><th scope="row">English gallery</th><td>40m 54 s</td><td>47,545,310</td><td>$29.42</td></tr></tbody></table>
-<p>Of the 47,545,310 tokens in the English gallery period, 46,653,184 were cached input. The data do not support dividing engineering usage evenly across the 15 cases.</p>
-</div>
-<details><summary>How we estimated token costs</summary>
-<p>We used the rates recorded for this study, in USD per million tokens. Uncached input cost $8.00, cached input $0.40 and output $40.00. The seven vision requests contained 38,765 uncached input tokens, 4,224 cached input tokens and 18,571 output tokens. We apply the rates before rounding. Actual billing is unknown.</p>
-<p>Response times may overlap. With different annotations, hardware or rendering settings, runtime will change. The CSV contains each request, missing usage records, local timing scopes and four separate engineering periods.</p></details>
+<details><summary>How we calculated API costs</summary>
+<p>GPT-6.3 Astra used 38,765 uncached input tokens, 4,224 cached input tokens and 18,571 output tokens. We applied the recorded rates of $8.00, $0.40 and $40.00 per million tokens, respectively, before rounding.</p>
+<p>Two additional requests for drawer extension and batter whisking returned no usage data. Their token and cost fields are blank in the CSV and excluded from the totals.</p></details>
 </section>
-<script>
-document.querySelectorAll('#costtools button').forEach(b=>{b.onclick=()=>{
- document.querySelectorAll('#costtools button').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
- document.querySelectorAll('.ctab').forEach(v=>v.hidden=v.id!==b.getAttribute('aria-controls'));
-}});
-</script>
 <section class="wrap part" id="credits"><div class="kicker">04 &nbsp; / &nbsp; Study notes</div><h2>Sources and scope</h2>
-<p class="lead">Each comparison pairs observed footage with a simulated task. The robot uses estimated dimensions and planned contacts. We have not run a physical robot or trained a policy.</p>
+<p class="lead">Each comparison pairs observed footage with a simulated task. The robot uses estimated dimensions and planned contacts.</p>
 <details><summary>Footage, modifications and attribution</summary><div id="sources"></div><p>We extracted, muted, cropped and retimed selected clips. Masks obscure some screens and background details. Photographic views also use fixed frames, repaired regions and rendered foregrounds. The two YouTube videos play from their creators’ channels. Follow the original source terms for reuse.</p>
 <p><a href="Apache-2.0.txt">Apache 2.0</a> &nbsp; / &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> &nbsp; / &nbsp; <a href="https://youcook2.eecs.umich.edu/">YouCook2</a></p></details>
 <details><summary>How to read the two cameras</summary><p>The left player shows original human frames, aligned to action landmarks for local clips. The right player switches between a source-oriented camera and a wide shot. Camera geometry is approximate. Some views use different mounts or virtual rooms, as described below each pair. Navigation offers both fixed photographs and simulated cameras. The comparison player preserves the robot time when changing cameras.</p><p>Use the space bar to pause and the arrow keys to step through individual robot frames. The controls apply to the robot alone for YouTube examples.</p></details></section>
-<footer><div class="wrap"><div><b>Jianli Sun</b><br>Institute of Automation, Chinese Academy of Science</div><div><a href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a> &nbsp; <a href="report.pdf?v=3">PDF ↗</a> &nbsp; <a href="#top">Top ↑</a></div></div></footer>
+<footer><div class="wrap"><div><b>Jianli Sun</b><br>Institute of Automation, Chinese Academy of Science</div><div><a href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a> &nbsp; <a href="report.pdf?v=4">PDF ↗</a> &nbsp; <a href="#top">Top ↑</a></div></div></footer>
 <dialog id="movie"><div><b>Ego2Robot &nbsp; / &nbsp; 66 seconds</b><button aria-label="Close film" id="dismiss">✕</button></div><video controls playsinline preload="none" src="film.mp4" poster="cover.jpg"></video></dialog>
-<noscript>Enable JavaScript for the paired player, or open the <a href="report.pdf?v=3">technical report</a>.</noscript>
+<noscript>Enable JavaScript for the paired player, or open the <a href="report.pdf?v=4">technical report</a>.</noscript>
 </body></html>

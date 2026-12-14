@@ -5,26 +5,6 @@ Vision,Red cap,redcap,55.869,6281,0,3002,9283,0.170328,Hand roles and separation
 Vision,Terminal insertion,insert,103.734,5015,0,5769,10784,0.27088,Events and part landmarks
 Unmetered,Whisking batter,batter,2.89,,,,,,HTTP 400 · No usage returned
 Vision,Whisking eggs,eggs,17.532,4807,0,907,5714,0.074736,Tool and end state
-Vision,Window classification,,37.256,7674,0,1392,9066,0.117072,11 classification windows in one request
-Vision,Transfer to clip 3,tallcap,21.722,6503,0,974,7477,0.090984,Accepted for frozen replay
-Vision,Transfer to clip 1,,89.31,3184,4224,4433,11841,0.2044816,"Flagged for review, no simulation"
-Unmetered,Gallery review,,3.551,,,,,,HTTP 400 · No usage returned
-Local,Carry a loaded tray,tray,18.62997,0,0,0,0,0.0,"Two views, simulation and export. Includes half the joint review."
-Local,Navigate a living room,nav,24.99942,0,0,0,0,0.0,"Virtual route, sensors, comparison and validation."
-Local,Collect and carry three cups,pick,34.19966,0,0,0,0,0.0,"Source preparation, simulation, videos and checks."
-Local,Twist off a red cap,redcap,26.35622,0,0,0,0,0.0,Saved-state replay and video export only.
-Local,Seat a terminal block,insert,33.86823,0,0,0,0,0.0,"Three plans, physics, rendering, labels and checks."
-Local,Open a drawer and stow a block,drawer,17.49962,0,0,0,0,0.0,Panda wide view and label export from saved states.
-Local,Polish an inner bore,polish,58.7228,0,0,0,0,0.0,"Planning, two views, checks and two perturbation trials."
-Local,Align a stack of cups,bundles,26.40147,0,0,0,0,0.0,"Two views, simulation and export. Includes half the joint review."
-Local,Place fruit in a bowl,fruit,10.42965,0,0,0,0,0.0,Panda wide view and label export from saved states.
-Local,Wipe a board,erase,14.59241,0,0,0,0,0.0,Panda wide view and label export from saved states.
-Local,Transfer the cap routine,tallcap,41.56447,0,0,0,0,0.0,Saved-state replay and video export only.
-Local,Pack and unpack for ten cycles,cycle,232.09837,0,0,0,0,0.0,"Panda and KUKA, both views, source and comparison exports."
-Local,Extend the drawer sequence,close,37.57588,0,0,0,0,0.0,"Three plans, physics, rendering, stress trials and validation."
-Local,Whisk batter and lift,batter,17.4871,0,0,0,0,0.0,"Planning, physics, video and checks. Shared texture time split equally."
-Local,Beat eggs and pause,eggs,14.83369,0,0,0,0,0.0,"Planning, physics, video and checks. Shared texture time split equally."
-Engineering,First robot suite,,1619.07,472650,49199744,135186,49807580,28.8685376,"Robot variants, long sequences and mobile tasks."
-Engineering,Expanded experiments,,1386.423,419029,39390720,123998,39933747,24.06844,"Full development window, including discarded trials."
-Engineering,Initial publication,,1725.294,443283,54052864,164133,54660280,31.7327296,"Experiments, first report and publication. Excludes vision requests."
-Engineering,English gallery,,2453.786,778973,46653184,113153,47545310,29.4191776,"English gallery, media, report and verification."
+Vision,Action classification,,37.256,7674,0,1392,9066,0.117072,11 classification windows in one request
+Vision,Cap transfer check 3,tallcap,21.722,6503,0,974,7477,0.090984,Accepted for frozen replay
+Vision,Cap transfer check 1,,89.31,3184,4224,4433,11841,0.2044816,"Flagged for review, no simulation"

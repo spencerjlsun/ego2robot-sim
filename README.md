@@ -3,7 +3,7 @@
 **Jianli Sun**  
 Institute of Automation, Chinese Academy of Science
 
-[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Three-page paper](report.pdf) · [Cost breakdown](https://spencerjlsun.github.io/ego2robot-sim/#costs) · [Cost records](costs.csv) · [66-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
+[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Three-page paper](report.pdf) · [Vision API costs](https://spencerjlsun.github.io/ego2robot-sim/#costs) · [API usage](costs.csv) · [66-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
 
 [![Human and dual-arm tray handling](cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
@@ -29,13 +29,13 @@ Ego2Robot converts object changes in human demonstrations into simulated robot t
 | [14 · Whisk batter and lift](https://spencerjlsun.github.io/ego2robot-sim/?task=batter) | Franka Panda | 2 | [Crouton Crackerjacks](https://www.youtube.com/watch?v=DHpQOhQhW3A&t=42s) · YouCook2 · 00:42–00:50 |
 | [15 · Beat eggs and pause](https://spencerjlsun.github.io/ego2robot-sim/?task=eggs) | Franka Panda | 2 | [FunFoods](https://www.youtube.com/watch?v=xS78EktJZZA&t=111s) · YouCook2 · 01:51–01:54 |
 
-## Measured costs
+## Vision API costs for robot data generation
 
-Seven vision requests with usage records consumed 61,560 tokens. The estimated API cost was $1.05465. The other three calls returned no usage. The [ledger](costs.csv) separates API responses, local processing intervals and prior engineering periods. The times and token costs describe different operations. Local computation, data selection and human annotation have no dollar estimate.
+Seven metered requests used 61,560 tokens at an estimated cost of $1.05465. Event extraction accounted for $0.64211, action classification for $0.11707 and transfer checks for $0.29547. The [request log](costs.csv) also lists two attempts that returned no usage data.
 
 ## Interpretation
 
-Replays use modeled object geometry, contact assumptions and camera registration. The drawer extension holds the last recorded frame while the robot finishes a planned closure. The two views of a task may use different mounts. Navigation shows eight registered camera positions, an onboard render and a wide map. Mobile pickup uses a virtual restaurant. Camera tracks and additional robots share source recordings. The project has no physical trials or policy training.
+Replays use modeled object geometry, contact assumptions and camera registration. The drawer extension holds the last recorded frame while the robot finishes a planned closure. The two views of a task may use different mounts. Navigation shows eight registered camera positions, an onboard render and a wide map. Mobile pickup uses a virtual restaurant. Camera tracks and additional robots share source recordings.
 
 The gallery is a static site. Open index.html locally or serve this directory over HTTP. YouTube sources require an internet connection and may restrict embedding. The locally hosted video streams use H.264. The gallery clock follows the robot. The cap CSV preserves the experimental source indices, which differ slightly from the presentation edit.
 
