@@ -3,7 +3,7 @@
 **Jianli Sun**  
 Institute of Automation, Chinese Academy of Science
 
-[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [English report](report.pdf) · [66-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
+[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Three-page paper](report.pdf) · [Cost breakdown](https://spencerjlsun.github.io/ego2robot-sim/#costs) · [Cost records](costs.csv) · [66-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
 
 [![Human and dual-arm tray handling](cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
@@ -28,6 +28,10 @@ Ego2Robot converts object changes in human demonstrations into simulated robot t
 | [13 · Extend the drawer sequence](https://spencerjlsun.github.io/ego2robot-sim/?task=close) | Franka Panda | 2 | Project footage · Head-mounted RGB |
 | [14 · Whisk batter and lift](https://spencerjlsun.github.io/ego2robot-sim/?task=batter) | Franka Panda | 2 | [Crouton Crackerjacks](https://www.youtube.com/watch?v=DHpQOhQhW3A&t=42s) · YouCook2 · 00:42–00:50 |
 | [15 · Beat eggs and pause](https://spencerjlsun.github.io/ego2robot-sim/?task=eggs) | Franka Panda | 2 | [FunFoods](https://www.youtube.com/watch?v=xS78EktJZZA&t=111s) · YouCook2 · 01:51–01:54 |
+
+## Measured costs
+
+Seven vision requests with usage records consumed 61,560 tokens. The estimated API cost was $1.05465. The other three calls returned no usage. The [ledger](costs.csv) separates API responses, local processing intervals and prior engineering periods. The times and token costs describe different operations. Local computation, data selection and human annotation have no dollar estimate.
 
 ## Interpretation
 
