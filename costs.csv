@@ -8,15 +8,32 @@ Vision,Whisking eggs,eggs,17.532,4807,0,907,5714,0.074736,Tool and end state
 Vision,Action classification,,37.256,7674,0,1392,9066,0.117072,11 classification windows in one request
 Vision,Cap transfer check 3,tallcap,21.722,6503,0,974,7477,0.090984,Accepted for frozen replay
 Vision,Cap transfer check 1,,89.31,3184,4224,4433,11841,0.2044816,"Flagged for review, no simulation"
-Unmetered,Drawer · refinement,drawer,60.658,,,,,,Attempt 1 disconnected. No usage returned.
-Unmetered,Drawer · refinement,drawer,60.8,,,,,,Attempt 2 disconnected. No usage returned.
-Refinement,Drawer · refinement,drawer,33.23,5118,0,612,5730,0.065424,Paired scene calibration
-Unmetered,Red cap · refinement,redcap,60.845,,,,,,Attempt 1 disconnected. No usage returned.
-Unmetered,Red cap · refinement,redcap,60.884,,,,,,Attempt 2 disconnected. No usage returned.
-Refinement,Red cap · refinement,redcap,77.66,699,5120,2349,8168,0.1016,Paired scene calibration
-Unmetered,Terminal insertion · refinement,insert,60.657,,,,,,Attempt 1 disconnected. No usage returned.
-Unmetered,Terminal insertion · refinement,insert,60.793,,,,,,Attempt 2 disconnected. No usage returned.
-Refinement,Terminal insertion · refinement,insert,128.36,587,5248,3628,9463,0.1519152,Paired scene calibration
-Unmetered,Mobile pickup · refinement,pick,60.824,,,,,,Attempt 1 disconnected. No usage returned.
-Unmetered,Mobile pickup · refinement,pick,60.838,,,,,,Attempt 2 disconnected. No usage returned.
-Refinement,Mobile pickup · refinement,pick,25.406,4474,0,836,5310,0.069232,Paired scene calibration
+Unmetered,Drawer · camera,drawer,60.658,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Drawer · camera,drawer,60.8,,,,,,Attempt 2 disconnected. No usage returned.
+Camera,Drawer · camera,drawer,33.23,5118,0,612,5730,0.065424,Paired scene calibration
+Unmetered,Red cap · camera,redcap,60.845,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Red cap · camera,redcap,60.884,,,,,,Attempt 2 disconnected. No usage returned.
+Camera,Red cap · camera,redcap,77.66,699,5120,2349,8168,0.1016,Paired scene calibration
+Unmetered,Terminal insertion · camera,insert,60.657,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Terminal insertion · camera,insert,60.793,,,,,,Attempt 2 disconnected. No usage returned.
+Camera,Terminal insertion · camera,insert,128.36,587,5248,3628,9463,0.1519152,Paired scene calibration
+Unmetered,Mobile pickup · camera,pick,60.824,,,,,,Attempt 1 disconnected. No usage returned.
+Unmetered,Mobile pickup · camera,pick,60.838,,,,,,Attempt 2 disconnected. No usage returned.
+Camera,Mobile pickup · camera,pick,25.406,4474,0,836,5310,0.069232,Paired scene calibration
+Camera,Tray transport · camera,tray,245.307,554,5248,4875,10677,0.2015312,Paired scene calibration
+Camera,Repeated packing · camera,cycle,78.931,1924,4224,3641,9789,0.1627216,Paired scene calibration
+Camera,Fruit placement · camera,fruit,296.908,724,5504,4834,11062,0.2013536,Paired scene calibration
+Camera,Cap transfer · camera,tallcap,39.723,5188,0,1567,6755,0.1041840,Paired scene calibration
+Camera,Bore polishing · camera,polish,44.514,4911,0,1864,6775,0.1138480,Paired scene calibration
+Camera,Board wiping · camera,erase,145.681,5751,0,2463,8214,0.1445280,Paired scene calibration
+Camera,Room navigation · camera,nav,32.678,1910,4224,902,7036,0.0530496,Paired scene calibration
+Camera,Cup alignment · camera,bundles,200.245,726,5504,5537,11767,0.2294896,Paired scene calibration
+Unmetered,Drawer extension · camera,close,5.009,,,,,,Connection error. No usage returned.
+Unmetered,Drawer extension · camera,close,5.017,,,,,,Connection error. No usage returned.
+Unmetered,Whisking batter · camera,batter,5.008,,,,,,Connection error. No usage returned.
+Unmetered,Whisking eggs · camera,eggs,5.007,,,,,,Connection error. No usage returned.
+Unmetered,Whisking batter · camera,batter,5.015,,,,,,Connection error. No usage returned.
+Unmetered,Whisking eggs · camera,eggs,5.013,,,,,,Connection error. No usage returned.
+Camera,Drawer extension · camera,close,141.953,726,5504,4523,10753,0.1889296,Paired scene calibration
+Camera,Whisking batter · camera,batter,29.602,4917,0,1324,6241,0.0922960,Paired scene calibration
+Camera,Whisking eggs · camera,eggs,37.695,4915,0,1492,6407,0.0990000,Paired scene calibration

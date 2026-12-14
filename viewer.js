@@ -68,7 +68,7 @@ function cams(x){
  if(x.id==='nav')return {ego:'Room cameras',sim_onboard:'Onboard',wide:'Wide map'};
  return {ego:x.yt?'Tool view':x.id==='pick'?'Onboard':'Source view',wide:'Wide view'}
 }
-function setVideo(v,file){file+="?v=5";if(v.getAttribute('src')!==file){v.dataset.loading="true";v.src=file;v.load()}}
+function setVideo(v,file){file+="?v=6";if(v.getAttribute('src')!==file){v.dataset.loading="true";v.src=file;v.load()}}
 function sourceFrame(x){
  const e=$('external');
  if(!x.yt){if(e.childElementCount)e.replaceChildren();return}
@@ -81,7 +81,7 @@ function sourceFrame(x){
 }
 function render(i,cam,second=false,time=0,run=true,save=true){
  epoch++;stop();pausedForScroll=false;hold=false;idx=i;current=cases[i];let x=current;
- kuka=second && x.twin;camera=x.views.includes(cam)?cam:(x.id==='tray'?'wide':'ego');
+ kuka=second && x.twin;camera=x.views.includes(cam)?cam:'ego';
  const prefix=x.id+(kuka?'-k':''),key=prefix+'-'+camera;
  n=kuka?x.nK:x.n;length=n/x.fps;events=phases[key];stored=Math.max(0,Math.min(length-1/x.fps,time));
  active=x.yt?[r]:[r,h];last=-1;$('alert').hidden=true;
@@ -126,14 +126,13 @@ window.onkeydown=e=>{
 $('watch').onclick=()=>{stop();movie.showModal();movie.querySelector('video').play().catch(()=>{})};
 $('dismiss').onclick=()=>movie.close();movie.onclose=()=>{movie.querySelector('video').pause();if(location.hash==='#film')history.replaceState(null,'',location.pathname+location.search)};
 movie.onclick=e=>{if(e.target===movie)movie.close()};
-const refined=new Set(['drawer','insert','pick','redcap']);
 function filter(name){
  selected=name;
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.name===name));
- for(const a of $('cards').children)a.hidden=name==='Refined'?!refined.has(a.dataset.id):name!=='All'&&name!==a.dataset.group
+ for(const a of $('cards').children)a.hidden=name!=='All'&&name!==a.dataset.group
 }
-for(const g of ['All','Refined','Mobile','Bimanual','Tabletop','Long horizon','Assembly','Cooking']){
- const b=make('button',g+'  '+cases.filter(x=>g==='All'||x.group===g||(g==='Refined'&&refined.has(x.id))).length);b.dataset.name=g;b.onclick=()=>filter(g);$('filters').append(b)
+for(const g of ['All','Mobile','Bimanual','Tabletop','Long horizon','Assembly','Cooking']){
+ const b=make('button',g+'  '+cases.filter(x=>g==='All'||x.group===g).length);b.dataset.name=g;b.onclick=()=>filter(g);$('filters').append(b)
 }
 cases.forEach((x,i)=>{
  const a=make('a','');a.dataset.group=x.group;a.dataset.id=x.id;a.href='?task='+x.id;

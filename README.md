@@ -3,15 +3,15 @@
 **Jianli Sun**  
 Institute of Automation, Chinese Academy of Science
 
-[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Three-page paper](report.pdf) · [Vision API costs](https://spencerjlsun.github.io/ego2robot-sim/#costs) · [API usage](costs.csv) · [66-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
+[Comparison gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Three-page paper](report.pdf) · [Vision API costs](https://spencerjlsun.github.io/ego2robot-sim/#costs) · [API usage](costs.csv) · [88-second film](film.mp4) · [View manifest](catalog.csv) · [Cap angle trace](cap.csv)
 
-[![Ego2Robot film featuring the six-slot terminal fixture](cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
+[![Ego2Robot film featuring the tabletop grasp](cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
 Ego2Robot converts object changes in human demonstrations into simulated robot trajectories. Explore 15 cases from 14 recordings, with 39 robot views. Select a case to compare footage and replay, pause or step through it with the arrow keys. The first 13 cases align original frames to robot events. The two external cooking videos have separate clocks and timestamped source links.
 
 ## Featured comparisons
 
-The updated views preserve 1,584 robot samples. Compare the [drawer](https://spencerjlsun.github.io/ego2robot-sim/?task=drawer), [cap removal](https://spencerjlsun.github.io/ego2robot-sim/?task=redcap), [terminal insertion](https://spencerjlsun.github.io/ego2robot-sim/?task=insert) and [mobile pickup](https://spencerjlsun.github.io/ego2robot-sim/?task=pick) with the retimed human recordings. The film follows the motion records with live travel, rotation, jaw width and pickup counts.
+The film follows all 15 tasks. The camera fit uses object positions, support surfaces and visible axes in each recording. The 15 main replays have 9,185 samples. The drawer, cap, insertion and mobile pickup chapters include time-aligned motion data.
 
 ## Cases
 
@@ -35,7 +35,7 @@ The updated views preserve 1,584 robot samples. Compare the [drawer](https://spe
 
 ## Vision API costs for robot data generation
 
-Eleven metered requests used 90,231 tokens at an estimated cost of $1.44282. Four scene-refinement requests account for $0.38817. The [request log](costs.csv) also lists ten attempts that returned no usage data.
+Across 22 metered requests the model used 185,707 tokens at an estimated cost of $3.03375. Fifteen camera and scene comparisons account for $1.97910. The [request log](costs.csv) lists 16 further attempts with no usage data, excluded from these sums.
 
 ## Interpretation
 

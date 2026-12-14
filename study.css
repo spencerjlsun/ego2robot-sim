@@ -42,7 +42,7 @@ select{background:#233438;border:0;padding:9px;max-width:160px}
 #filters button{padding:9px 15px;border-radius:25px;font-size:14px;border:1px solid #bdcac5}#filters button:hover,#filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 #cards{display:grid;gap:30px 22px;grid-template-columns:repeat(3,1fr)}
 #cards a{display:block;min-width:0}#cards a:hover{color:var(--sea);text-decoration:none}
-.thumbnail{background:url('pairs.webp?v=5') no-repeat;background-size:300% 500%;aspect-ratio:684/344;border-radius:8px;position:relative}
+.thumbnail{background:url('pairs.webp?v=6') no-repeat;background-size:300% 500%;aspect-ratio:684/344;border-radius:8px;position:relative}
 #cards a:hover .thumbnail,#cards a[aria-current] .thumbnail{outline:3px solid #008763;outline-offset:3px}
 .index,#cards small{display:block}.index{position:absolute;bottom:9px;left:9px;background:#0b1619dd;color:white;padding:5px 8px;border-radius:4px;font-size:12px}
 #cards small{color:#536867;margin:14px 0 6px;font-size:12px}#cards h3,.steps h3{font-size:21px;letter-spacing:-.025em}
@@ -66,4 +66,4 @@ dialog{width:min(980px,95vw);border:none;border-radius:10px;padding:0}dialog::ba
 @media(max-height:520px) and (orientation:landscape){.expanded #panels{grid-template-columns:1fr 1fr;min-height:130px}.expanded .taskbar{padding:4px 0;flex-wrap:nowrap}.expanded .options{width:auto}.expanded .heading h2{font-size:16px}.expanded #transport{padding:6px 0}.expanded .options button{padding:6px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#filters{flex-wrap:wrap}#filters button[data-name="Refined"]{font-weight:600}#filters button[data-name="Refined"][aria-pressed="false"]{border-color:#479a84;color:#00684d}#movie video{display:block}#movie{width:min(1320px,96vw)}
+#filters{flex-wrap:wrap}#movie video{display:block}#movie{width:min(1320px,96vw)}
