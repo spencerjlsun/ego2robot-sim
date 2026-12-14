@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot · 从第一视角演示到机器人动作 | Jianli Sun</title>
+<meta name="description" content="从实拍视频中提取物体变化，重规划双臂动作。逐帧回看旋盖过程，探索 289 组夹爪碰撞试验。">
+<meta property="og:title" content="Ego2Robot · 从第一视角演示到机器人动作"><meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/hero.jpg"><meta name="theme-color" content="#0d171c">
+<link rel="stylesheet" href="style.css"><script src="measurements.js" defer></script><script src="app.js" defer></script></head>
+<body><header class="dark"><nav class="wrap" aria-label="主导航"><a class="logo" href="#top"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M11 3H3v24h8M23 3h8v24h-8"/><circle cx="17" cy="15" r="5"/></svg>Ego2Robot</a><div><a href="#method">转换过程</a><a href="#test">交互实验</a><a href="report.pdf">技术报告</a><a class="repo" href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a></div></nav>
+<div class="hero" id="top"><div class="wrap"><div><div class="eyebrow">HUMAN DEMONSTRATION &nbsp; / &nbsp; ROBOT SIMULATION</div>
+<h1>Ego2Robot</h1><h2>从第一视角演示到机器人动作</h2>
+<p class="by">Jianli Sun<small>Institute of Automation, Chinese Academy of Science</small></p>
+<div class="btns"><button class="primary" id="watch">▶&nbsp; 看演示片 <span class="time">01:06</span></button><a href="#test">试一试松爪开度 ↓</a></div></div></div><div class="stamp">01 &nbsp; / &nbsp; DUAL PANDA &nbsp; · &nbsp; 实拍背景与仿真双臂</div></div>
+<div class="intro"><div class="lead wrap"><h2>人会松手换个抓法。<br>机器人什么时候也该松手？</h2><p>抓住瓶盖后，人的手指能交替发力。平行夹爪回腕时如果一直夹紧，刚旋开的角度就会被拧回去。我们从瓶盖相对瓶身的变化出发，给两台机械臂安排各自的动作，再检查整个过程。</p></div></div></header>
+<main><section id="method"><div class="wrap"><div class="eyebrow">01 &nbsp; / &nbsp; METHOD</div><h2>一帧画面，怎样变成一条动作记录？</h2>
+<p class="dek">下图追踪同一次脱盖。原片第 304 帧能看到瓶口和盖之间的空隙，重定时后对应仿真第 317 帧。实拍图做了局部裁切，机器人画面与像素标签来自同一个仿真状态。</p>
+<div class="method">
+<figure><img src="source.jpg" alt="人类旋开红色瓶盖的局部实拍"><figcaption><b>01 / OPENCV + ASTRA</b><h3>读出双手分工</h3><p>OpenCV 编号抽帧，GPT-6.3 Astra（max）根据图集提出角色和接触阶段。人工回查邻帧，把可见脱盖时刻从第 312 帧细化到第 304–305 帧。</p></figcaption></figure>
+<figure><img src="plate.jpg" alt="固定底图，操作区已做局部修补"><figcaption><b>02 / BACKGROUND</b><h3>留下原工位</h3><p>固定第 26 帧，遮掉手和原瓶，局部修补后调亮。照片里的杂物只保留外观。瓶、盖和接触面单独定义尺寸与物理参数。</p></figcaption></figure>
+<figure><img src="sim.jpg" alt="双 Panda 夹持，红盖已脱离瓶身"><figcaption><b>03 / PYTHON + MUJOCO</b><h3>按物体约束重规划</h3><p>左爪固定瓶身，右爪分两次转动，中途松开回腕。Python 生成五次分段轨迹，逐帧解逆运动学，MuJoCo 重放接触和脱扣。</p></figcaption></figure>
+<figure><img src="labels.jpg" alt="仿真分割结果，绿色为瓶身、红色为瓶盖"><figcaption><b>04 / NUMPY + FFMPEG</b><h3>对齐动作和图像</h3><p>同一时钟保存关节角、末端位姿、开度、接触和物体状态。NumPy 存掩码，FFmpeg 编码 RGB。图中绿色是瓶身，红色是瓶盖。</p></figcaption></figure>
+</div>
+<div class="compare"><video id="spin" muted playsinline preload="metadata" src="twist.mp4" poster="sim.jpg" aria-label="双臂旋盖仿真逐帧回放"></video><div>
+<div class="row"><h3>逐帧看右爪何时松开</h3><button id="toggle">▶ 播放</button></div>
+<div class="row"><span id="phase"></span><output id="num"></output></div>
+<div class="row"><span>瓶盖相对转角</span><output id="angle"></output></div>
+<svg id="plot" viewBox="0 0 500 115" role="img" aria-label="仿真瓶盖相对角度随时间变化，两次旋转之间有明显平台"><path stroke="#ced7d1" d="M0 8h500M0 58h500M0 108h500"/><polyline id="curve" fill="none" stroke="#00664e" stroke-width="3"/><path id="cursor" stroke="#142f33" stroke-dasharray="3 3"/><circle id="dot" r="6" fill="#f05f47"/></svg>
+<input id="frame" type="range" aria-label="旋盖仿真帧号" min="0" max="365" value="175" step="1"><div class="ticks"><span>0 s</span><span>拖动时间轴</span><span>12.2 s</span></div>
+<p class="fine" id="gap"></p><a href="cap.csv" download class="textlink">下载旋盖时序 CSV ↓</a></div></div></div></section>
+<section class="dark" id="test"><div class="wrap"><div class="eyebrow">02 &nbsp; / &nbsp; INTERACTIVE EXPERIMENT</div>
+<h2>17 次都放对了，为什么淘汰 9 次？</h2><p class="dek">把两排杯筒的中心距固定在 80 mm。机器人每次都把杯筒放到目标位置，但松爪时，开得太大会蹭到邻排。下图是同一时刻的仿真特写，绿色代表固定邻排。</p>
+<div class="counter"><figure><img loading="lazy" src="macro73.jpg" alt="松爪 73 毫米，指背触碰邻排"><figcaption>73 mm <span>累计接触 325 ms</span></figcaption></figure>
+<figure><img loading="lazy" src="macro62.jpg" alt="松爪 62 毫米，指背留有间隙"><figcaption>62 mm <span>最小间距 +2.78 mm</span></figcaption></figure></div>
+<div class="lab"><div class="controls"><h3>改变排距，合适的开度也会变</h3><p class="fine">拖动滑块或点选格子，查看 17 × 17 组仿真记录。每格对应一次确定性重放，全部达到摆放终态。</p>
+<label for="space">两排中心距 <output id="s"></output></label><input id="space" type="range" min="72" max="88" value="80">
+<label for="width">松爪指令 <output id="w"></output></label><input id="width" type="range" min="60" max="76" value="73">
+<div class="readout" aria-live="polite"><p>最小有符号间距<output id="dist"></output></p><p>接触累计<output id="ms"></output></p><p>过程判定<output id="verdict"></output></p></div>
+<p class="fine">负间距表示软接触模型中的几何重叠。结果随指背形状、杯筒尺寸和接触参数而变，不能直接用作实机开度建议。</p><a class="textlink" href="grid.csv" download>下载完整扫描 CSV ↓</a></div>
+<div><div class="gridbox"><div class="axis"><span>72</span><span>中心距 / mm</span><span>88</span></div><div class="grid" id="matrix"></div><div class="ticks"><span>60</span><span>松爪指令 / mm</span><span>76</span></div></div><div class="legend"><span>140 组通过</span><span>149 组碰到邻排</span></div></div></div>
+</div></section>
+<section><div class="wrap"><div class="eyebrow">03 &nbsp; / &nbsp; EXPERIMENTS</div><h2>换一种操作，验收条件也要换</h2>
+<div class="case"><img loading="lazy" src="pin.jpg" alt="固定槽座与已就位的绿色插接件，仿真近景"><div><div class="eyebrow">INSERTION &nbsp; / &nbsp; 15 Hz</div><h3>小件对准，双销才能入孔</h3><p>仅平滑将搬运峰值加加速度从 22.16 降至 0.31 m/s³，销仍停在孔口。保持时间、竖直运动和夹爪命令不变，只把平面落点对准孔轴，最浅的一根销进入 <strong>8.00 mm</strong>。双销几何与固定底座来自仿真假设。</p></div></div>
+<div class="case"><img loading="lazy" src="tool.jpg" alt="实拍模具背景叠加仿真磨头"><div><div class="eyebrow">TOOL CONTACT &nbsp; / &nbsp; 74.67 s</div><h3>工具何时贴壁，何时卸载？</h3><p>把两次进给分开，沿内壁记录接触和行程。两遍贴壁约 0.95 和 0.82 m，模拟法向力峰值 <strong>3.54 N</strong>。工具预装，路径依赖人工锚点，未测量材料去除量。</p></div></div>
+<div class="case"><div><img loading="lazy" src="mix.jpg" alt="两次纯仿真搅拌结束，左侧抬起工具，右侧工具留在碗中"></div><div><div class="eyebrow">YOUTUBE &nbsp; / &nbsp; YOUCOOK2</div><h3>两段搅拌，两种收尾</h3><p>第三视角视频也能提供终态证据。<a href="https://www.youtube.com/watch?v=DHpQOhQhW3A">面糊片段</a>结束时工具抬起，<a href="https://www.youtube.com/watch?v=xS78EktJZZA">蛋液片段</a>结束时工具留在碗中。第一段由人工判读，第二段使用模型分段。仿真分别安排 6 圈和 5 圈，用 144 颗平面粒子记录搅动，无法据此判断液体混匀度。</p></div></div>
+</div></section>
+<section class="closing"><div class="wrap"><div class="eyebrow">04 &nbsp; / &nbsp; SCOPE</div><h2>新视频能直接套用同一套动作吗？</h2><p>固定旋盖模板后，另外两段视频中一段满足分工和离盖条件，重定时后通过仿真。另一段的脱盖证据不足，转人工复核。另一次动作分类检查中，模型在 11 个预切窗口中判断正确 7 个。分类与物理重放分开计数。</p><p style="margin-top:16px">当前流程仍需人工选片、确认接触和设定几何参数。全部机器人画面来自仿真，尚未进行真机验证或策略训练。</p><a class="primary" href="report.pdf">阅读完整技术报告 &nbsp; ↗</a></div></section>
+</main>
+<footer class="dark"><div class="wrap"><div><strong>Jianli Sun</strong><p>Institute of Automation, Chinese Academy of Science</p><a href="film.mp4">演示片 MP4</a>　<a href="report.pdf">报告 PDF</a></div>
+<details><summary>数据来源、许可与修改说明</summary><p>托盘与收纳来自 <a href="https://huggingface.co/datasets/HoyerChou/EgocentricVideos">HoyerChou / EgocentricVideos</a>，采用 <a href="Apache-2.0.txt">Apache 2.0</a>。机器人模型来自 <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>。</p><p><a href="https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample">SmartDeer</a> 旋盖、<a href="https://huggingface.co/datasets/galafinger/factory-egocentric-sample">Galafinger Labs</a> 工厂样本和 <a href="https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled">HumynLabs</a> 插接参考采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。按任务选段、裁切、静音、修补背景、合成、重定时和重绘。视频含变速、定格与事件对齐，配乐由程序合成。</p><p>第三视角厨房片段通过 <a href="https://youcook2.eecs.umich.edu/">YouCook2</a> 和 <a href="https://huggingface.co/datasets/TornadoLabs/youcook2">TornadoLabs</a> 定位。仅展示独立生成的仿真画面。本文记录作者的研究实验。</p></details></div></footer>
+<dialog id="cinema" aria-label="演示片"><div class="row">Ego2Robot &nbsp; / &nbsp; Jianli Sun<button id="close" aria-label="关闭演示片">关闭 ×</button></div><video playsinline controls preload="none" src="film.mp4" poster="hero.jpg"></video></dialog>
+</body></html>
