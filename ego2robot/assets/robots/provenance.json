@@ -1,0 +1,8 @@
+{
+  "source": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/",
+  "meshes": {
+    "universal_robots_ur5e": "robosuite 1.4 UR5e OBJ",
+    "robotiq_2f85": "robosuite 1.4 STL + fitted pads",
+    "wonik_allegro": "rounded proxies derived from Menagerie collision shapes"
+  }
+}

@@ -1,0 +1,136 @@
+episode_id,source_id,task_family,task_label,start_frame,stop_frame
+hoyer_pick-00156,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,156,480
+hoyer_pick-00510,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,510,840
+hoyer_pick-00900,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,900,1230
+hoyer_pick-01260,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,1260,1590
+hoyer_pick-01620,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,1620,1950
+hoyer_pick-01980,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,1980,2310
+hoyer_pick-02340,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,2340,2670
+hoyer_pick-02700,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,2700,3030
+hoyer_pick-03060,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,3060,3390
+hoyer_pick-03450,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,3450,3780
+hoyer_pick-03810,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,3810,4110
+hoyer_pick-04140,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,4140,4470
+hoyer_pick-04500,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,4500,4830
+hoyer_pick-04860,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,4860,5190
+hoyer_pick-05250,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,5250,5580
+hoyer_pick-05640,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,5640,5970
+hoyer_pick-06000,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,6000,6330
+hoyer_pick-06360,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,6360,6690
+hoyer_pick-06720,hoyer_pick,tabletop_rigid,Pick and transfer a small tube and sponge into and out of a tabletop bin,6720,7050
+hoyer_reorient-00180,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",180,510
+hoyer_reorient-00540,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",540,870
+hoyer_reorient-00900,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",900,1230
+hoyer_reorient-01260,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",1260,1590
+hoyer_reorient-01620,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",1620,1950
+hoyer_reorient-01980,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",1980,2310
+hoyer_reorient-02340,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",2340,2670
+hoyer_reorient-02700,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",2700,3030
+hoyer_reorient-03060,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",3060,3390
+hoyer_reorient-03420,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",3420,3750
+hoyer_reorient-03780,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",3780,4110
+hoyer_reorient-04140,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",4140,4470
+hoyer_reorient-04500,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",4500,4830
+hoyer_reorient-04860,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",4860,5190
+hoyer_reorient-05220,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",5220,5550
+hoyer_reorient-05550,hoyer_reorient,dexterous,"Grasp and reorient a small clear cup, then place it in a tabletop basket",5550,5850
+hoyer_tray-00150,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",150,540
+hoyer_tray-00540,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",540,930
+hoyer_tray-00960,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",960,1350
+hoyer_tray-01350,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",1350,1740
+hoyer_tray-01740,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",1740,2130
+hoyer_tray-02130,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",2130,2520
+hoyer_tray-02520,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",2520,2910
+hoyer_tray-02910,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",2910,3300
+hoyer_tray-03300,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",3300,3690
+hoyer_tray-03690,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",3690,4080
+hoyer_tray-04080,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",4080,4470
+hoyer_tray-04470,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",4470,4860
+hoyer_tray-04860,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",4860,5250
+hoyer_tray-05250,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",5250,5640
+hoyer_tray-05640,hoyer_tray,bimanual,"With both hands, transfer a loaded clear tray between the mat and basket",5640,5850
+galafinger_00-00000,galafinger_00,precision,Guide a hand grinder around a mold bore,0,360
+galafinger_00-00360,galafinger_00,precision,Guide a hand grinder around a mold bore,360,630
+galafinger_00-00630,galafinger_00,precision,Guide a hand grinder around a mold bore,630,930
+galafinger_00-00930,galafinger_00,precision,Guide a hand grinder around a mold bore,930,1260
+galafinger_00-01260,galafinger_00,precision,Guide a hand grinder around a mold bore,1260,1620
+galafinger_00-01620,galafinger_00,precision,Guide a hand grinder around a mold bore,1620,1950
+galafinger_04-00000,galafinger_04,bimanual,Nest loose plastic cups and set the stack on the work surface,0,450
+galafinger_04-00720,galafinger_04,bimanual,Nest loose plastic cups and set the stack on the work surface,720,1260
+galafinger_04-01860,galafinger_04,bimanual,Nest loose plastic cups and set the stack on the work surface,1860,2460
+galafinger_04-02640,galafinger_04,bimanual,Nest loose plastic cups and set the stack on the work surface,2640,2910
+galafinger_04-00450,galafinger_04,tabletop_rigid,Shift a finished cup stack across the work surface,450,720
+galafinger_04-01260,galafinger_04,tabletop_rigid,Shift a finished cup stack across the work surface,1260,1830
+galafinger_04-02460,galafinger_04,tabletop_rigid,Shift a finished cup stack across the work surface,2460,2640
+galafinger_06-00000,galafinger_06,bimanual,Collect and stack plastic trays from a conveyor using both hands,0,540
+galafinger_06-00960,galafinger_06,bimanual,Lift and transfer nested trays from the conveyor toward the packing box,960,1380
+galafinger_06-01680,galafinger_06,bimanual,Lift and transfer nested trays from the conveyor toward the packing box,1680,2040
+smartdeer_01-00000,smartdeer_01,articulated,Twist the large cap on a purple bottle,0,510
+smartdeer_02-00000,smartdeer_02,articulated,Stabilize a short bottle and twist its red cap,0,360
+smartdeer_03-00000,smartdeer_03,articulated,Stabilize a tall bottle and twist its cap,0,570
+humyn_36258d50-00000,humyn_36258d50,bimanual,Lift and consolidate used dinner plates,0,360
+humyn_36258d50-00510,humyn_36258d50,mobile_nav_manip,Carry the dinner plates from the dining table and collect cutlery at the next surface,510,810
+humyn_36258d50-01080,humyn_36258d50,articulated,Move the cloth aside and close a hinged cabinet door,1080,1260
+humyn_36258d50-01260,humyn_36258d50,mobile_bimanual,Carry a serving tray with both hands across the room and load a glass,1260,1440
+humyn_36258d50-01440,humyn_36258d50,mobile_nav_manip,"Move between dining tables, collecting glasses and cutlery onto a tray",1440,1824
+humyn_terminal-00000,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,0,150
+humyn_terminal-00150,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,150,300
+humyn_terminal-00300,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,300,450
+humyn_terminal-00450,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,450,600
+humyn_terminal-00600,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,600,750
+humyn_terminal-00750,humyn_terminal,precision,Seat small green terminal blocks in a white connector strip,750,900
+v6_sort_fruit,v6_sort_fruit,tabletop_rigid,Sort fruit by picking and placing it on a tabletop,0,143
+v6_open_drawer,v6_open_drawer,articulated,Pull open a drawer from its handle,0,181
+v6_erase_board,v6_erase_board,dexterous,Grasp a board eraser and wipe the writing surface,0,222
+v6_whisk_batter,v6_whisk_batter,internet_wild,Whisk dry and wet ingredients into batter in a glass bowl,1054,1251
+v6_beat_eggs,v6_beat_eggs,internet_wild,Crack eggs into a glass bowl and begin beating them with a whisk,3240,3417
+axon_01-00030,axon_01,dexterous,Operate the thumbsticks and face buttons of a handheld game controller,30,540
+axon_02-00030,axon_02,internet_wild,Scrub a clear cup with a sponge and rinse it at the sink,30,420
+axon_03-00030,axon_03,internet_wild,Use both hands to tend the soil and stems of a potted plant,30,570
+axon_04-00090,axon_04,precision,Use a small pointed tool to handle tiny parts on a work mat,90,630
+axon_04-04591,axon_04,internet_wild,Manipulate small parts and a precision hand tool on a patterned work mat,4591,5131
+axon_05-00090,axon_05,articulated,Actuate a shoe-cleaner dispenser while steadying the shoe,90,569
+axon_05-01169,axon_05,internet_wild,Turn the shoe and wipe it with a cloth,1169,1708
+axon_06-00029,axon_06,internet_wild,Align and crease a sheet of paper with both hands,29,529
+axon_06-01909,axon_06,internet_wild,Align and press the edges of a small folded paper form,1909,2438
+axon_07-00030,axon_07,internet_wild,"Lift, smooth and fold a light-colored shirt",30,480
+axon_07-00540,axon_07,internet_wild,Fold a blue shirt and place it beside the first shirt,540,1020
+galafinger_01-00600,galafinger_01,precision,Guide a handheld grinder into a factory mold bore,600,1020
+galafinger_02-01110,galafinger_02,precision,Stabilize and guide a polishing tool at a metal mold recess,1110,1500
+galafinger_05-00240,galafinger_05,bimanual,Nest a stack of disposable cups and lay it on the factory table,240,720
+humyn_1fb0fd8f-01140,humyn_1fb0fd8f,mobile_bimanual,Lift packaged garments with both hands from a floor pile and transfer them to a neighboring stack,1140,1470
+humyn_27c96099-01170,humyn_27c96099,articulated,Release the retaining clip on a taillight connector and disconnect it,1170,1470
+humyn_27e074e2-01230,humyn_27e074e2,mobile_nav_manip,Move along the shop display and retrieve books and a storage box,1230,1710
+humyn_46137bf4-00510,humyn_46137bf4,dexterous,Unwrap a circuit board and guide it into an anti-static pouch,510,840
+humyn_49bcaace-00600,humyn_49bcaace,precision,Remove a capacitor and solder its leads using a small iron,600,1050
+humyn_54d4c08f-00000,humyn_54d4c08f,precision,Hold a metal pipe steady and guide a rotary cutter along the cut,0,420
+humyn_6f3599c1-00930,humyn_6f3599c1,internet_wild,Move sliced onion and peppers off the board and begin slicing a tomato,930,1440
+humyn_af7435b8-00000,humyn_af7435b8,articulated,Separate the cocktail shaker and begin to load it with ice,0,210
+humyn_af7435b8-00510,humyn_af7435b8,articulated,Uncap a bottle and pour into a shaker held in the other hand,510,780
+humyn_af7435b8-00240,humyn_af7435b8,mobile_nav_manip,Move between the bar worktop and the ice well to scoop and transfer ice,240,480
+humyn_c2f5f31f-01140,humyn_c2f5f31f,tabletop_rigid,Reposition and stack decorative ceramic dishes,1140,1500
+humyn_d1571f17-00330,humyn_d1571f17,bimanual,Hold and shift shirts and jeans on a crowded garment rack using both hands,330,690
+gridai_01-00150,gridai_01,mobile_nav_manip,Enter the balcony and manipulate an orange chair by the railing,150,660
+gridai_01-03718,gridai_01,mobile_nav_manip,Move between the green and white chairs and reposition a chair,3718,4227
+gridai_01-04587,gridai_01,mobile_bimanual,Lift and shift a white chair between two groups of outdoor chairs,4587,5127
+gridai_01-05217,gridai_01,mobile_bimanual,Carry and position an orange chair with both hands,5217,5756
+gridai_01-05756,gridai_01,mobile_bimanual,Lift and move a green chair into a different balcony position,5756,6296
+gridai_01-06506,gridai_01,mobile_bimanual,Carry an orange chair toward the doorway and turn it,6506,7016
+gridai_01-07136,gridai_01,mobile_bimanual,Transfer the white chair around the doorway with both hands,7136,7795
+gridai_04-00720,gridai_04,internet_wild,Add ingredients at the stove and stir them into the pan,720,1230
+gridai_05-00240,gridai_05,articulated,Draw the room curtain open and move back toward the bed,240,570
+gridai_05-00660,gridai_05,mobile_nav_manip,Pick up a laptop from the bed and carry it to the desk,660,1170
+gridai_05-01290,gridai_05,mobile_bimanual,Move along the bed and reposition the sheet with both hands,1290,1680
+gridai_05-01740,gridai_05,mobile_bimanual,Gather a bedsheet with both hands and carry it to the far side of the bed,1740,2250
+gridai_06-00180,gridai_06,mobile_nav_manip,Sweep near the entry while moving from the door toward the shoe area,180,720
+gridai_06-01050,gridai_06,mobile_nav_manip,Move around the parked scooter while sweeping the entry floor,1050,1620
+gridai_06-02220,gridai_06,mobile_nav_manip,Sweep across the entry from the vehicle to the interior doorway,2220,2820
+gridai_07-00240,gridai_07,internet_wild,Hold a pillowcase open with both hands and feed a pillow inside,240,780
+galafinger_03-00000,galafinger_03,mobile_nav_manip,Move between the sides of a forming press and reach to inspect the mold edge,0,510
+humyn_0fb53bfd-01050,humyn_0fb53bfd,articulated,Press hinged box flaps together and tape them shut,1050,1320
+humyn_27c96099-00510,humyn_27c96099,articulated,Release a car taillight housing and twist its bulb socket free,510,780
+gridai_03-07290,gridai_03,mobile_nav_manip,Reposition a small blue seat and move around the table to the doorway,7290,7890
+gridai_03-03270,gridai_03,mobile_bimanual,Carry cushions from an orange chair to a sofa with both hands,3270,3750
+gridai_03-13830,gridai_03,mobile_bimanual,Carry a large wrapped mattress through a doorway and set it on the patio,13830,14520
+gridai_03-30000,gridai_03,mobile_bimanual,"Lift, move and rotate a large white furniture frame with both hands",30000,30780
+gridai_02-06750,gridai_02,internet_wild,Scrub a damp coir doormat with a handheld brush on a tiled patio,6750,7410

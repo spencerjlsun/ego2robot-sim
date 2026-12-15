@@ -1,0 +1,93 @@
+<mujoco model="ridgeback">
+  <compiler angle="radian" meshdir="assets" />
+  <asset>
+    <mesh name="rb_body" file="body.stl" scale="1 1 0.839642857143" />
+    <mesh name="rb_wheel" file="wheel.stl" scale="0.996062992126 0.996062992126 1" />
+    <mesh name="rb_axle" file="axle.stl" scale="1 1 1" />
+    <mesh name="rb_rocker" file="rocker.stl" scale="1 1 1" />
+    <mesh name="rb_top" file="top.stl" scale="1 1 0.839642857143" />
+    <mesh name="rb_lights" file="lights.stl" scale="1 1 0.839642857143" />
+    <mesh name="rb_end-cover" file="end-cover.stl" scale="1 1 0.839642857143" />
+    <mesh name="rb_side-cover" file="side-cover.stl" scale="1 1 0.839642857143" />
+  </asset>
+  <worldbody>
+    <body name="chassis">
+      <joint name="mobile_x" axis="1 0 0" type="slide" limited="false" />
+      <joint name="mobile_y" axis="0 1 0" type="slide" limited="false" />
+      <joint name="mobile_yaw" axis="0 0 1" type="hinge" limited="false" />
+      <inertial mass="135.8" pos="0 0 0.184" diaginertia="10 14 18" />
+      <geom type="box" name="chassis_shell" pos="0 0 0.1645" size="0.48 0.3965 0.1465" group="3" />
+      <geom type="cylinder" name="pedestal_envelope" pos="0 0 0.5305" size="0.126 0.2195" group="3" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_body" euler="0 0 0" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_top" euler="0 0 0" />
+      <geom type="mesh" pos="0 0 0.1259" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_axle" euler="0 1.57079632679 0" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_end-cover" euler="0 0 0" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_side-cover" euler="0 0 0" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.74 0.92 1 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_lights" euler="0 0 0" />
+      <geom type="mesh" pos="0.319 0 0.0759" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_rocker" euler="1.57079632679 0 1.57079632679" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_end-cover" euler="0 0 3.14159265359" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_side-cover" euler="0 0 3.14159265359" />
+      <geom type="mesh" pos="0 0 0.0759" rgba="0.94 0.088 0.06 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_lights" euler="0 0 3.14159265359" />
+      <geom type="mesh" pos="-0.319 0 0.0759" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_rocker" euler="1.57079632679 0 1.57079632679" />
+      <geom type="box" pos="0 0 0.286" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.237 0.237 0.021" euler="0 0 0.785398163397" />
+      <geom type="cylinder" pos="0 0 0.321" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.153 0.01" />
+      <geom type="cylinder" pos="0 0 0.5305" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.112 0.2095" />
+      <geom type="cylinder" pos="0 0 0.343" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.124 0.012" />
+      <geom type="cylinder" pos="0 0 0.363" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" size="0.114 0.006" />
+      <geom type="cylinder" pos="0 0 0.725" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.118 0.012" />
+      <geom type="cylinder" pos="0 0 0.742" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.144 0.008" />
+      <geom type="cylinder" pos="0.137 0 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="0.133 0 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="0.110835328229 0.0805265795641 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="0.107599260252 0.0781754385549 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="0.0423353282294 0.130294742732 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="0.0410992602519 0.126490516667 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="-0.0423353282294 0.130294742732 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="-0.0410992602519 0.126490516667 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="-0.110835328229 0.0805265795641 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="-0.107599260252 0.0781754385549 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="-0.137 1.67776611483e-17 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="-0.133 1.62878024287e-17 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="-0.110835328229 -0.0805265795641 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="-0.107599260252 -0.0781754385549 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="-0.0423353282294 -0.130294742732 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="-0.0410992602519 -0.126490516667 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="0.0423353282294 -0.130294742732 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="0.0410992602519 -0.126490516667 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <geom type="cylinder" pos="0.110835328229 -0.0805265795641 0.333" rgba="0.085 0.102 0.121 1" group="2" mass="0" contype="0" conaffinity="0" size="0.006 0.0025" />
+      <geom type="cylinder" pos="0.107599260252 -0.0781754385549 0.751" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.005 0.001" />
+      <body name="front_left_wheel" pos="0.319 0.2755 0.0759">
+        <joint name="front_left_wheel" type="hinge" axis="0 1 0" limited="false" />
+        <inertial mass="2.3" pos="0 0 0" diaginertia="0.0033212 0.0066424 0.0033212" />
+        <geom type="mesh" pos="0 0 0" rgba="0.035 0.044 0.053 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_wheel" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 0.039 0" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.036 0.004" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 0.044 0" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.014 0.0025" euler="1.57079632679 0 0" />
+        <geom type="box" pos="0.023 0.0445 0" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" size="0.008 0.002 0.004" />
+      </body>
+      <body name="front_right_wheel" pos="0.319 -0.2755 0.0759">
+        <joint name="front_right_wheel" type="hinge" axis="0 1 0" limited="false" />
+        <inertial mass="2.3" pos="0 0 0" diaginertia="0.0033212 0.0066424 0.0033212" />
+        <geom type="mesh" pos="0 0 0" rgba="0.035 0.044 0.053 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_wheel" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 -0.039 0" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.036 0.004" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 -0.044 0" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.014 0.0025" euler="1.57079632679 0 0" />
+        <geom type="box" pos="0.023 -0.0445 0" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" size="0.008 0.002 0.004" />
+      </body>
+      <body name="rear_left_wheel" pos="-0.319 0.2755 0.0759">
+        <joint name="rear_left_wheel" type="hinge" axis="0 1 0" limited="false" />
+        <inertial mass="2.3" pos="0 0 0" diaginertia="0.0033212 0.0066424 0.0033212" />
+        <geom type="mesh" pos="0 0 0" rgba="0.035 0.044 0.053 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_wheel" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 0.039 0" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.036 0.004" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 0.044 0" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.014 0.0025" euler="1.57079632679 0 0" />
+        <geom type="box" pos="0.023 0.0445 0" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" size="0.008 0.002 0.004" />
+      </body>
+      <body name="rear_right_wheel" pos="-0.319 -0.2755 0.0759">
+        <joint name="rear_right_wheel" type="hinge" axis="0 1 0" limited="false" />
+        <inertial mass="2.3" pos="0 0 0" diaginertia="0.0033212 0.0066424 0.0033212" />
+        <geom type="mesh" pos="0 0 0" rgba="0.035 0.044 0.053 1" group="2" mass="0" contype="0" conaffinity="0" mesh="rb_wheel" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 -0.039 0" rgba="0.186 0.213 0.24 1" group="2" mass="0" contype="0" conaffinity="0" size="0.036 0.004" euler="1.57079632679 0 0" />
+        <geom type="cylinder" pos="0 -0.044 0" rgba="0.58 0.635 0.675 1" group="2" mass="0" contype="0" conaffinity="0" size="0.014 0.0025" euler="1.57079632679 0 0" />
+        <geom type="box" pos="0.023 -0.0445 0" rgba="1 0.71 0.052 1" group="2" mass="0" contype="0" conaffinity="0" size="0.008 0.002 0.004" />
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

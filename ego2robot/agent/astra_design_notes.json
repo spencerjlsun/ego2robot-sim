@@ -1,0 +1,106 @@
+{
+  "occlusion": {
+    "bottleneck": "Five views may establish a transfer without revealing the grasp point or contact time. Flow peaks, hovering hands and camera motion can all resemble contact. A binary contact label hides this ambiguity.",
+    "schema_change": "Annotate source_track with per-hand visibility, feasible XYZ bounds in metres and evidence frame IDs. Qualify each event_graph contact_flag with observed, inferred or unresolved status, onset brackets, support transitions and clipped-boundary flags.",
+    "perception_instruction": "Use supplied clip indices for all five samples. Infer hidden grasps from accessible surfaces, earlier and later views, object motion relative to stationary landmarks and support changes. Mark inference separately from visibility. Select one cycle; never invent a clipped release.",
+    "repair_instruction": "Compare simulated opposing contact, lift and support loss against the inferred phase order. For a tracked lateral miss, correct the grasp within evidence bounds. For correctly positioned pads closing after lift begins, test earlier closure if supported. Preserve source observations."
+  },
+  "scale": {
+    "bottleneck": "Monocular projection permits common rescaling of scene geometry and camera translation. A convincing overlay can therefore coexist with impossible jaw spans or arm reaches. Projected guesses reused as measurements conceal this failure.",
+    "schema_change": "Extend scale_anchor with visible endpoints, reference frame, measurement plane and known-versus-prior provenance. Record landmark world-coordinate provenance, fixed pixel observations, reprojection residuals and reach, clearance and grasp-span intervals under scale uncertainty.",
+    "perception_instruction": "Prefer verified geometry such as 36 mm socket pitch; otherwise state a size prior and absolute uncertainty. Measure at least four dispersed stationary landmarks in unbadged tile-0 normalized coordinates. Match actual world features before fitting upright pinhole pose and vertical FOV.",
+    "repair_instruction": "When physical tracking is sound but landmark residuals are systematic, test one bounded camera extrinsic against unchanged correspondences. Never move the goal to improve projection. If plausible scales disagree on grasp feasibility, request another metric constraint rather than optimizing scale for success."
+  },
+  "partition": {
+    "bottleneck": "Visual salience does not determine mechanical relevance. Omitting a supporting rim permits impossible motion; retaining a photographed tray behind its simulated replacement creates a duplicate. Oversized masks also destroy useful registration texture.",
+    "schema_change": "Associate foreground_boxes with body or hand ownership. Add a support/contact graph and per-region rendering policy: photographic only, photographic with invisible collider, or masked and replaced. Record plate reconstruction confidence and initial collision clearances.",
+    "perception_instruction": "Promote movers, touching fixtures and collision-relevant obstacles. Preserve irrelevant clutter photographically. Provide five lists of tight tile-normalized [left,top,right,bottom] rectangles for disjoint hands, forearms and replaced bodies, using [] when unnecessary. Preserve exposed surfaces and represent joined assemblies once.",
+    "repair_instruction": "Inspect mask overlays separately from contact pairs and spawn clearances. Correct ghosting through the owning mask only. For missing support or penetration, identify the evidenced interface and request reconstruction if outside repair bounds. Never delete a real obstacle or disable contact."
+  },
+  "parallel_jaw": {
+    "bottleneck": "Human fingers can wrap a sponge or stabilize a fixture. Accurate wrist tracking does not guarantee opposing jaw contact. Likewise, reaching a socket centre does not establish simultaneous alignment of two offset pins.",
+    "schema_change": "Expose adapter grasp and nominal tool frames, residual axes, opposing span, jaw limit, finger thickness, approach clearance and support substitute. Log pad contact times, both signed precontact pin-minus-hole XY errors, rim load and insertion depth.",
+    "perception_instruction": "Model the sponge as a positive-mass rigid proxy. Choose accessible opposing faces, local-Y closure and finger clearance within jaw limits. Close before lifting; open on support. Align both pins above the socket, then descend normally without adding nominal tool length again.",
+    "repair_instruction": "With good tracking, distinguish missed pinch from post-lift slip. For rim impact, inspect both precontact errors. Common bias suggests lateral tool correction; differential bias warrants yaw or spacing checks. Realign above the fixture; never drag across the rim or force deeper entry."
+  },
+  "allegro_16dof": {
+    "bottleneck": "Five hand centres cannot identify sixteen joint trajectories. Apparent cup rotation may reflect camera motion, one transfer reorientation or repeated manipulation. An unnecessary finger gait can destabilize a previously secure hold.",
+    "schema_change": "Add cup-relative contact patches, yaw evidence and bounds, ordered load phases and required digit contacts per phase. Have the adapter generate four groups of four joint targets in radians with synergy limits. Separate net yaw from contact-exchange count.",
+    "perception_instruction": "Infer yaw from a persistent cup feature against fixed landmarks; flag unobservable yaw. Preshape clear of the rim, oppose thumb and fingers on sidewalls, preload, lift, rotate about the cup centre and release on support. Alternate contacts only when necessary.",
+    "repair_instruction": "Find the first unintended digit contact or load loss. For early rim contact, adjust one bounded preshape parameter. For premature unloading, extend one contact-overlap interval if exposed. Preserve opposition, joint limits and required yaw; do not add gait cycles to disguise slip."
+  },
+  "mobile_bimanual": {
+    "bottleneck": "Independent wrist trajectories can shear a rigid tray. Base yaw sweeps the offset tray centre through an arc. Reachable endpoints therefore do not guarantee simultaneous support, level transport or obstacle clearance between them.",
+    "schema_change": "Store fixed/mobile mode, carried-versus-supported start, one tray frame, symmetric handle transforms, coordinated load windows, mount poses and base XY/yaw waypoints in metres and radians. Log swept clearance, simultaneous support, tilt, height loss and stop error.",
+    "perception_instruction": "Assign left and right arms to opposing +Y and -Y handles. Synchronize loading, level transport and supported release. Keep stationary base zero. Route mobile base around inflated obstacles, accounting for tray sweep under yaw. Solve both goals relative to moving mounts.",
+    "repair_instruction": "For contact loss before travel, inspect handle registration and synchronization. For tilt beginning during turns with both grips loaded, test reduced yaw acceleration if exposed. Diagnose base-stop error separately from arm reach. Recheck support fraction, height, tilt and clearance independently."
+  },
+  "repair": {
+    "bottleneck": "A terminal failure alone cannot distinguish reconstruction error, unreachable motion, servo lag, missed contact or unstable loading. Simultaneous parameter changes obscure causality and encourage fitting the verifier instead of correcting the physical mechanism.",
+    "schema_change": "Define a host-controlled editable-path allowlist with units, coordinate frames and cumulative bounds. Require baseline ID, attempt, earliest failure window, observations, hypothesis, one guarded edit, predicted effect and rollback criterion or abstention. Preserve before-and-after metrics.",
+    "perception_instruction": "Separate immutable source observations and task invariants from uncertain physical priors and robot controls. Give each phase a testable success predicate. State which uncertain quantities affect feasibility and what additional evidence would distinguish competing explanations.",
+    "repair_instruction": "Diagnose the earliest failed invariant. Low IK suggests reach or orientation; feasible IK with lag suggests speed; tracked poses with failed contact suggest geometry or timing. Propose one supported signed change with units and a falsifiable prediction, or abstain. Never weaken verification."
+  },
+  "workflow": [
+    "Treat these as hypotheses derived from the supplied brief, not findings about v6 code or execution. Preserve the six-field SelectiveWorldSpec; introduce proposed annotations through versioned extensions validated by the host.",
+    "Build a five-row observation table before reconstruction. Retain every supplied frame index, including samples outside the selected episode. Separate visible evidence, bounded inference and unresolved states. Establish causal order and distinguish carried starts from pickups.",
+    "Freeze measured landmark pixels. Estimate scale and tile-0 camera jointly using documented metric assumptions. Never convert image displacement to metres without a plane and scale. Evaluate feasibility at uncertainty bounds and report which decisions change.",
+    "Construct the selective world and photographic plate. Validate positive masses, full extents, unit quaternions, support relationships, mask ownership and nonpenetrating spawns. Keep tray handles and fixed contents within one rigid assembly and aggregate mass.",
+    "Compile interaction constraints rather than replaying hands. Check 80 mm Panda/iiwa or 85 mm UR5e openings, finger clearance and physical bracing. For precision, retain two 8 mm tool pins at 36 mm pitch and matching 10 mm socket openings.",
+    "Generate Allegro joint targets from contact phases. For each tray handle compute T_mount_handle = inverse(T_world_mount) \u00d7 T_world_tray \u00d7 T_tray_handle, including mobile mount height and base yaw. Check coupled reach and swept obstacles throughout transport.",
+    "Have the host run the unmodified baseline under position servos. Record phase-indexed IK, commanded and actual tool poses, contact identities and loads, object poses, support transitions, collisions, clearance, base tracking and reprojection separately.",
+    "Check IK rate \u22650.98, zero self-collisions and workspace violations, and unchanged task predicates. Precision additionally requires rim load \u22645 N, pin offset \u22641 mm and insertion \u22657.5 mm. Mobile tray transport requires \u226590% simultaneous support, tilt \u22645\u00b0, and unchanged height-loss and stop limits.",
+    "Locate the earliest causal divergence. Distinguish visual calibration failures from physical failures. Reject unsupported edits before execution. Never alter goals, obstacles, tolerances or predicates, or introduce welded grasps, hidden forces, disabled contact, teleportation or post-initialization state writes.",
+    "Permit at most two bounded diagnostic patches total, one intervention per attempt. Have the host replay identical initial conditions, archive all outcomes and compare every metric. Revert regressions; use the second attempt only when new evidence supports a specific hypothesis. Otherwise report unresolved failure."
+  ],
+  "example_patch": {
+    "status": "Illustrative conditional patch using hypothetical measurements and proposed bounds, not an executed result or an assertion about the v6 patch interface.",
+    "baseline_id": "hypothetical_precision_01",
+    "attempt": 1,
+    "embodiment": "precision_panda",
+    "subject": "socket",
+    "phase": "insert",
+    "earliest_failure": "Rim impact before axial entry despite accurate tracking at the aligned hover.",
+    "hypothetical_observations": {
+      "ik_success_rate": 0.995,
+      "max_tcp_tracking_error_m": 8e-05,
+      "precontact_pin_minus_hole_xy_m": [
+        [
+          0.0013,
+          0.0
+        ],
+        [
+          0.0013,
+          0.0
+        ]
+      ],
+      "peak_rim_load_N": 6.2
+    },
+    "hypothesis": "The shared positive X error suggests lateral tool registration bias rather than pin-spacing mismatch or insufficient commanded depth.",
+    "guard": {
+      "requires": "Host confirms the residual is editable, its X axis coincides with world X at insertion, and changing it translates both tips equally without changing their spacing. Otherwise abstain.",
+      "previous_value_m": 0.0,
+      "proposed_max_abs_delta_m": 0.001,
+      "proposed_allowed_interval_m": [
+        -0.001,
+        0.001
+      ]
+    },
+    "edit": {
+      "op": "replace",
+      "path": "/plan/grasp_offset_m/0",
+      "value": -0.001
+    },
+    "predicted_effect": "Under the stated mapping, both precontact X errors decrease from +1.3 mm to +0.3 mm. Rim loading should decrease without changing the socket, nominal tool length or commanded insertion depth.",
+    "verification": {
+      "max_pin_offset_m": 0.001,
+      "max_rim_load_N": 5.0,
+      "min_insertion_depth_m": 0.0075,
+      "min_ik_success_rate": 0.98,
+      "max_self_collisions": 0,
+      "max_workspace_violations": 0,
+      "additional_requirement": "Retain every other original host check and archive both metric sets."
+    },
+    "rollback_if": "Either precontact offset fails to decrease, a safety metric regresses, or the host rejects the residual mapping. Do not compensate by increasing depth or relaxing acceptance thresholds."
+  }
+}

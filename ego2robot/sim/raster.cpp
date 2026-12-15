@@ -1,0 +1,87 @@
+// CPU z-buffer for machines without an offscreen GL context. Coordinates are in metres.
+#include <cmath>
+#include <algorithm>
+#include <cstdint>
+using namespace std;
+struct Vec {
+    double x,y,z;
+    Vec operator+(Vec a)const{return {x+a.x,y+a.y,z+a.z};}
+    Vec operator-(Vec a)const{return {x-a.x,y-a.y,z-a.z};}
+    Vec operator*(double s)const{return {s*x,s*y,s*z};}
+    double dot(Vec a)const{return x*a.x+y*a.y+z*a.z;}
+    Vec unit()const{return *this*(1/sqrt(max(dot(*this),1.e-18)));}
+};
+struct Mat {
+    Vec a,b,c;
+    Vec mul(Vec p)const{return {a.dot(p),b.dot(p),c.dot(p)};}
+};
+struct Vertex {Vec p; double light;};
+struct Buffer {
+    int w,h;
+    double f;
+    float* depth;
+    uint8_t* rgb;
+    uint8_t* mask;
+    uint8_t* shadow;
+    const double* color;
+    uint8_t active;
+    Vertex project(Vertex a)const{
+        double z=1/a.p.z;
+        return {{w*.5+f*a.p.x*z,h*.5+f*a.p.y*z,z},a.light*z};
+    }
+    void triangle(Vertex a,Vertex b,Vertex c,bool shade){
+        a=project(a);b=project(b);c=project(c);
+        Vec p=a.p, u=b.p-p,v=c.p-p;
+        double det=u.x*v.y-u.y*v.x;
+        if(abs(det)<1e-9)return;
+        int l=max(0,(int)floor(min({p.x,b.p.x,c.p.x})));
+        int r=min(w-1,(int)ceil(max({p.x,b.p.x,c.p.x})));
+        int t=max(0,(int)floor(min({p.y,b.p.y,c.p.y})));
+        int bot=min(h-1,(int)ceil(max({p.y,b.p.y,c.p.y})));
+        for(int y=t;y<=bot;y++)for(int x=l;x<=r;x++){
+            double dx=x+.5-p.x,dy=y+.5-p.y;
+            double s=(dx*v.y-dy*v.x)/det,k=(dy*u.x-dx*u.y)/det;
+            if(s<0||k<0||s+k>1) continue;
+            int i=y*w+x;
+            double z=1/(p.z+s*u.z+k*v.z);
+            if(shade){shadow[i]=255;continue;}
+            if(z>=depth[i])continue;
+            depth[i]=z;mask[i]=active;
+            double value=z*((1-s-k)*a.light+s*b.light+k*c.light);
+            for(int j=0;j<3;j++)rgb[i*3+j]=min(255.,color[j]*value*255.+4.);
+        }
+    }
+    void clip(Vertex* a,bool shade){
+        Vertex b[5];int n=0;
+        for(int j=0;j<3;j++){
+            Vertex v=a[j],u=a[(j+1)%3];
+            if(v.p.z>=.015)b[n++]=v;
+            if((v.p.z>=.015)!=(u.p.z>=.015)){
+                double t=(.015-v.p.z)/(u.p.z-v.p.z);
+                b[n++]={v.p+(u.p-v.p)*t,v.light+t*(u.light-v.light)};
+            }
+        }
+        for(int j=2;j<n;j++)triangle(b[0],b[j-1],b[j],shade);
+    }
+};
+extern "C" void draw(int w,int h,double f,float* depth,uint8_t* rgb,uint8_t* mask,
+                     uint8_t* shadow,const double* color,int group,int nf,
+                     const float* vertices,const int* faces,const float* normals,const int* ni,
+                     const Mat* R,const Vec* pos,const Mat* view,const Vec* eye,double floor){
+    Buffer out={w,h,f,depth,rgb,mask,shadow,color,(uint8_t)group};
+    const Vec key=Vec{.35,-.42,1}.unit(),fill=Vec{-.65,.65,.3}.unit();
+    for(int i=0;i<nf;i++){
+        Vertex a[3],s[3];
+        for(int j=0;j<3;j++){
+            auto v=vertices+3*faces[3*i+j], n=normals+3*ni[3*i+j];
+            Vec p=R->mul({v[0],v[1],v[2]})+*pos;
+            Vec N=R->mul({n[0],n[1],n[2]}).unit();
+            double spec=pow(max(0.,N.dot((key+(*eye-p).unit()).unit())),32.);
+            double light=.47+.53*max(0.,N.dot(key))+.24*max(0.,N.dot(fill))+.25*spec;
+            a[j]={view->mul(p-*eye),light};
+            s[j]={view->mul(p-key*((p.z-floor)/key.z)-*eye),1};
+        }
+        out.clip(a,false);
+        if(group)out.clip(s,true);
+    }
+}

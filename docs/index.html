@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ego2Robot — Jianli Sun</title>
+<meta name="description" content="Selective Code-World Reconstruction and Embodiment-Aware Retargeting from Egocentric and Internet Video. Explore synchronized inputs, robot replays, trajectories and five experiments.">
+<meta name="theme-color" content="#0a141c"><meta property="og:title" content="Ego2Robot — From human video to robot demonstrations">
+<meta property="og:description" content="A selective reconstruction method, 32 interactive comparisons and five experiments in MuJoCo. Jianli Sun, Institute of Automation, Chinese Academy of Science.">
+<meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/social.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://spencerjlsun.github.io/ego2robot-sim/">
+<link rel="icon" href="mark.svg"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="study-data.js"></script><script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.9Q6 2.3 7.5 3.1l13 8.1q1.3.8 0 1.6l-13 8.1Q6 21.7 6 20.1Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 4v16M17 4v16"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.07 0 0 .97-.32 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.62 1.59.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="page" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6M4 14v6h6m4 0h6v-6m0-4V4h-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</defs></svg>
+<header id="top">
+<div class="wrap nav"><a class="brand" href="#top"><img src="mark.svg" alt="">Ego2Robot</a>
+<nav><a href="#method">Method</a><a href="#gallery">Gallery</a><a href="#transfer">Transfer</a><a href="#results">Results</a><a href="#cite">BibTeX</a></nav>
+<a class="repo" href="https://github.com/spencerjlsun/ego2robot-sim" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg><use href="#up"/></svg></a></div>
+</header>
+<main>
+<section class="hero dark"><div class="wrap">
+<div class="intro">
+ <div class="copy">
+  <div class="eyebrow"><i></i>Robot learning <span>/</span> Technical report</div>
+  <h1>Ego<span>2</span>Robot</h1>
+  <p class="subtitle">Selective Code-World Reconstruction and Embodiment-Aware Retargeting from Egocentric and Internet Video</p>
+  <p class="by"><strong>Jianli Sun</strong><span>Institute of Automation, Chinese Academy of Science</span></p>
+  <div class="actions"><button class="btn mint" data-film><svg><use href="#play"/></svg>Watch film <small>02:30</small></button>
+  <a class="btn" target="_blank" rel="noopener" href="Ego2Robot_Paper.pdf"><svg><use href="#page"/></svg>Paper PDF</a>
+  <a href="#cite" class="cite-btn"><b>{ }</b> BibTeX</a></div>
+ </div>
+ <div class="art" aria-hidden="true">
+ <div class="ambient"></div>
+ <svg viewBox="0 0 800 696" class="wire">
+ <defs><pattern width="44" height="44" id="dots" patternUnits="userSpaceOnUse"><path d="M0 2h4M2 0v4" stroke="#74baca" stroke-width="1.6" opacity=".32"/></pattern>
+ <pattern width="70" height="70" id="floor" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .28 -1 .28 0 0)"><path d="M0 70V0H70" fill="none" stroke="#6cd6ca" stroke-opacity=".27" stroke-width="1.4"/></pattern>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="edge"><ellipse fill="url(#fade)" cx="418" cy="535" rx="455" ry="198"/></mask>
+ <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#bbffef"/><stop offset="1" stop-color="#16cca7"/></linearGradient></defs>
+ <rect width="800" height="660" fill="url(#dots)" opacity=".7"/>
+ <rect width="800" height="696" fill="url(#floor)" mask="url(#edge)"/>
+ <g fill="none" stroke="#92ead6" stroke-width="1">
+ <ellipse cx="550" cy="561" rx="124" ry="41" opacity=".45"/><ellipse cx="550" cy="561" rx="148" ry="49" opacity=".5" stroke-dasharray="1 7" stroke-width="4"/>
+ <ellipse cx="550" cy="561" rx="280" ry="87" opacity=".25"/><path d="M72 518 702 616M201 336v221" stroke-dasharray="4 7" opacity=".6"/>
+ <ellipse cx="201" cy="525" rx="74" ry="24" opacity=".54"/><ellipse cx="201" cy="525" rx="94" ry="31" opacity=".24"/>
+ <path d="M200 525C244 337 353 349 383 479" stroke-dasharray="6 5" opacity=".74" stroke-width="2" class="tracing"/>
+ <path d="M203 519 91 558H32M501 88h130l35-35h65" stroke-opacity=".53"/>
+ </g><ellipse cx="554" cy="563" rx="131" ry="43" fill="#04090c" opacity=".9" style="filter:blur(12px)"/>
+ <g fill="#84e9d1"><circle cx="383" cy="479" r="5"/><circle cx="202" cy="521" r="4"/><circle cx="731" cy="53" r="4"/></g>
+ <g font-size="13" font-family="Plex,monospace" fill="#98c4c3" letter-spacing="2"><text x="30" y="580">TARGET</text><text x="720" y="35" text-anchor="end">PANDA / 7 DOF</text></g>
+ </svg>
+ <img src="assets/panda.webp" alt="" width="1520" height="1322" fetchpriority="high">
+ <svg viewBox="0 0 800 696" class="cube"><g stroke="#acf8e8" stroke-linejoin="round" stroke-width="1.4"><path d="M178 376l30-10 24 7-30 11Z" fill="#c4fff1"/><path d="M178 376l24 8v37l-24-9Z" fill="#20c2a1"/><path d="M202 384l30-11v37l-30 11Z" fill="#46e4c2"/></g></svg>
+ </div>
+</div>
+<dl class="stats">
+<div><dt>Real video clips</dt><dd>135</dd></div><div><dt>Task families</dt><dd>8</dd></div><div><dt>Robot families</dt><dd>7</dd></div><div><dt>Real pixels retained</dt><dd>56.90<em>%</em></dd></div><div><dt>Strict pass after repair</dt><dd>57.78<em>%</em></dd></div>
+</dl></div></section>
+<section class="wall dark"><div class="wrap">
+<div class="wallbar"><h2>Human video <span>→</span> Robot replay</h2><button id="togglewall"><svg><use href="#pause"/></svg>Pause loops</button></div>
+<div id="wall"></div>
+<div class="endline"><span>Selected examples across all eight task families</span><a href="#gallery">Explore 32 cases <svg><use href="#next"/></svg></a></div>
+</div></section>
+<section id="method" class="block"><div class="wrap">
+<div class="heading"><div><div class="index">01 &nbsp;/&nbsp; Method</div><h2>What needs physics?</h2></div><p>Ego2Robot-Agent reconstructs the objects a robot touches, the fixtures that constrain them and the obstacles in its path. The rest of the scene stays photographic.</p></div>
+<div class="method-grid"><div class="steps">
+<article><span>01</span><div><h3>Select five frames</h3><p>Optical flow locates changes in motion. A homography stabilizes the view. Both steps run locally with zero API tokens.</p></div></article>
+<article><span>02</span><div><h3>Separate objects from context</h3><p>gpt-6.3-astra specifies the active scene. MuJoCo models contact while a hand-masked background preserves 56.90% of pixels on average, excluding inpainting.</p></div></article>
+<article><span>03</span><div><h3>Adapt the grasp</h3><p>A finger hook becomes an opposing grasp. A walking reach becomes a base movement coordinated with the arm.</p></div></article>
+<article><span>04</span><div><h3>Verify and repair</h3><p>A physics critic can propose up to two patches. Joint feasibility, contact and reprojection checks stay fixed across attempts.</p></div></article>
+</div>
+<div class="plate"><button class="diagram" data-fig="2"><img loading="lazy" src="assets/f2.webp" alt="Architecture from optical flow and selective scene reconstruction to a verified robot trajectory"><svg><use href="#zoom"/></svg></button><div class="caption">Fig. 2 &nbsp;·&nbsp; Selective reconstruction and verification</div></div></div>
+</div></section>
+<section id="gallery" class="block dark"><div class="wrap">
+<div class="heading"><div><div class="index">02 &nbsp;/&nbsp; Interactive gallery</div><h2>Follow the motion.</h2></div><p>Compare a time-aligned human excerpt with its simulated proxy. Switch cameras at any frame to see the full robot, including links hidden in close views.</p></div>
+<div id="filters" class="switches" role="group" aria-label="Task family"></div>
+<div id="gallery-top"><div id="case-nav"><button id="prev-case" aria-label="Previous case"><svg><use href="#prev"/></svg></button><label><select id="case-select" aria-label="Select example"></select></label><button id="next-case" aria-label="Next case"><svg><use href="#next"/></svg></button></div>
+<div id="view" class="switches" role="group" aria-label="Replay layout"><button data-view="ego" aria-pressed="true">Ego composite</button><button data-view="wide">Wide physics</button><button data-view="all">All three</button></div></div>
+<div id="viewer">
+<div id="screens">
+ <div id="human-screen"><span>Human input</span><video muted playsinline preload="none" id="human"></video><div id="youtube" hidden></div></div>
+ <div id="ego-screen"><span>Stabilized ego</span><video muted playsinline preload="none" id="ego"></video></div>
+ <div id="wide-screen" hidden><span>Wide physics</span><video muted playsinline preload="none" id="wide"></video></div>
+</div>
+<div class="transport">
+<button id="playpause" aria-label="Play"><svg><use href="#play"/></svg></button>
+<output id="timer"></output><input id="scrub" aria-label="Replay frame" type="range" min="0" max="100" value="0" step="1">
+<select id="rate" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+<button id="expand" aria-label="Fullscreen"><svg><use href="#zoom"/></svg></button>
+</div></div>
+<div id="measure"><span id="frame"></span><span id="pos"></span><a id="motion" download><svg><use href="#down"/></svg>Trajectory JSON</a></div>
+<div class="details"><div><div id="robot"></div><h3 id="case-name"></h3><p id="description"></p><div id="source"></div></div><div id="metrics"></div></div>
+<div id="rail" aria-label="Filtered task previews"></div>
+<div class="endline"><span>Each view follows the robot timeline. EEF positions are in simulation world coordinates.</span><a href="data/media-credits.csv" download>Sources &amp; licenses <svg><use href="#down"/></svg></a></div>
+</div></section>
+<section id="transfer" class="block"><div class="wrap">
+<div class="heading"><div><div class="index">03 &nbsp;/&nbsp; Cross-embodiment transfer</div><h2>One scene, different robots.</h2></div><p>Recompiling 24 accepted worlds produced 88 target evaluations, including source baselines, at $0.00 in additional API fees. Select a scene to compare its available robots.</p></div>
+<div id="scenes" class="switches" role="group" aria-label="Scene"></div>
+<div class="match"><div><div class="mini">Target robot</div><div id="targets"></div></div>
+<div class="photo"><img loading="lazy" id="same-ego" alt="Target robot in the original setting"><span>Composite</span></div><div class="photo"><img loading="lazy" id="same-wide" alt="Target robot and simulated geometry"><span>Physics</span></div></div>
+<div class="endline"><span id="test"></span><button data-fig="3">Fig. 3 &nbsp; Compare all targets <svg><use href="#zoom"/></svg></button></div>
+</div></section>
+<section id="results" class="block"><div class="wrap">
+<div class="heading"><div><div class="index">04 &nbsp;/&nbsp; Experimental results</div><h2>What changes after repair?</h2></div><p>Strict acceptance rose from 58 to 78 of 135 clips. The physical predicate alone passed in 101 cases. Strict evaluation also checks inverse kinematics, contact loads, orientation and reprojection.</p></div>
+<div id="tabs" class="switches" role="group" aria-label="Experiment table"><button data-table="family">Conversion</button><button data-table="expense">API costs</button><button data-table="stress">Perturbations</button><button data-table="policy">Closed-loop policies</button></div>
+<div class="tablebox"><div class="t-head"><h3 id="tabtitle"></h3><a id="raw" download>Data CSV <svg><use href="#down"/></svg></a></div><div class="scroller"><table id="table"></table></div><p id="footnote"></p></div>
+<div class="figures"></div>
+<div id="costs"><div class="index">API accounting</div><div class="ledger"><div><b>$2.3137</b><span>Per clip · 135 clips at max effort</span></div><div><b>$312.3548</b><span>Conversion · 10,893,382 tokens</span></div><div><b>$334.5200</b><span>Full ledger · 12,176,471 tokens</span></div></div>
+<div class="endline"><span>The full ledger includes consultation, pilot, conversion and ablations. Usage was reported for 398 of 431 attempts. Charges for the other 33 are unknown.</span><a href="data/costs_v7.csv" download>Download API ledger <svg><use href="#down"/></svg></a></div></div>
+</div></section>
+<section id="cite" class="block dark"><div class="wrap">
+<div class="pub"><a href="Ego2Robot_Paper.pdf" target="_blank" rel="noopener"><img loading="lazy" src="assets/paper.webp" alt="Open the ten-page report"></a><div>
+<div class="index">05 &nbsp;/&nbsp; Publication</div><h2>Cite Ego2Robot</h2>
+<div class="bib"><pre id="bib"></pre><button id="copybib"><svg><use href="#copy"/></svg>Copy</button></div>
+<div class="links"><a href="Ego2Robot_Paper.pdf">Paper PDF</a><a href="citation.bib" download>BibTeX</a><a href="https://github.com/spencerjlsun/ego2robot-sim">Source code</a><a href="data/manifest.csv" download>Corpus manifest</a><button data-film>Play film</button></div>
+</div></div>
+<p class="credits">The corpus includes 130 clips under Apache 2.0 or CC BY 4.0, three academic references and two external YouTube references. See the <a href="data/media-credits.csv">media credits</a> and <a href="data/film-credits.csv">film credits</a> for creators, original sources and edits. Robot assets draw on MuJoCo Menagerie and robosuite. <a href="https://github.com/spencerjlsun/ego2robot-sim/tree/main/ego2robot">Model provenance and notices</a></p>
+<footer><a class="brand" href="#top"><img src="mark.svg" alt="">Ego2Robot</a><span>Jianli Sun &nbsp;·&nbsp; Institute of Automation, Chinese Academy of Science</span><a href="v6/">Previous gallery ↗</a></footer>
+</div></section>
+</main>
+<dialog id="modal"><div class="dialog-top"><span id="label"></span><a id="save" download>Download <svg><use href="#down"/></svg></a><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="content"></div></dialog>
+</body></html>

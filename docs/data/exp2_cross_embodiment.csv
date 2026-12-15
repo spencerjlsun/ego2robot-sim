@@ -1,0 +1,89 @@
+episode_id,task_family,group,target_embodiment,compiled_ok,ik_success_rate,max_ik_err_m,task_success,continuous_contact_rate,peak_jerk_m_s3,self_collision_count,workspace_violation_count,obstacle_clearance_m,sim_wall_s,adaptation_strategies,note
+hoyer_pick-00156,tabletop_rigid,A,panda,True,1.0,0.00023286466500660696,True,0.5695348837209302,71.78438311929054,0,0,inf,0.6071837500203401,parallel_jaw_rim_grasp,
+hoyer_pick-00156,tabletop_rigid,A,iiwa,True,1.0,0.0002330660169450478,True,0.5723255813953488,213.21781955546106,0,0,inf,0.3295142080169171,parallel_jaw_rim_grasp,
+hoyer_pick-00156,tabletop_rigid,A,ur5e,True,1.0,0.00023261554247985832,True,0.5711627906976744,2423.608183321235,0,0,inf,0.5039445001166314,parallel_jaw_rim_grasp,
+hoyer_pick-00156,tabletop_rigid,A,dexterous_allegro,True,1.0,0.00023270499792309903,False,0.17674418604651163,217.6579455694766,0,0,inf,0.7165177499409765,parallel_jaw_rim_grasp,
+hoyer_pick-00510,tabletop_rigid,A,panda,True,1.0,0.00023870699819156317,True,0.5604651162790698,536.46280047413,0,0,inf,0.8856350409332663,parallel_jaw_rim_grasp,
+hoyer_pick-00510,tabletop_rigid,A,iiwa,True,1.0,0.00023892651520171455,True,0.5616279069767441,1480.3240940015774,0,0,inf,0.4340646250639111,parallel_jaw_rim_grasp,
+hoyer_pick-00510,tabletop_rigid,A,ur5e,True,1.0,0.00023852123276029444,True,0.5630232558139535,2777.203526614923,0,0,inf,0.6582957089412957,parallel_jaw_rim_grasp,
+hoyer_pick-00510,tabletop_rigid,A,dexterous_allegro,True,1.0,0.00023859127033141385,False,0.17604651162790697,244.47635664935436,0,0,inf,0.35527724982239306,parallel_jaw_rim_grasp,
+hoyer_pick-00900,tabletop_rigid,A,panda,True,1.0,0.00024874449421170673,True,0.5706976744186046,73.18309182084016,0,0,inf,0.5435332909692079,parallel_jaw_rim_grasp,
+hoyer_pick-00900,tabletop_rigid,A,iiwa,True,1.0,0.00024865272031656744,True,0.5727906976744186,175.9786719198894,0,0,inf,0.3577497499063611,parallel_jaw_rim_grasp,
+hoyer_pick-00900,tabletop_rigid,A,ur5e,True,1.0,0.00024856152484396376,True,0.5711627906976744,2169.5100964147578,0,0,inf,0.3797693750821054,parallel_jaw_rim_grasp,
+hoyer_pick-00900,tabletop_rigid,A,dexterous_allegro,True,1.0,0.00024864173006962733,False,0.06116279069767442,266.7947130817952,0,0,inf,0.3222919169347733,parallel_jaw_rim_grasp,
+hoyer_pick-01620,tabletop_rigid,A,panda,True,1.0,0.00024245540723904713,True,0.5423255813953488,191.5463362555188,0,0,inf,0.4241962081287056,parallel_jaw_rim_grasp,
+hoyer_pick-01620,tabletop_rigid,A,iiwa,True,1.0,0.00024259201705149498,False,0.5558139534883721,381.3980143874668,0,0,inf,0.38858008314855397,parallel_jaw_rim_grasp,
+hoyer_pick-01620,tabletop_rigid,A,ur5e,True,1.0,0.0002422104020509649,True,0.5453488372093023,1730.4732144943794,0,0,inf,0.33254487509839237,parallel_jaw_rim_grasp,
+hoyer_pick-01620,tabletop_rigid,A,dexterous_allegro,True,1.0,0.00024230550628890843,False,0.17093023255813952,1038.483065238226,0,0,inf,0.2728647089097649,parallel_jaw_rim_grasp,
+v6_open_drawer,articulated,A,panda,True,1.0,0.00011303572088169974,True,0.9728395061728395,67.17293209886465,0,0,inf,0.11357158282771707,parallel_jaw_rim_grasp,
+v6_open_drawer,articulated,A,iiwa,True,1.0,0.00011299557726007573,True,0.9728395061728395,146.12535660689673,0,0,inf,0.12070408300496638,parallel_jaw_rim_grasp,
+v6_open_drawer,articulated,A,ur5e,True,1.0,0.00011316341093824495,True,0.9462962962962963,12856.260962417071,0,0,inf,0.09878324996680021,parallel_jaw_rim_grasp,
+v6_open_drawer,articulated,A,dexterous_allegro,True,1.0,0.00011328432210011277,False,0.65,31.52165947639812,0,0,inf,0.09727191599085927,parallel_jaw_rim_grasp,Finger pinch at handle
+axon_05-00090,articulated,A,panda,True,1.0,0.00024728819611622186,True,0.9768421052631578,41.48925453752448,0,0,inf,0.15977879194542766,fixture_brace_replacement,
+axon_05-00090,articulated,A,iiwa,True,1.0,0.0002476502906461126,True,0.9768421052631578,114.23830960703101,0,0,inf,0.16349712503142655,fixture_brace_replacement,
+axon_05-00090,articulated,A,ur5e,True,1.0,0.00024688932867865935,True,0.9542105263157895,12988.20568969149,0,0,inf,0.1175606248434633,fixture_brace_replacement,
+axon_05-00090,articulated,A,dexterous_allegro,True,1.0,0.00024742528903756093,True,0.3894736842105263,36.676554438272966,0,0,inf,0.10185145889408886,fixture_brace_replacement,Finger pinch at handle
+humyn_27c96099-01170,articulated,A,panda,True,1.0,0.0002320419387873217,True,0.5480286738351254,35.83656834125641,0,0,inf,0.5327540000434965,fixture_brace_replacement,
+humyn_27c96099-01170,articulated,A,iiwa,True,1.0,0.00023188417846685028,True,0.5467741935483871,381.4157180833718,0,0,inf,0.3808376251254231,fixture_brace_replacement,
+humyn_27c96099-01170,articulated,A,ur5e,True,1.0,0.0002315926865631383,True,0.5508960573476702,1467.4512361035456,0,0,inf,0.4215786249842495,fixture_brace_replacement,
+humyn_27c96099-01170,articulated,A,dexterous_allegro,True,1.0,0.00023167783037484008,False,0.17383512544802868,226.49914757284702,0,0,inf,0.3365202920977026,fixture_brace_replacement,
+hoyer_reorient-00180,dexterous,A,panda,True,1.0,0.0002350060620850441,True,0.7131756756756756,1849.8491129374725,0,0,inf,1.230804624967277,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00180,dexterous,A,iiwa,True,1.0,0.00023528209285578403,True,0.7150337837837838,2131.630459779562,0,0,inf,1.3062555838841945,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00180,dexterous,A,ur5e,True,1.0,0.00023517958287969838,True,0.6150337837837838,3048.12160440101,0,0,inf,1.1735089169815183,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00180,dexterous,A,dexterous_allegro,True,1.0,0.00023488210787774304,True,0.6278716216216216,138.55498529360693,0,0,inf,0.9731109589338303,dexterous_finger_gait,
+hoyer_reorient-00900,dexterous,A,panda,True,1.0,0.0002305193266066085,True,0.6927906976744186,3601.7285344210773,0,0,inf,1.0621711669955403,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00900,dexterous,A,iiwa,True,1.0,0.00023069550887848056,True,0.6937209302325581,2592.795448654408,0,0,inf,1.033645167015493,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00900,dexterous,A,ur5e,True,1.0,0.00023050658912139336,True,0.6579069767441861,3975.571504217535,0,0,inf,1.212986582890153,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-00900,dexterous,A,dexterous_allegro,True,1.0,0.00023992239780788749,True,0.6234883720930232,4638.981998904424,0,0,inf,0.6975894998759031,dexterous_finger_gait,
+hoyer_reorient-01620,dexterous,A,panda,True,1.0,0.00023070340501979295,True,0.6779069767441861,1145.8346847015448,0,0,inf,1.130799374775961,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-01620,dexterous,A,iiwa,True,1.0,0.00023087812451386334,True,0.6804651162790698,1737.0100042370009,0,0,inf,1.0218542499933392,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-01620,dexterous,A,ur5e,True,1.0,0.00023069050414889928,True,0.5841860465116279,2960.2636586280314,0,0,inf,0.9276646252255887,dexterous_finger_gait,Grasp at hollow cup mid-height
+hoyer_reorient-01620,dexterous,A,dexterous_allegro,True,1.0,0.00024010000200659883,True,0.6030232558139534,2008.3506614673709,0,0,inf,0.7007242499385029,dexterous_finger_gait,
+humyn_terminal-00150,precision,A,panda,True,1.0,0.00023550206100367036,True,0.0,56.56829395268138,0,0,inf,0.1230736670549959,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00150,precision,A,iiwa,True,1.0,0.00021957970697412135,True,0.0,1064.2184286083996,0,0,inf,0.1182235418818891,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00150,precision,A,ur5e,True,1.0,0.00022400760966499245,True,0.0,26.00824504193517,0,0,inf,0.1365309169050306,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00150,precision,A,dexterous_allegro,True,1.0,0.00019529316412817815,True,0.0,43.352409696061805,0,0,inf,0.1669388748705387,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00000,precision,A,panda,True,1.0,0.00023194407304983535,True,0.0,71.6038445186343,0,0,inf,0.13881212496198714,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00000,precision,A,iiwa,True,1.0,0.00022326784646993505,True,0.0,1064.2184286083996,0,0,inf,0.12098204204812646,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00000,precision,A,ur5e,True,1.0,0.000227489712670396,True,0.0,15.343451432774605,0,0,inf,0.1386258329730481,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00000,precision,A,dexterous_allegro,True,1.0,0.00017668641301794998,True,0.0,44.50285665520638,0,0,inf,0.1507535839919001,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00600,precision,A,panda,True,1.0,0.0002448844901112349,True,0.0,75.51014737662162,0,0,inf,0.1231556658167392,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00600,precision,A,iiwa,True,1.0,0.00024064767893978897,True,0.0,1064.2184286083996,0,0,inf,0.12131154094822705,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00600,precision,A,ur5e,True,1.0,0.00017665939628047257,True,0.0,10.385689805962212,0,0,inf,0.13716291589662433,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+humyn_terminal-00600,precision,A,dexterous_allegro,True,1.0,0.0001974151170297327,True,0.0,48.56413016524938,0,0,inf,0.15302462503314018,fixture_brace_replacement;fixture_aligned_insert,Rigid dual-pin TCP adapter
+v6_whisk_batter,internet_wild,A,panda,True,1.0,0.00024023949554730922,True,0.684186046511628,1623.2298257865345,0,0,inf,0.37371833296492696,fixture_brace_replacement;min_jerk_normal_sweep,
+v6_whisk_batter,internet_wild,A,iiwa,True,1.0,0.00023995322719308346,False,0.16232558139534883,564.5688134779823,0,0,inf,0.22900916705839336,fixture_brace_replacement;min_jerk_normal_sweep,
+v6_whisk_batter,internet_wild,A,ur5e,True,1.0,0.00024020927258090413,True,0.5588372093023256,345.6517340554777,0,0,inf,0.32087795808911324,fixture_brace_replacement;min_jerk_normal_sweep,
+v6_whisk_batter,internet_wild,A,dexterous_allegro,True,1.0,0.00024019452324510122,False,0.07,679.0345208333881,4388,0,inf,0.27764345798641443,fixture_brace_replacement;min_jerk_normal_sweep,
+axon_02-00030,internet_wild,A,panda,True,1.0,0.0002449735639285783,True,0.5748091603053435,44.20082372042634,0,0,inf,0.5705365831963718,fixture_brace_replacement;min_jerk_normal_sweep,
+axon_02-00030,internet_wild,A,iiwa,True,1.0,0.00024481352469399667,True,0.5776717557251908,159.06425253033217,0,0,inf,0.4320970419794321,fixture_brace_replacement;min_jerk_normal_sweep,
+axon_02-00030,internet_wild,A,ur5e,True,1.0,0.0002445912212619433,True,0.5759541984732824,1521.0051485520821,0,0,inf,0.4524049579631537,fixture_brace_replacement;min_jerk_normal_sweep,
+axon_02-00030,internet_wild,A,dexterous_allegro,True,1.0,0.0002449047870650192,True,0.366030534351145,256.05875334637574,0,0,inf,0.37692275014705956,fixture_brace_replacement;min_jerk_normal_sweep,
+axon_04-04591,internet_wild,A,panda,True,1.0,0.00023914928071957833,True,0.7032442748091603,532.2873850536535,0,0,inf,0.5451190420426428,parallel_jaw_rim_grasp;fixture_brace_replacement,
+axon_04-04591,internet_wild,A,iiwa,True,0.5189873417721519,0.00019804394238921017,False,0.17099236641221374,265.4930638649976,0,0,inf,0.5070935420226306,parallel_jaw_rim_grasp;fixture_brace_replacement,
+axon_04-04591,internet_wild,A,ur5e,True,1.0,0.00023894762058531972,True,0.5740458015267176,411.7563298646212,0,0,inf,0.41004241607151926,parallel_jaw_rim_grasp;fixture_brace_replacement,
+axon_04-04591,internet_wild,A,dexterous_allegro,True,1.0,0.0002389428892504481,False,0.0053435114503816794,244.04367532229983,5605,0,inf,0.3644664171151817,parallel_jaw_rim_grasp;fixture_brace_replacement,
+hoyer_tray-00540,bimanual,B,dual_panda,True,1.0,0.00019782968246464646,True,0.9954285714285714,28.71053413126042,0,0,inf,0.9612255841493607,bimanual_symmetric_hold,
+hoyer_tray-00540,bimanual,B,mobile_panda,True,1.0,0.00019783930755631183,False,0.9934285714285714,584.1547432985934,0,0,inf,0.38526841695420444,bimanual_symmetric_hold,"Station translated +0.75 m; chassis parked; Single handle only; tilt, support and goal still tested"
+hoyer_tray-00540,bimanual,B,mobile_bimanual,True,1.0,0.00019782968246449277,True,0.9954285714285714,96.68623908103055,0,0,inf,1.4378151251003146,bimanual_symmetric_hold,Station translated +0.75 m; chassis parked
+hoyer_tray-03690,bimanual,B,dual_panda,True,1.0,0.0002476923804504696,True,0.9947712418300654,35.508087270773785,0,0,inf,0.8013571670744568,bimanual_symmetric_hold,
+hoyer_tray-03690,bimanual,B,mobile_panda,True,1.0,0.00024767658805975606,False,0.9944444444444445,946.2188299042434,0,0,inf,0.41407220903784037,bimanual_symmetric_hold,"Station translated +0.75 m; chassis parked; Single handle only; tilt, support and goal still tested"
+hoyer_tray-03690,bimanual,B,mobile_bimanual,True,1.0,0.00024769238045022047,True,0.9947712418300654,45.56986755880595,0,0,inf,1.211222792044282,bimanual_symmetric_hold,Station translated +0.75 m; chassis parked
+hoyer_tray-04080,bimanual,B,dual_panda,True,1.0,0.00024763182021368956,True,0.9947712418300654,36.119673399786215,0,0,inf,0.8583350831177086,bimanual_symmetric_hold;parallel_jaw_rim_grasp,
+hoyer_tray-04080,bimanual,B,mobile_panda,True,1.0,0.00024761643941177464,False,0.9941176470588236,647.6435033002421,0,0,inf,0.3880422920919955,bimanual_symmetric_hold;parallel_jaw_rim_grasp,"Station translated +0.75 m; chassis parked; Single handle only; tilt, support and goal still tested"
+hoyer_tray-04080,bimanual,B,mobile_bimanual,True,1.0,0.0002476318202135507,True,0.9947712418300654,44.82442458623455,0,0,inf,1.0683214999735355,bimanual_symmetric_hold;parallel_jaw_rim_grasp,Station translated +0.75 m; chassis parked
+humyn_36258d50-01440,mobile_nav_manip,B,dual_panda,True,1.0,0.0002491863903674836,True,0.7400237529691212,43.76942127309899,0,0,0.0021040079567268047,2.1514480831101537,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,"Fixed mount; world goals retained, no chassis predicate; Second arm parked"
+humyn_36258d50-01440,mobile_nav_manip,B,mobile_panda,True,1.0,0.00024775876366402237,True,0.7404988123515439,42.50103349917787,0,0,0.002150994371331155,1.8718239578884095,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,
+humyn_36258d50-01440,mobile_nav_manip,B,mobile_bimanual,True,1.0,0.0002475212193232674,True,0.7397862232779098,42.87956796403306,0,0,0.0021199608957008765,2.931233874987811,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,Second arm parked
+humyn_af7435b8-00240,mobile_nav_manip,B,dual_panda,True,0.3153153153153153,0.21310669957996162,False,0.0,2444.78181152929,0,0,inf,0.8978270411025733,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,"Fixed mount; world goals retained, no chassis predicate; Second arm parked"
+humyn_af7435b8-00240,mobile_nav_manip,B,mobile_panda,True,1.0,0.00023171196064051988,True,0.0,31.384285992771765,0,0,inf,0.36422229185700417,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,
+humyn_af7435b8-00240,mobile_nav_manip,B,mobile_bimanual,True,1.0,0.00022299949870496923,True,0.0,29.575858202527556,0,0,inf,0.49237145902588964,parallel_jaw_rim_grasp;holonomic_base_arm_decouple,Second arm parked
+humyn_36258d50-01260,mobile_bimanual,B,dual_panda,True,0.464,0.5146454048920285,False,0.4493333333333333,2017.3448160521552,0,0,inf,0.8070883750915527,bimanual_symmetric_hold;fixture_brace_replacement;holonomic_base_arm_decouple,"Fixed mount; world goals retained, no chassis predicate"
+humyn_36258d50-01260,mobile_bimanual,B,mobile_panda,True,1.0,0.0001813490147436699,False,0.009,361.2959561849664,0,0,inf,0.3668982090894133,bimanual_symmetric_hold;fixture_brace_replacement;holonomic_base_arm_decouple,"Single handle only; tilt, support and goal still tested"
+humyn_36258d50-01260,mobile_bimanual,B,mobile_bimanual,True,1.0,7.366590164703787e-06,True,0.9946666666666667,341.53465072928134,0,0,inf,0.7255641669034958,bimanual_symmetric_hold;fixture_brace_replacement;holonomic_base_arm_decouple,
+gridai_01-05756,mobile_bimanual,B,dual_panda,True,0.577922077922078,0.13901037168084948,False,0.5578212290502793,1714.0710449225937,0,0,0.23124192647451805,1.3295903750695288,bimanual_symmetric_hold;holonomic_base_arm_decouple,"Fixed mount; world goals retained, no chassis predicate"
+gridai_01-05756,mobile_bimanual,B,mobile_panda,True,1.0,8.554714486183263e-05,False,0.006983240223463687,406.39852714537784,0,0,0.009479460829440154,0.8711894589941949,bimanual_symmetric_hold;holonomic_base_arm_decouple,"Single handle only; tilt, support and goal still tested"
+gridai_01-05756,mobile_bimanual,B,mobile_bimanual,True,1.0,3.069523282791258e-05,True,0.9955307262569832,348.00341220688836,0,0,0.19215814008832346,1.2475440839771181,bimanual_symmetric_hold;holonomic_base_arm_decouple,
+gridai_05-01290,mobile_bimanual,B,dual_panda,True,0.696551724137931,0.0722123247604468,False,0.6305882352941177,1929.6762264168026,0,0,0.2835989984434242,0.8589507911819965,bimanual_symmetric_hold;holonomic_base_arm_decouple,"Fixed mount; world goals retained, no chassis predicate"
+gridai_05-01290,mobile_bimanual,B,mobile_panda,True,1.0,9.900450183922061e-05,False,0.007941176470588234,389.588580770803,0,0,0.2455936919064867,0.43204020895063877,bimanual_symmetric_hold;holonomic_base_arm_decouple,"Single handle only; tilt, support and goal still tested"
+gridai_05-01290,mobile_bimanual,B,mobile_bimanual,True,1.0,0.000138990116587718,True,0.9952941176470588,354.50622278498395,0,0,0.20881138548950848,0.8492653339635581,bimanual_symmetric_hold;holonomic_base_arm_decouple,

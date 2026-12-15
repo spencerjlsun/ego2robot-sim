@@ -1,0 +1,12 @@
+episode,publisher,license,source
+hoyer_pick-00156,HoyerChou/EgocentricVideos,Apache-2.0,https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-35-47-pick-place.mp4
+hoyer_pick-03060,HoyerChou/EgocentricVideos,Apache-2.0,https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-35-47-pick-place.mp4
+hoyer_reorient-04860,HoyerChou/EgocentricVideos,Apache-2.0,https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4
+hoyer_tray-05640,HoyerChou/EgocentricVideos,Apache-2.0,https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-57-25-bimanual-place.mp4
+galafinger_00-00630,galafinger/factory-egocentric-sample,CC-BY-4.0,https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-000.mp4
+humyn_36258d50-01260,humyn-labs/APAC-Egocentric-Stereo-Labeled,CC-BY-4.0,https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/36258d50-a5d6-45c9-853b-2905443cce9d_sbs_720p.mp4
+humyn_36258d50-01440,humyn-labs/APAC-Egocentric-Stereo-Labeled,CC-BY-4.0,https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/36258d50-a5d6-45c9-853b-2905443cce9d_sbs_720p.mp4
+humyn_terminal-00150,humyn-labs/APAC-Egocentric-Monocular-Labeled,CC-BY-4.0,https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled/resolve/14bc6d3d7186c6e62a3135cec32862b316fbec1f/head_tracking/488b7362-c457-4407-baa8-07aa552902ba_head_tracking.mp4
+v6_open_drawer,Ego2Robot v6 reference,Academic-Research,Local research reference
+gridai_04-00720,aryan56789gridai/grid-egocentric-residential-samples,CC-BY-4.0,https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_cooking.mp4
+gridai_05-01290,aryan56789gridai/grid-egocentric-residential-samples,CC-BY-4.0,https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_making_the_bed.mp4

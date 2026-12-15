@@ -1,0 +1,38 @@
+{
+  "example": "hoyer_pick-00156",
+  "distilled_frame_indices": [
+    7,
+    65,
+    81,
+    265,
+    292
+  ],
+  "objects": [
+    "sponge",
+    "bin"
+  ],
+  "fovy_deg": 55,
+  "events": [
+    "approach",
+    "grasp",
+    "transfer",
+    "release"
+  ],
+  "teaser": {
+    "hoyer_pick-03060": 203,
+    "v6_open_drawer": 70,
+    "gridai_04-00720": 414,
+    "hoyer_tray-05640": 101,
+    "hoyer_reorient-04860": 53,
+    "humyn_36258d50-01440": 361,
+    "gridai_05-01290": 201,
+    "galafinger_00-00630": 107
+  },
+  "comparison": {
+    "v6_open_drawer": 1,
+    "hoyer_reorient-00180": 17,
+    "humyn_terminal-00150": 13,
+    "hoyer_tray-00540": 15,
+    "humyn_36258d50-01440": 176
+  }
+}

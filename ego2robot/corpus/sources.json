@@ -1,0 +1,362 @@
+{
+  "hoyer_pick": {
+    "source_dataset": "HoyerChou/EgocentricVideos",
+    "source_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-35-47-pick-place.mp4",
+    "license": "Apache-2.0",
+    "license_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos",
+    "sha256": "de67c700c02aae28fa6de1f7fc1265125e72031bc5da692ce81fdcc0239cdd50"
+  },
+  "hoyer_reorient": {
+    "source_dataset": "HoyerChou/EgocentricVideos",
+    "source_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4",
+    "license": "Apache-2.0",
+    "license_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos",
+    "sha256": "4bb47e5c6eb8354af0cf874b3504ba98125eeb2a854da2bd489dfe4636cdf187"
+  },
+  "hoyer_tray": {
+    "source_dataset": "HoyerChou/EgocentricVideos",
+    "source_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-57-25-bimanual-place.mp4",
+    "license": "Apache-2.0",
+    "license_url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos",
+    "sha256": "6a7ebcf8bc8622d53d33f41951872773b9e97d94e9f4e3c1895297559a524dfb"
+  },
+  "galafinger_00": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-000.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "498fdf7bfb78d8aad206569c98aaf0336e2e11cdaffbc0b71199c7d6b89bcffa",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_01": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-001.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "2e4892d2219d1db035bf90ed588178627dcb380a39f301719a1586748ca762d1",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_02": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-002.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "4a60a0a8b1b840b01d1e43a058e0fcd33c085b42cec3c2b6f85b77ba906aa077",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_03": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-003.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "712b42059bb0df43da8be3358d4ec85aa1c2751338eb8d33103cbf711ca62b5c",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_04": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-004.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "fd8d12344e0e8fde0b543747972ec4323e32c91dc8ff03bd304b40d6aa5a01c5",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_05": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-005.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "c2e6a5604ce8936f1f27f868b0a0bd8cc69d6f7e65806ec7fcc1ccfac3e17cfc",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "galafinger_06": {
+    "source_dataset": "galafinger/factory-egocentric-sample",
+    "source_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-006.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample",
+    "sha256": "56979b986a7f81a4e7c650929f40fd9c2458ff4855d517a3ed0e2852e5bd2473",
+    "annotations_url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/meta/annotations.jsonl"
+  },
+  "smartdeer_01": {
+    "source_dataset": "SmartDeer/egocentric-manipulation-sample",
+    "source_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0001_left.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample",
+    "sha256": "e2b6b706a1cf2dbb43ec466cdb2f68fb247a1851c5bc19552da175c1047cf3e0"
+  },
+  "smartdeer_02": {
+    "source_dataset": "SmartDeer/egocentric-manipulation-sample",
+    "source_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0002_left.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample",
+    "sha256": "ac0cbc3c6a9d8024b26f47dc9c2e7a73c640021a5c83d16f27e0b6c79a8213d8"
+  },
+  "smartdeer_03": {
+    "source_dataset": "SmartDeer/egocentric-manipulation-sample",
+    "source_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0003_left.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample",
+    "sha256": "09f7a6f553d5b94566119b211375f3b26083ebeac177fea31312faad9f95a4e3"
+  },
+  "humyn_0fb53bfd": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/0fb53bfd-0687-4096-a812-90e1c7e7bb54_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/0fb53bfd-0687-4096-a812-90e1c7e7bb54_action_label.jsonl",
+    "sha256": "cdcf70beb2d60260903e3817e316bbb2e206bc3b01559c3c2b30b85b2029c1f9"
+  },
+  "humyn_1fb0fd8f": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/1fb0fd8f-87c4-49f2-9fe8-17eea1eab099_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/1fb0fd8f-87c4-49f2-9fe8-17eea1eab099_action_label.jsonl",
+    "sha256": "0ced336afc97d1228eba84fb675458d880a5c72a1e007352312155a34ba14fc3"
+  },
+  "humyn_27c96099": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/27c96099-7718-437b-8e91-ef6d6e8591aa_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/27c96099-7718-437b-8e91-ef6d6e8591aa_action_label.jsonl",
+    "sha256": "f5fd87ece762c5555b99eca6c4d59a218b2834d5b54a2478433904bc029ddf85"
+  },
+  "humyn_27e074e2": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/27e074e2-6055-46f2-9510-436e3c9d0d6c_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/27e074e2-6055-46f2-9510-436e3c9d0d6c_action_label.jsonl",
+    "sha256": "beea7000ab4fd07b6d53f56b0d17dec4b054fc20133ef521526824a40ebd7ef6"
+  },
+  "humyn_36258d50": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/36258d50-a5d6-45c9-853b-2905443cce9d_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "sha256": "3a32f3541d2ae9dc34a8764a8b0cb08795268d014013e1380ebf671dee3151e3",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/36258d50-a5d6-45c9-853b-2905443cce9d_action_label.jsonl"
+  },
+  "humyn_46137bf4": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/46137bf4-352c-4863-98ad-38b6f2739398_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/46137bf4-352c-4863-98ad-38b6f2739398_action_label.jsonl",
+    "sha256": "2aa9565d508a732c1829327f1faf296a8c30ba6a0b0130d702ff604fd0afb315"
+  },
+  "humyn_49bcaace": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/49bcaace-d2b6-4095-a413-8e4dfbffaf5a_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/49bcaace-d2b6-4095-a413-8e4dfbffaf5a_action_label.jsonl",
+    "sha256": "15c823a8297d2bf1231de6096153adeed1de85f44643dda42da8a9c015fa7ee6"
+  },
+  "humyn_54d4c08f": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/54d4c08f-fb22-4f18-8782-27bc8e377f86_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/54d4c08f-fb22-4f18-8782-27bc8e377f86_action_label.jsonl",
+    "sha256": "f3d502b6470a99e601fa58c188aea883d0da1e2473f259d21e96ffbb7dd2adfc"
+  },
+  "humyn_6f3599c1": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/6f3599c1-3ba6-40f1-8f70-2c233021e923_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/6f3599c1-3ba6-40f1-8f70-2c233021e923_action_label.jsonl",
+    "sha256": "0b36c20ccc61b2d3ee804c3937b6ead55f642544df15e359aa08fa99ec01b736"
+  },
+  "humyn_af7435b8": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/af7435b8-8cdb-4e5f-9507-dbfb37b63954_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/af7435b8-8cdb-4e5f-9507-dbfb37b63954_action_label.jsonl",
+    "sha256": "ac9e41d16a1c46c33ba09ab889cd68e48746c957ff36c7fa21a9abe4de6f366e"
+  },
+  "humyn_c2f5f31f": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/c2f5f31f-e712-49fa-9cfb-04cdbec15402_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/c2f5f31f-e712-49fa-9cfb-04cdbec15402_action_label.jsonl",
+    "sha256": "c96a689efb6be6c344eeaf5336b6730ffa7698a893926ba67bc8aabefa0b32b3"
+  },
+  "humyn_d1571f17": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/d1571f17-d65c-4d31-94c7-7205e2ff2a91_sbs_720p.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "crop": "left",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/annotations/d1571f17-d65c-4d31-94c7-7205e2ff2a91_action_label.jsonl",
+    "sha256": "87d5808426e88d329f0de12baeba2a95edc579ca13872a2b1267332eb86577da"
+  },
+  "humyn_terminal": {
+    "source_dataset": "humyn-labs/APAC-Egocentric-Monocular-Labeled",
+    "source_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled/resolve/14bc6d3d7186c6e62a3135cec32862b316fbec1f/head_tracking/488b7362-c457-4407-baa8-07aa552902ba_head_tracking.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled",
+    "sha256": "3bb5359fc7b6d27a82910d456b06041a4bf0de00f19e4a9e859da9149c10638e",
+    "crop": "right_1280",
+    "annotations_url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled/resolve/14bc6d3d7186c6e62a3135cec32862b316fbec1f/annotations/488b7362-c457-4407-baa8-07aa552902ba_action_label.jsonl"
+  },
+  "axon_01": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_001.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "7c415cd5d615d8adfb4d9d2eff90b44867b5e262b1c97546d0551b850d4f1168"
+  },
+  "axon_02": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_002.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "9ac98fff7accb253e26e0a2ec074f562d1120be352594d43f48768f6ab0c7dd2"
+  },
+  "axon_03": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_003.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "e9a14447df09ac8578d1fc724b779011ee4fd6365e6c3b2878da1256cca1062f"
+  },
+  "axon_04": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_004.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "ff4293d260ef6b538c88b2794138d121e3bde284644d57ad12af30e503447ffd"
+  },
+  "axon_05": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_005.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "48864153b8e830923ab32fd633019f66a96d0f386b224d927d411ceff2518d55"
+  },
+  "axon_06": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_006.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "23bc4a83b02e41021b127a7bab98d27d29e0a14900bddf7185ffd0a44ec37177"
+  },
+  "axon_07": {
+    "source_dataset": "AxonData/human-movement-pov-dataset-for-robotics",
+    "source_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_007.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics",
+    "exact_frame_trim": true,
+    "sha256": "426f69286cd98f4a1041e5c5bba16a6d8dfcbfe9a62e89f8371ba546cb9be179"
+  },
+  "gridai_01": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Arrange%20outdoor%20furniture.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "cc83d84e660cb4511348fbb398dac609ab685d4ac0e0e019a48548127940dcee"
+  },
+  "gridai_02": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Cleaning%20Doormat.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "0a68dba877a0dc33be8c894291d08ee3594bc9b4e89f6fef2773f6171326b985"
+  },
+  "gridai_03": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Rearranging%20and%20cleaning%20furniture.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "e6d7e58260345a36dbd659b8ee97cf6ac0db9a818c6c058f5258a10496ef6c49"
+  },
+  "gridai_04": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_cooking.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "4d57dcdd7dc6da992aa601c484e75947f940f24feb4625c4a6250c0fca91d860"
+  },
+  "gridai_05": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_making_the_bed.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "f2c7c43c3ba3c6499edcd4ab44af574d4d0b0538521669f92ad90da8870034a0"
+  },
+  "gridai_06": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_moping_the_entryway.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "fdf41285d876131f57308ceaccfef054b708041d894250aa294ee7041612dbd4"
+  },
+  "gridai_07": {
+    "source_dataset": "aryan56789gridai/grid-egocentric-residential-samples",
+    "source_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_putting_the_pillow_cover.mp4",
+    "license": "CC-BY-4.0",
+    "license_url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples",
+    "sha256": "dcf47621dd91a03ce31cfae15b6c4ece7db1fb68fb1a25414c6fa8facd6e9e92"
+  },
+  "v6_sort_fruit": {
+    "source_dataset": "Ego2Robot v6 reference",
+    "source_url": "local:01_sort_fruit.mp4",
+    "license": "Academic-Research",
+    "license_url": "local evaluation reference",
+    "sha256": "e207b128affa55cdaf6d527282ec7a452a29fbe46420e402da16001d753e0394",
+    "local_path": "references/01_sort_fruit.mp4"
+  },
+  "v6_open_drawer": {
+    "source_dataset": "Ego2Robot v6 reference",
+    "source_url": "local:02_open_drawer.mp4",
+    "license": "Academic-Research",
+    "license_url": "local evaluation reference",
+    "sha256": "d9e2a60050d2f04c1062e2bf31f7c0196caa55a6c14f3112d84bb64bb5bfa97f",
+    "local_path": "references/02_open_drawer.mp4"
+  },
+  "v6_erase_board": {
+    "source_dataset": "Ego2Robot v6 reference",
+    "source_url": "local:03_erase_board.mp4",
+    "license": "Academic-Research",
+    "license_url": "local evaluation reference",
+    "sha256": "ebb9ab8f3de0439cc8383f352a2add31c2951c964bbdc6534621a87565731ba6",
+    "local_path": "references/03_erase_board.mp4"
+  },
+  "v6_whisk_batter": {
+    "source_dataset": "TornadoLabs/youcook2",
+    "source_url": "https://www.youtube.com/watch?v=DHpQOhQhW3A",
+    "license": "External-YouTube",
+    "license_url": "https://huggingface.co/datasets/TornadoLabs/youcook2",
+    "sha256": "24f0fafa89f93d0f925b5a50e91b653580e1fcab713b3d44af565851d60f440d",
+    "local_path": "references/DHpQOhQhW3A.mp4"
+  },
+  "v6_beat_eggs": {
+    "source_dataset": "TornadoLabs/youcook2",
+    "source_url": "https://www.youtube.com/watch?v=xS78EktJZZA",
+    "license": "External-YouTube",
+    "license_url": "https://huggingface.co/datasets/TornadoLabs/youcook2",
+    "sha256": "0ee04bd6954a0e5c2408188abdfbbd10180e1b9616de9a1fdb7c190dbf6dc984",
+    "local_path": "references/xS78EktJZZA.mp4"
+  }
+}
