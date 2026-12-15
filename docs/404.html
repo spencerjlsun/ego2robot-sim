@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot · Page unavailable</title>
+<style>body{background:#0a141c;color:white;font:18px/1.6 system-ui;max-width:44rem;margin:15vh auto;padding:5vw}h1{letter-spacing:-.07em;font-size:clamp(45px,10vw,96px);margin:0}span,a{color:#79efd0}a{margin-right:24px}p{color:#c9d6dc}</style></head>
+<body><h1>Ego<span>2</span>Robot</h1><p>The current gallery contains 32 comparisons. Earlier examples remain available in the previous gallery.</p>
+<a href="/ego2robot-sim/">Project home</a> <a href="/ego2robot-sim/v6/">Previous gallery</a>
+<script>
+const root = '/ego2robot-sim/';
+const path = location.pathname.slice(root.length);
+if (path.startsWith('docs/')) location.replace(root+path.slice(5)+location.search+location.hash);
+else if (/^[a-zA-Z0-9_-]+\.(mp4|pdf|csv|webp|jpg)$/.test(path)) location.replace(root+'v6/'+path+location.search+location.hash);
+</script></body></html>

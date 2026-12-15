@@ -8,6 +8,13 @@
 <meta property="og:description" content="A selective reconstruction method, 32 interactive comparisons and five experiments in MuJoCo. Jianli Sun, Institute of Automation, Chinese Academy of Science.">
 <meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/social.jpg">
 <meta property="og:type" content="website"><meta property="og:url" content="https://spencerjlsun.github.io/ego2robot-sim/">
+<link rel="canonical" href="https://spencerjlsun.github.io/ego2robot-sim/">
+<script>
+  // Keep links to individual demonstrations from the previous release working.
+  if (new URLSearchParams(location.search).has('task')) {
+    location.replace('v6/' + location.search + location.hash);
+  }
+</script>
 <link rel="icon" href="mark.svg"><link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script defer src="study-data.js"></script><script defer src="site.js"></script>

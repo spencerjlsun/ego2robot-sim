@@ -38,7 +38,7 @@ function updateWall(){
  }
  $('togglewall').innerHTML=wallRuns?icon('pause')+'Pause loops':icon('play')+'Play loops'
 }
-watch('wall',yes=>{inWall=yes;updateWall()});
+watch('wall',yes=>{inWall=yes;updateWall()},'80px');
 $('togglewall').onclick=()=>{wallRuns=!wallRuns;updateWall()};
 document.addEventListener('visibilitychange',()=>{updateWall();if(document.hidden)stop()});
 // The render clock is shared by all panes and the end-effector table.
@@ -47,7 +47,7 @@ const views=['human','ego','wide'],videos=views.map(x=>$(x)),scrub=$('scrub'),fp
 const pad=n=>String(n).padStart(2,'0'),pct=(v,d=1)=>(v*100).toFixed(d)+'%';
 const master=()=>mode==='wide'?$('wide'):$('ego');
 const active=()=>videos.filter(v=>!v.hidden&&!v.parentElement.hidden);
-const offlineExcerpt=false;if(offlineExcerpt){const d=cases.find(x=>x.sourceTimes);d.media.human='media/'+d.id+'/human.mp4';d.posters.human='media/'+d.id+'/human.webp'}
+const offlineExcerpt=false;
 let yt=null,ytReady=false,lastYT=0;
 function loadYouTube(){
  if(!scene.sourceTimes||offlineExcerpt)return;
