@@ -1,95 +1,81 @@
-"""Rebuild publication graphics from fresh tables and actual source / robot frames."""
+"""Vector figures and website panels rebuilt directly from the evidence tables."""
+import numpy as np,json,csv,sys
 from pathlib import Path
-import csv,sys,json,numpy as np
-import matplotlib as mpl
-mpl.use('Agg')
-from matplotlib import pyplot as plt
-from matplotlib.patches import FancyBboxPatch
-from PIL import Image
-D=Path(__file__).resolve().parent;P=D.parent;T=P/'tables';F=D/'figures';A=D/'panels'
-F.mkdir(exist_ok=True);A.mkdir(exist_ok=True)
-mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':8.9,'axes.titlesize':10,'axes.titleweight':'bold','axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'axes.axisbelow':True,'pdf.fonttype':42,'axes.labelcolor':'#325268','axes.titlecolor':'#122f42','text.color':'#173346','xtick.color':'#345161','ytick.color':'#345161','xtick.major.size':0,'ytick.major.size':0})
-ink='#12364c';green='#01796b';orange='#c2622d';muted='#8eabba';light='#e0ecec'
-def rows(name):return list(csv.DictReader((T/(name+'.csv')).open()))
-def data(name):return json.loads((T/(name+'.json')).read_text())
-def yn(v):return str(v).lower()in ('1','true')
-def save(f,n):
- f.savefig(F/f'fig{n}.pdf',bbox_inches='tight',pad_inches=.06,dpi=230)
- f.savefig(F/f'fig{n}.png',bbox_inches='tight',pad_inches=.06,dpi=210)
- plt.close(f)
-def label(ax,t):ax.set_title(t,loc='left',pad=9);ax.grid(axis='y',color=light,lw=.7)
-def fig1():
- f,axs=plt.subplots(3,3,figsize=(8.9,4.95),gridspec_kw={'hspace':.045,'wspace':.026})
- for i,tag in enumerate(['Transfer','Constraint','Coordination']):
-  for j,title in enumerate(['A   Source video','B   Registered view','C   Robot workspace']):
-   ax=axs[i,j];ax.imshow(Image.open(A/f'panel_{i}_{j}.jpg'),aspect='auto');ax.axis('off')
-   if not i:ax.set_title(title,loc='left',pad=7,fontsize=10.5)
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as pl
+from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch
+ROOT=Path(__file__).resolve().parent;T=ROOT.parent/'tables';D=ROOT.parents[1]/'docs';F=ROOT/'figures';F.mkdir(exist_ok=True)
+def read(s):return json.loads((T/s).read_text())
+def tab(s):return list(csv.DictReader((T/s).open()))
+teal='#087b6d';rust='#cd542e';ink='#142f3d';gray='#566975';light='#dae3e0';mint='#c9e4da'
+pl.rcParams.update({'font.family':'DejaVu Sans','font.size':8.4,'axes.labelsize':8,'text.color':ink,'axes.labelcolor':gray,'xtick.color':gray,'ytick.color':gray,'axes.edgecolor':light,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.titleweight':'bold','axes.titlesize':9.5,'axes.titlepad':11,'xtick.labelsize':7.4,'ytick.labelsize':7.4,'legend.fontsize':7.6,'legend.frameon':False,'pdf.fonttype':42})
+def make(h=2.55):
+ fig,(a,b)=pl.subplots(1,2,figsize=(7.52,h));fig.subplots_adjust(left=.082,right=.976,bottom=.205,top=.805,wspace=.33)
+ for ax in a,b:
+  ax.grid(axis='y',color=light,lw=.55);ax.set_axisbelow(True);ax.tick_params(length=0,pad=4)
+ return fig,a,b
+def save(fig,k):
+ fig.savefig(F/f'plot{k}.pdf',bbox_inches='tight',pad_inches=.1)
+ if (D/'assets').exists():fig.savefig(D/'assets'/f'plot{k}.png',dpi=230,bbox_inches='tight',pad_inches=.19)
+ pl.close(fig)
+def grouped(ax,names,values,labels,colors,maxy,extra=0):
+ ax.set_xlim(-.55,len(names)-.45);ax.set_ylim(0,maxy*1.31)
+ ax.set_xticks(range(len(names)),names);width=.72/len(values)
+ for i,ys in enumerate(values):
+  x=np.arange(len(names))+width*(i-(len(values)-1)/2)
+  rect=ax.bar(x,ys,width*.91,label=labels[i],color=colors[i],zorder=4)
+  ax.bar_label(rect,padding=2,fontsize=7.1,fmt='%g')
+ ax.legend(ncol=len(values),loc='upper center',bbox_to_anchor=(.5,1.063),columnspacing=1.1,handlelength=1.15)
+def label(ax,title,unit):
+ ax.set_title(title,loc='left');ax.set_ylabel(unit,labelpad=3)
+def plot1():
+ f,a,b=make(2.7);z=read('scale/visual.json');rows=[x for x in tab('scale/points.csv')if x['eligible']=='True']
+ for k,name,col in [('frozen_pct_diag','Fixed start',rust),('error_pct_diag','Replay',teal)]:
+  d=np.sort([float(x[k])for x in rows]);a.plot(d,np.arange(1,len(d)+1)/len(d),color=col,lw=1.7,label=name);a.scatter(np.median(d),.5,c=col,s=14)
+ a.set(xlim=(0,32),ylim=(0,1.02),xlabel='Image error (% of diagonal)');a.legend(loc='lower right');label(a,'A   Visible center error','Cumulative share')
+ for j,(k,col)in enumerate([('Two objects',teal),('Loaded tray',rust)]):
+  rr=[x for x in tab('scale/clips.csv')if x['group']==k]
+  b.scatter([float(x['mean_fixed_pct'])for x in rr],[float(x['mean_pct'])for x in rr],s=17,edgecolors='white',linewidths=.4,c=col,label=k,zorder=5)
+ b.plot([0,22],[0,22],'--',lw=.8,color=gray);b.set(xlim=(0,22),ylim=(0,22),xlabel='Fixed start (%)');b.legend(loc='upper left',handletextpad=.1);label(b,'B   One mean per replay','Replay (%)')
  save(f,1)
-def fig2():
- f=plt.figure(figsize=(9.25,3.5));ax=f.add_axes([0,0,1,1]);ax.set(xlim=(0,1),ylim=(0,1));ax.axis('off')
- for j,(tag,t,detail)in enumerate([('01  /  OBSERVE','Motion and keyframes','Dense flow • 12 views'),('02  /  REGISTER','Scene program','Parts • events • grasp'),('03  /  RETARGET','Native robot','IK • timing • base path'),('04  /  VERIFY','Replay and score','FK • task predicates')]):
-  x=.003+j*.255
-  ax.text(x,.977,tag,weight='bold',color=green,va='top');ax.text(x,.852,t,weight='bold',fontsize=10.6)
-  im=f.add_axes([x,.446,.223,.355]);im.imshow(Image.open(A/f'method{j}.jpg'),aspect='auto');im.axis('off')
-  ax.text(x,.377,detail,fontsize=8.6)
-  if j<3:ax.annotate('',(x+.255,.625),(x+.222,.625),arrowprops=dict(arrowstyle='-|>',lw=1.15,color=green))
- for x,j,s,t,col in [(.002,0,'Independent image review','Six other frames • masks and secondary objects',green),(.514,1,'Physical replay','Fixed goal • two bounded control updates',ink)]:
-  ax.add_patch(FancyBboxPatch((x+.011,.021),.46,.234,boxstyle='round,pad=.011,rounding_size=.014',facecolor='#eef5f5',edgecolor='none'))
-  ax.text(x+.017,.165,s,weight='bold',color=col,fontsize=9.6)
-  ax.text(x+.017,.067,t,fontsize=8.35)
+def plot2():
+ f,a,b=make(2.6);z=read('transfer/summary.json');names=['panda','iiwa','ur5e','dexterous_allegro']
+ grouped(a,['Panda','iiwa','UR5e','Allegro'],[[z['fixed'][n][v]for n in names]for v in ('ik','passed')],['All-frame IK','Motion'],[mint,teal],60)
+ label(a,'A   Fixed mounts and timing','Passes / 59');d=read('transfer/bottles.json')['cases'][1:];x=[round(1000*y['setback_m'])for y in d]
+ b.plot(x,[r['task_and_motion']for r in d],marker='o',lw=1.7,color=teal,ms=4)
+ b.set(xticks=x,ylim=(0,17.5),yticks=[0,4,8,12,16],xlabel='Mount setback (mm)');label(b,'B   Bottle transfer with iiwa','Strict passes / 16')
+ for u,r in zip(x,d):b.text(u,r['task_and_motion']+.86,str(r['task_and_motion']),ha='center',fontsize=7.5)
  save(f,2)
-names={'panda':'Panda','ur5e':'UR5e','iiwa':'iiwa','dexterous_allegro':'Allegro','dual_panda':'Dual','mobile_panda':'Mobile','mobile_bimanual':'Mobile dual','precision_panda':'Precision'}
-def fig3():
- f,(l,r)=plt.subplots(1,2,figsize=(9.2,2.95),gridspec_kw={'width_ratios':[1.45,1]});f.subplots_adjust(wspace=.37)
- a=rows('exp2_cross_embodiment');b=[p for p in rows('exp2_native_transfer')if not yn(p['reference'])]
- for ax,z,t,metric in [(l,a,'A   Task completion in controlled scenes','task_success'),(r,b,'B   Changed arm, fixed TCP path','motion_check')]:
-  keys=list(dict.fromkeys(q['target_embodiment']for q in z));xx=np.arange(len(keys))
-  for i,k in enumerate(keys):
-   v=[q for q in z if q['target_embodiment']==k];tot=len(v);num=sum(yn(q[metric]) for q in v)
-   ax.bar(i,100*num/tot,color=green if ax is l else ink,width=.62);ax.text(i,100*num/tot+3,f'{num}/{tot}',ha='center',fontsize=8.3,weight='bold')
-  label(ax,t);ax.set(ylim=(0,117),ylabel='Pass rate (%)',yticks=[0,25,50,75,100]);ax.set_xticks(xx,[names[k] for k in keys],rotation=25,ha='right')
- save(f,3)
-def fig4():
- f,axes=plt.subplots(1,3,figsize=(9.25,2.8));f.subplots_adjust(wspace=.36)
- allrows=rows('mechanism_samples')
- for i,(ax,key,tag,unit)in enumerate(zip(axes,['cap','insertion','mobile_tray'],['A   Cap rotation','B   Terminal seating','C   Tray tilt'],['Angle (deg)','Insertion (mm)','Tilt (deg)'])):
-  z=[p for p in allrows if p['mechanism']==key];label(ax,tag)
-  for j,v in enumerate(dict.fromkeys(p['variant']for p in z)):
-   part=[p for p in z if p['variant']==v];x=np.array([float(p['time_s'])for p in part]);y=np.array([float(p['value'])for p in part])
-   txt=(['Closed','Open','Tripod']if i==0 else ['Direct','Filtered','Corrected'])[j]
-   ax.plot(x,y,lw=1.45,color=[orange,muted,green][j],ls=[':','--','-'][j],label=txt)
-  if i==1:ax.set_ylim(-5,max(14,ax.get_ylim()[1]))
-  ax.set(xlabel='Time (s)',ylabel=unit);ax.legend(frameon=False,fontsize=7.8,loc='best',handlelength=1.7)
- save(f,4)
-def fig5():
- a=rows('exp4_agent_ablation');f,(l,r)=plt.subplots(1,2,figsize=(9,2.75),sharey=True);f.subplots_adjust(wspace=.15)
- labels=['Medium','High','Max','Medium → Max','High → Max','Max + local repair']
- for i,(ax,k,t)in enumerate([(l,'mean_usd_per_episode','A   API cost per clip (USD)'),(r,'strict_pass_rate','B   Strict pass rate (%)')]):
-  y=np.arange(len(a));x=np.array([float(q[k]) for q in a])*(100 if i else 1)
-  ax.barh(y,x,color=[muted,muted,ink,green,green,green],height=.55)
-  for j,v in enumerate(x):ax.text(v+max(x)*.024,j,f'{v:.1f}'if i else f'{v:.3f}',va='center',fontsize=8.6)
-  ax.set_yticks(y,labels);ax.set(xlim=(0,max(x)*1.21),ylim=(5.55,-.55));ax.set_title(t,loc='left',pad=9);ax.grid(axis='x',color=light)
- save(f,5)
-def fig6():
- a=rows('exp5_policy');f,(l,r)=plt.subplots(1,2,figsize=(9.05,3.12),gridspec_kw={'width_ratios':[1.1,1.55]});f.subplots_adjust(wspace=.38)
- keys=list(dict.fromkeys(x['regime']for x in a));tasks=list(dict.fromkeys(x['episode_id']for x in a))
- tbl=np.array([[100*float(next(x['mean_success_rate'] for x in a if x['regime']==k and x['episode_id']==t))for k in keys]for t in tasks])
- label(l,'A   Five-task mean');x=np.arange(4)
- for j,key in enumerate(['mean_success_rate','motion_valid_rate']):
-  v=[np.mean([100*float(p[key])for p in a if p['regime']==k])for k in keys]
-  l.bar(x+(j-.5)*.37,v,.345,color=[muted,green][j],label=['Task','Task + motion'][j])
- l.set_xticks(x,['Direct','1×','10×','25×']);l.set(ylim=(0,100),ylabel='Success (%)');l.legend(frameon=False,fontsize=8.1,ncol=2,loc='upper center')
- r.imshow(tbl,aspect='auto',vmin=0,vmax=100,cmap=mpl.colors.LinearSegmentedColormap.from_list('sea',['#eff6f5','#007568',ink]))
- r.set_xticks(x,['Direct','1×','10×','25×']);r.set_yticks(range(5),[{'panda':'Transfer','iiwa':'Drawer','precision_panda':'Insert','dexterous_allegro':'Reorient','mobile_bimanual':'Tray'}[next(v['embodiment']for v in a if v['episode_id']==t)]for t in tasks])
- for i,j in np.ndindex(tbl.shape):r.text(j,i,f'{tbl[i,j]:.1f}',color='white' if tbl[i,j]>39 else ink,ha='center',va='center',weight='bold')
- r.set_title('B   Task completion by demonstration set (%)',loc='left',pad=9)
- save(f,6)
-def fig7():
- a=[q for q in rows('holdout')if yn(q['compared'])];f,(l,r)=plt.subplots(1,2,figsize=(9,2.52));f.subplots_adjust(wspace=.36)
- for k,c,n in [('first_point_pct',muted,'First position'),('error_pct',green,'Retargeted path')]:
-  x=np.sort([float(q[k])for q in a]);l.step(x,100*np.arange(1,len(x)+1)/len(x),color=c,label=n,where='post',lw=1.8)
- l.set(xlim=(0,30),ylim=(0,103),xlabel='Tolerance (% of frame diagonal)',ylabel='Frames within tolerance (%)');l.legend(frameon=False,loc='lower right',fontsize=8);label(l,'A   Six additional views per clip')
- b=rows('validation');z=np.array([float(q['mean_unmasked_plate_fraction'])*100 for q in b]);r.hist(z,bins=np.arange(0,101,5),color=ink,rwidth=.87);r.axvline(z.mean(),color=orange,lw=1.6);label(r,'B   Photographic background retained');r.set(xlim=(0,100),xlabel='Unmasked source area (%)',ylabel='Clips')
- save(f,7)
+def plot3():
+ f,a,b=make(2.62);q=read('control/control_summary.json')['exp3_mechanisms']['outcomes']
+ grouped(a,['Direct','Smoothed','Constrained'],[[r[key]for r in q]for key in ('task_pass','motion_task_pass')],['Task','Task + motion'],[mint,teal],7);label(a,'A   Mechanism controls','Passes / 7');a.set_yticks([0,2,4,6])
+ g=read('control/grip_summary.json')['overall']
+ grouped(b,['Median','95th percentile'],[[round(g[x+'_'+metric+'_mm'],2)for x in ('median','p95')]for metric in ('drift','lag1')],['Aligned','One frame late'],[teal,rust],12)
+ label(b,'B   Object-relative grasp','Position residual (mm)');save(f,3)
+def plot4():
+ f,a,b=make(2.6);rows=tab('inference/policies.csv');v=[rows[i]for i in [0,1,2,5]];nm=['Medium','High','Max','Max + fit']
+ grouped(a,nm,[[int(x['task'])for x in v],[int(x['strict'])for x in v]],['Task','Strict'],[mint,teal],31);label(a,'A   Matched programs','Passes / 30')
+ grouped(b,nm,[[round(float(x['usd_each'])*100,2)for x in v]],['Generation cost'],[rust],4);label(b,'B   Cost per program','US cents');save(f,4)
+def plot5():
+ f,a,b=make(2.62);r=tab('robust/exp5_robustness.csv')[1:4]
+ grouped(a,['Packing','Bottle','Tray'],[[int(x[y])for x in r]for y in ('task','strict')],['Task','Strict'],[mint,teal],240);label(a,'A   Perturbed dynamics','Passes / 240')
+ r=tab('robust/stress_paired.csv');grouped(b,['Task','Strict','Contact'],[[int(x[y])for x in r]for y in ('fixed','shifted')],['Fixed','Recentered'],[rust,teal],120);label(b,'B   Paired initial translations','Passes / 120');save(f,5)
+def method():
+ f=pl.figure(figsize=(7.55,2.38));colors=[teal,teal,teal]
+ for j,(key,head,body) in enumerate([('observe','Recover the transition','Source interval and support'),('fit','Fit the active bodies','Pose, grasp and placement'),('verify','Test the replay','Joint limits and pad loads')]):
+  x=.007+j*.338;ax=f.add_axes((x,.256,.309,.552));ax.imshow(pl.imread(ROOT/'panels'/(key+'.jpg')));ax.axis('off')
+  f.text(x,.89,str(j+1).zfill(2)+'   '+head,fontsize=9.4,color=teal,weight='bold');f.text(x,.16,body,fontsize=8.6)
+  if j<2:f.add_artist(FancyArrowPatch((x+.309,.525),(x+.335,.525),transform=f.transFigure,arrowstyle='-|>',mutation_scale=9,color=rust))
+ f.add_artist(Line2D([.18,.838,.838],[.085,.085,.122],transform=f.transFigure,color=rust,lw=1));f.add_artist(FancyArrowPatch((.18,.085),(.18,.145),transform=f.transFigure,arrowstyle='-|>',mutation_scale=8,color=rust));f.text(.51,.052,'  Refit when the contact or image check fails  ',ha='center',color=rust,fontsize=7.5,bbox=dict(facecolor='white',edgecolor='none',pad=2))
+ f.savefig(F/'method.pdf',bbox_inches='tight',pad_inches=.025);pl.close(f)
+def hero():
+ fig,axs=pl.subplots(2,3,figsize=(7.6,3.18));fig.subplots_adjust(left=.005,right=.995,top=.89,bottom=.01,wspace=.02,hspace=.022)
+ for i in range(2):
+  for j,cap in enumerate(['Human demonstration','Source-view replay','Workcell geometry']):
+   ax=axs[i,j];ax.imshow(pl.imread(ROOT/'panels'/f'p{i}{j}.jpg'));ax.axis('off')
+   if i==0:ax.set_title(cap,pad=5,fontsize=9)
+ fig.savefig(F/'hero.pdf',bbox_inches='tight',pad_inches=.02);pl.close(fig)
 if __name__=='__main__':
- for i in map(int,sys.argv[1:] or range(1,8)):globals()['fig'+str(i)]()
+ for fn in (plot1,plot2,plot3,plot4,plot5,method,hero):fn()

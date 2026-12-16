@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ego2Robot • Source-view collection</title><link rel="stylesheet" href="study.css"><link rel="icon" href="data:,"></head>
+<body><header><a href="./index.html" class="logo"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M13 3H3v22h10M17 3h10v22H17" stroke="currentColor" fill="none" stroke-width="3"/><circle cx="15" cy="14" r="6" fill="#ce4827"/></svg>Ego2Robot</a><nav><a href="#collection">Collection</a><a href="#study">Method</a><a href="Ego2Robot.mp4">Full reel ↗</a><a href="Motion.zip">Motion data ↓</a></nav></header>
+<main>
+<section id="viewer"><div class="intro"><div><div class="eyebrow">Source-view collection <span>/</span> 01–59</div><h1 id="heading">Replay</h1><p id="goal"></p></div>
+<div class="prevnext"><button id="prev" title="Previous clip" aria-label="Previous clip">←</button><output id="counter"></output><button id="next" title="Next clip" aria-label="Next clip">→</button></div></div>
+<div class="screens"><div class="heads"><span>01 &nbsp; Human demonstration</span><span id="robot">02 &nbsp; Panda replay</span></div>
+<video id="player" controls playsinline muted loop preload="metadata" aria-label="Original and reconstructed video, side by side"></video>
+<div class="status"><span id="timeline"></span><span id="phase"></span><span id="contact"></span></div></div>
+<div class="under"><div><span id="source"></span><p id="note"></p></div><div class="shortcuts"><button id="jump">First contact</button><a id="pair">Pair ↗</a><a id="rgb">Robot ↗</a><a id="state">Trajectory ↓</a></div></div>
+</section>
+<section id="collection"><div class="sectiontitle"><h2>Browse the collection</h2><span id="total"></span></div>
+<div class="toolbar"><div id="filters" role="group" aria-label="Task family"></div><input id="query" type="search" aria-label="Search" placeholder="Search by ID or task"></div><div id="grid"></div></section>
+<section id="study"><div class="eyebrow">Study notes</div><h2>From video to contact</h2>
+<div class="steps"><article><h3>01 &nbsp; Find a visible change</h3><p>Split the source at edits. Track the support surface, the active objects and the first stable outcome. The human video follows the robot clock. Each sample keeps its original frame index.</p></article>
+<article><h3>02 &nbsp; Fit the interaction</h3><p>Register the work surface to a fixed camera. Keep the surroundings in a photographic layer. Use measured image landmarks to fit the bodies and contacts that affect the outcome. A standard Panda hand can occlude the target.</p></article>
+<article><h3>03 &nbsp; Test the motion</h3><p>Check the arm trajectory and simulate contact at 960 Hz. Inspect the result against the source. Adjust the grasp, wrist path or background patch when the object drifts, a pad unloads or part of the hand remains visible.</p></article></div>
+<div class="experiment"><figure><img src="hoyer_tray-03300/pair.jpg" alt="Source and robot lowering the tray" loading="lazy"><figcaption>Two hands carry one tray &nbsp; / &nbsp; 03300</figcaption></figure>
+<div><h3>Why the wrists move together</h3><p>With the same tray, approach and endpoint poses, interpolating the wrists independently interrupted pad contact in 3 of 14 transfers. Rotating both wrists with the tray kept the pads loaded in all 14. A momentary loss of pressure counted as an interruption.</p><a href="audit/tray_wrist_feedback.json">Controlled comparison ↗</a></div></div>
+<h3>Coverage and generation cost</h3><p id="coverage"></p><p id="cost"></p>
+<p class="links"><a href="Ego2Robot.mp4">Full reel · 12 min 43 s</a><a href="screening.csv">135 source decisions</a><a href="episodes.csv">Episode index</a><a href="checks.csv">Validation</a><a href="generation.json">Usage</a><a href="README.md">Data guide</a><a href="Source.zip">Code ↓</a></p></section>
+</main><footer>Jianli Sun <span>Institute of Automation, Chinese Academy of Science</span></footer>
+<script src="catalog.js"></script><script src="viewer.js"></script></body></html>

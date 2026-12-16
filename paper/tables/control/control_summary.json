@@ -1,0 +1,224 @@
+{
+  "exp3_mechanisms": {
+    "scope": "Previous seven mechanisms, re-executed from frozen inputs.",
+    "trials": 21,
+    "physics_samples": 171532,
+    "outcomes": [
+      {
+        "variant": "direct_1to1",
+        "cap_variant": "closed_reset",
+        "trials": 7,
+        "task_pass": 2,
+        "motion_task_pass": 0,
+        "trial_task_6_without_cap": 2,
+        "trial_motion_task_6_without_cap": 0,
+        "peak_drawer_load_N": 2180.5723624318944,
+        "pin_depth_mm": 0.0,
+        "tray_tilt_deg": 86.11559856986123,
+        "cap_rotation_deg": 76.9820331318219
+      },
+      {
+        "variant": "gaussian_smooth",
+        "cap_variant": "open_reset",
+        "trials": 7,
+        "task_pass": 3,
+        "motion_task_pass": 1,
+        "trial_task_6_without_cap": 2,
+        "trial_motion_task_6_without_cap": 0,
+        "peak_drawer_load_N": 2178.5357780611184,
+        "pin_depth_mm": 0.0,
+        "tray_tilt_deg": 94.82561349037195,
+        "cap_rotation_deg": 210.69416021693752
+      },
+      {
+        "variant": "astra_corrected",
+        "cap_variant": "tripod_twist",
+        "trials": 7,
+        "task_pass": 6,
+        "motion_task_pass": 6,
+        "trial_task_6_without_cap": 5,
+        "trial_motion_task_6_without_cap": 5,
+        "peak_drawer_load_N": 1.3822292762515083,
+        "pin_depth_mm": 11.947195822304135,
+        "tray_tilt_deg": 0.1080070042549673,
+        "cap_rotation_deg": 240.817074043884
+      }
+    ]
+  },
+  "current_grips": {
+    "coverage": {
+      "arm_samples": 34121,
+      "flagged": 16675,
+      "both_loaded": 16674,
+      "excluded_zero_or_low_load": 1
+    },
+    "recordings": 8,
+    "overall": {
+      "episodes": 55,
+      "intervals": 120,
+      "samples": 16554,
+      "median_drift_mm": 0.46661792964283955,
+      "p95_drift_mm": 1.8446454331490816,
+      "max_drift_mm": 2.452597719242145,
+      "median_lag1_mm": 2.253812239560757,
+      "p95_lag1_mm": 11.204956318795102,
+      "max_lag1_mm": 16.036180133104352,
+      "median_world_fixed_mm": 129.97099192521932,
+      "p95_world_fixed_mm": 325.2694070979411,
+      "max_world_fixed_mm": 382.74340583236744,
+      "median_rot_deg": 0.20364262645517556,
+      "p95_rot_deg": 0.8093043487632333,
+      "max_rot_deg": 11.167595374482687,
+      "median_lesser_pad_force_N": 7.979842945060422,
+      "p95_lesser_pad_force_N": 12.920629820410355,
+      "max_lesser_pad_force_N": 14.440910271209448,
+      "fraction_under_2mm": 0.9733599130119609,
+      "fraction_under_5mm": 1.0
+    },
+    "recording_contrast": {
+      "statistic": "Unweighted mean of recording medians, lagged minus synchronized (mm)",
+      "recordings": 8,
+      "positive": 8,
+      "mean_gap_mm": 2.4760267588038536,
+      "seed": 1203,
+      "bootstrap_draws": 20000,
+      "percentile_95_mm": [
+        1.1056646095104208,
+        3.756413111260081
+      ]
+    }
+  },
+  "independent_fixtures": {
+    "physics_hz": 960,
+    "closed_deg": 112.26623176314862,
+    "open_deg": 218.41045121530354,
+    "aligned_depth_mm": 8.000487851671831,
+    "direct_rim_load_N": 23.757251202287406,
+    "extra_cap_recordings": 2,
+    "eligible_recordings": 1,
+    "cap_transfer_pass": 1,
+    "transfer_angle_deg": 218.03070953322194,
+    "packing_passed": 23,
+    "packing_n": 30,
+    "packing_transfers_passed": 1193,
+    "packing_transfer_n": 1200,
+    "packing_failure_tags": {
+      "contact_window": 7
+    },
+    "v8_arm_frames": 4654,
+    "v8_tracking_passed": 4654
+  },
+  "camera_mobile": {
+    "scenes": 15,
+    "unique_recordings": 14,
+    "camera_views": 39,
+    "movie_frames": 26395,
+    "verified_fk_samples": 9906,
+    "navigation_path_m": 6.910303672533065,
+    "loaded_travel_m": 0.8523525753871316,
+    "payloads": 3,
+    "landmarks": [
+      {
+        "case": "packing",
+        "role": "fit",
+        "n": 3,
+        "initial_px": 34.407410206651655,
+        "registered_px": 6.470511892661821
+      },
+      {
+        "case": "fruit",
+        "role": "fit",
+        "n": 1,
+        "initial_px": 28.688406473696002,
+        "registered_px": 0.22536414976654798
+      },
+      {
+        "case": "erase",
+        "role": "fit",
+        "n": 1,
+        "initial_px": 91.9698831792234,
+        "registered_px": 0.06862215385717536
+      },
+      {
+        "case": "close",
+        "role": "fit",
+        "n": 1,
+        "initial_px": 4.026301777065368,
+        "registered_px": 0.7299842464053364
+      },
+      {
+        "case": "insert",
+        "role": "held out",
+        "n": 8,
+        "initial_px": 27.313272829321658,
+        "registered_px": 13.073081499420528
+      }
+    ]
+  },
+  "historical_wall_s": 616.074595,
+  "current_release": {
+    "episodes": 18,
+    "simulations": 72,
+    "solver_steps": 859080,
+    "simulation_hz": 960,
+    "cohort": "All newly reconstructed sponge and tube windows, excluding the older reference.",
+    "timing": {
+      "start_utc": "2026-12-16T12:00:57.757666+00:00",
+      "end_utc": "2026-12-16T12:01:20.507920+00:00",
+      "workers": 2,
+      "wall_s": 22.74959129211493
+    },
+    "task": "Both objects sit stably in the bin after release for the final 12 samples (30 Hz). Scores require support, footprint margin >= -1 mm, each bottom below rim, speeds below 0.01 m/s and 0.1 rad/s, plus both jaws unloaded during the last 384 physics steps.",
+    "contact": "Also requires no unintended hand or arm contact and less than 3 mm contact overlap.",
+    "control": "Each opening ramp starts on the earlier, rounded mean or later of the two hand-specific onsets. The independent condition preserves both original opening onsets. All 14 arm positions, grab phases, ramp shapes, final widths and force limits remain fixed.",
+    "paired_nominal_max_qpos_error": 0.0,
+    "arm_max_rad": 0.0,
+    "payload_readback_maxima": {
+      "payload_max_mm": 0.0,
+      "payload_final_mm": 0.0,
+      "payload_max_deg": 5.366197532040764e-15,
+      "payload_final_deg": 3.617860504181297e-15
+    },
+    "readback": "Compare sampled joint commands in all four variants and free-body poses in independent replays with the stored states. The prescribed joints are reconstructed from their pre-spline IK knots. Small numerical differences can amplify after sponge impact and settling.",
+    "median_independent_onset_separation_s": 4.033333333333333,
+    "episodes_pass_any_shared": 0,
+    "by_variant": {
+      "shared_first": {
+        "task_pass": 0,
+        "contact_pass": 0,
+        "inside_count": 18,
+        "sponge_inside": 5,
+        "tube_inside": 13,
+        "released": 18,
+        "single_object_only": 18
+      },
+      "shared_midpoint": {
+        "task_pass": 0,
+        "contact_pass": 0,
+        "inside_count": 0,
+        "sponge_inside": 0,
+        "tube_inside": 0,
+        "released": 18,
+        "single_object_only": 0
+      },
+      "shared_last": {
+        "task_pass": 0,
+        "contact_pass": 0,
+        "inside_count": 17,
+        "sponge_inside": 12,
+        "tube_inside": 5,
+        "released": 18,
+        "single_object_only": 17
+      },
+      "independent": {
+        "task_pass": 18,
+        "contact_pass": 18,
+        "inside_count": 36,
+        "sponge_inside": 18,
+        "tube_inside": 18,
+        "released": 18,
+        "single_object_only": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "new_episodes": 14,
+  "reference_excluded": "hoyer_tray-02520",
+  "desk_matches": 14,
+  "desk_sponge_median_px": 15.961918310226302,
+  "desk_sponge_max_px": 21.848080712814575,
+  "desk_measurement": "One shared desk frame per take. Yellow connected-component centroid on each decoded MP4 at 960x540. Measurements require at least 2200 detected pixels in each frame. The desk frame is also used for calibration of the basket and tray pose. This is not a held-out estimate of tracking error in motion.",
+  "sums": {
+    "seconds": 646.4275872963481,
+    "frames": 6052,
+    "substeps": 193230,
+    "round_trip": 12
+  },
+  "minima": {
+    "smallest_tray_px": 1906,
+    "min_ik_success": 1.0,
+    "min_pad_N": 11.379902472114226
+  },
+  "maxima": {
+    "desk_xy_error_mm": 1.1241762821097503,
+    "desk_yaw_error_deg": 0.37847364094043456,
+    "source_readback_mae": 1.059187242798354,
+    "landmark_rms_px": 6.64240600782163,
+    "max_linear_m_s": 0.5634614724764498,
+    "max_angular_rad_s": 1.1031264452617462,
+    "max_joint_rad_s": 1.6710686667448806,
+    "overlap_mm": 0.573053535783471
+  },
+  "frame_weighted_means": {
+    "photo_fraction": 0.7479018535602961,
+    "unchanged_source_fraction": 0.616122166595779
+  }
+}

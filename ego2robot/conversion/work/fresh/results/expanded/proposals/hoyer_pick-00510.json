@@ -1,0 +1,102 @@
+{
+  "program": {
+    "active": [
+      "teal-and-white tube",
+      "yellow sponge"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies lengthwise left of the empty bin.",
+        "hand": "none",
+        "xy": [
+          0.34,
+          0.67
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies lengthwise on the right, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.64,
+          0.65
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left fingers close around the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers grasp the sponge.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Sponge moves inward to the right rim of the bin.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.45
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Left hand carries the concealed tube over the bin.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 8,
+        "event": "Both hands open over their respective objects inside the bin.",
+        "hand": "both",
+        "xy": null
+      },
+      {
+        "cell": 9,
+        "event": "Released tube rests inside the left side of the bin.",
+        "hand": "none",
+        "xy": [
+          0.48,
+          0.5
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Released sponge rests inside the right side of the bin.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.48
+        ]
+      }
+    ],
+    "fixed": "Clear rectangular bin centered on the white tabletop panel.",
+    "goal": "Both objects rest independently inside the bin, tube slightly diagonal on the left and sponge lengthwise on the right with its yellow face up.",
+    "grasp": "Pinch the tube with the left hand and grip the sponge edges with the right, moving the sponge inward first and releasing each object on its respective side.",
+    "mode": "two_object",
+    "risk": "Hand occlusion obscures the exact release order. Both objects are released by cell 9. No subsequent removal is visible."
+  },
+  "frames": [
+    41,
+    48,
+    56,
+    63,
+    70,
+    78,
+    85,
+    93,
+    100,
+    107,
+    115,
+    122
+  ],
+  "call_ids": [
+    "125572adb03140b885a3128c5fc49cbd",
+    "81f0a8138a6b49a99bc7c06fd9b0cc57"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "small teal-and-white cylinder",
+      "yellow rectangular sponge"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests diagonally on the white mat, right end farther away.",
+        "hand": "none",
+        "xy": [
+          0.54,
+          0.7
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands grasp opposite side rims.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.73
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Lift tray over basket and align its long edges with the basket.",
+        "hand": "both",
+        "xy": [
+          0.53,
+          0.5
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Lower loaded tray inside basket while holding both rims.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.6
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.54
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated inside basket.",
+        "hand": "none",
+        "xy": [
+          0.54,
+          0.47
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat",
+    "goal": "Tray rests open side up inside the basket with long edges parallel. Cylinder on the left and sponge on the right rest independently on the tray.",
+    "grasp": "Grip each side rim with the corresponding hand, carry level, align, lower and release after support.",
+    "mode": "loaded_tray",
+    "risk": "Basket wall obscures touchdown. Exact hand release order is unresolved."
+  },
+  "frames": [
+    149,
+    164,
+    179,
+    193,
+    208,
+    223,
+    238,
+    253,
+    268,
+    282,
+    297,
+    312
+  ],
+  "call_ids": [
+    "02bcebf360f048fe9af153caeb835240"
+  ]
+}

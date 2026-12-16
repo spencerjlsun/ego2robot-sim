@@ -1,0 +1,91 @@
+{
+  "program": {
+    "active": [
+      "small clear cup"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup lies on its side diagonally in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.42,
+          0.66
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left hand grasps the cup while the right hand stays clear.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Left hand lifts the cup and turns it upright.",
+        "hand": "left",
+        "xy": [
+          0.45,
+          0.53
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Upright cup moves over the basket opening.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.47
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand lowers the cup into the basket.",
+        "hand": "left",
+        "xy": [
+          0.46,
+          0.51
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Left hand releases and withdraws.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.44
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.41
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop",
+    "goal": "Cup standing upright near the center of the basket.",
+    "grasp": "Grip the cup around its middle with the left hand, rotate it upright, lower it into the basket and release after support.",
+    "mode": "reorient",
+    "risk": "The basket wall obscures the exact moment of base contact."
+  },
+  "frames": [
+    20,
+    26,
+    33,
+    39,
+    45,
+    52,
+    58,
+    65,
+    71,
+    77,
+    84,
+    90
+  ],
+  "call_ids": [
+    "1cafda5ec0f44c96a4e20b1c6c9f89ff"
+  ]
+}

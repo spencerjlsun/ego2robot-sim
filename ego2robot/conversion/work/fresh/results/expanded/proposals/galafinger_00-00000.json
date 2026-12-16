@@ -1,0 +1,77 @@
+{
+  "program": {
+    "active": [
+      "blue hand grinder",
+      "flexible black hose"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Right hand grips the grinder while the left steadies its nose at the bore's right edge.",
+        "hand": "both",
+        "xy": [
+          0.81,
+          0.28
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Grinder angles up-left as the tip follows the lower-right rim.",
+        "hand": "both",
+        "xy": [
+          0.77,
+          0.4
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Handle swings downward and the hose bends beneath it.",
+        "hand": "right",
+        "xy": [
+          0.74,
+          0.56
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Blue handle points nearly straight down beneath the bore.",
+        "hand": "right",
+        "xy": [
+          0.66,
+          0.61
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Left hand supports the grip as the grinder tilts back toward the lower-right lip.",
+        "hand": "both",
+        "xy": [
+          0.7,
+          0.59
+        ]
+      }
+    ],
+    "fixed": "Circular bore in the upper-right metal mold block.",
+    "goal": "Grinder tip against the lower-right inner rim, handle angled down-right and still held.",
+    "grasp": "Hold the handle in the right hand, guide the nose with the left and allow the hose to flex.",
+    "mode": "reorient",
+    "risk": "Gloves obscure exact tip contact and intermediate left-hand release. No final release is visible."
+  },
+  "frames": [
+    0,
+    33,
+    65,
+    98,
+    131,
+    163,
+    196,
+    228,
+    261,
+    294,
+    326,
+    359
+  ],
+  "call_ids": [
+    "f6b8fbac2f5e41428364d8e2b0f0727d"
+  ]
+}

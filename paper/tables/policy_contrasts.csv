@@ -1,7 +1,0 @@
-outcome,change,from_regime,to_regime,n,gained,lost,delta_pp,lo_pp,hi_pp,resamples
-task,corrected − direct,0,1,750,182,0,24.2667,21.3333,27.3333,10000
-task,10 − 1,1,2,750,208,5,27.0667,22.8,32.0,10000
-task,25 − 10,2,3,750,23,36,-1.7333,-5.3333,1.4667,10000
-motion_valid,corrected − direct,0,1,750,296,0,39.4667,37.3333,41.8667,10000
-motion_valid,10 − 1,1,2,750,208,5,27.0667,22.8,32.0,10000
-motion_valid,25 − 10,2,3,750,23,36,-1.7333,-5.3333,1.4667,10000

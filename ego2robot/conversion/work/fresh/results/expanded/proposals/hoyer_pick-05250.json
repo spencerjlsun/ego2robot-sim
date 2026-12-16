@@ -1,0 +1,112 @@
+{
+  "program": {
+    "active": [
+      "teal tube",
+      "yellow sponge"
+    ],
+    "mode": "two_object",
+    "fixed": "Clear rectangular bin on the white tabletop.",
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies diagonally left of the bin.",
+        "hand": "none",
+        "xy": [
+          0.34,
+          0.48
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies diagonally right of the bin, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.57,
+          0.45
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Left fingers close around the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Right fingers grip the sponge.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.54
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Tube lifts and moves inward.",
+        "hand": "left",
+        "xy": [
+          0.41,
+          0.49
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Sponge lifts toward the bin.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.57
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left fingers open beside the tube inside the bin.",
+        "hand": "left",
+        "xy": [
+          0.47,
+          0.6
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right thumb still contacts the sponge as it settles flat.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.59
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Sponge released and both hands withdrawn.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.62
+        ]
+      }
+    ],
+    "goal": "Both objects rest independently inside the bin, tube lengthwise front-to-back on the left and sponge aligned with the rim on the right, yellow face up.",
+    "grasp": "Pinch the tube with the left hand and grip the sponge with the right, lift independently, lower into the bin and release tube first.",
+    "risk": "Finger occlusion makes the exact release timing uncertain. The tube appears to release first."
+  },
+  "frames": [
+    157,
+    165,
+    173,
+    180,
+    188,
+    196,
+    204,
+    212,
+    220,
+    227,
+    235,
+    243
+  ],
+  "call_ids": [
+    "291f4e3b662d45b793636c5593ed7eba",
+    "62c88a1229e6477281afd197d12881ba",
+    "a0d9dc2413c743a188c5e1fe895389ba"
+  ]
+}

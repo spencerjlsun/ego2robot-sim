@@ -1,0 +1,88 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "teal-and-white cylinder"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Tray rests diagonally on the mat, right end farther away, with sponge right and cylinder left.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.72
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands contact opposite side rims.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.7
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Hands lift the loaded tray toward the basket and turn it slightly clockwise.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.57
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Hands lower the aligned tray inside the basket.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.55
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release the rims and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.56
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated with both loose items inside.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.52
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat.",
+    "goal": "Tray rests upright inside the basket, long edges parallel to the front rim, sponge right and cylinder left.",
+    "grasp": "Grip the corresponding left and right rims, carry level with both loads independently supported by the tray floor, and release once seated.",
+    "mode": "loaded_tray",
+    "risk": "Exact left-versus-right release order is unresolved between cells 9 and 10."
+  },
+  "frames": [
+    80,
+    92,
+    105,
+    117,
+    130,
+    142,
+    155,
+    167,
+    180,
+    192,
+    205,
+    217
+  ],
+  "call_ids": [
+    "cb7c7efb4f044dd8ae12008020545cca",
+    "a769629fa8ef4e4eb52c09ae69e91ed3"
+  ]
+}

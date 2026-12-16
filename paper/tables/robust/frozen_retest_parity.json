@@ -1,0 +1,7 @@
+{
+  "archive_sha256": "e5a25a94f13e8c33ab6291ae25a4c1971b55d59b245f660a6abfd6bb0d2f8664",
+  "independent_retest_count": 3000,
+  "task_and_motion_matches": 3000,
+  "max_goal_error_difference_m": 0,
+  "max_ik_rate_difference": 0
+}

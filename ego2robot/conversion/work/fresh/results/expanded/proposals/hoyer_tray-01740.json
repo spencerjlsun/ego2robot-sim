@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small teal-and-white cylinder"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Tray rests open side up on the mat, angled slightly clockwise, with cylinder left and sponge right.",
+        "hand": "none",
+        "xy": [
+          0.49,
+          0.66
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Both hands grasp opposite side rims.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.67
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Loaded tray lifts level over the near basket rim.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.48
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Tray lowers inside the basket with its long edges aligned to the basket.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.6
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release the rims and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.48
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated with both loads inside.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.39
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat.",
+    "goal": "Tray rests open side up inside the basket, cylinder left and sponge right, each independently supported by the tray floor.",
+    "grasp": "Grip the left and right rims with corresponding hands, lift level, align over the basket, lower until supported, then release both rims.",
+    "mode": "loaded_tray",
+    "risk": "Exact left-right release order is unresolved between cells 9 and 10. Both loose loads may slide independently."
+  },
+  "frames": [
+    67,
+    82,
+    97,
+    112,
+    127,
+    142,
+    158,
+    173,
+    188,
+    203,
+    218,
+    233
+  ],
+  "call_ids": [
+    "530b26e5ed664ad183d4cbbfd8fe317e"
+  ]
+}

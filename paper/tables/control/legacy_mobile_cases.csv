@@ -1,0 +1,16 @@
+case,samples,views,trajectories,fps
+tray,234,2,1,30.0
+nav,667,3,1,15.0
+pick,716,2,1,15.0
+redcap,366,2,1,30.0
+insert,180,2,1,15.0
+drawer,322,4,4,30.0
+polish,1120,2,1,15.0
+bundles,208,2,1,30.0
+fruit,186,4,4,30.0
+erase,297,4,4,30.0
+tallcap,580,2,1,30.0
+cycle,2782,4,2,15.0
+close,667,2,1,30.0
+batter,460,2,1,30.0
+eggs,400,2,1,30.0

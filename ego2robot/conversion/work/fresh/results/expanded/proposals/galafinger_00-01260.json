@@ -1,0 +1,76 @@
+{
+  "program": {
+    "active": [
+      "hand grinder",
+      "flexible supply hose"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Both hands hold the grinder angled up-left against the lower-right bore rim.",
+        "hand": "both",
+        "xy": [
+          0.73,
+          0.44
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "The handle pivots downward as the tip follows the lower rim.",
+        "hand": "both",
+        "xy": [
+          0.72,
+          0.46
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "The hands adjust their grip beneath the bore.",
+        "hand": "both",
+        "xy": null
+      },
+      {
+        "cell": 7,
+        "event": "The grinder shaft points vertically upward at the bottom of the bore.",
+        "hand": "both",
+        "xy": [
+          0.62,
+          0.6
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "The tip shifts slightly right along the lower rim while both hands retain the tool.",
+        "hand": "both",
+        "xy": [
+          0.67,
+          0.54
+        ]
+      }
+    ],
+    "fixed": "Inner rim of the large central mold bore",
+    "goal": "Grinder nearly upright with its tip against the lower-right inner rim.",
+    "grasp": "Guide the barrel with the right hand, support the lower grip with the left, and allow the hose to flex freely.",
+    "mode": "reorient",
+    "risk": "Motion blur obscures exact tip contact during the grip adjustment. No complete release is visible."
+  },
+  "frames": [
+    0,
+    33,
+    65,
+    98,
+    131,
+    163,
+    196,
+    228,
+    261,
+    294,
+    326,
+    359
+  ],
+  "call_ids": [
+    "34f5c780cfe14eeaadddd1a7db646886",
+    "afedaca08eea4cb5b68e46e1b6ad9295",
+    "80a81cd8333e412885f6e5cd1ef6912a"
+  ]
+}

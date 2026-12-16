@@ -1,0 +1,114 @@
+{
+  "program": {
+    "active": [
+      "board eraser"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Eraser lies flat to the right of the board, parallel to the table edge.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.72
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Right hand approaches the eraser.",
+        "hand": "right",
+        "xy": [
+          0.71,
+          0.51
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Fingers close around the eraser.",
+        "hand": "right",
+        "xy": [
+          0.67,
+          0.55
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Eraser lifts from the tabletop toward the board.",
+        "hand": "right",
+        "xy": [
+          0.59,
+          0.55
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Eraser contacts the board beside the green square.",
+        "hand": "right",
+        "xy": [
+          0.49,
+          0.58
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Eraser slides across the right side of the board.",
+        "hand": "right",
+        "xy": [
+          0.47,
+          0.53
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Wiping stroke reaches the far edge.",
+        "hand": "right",
+        "xy": [
+          0.48,
+          0.5
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Hand lifts the eraser clear of the board.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.62
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Eraser rests unheld on the tabletop at a slight diagonal.",
+        "hand": "none",
+        "xy": [
+          0.47,
+          0.64
+        ]
+      }
+    ],
+    "fixed": "Black writing board with a green square and surrounding wooden tabletop.",
+    "goal": "Eraser rests flat on the tabletop beside the board's near-right corner, slightly angled relative to its long edge.",
+    "grasp": "Grip the eraser from above with the right hand, wipe with its broad face flat, then lift and set it down before releasing.",
+    "mode": "other",
+    "risk": "The set-down and release are unseen between cells 10 and 11."
+  },
+  "frames": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100,
+    121,
+    141,
+    161,
+    181,
+    201,
+    221
+  ],
+  "call_ids": [
+    "e35e156d71714e45adced622a947a2e0",
+    "9f3337c223a748eb8a141df68bfba0ec",
+    "a63d76bfaaab4f9695a5079145e80068"
+  ]
+}

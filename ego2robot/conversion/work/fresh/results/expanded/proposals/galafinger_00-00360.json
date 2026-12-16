@@ -1,0 +1,76 @@
+{
+  "program": {
+    "active": [
+      "blue hand grinder"
+    ],
+    "events": [
+      {
+        "cell": 2,
+        "event": "Grinder points up-left toward the lower-right bore rim.",
+        "hand": "both",
+        "xy": [
+          0.72,
+          0.55
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Handle swings toward vertical beneath the bore.",
+        "hand": "both",
+        "xy": [
+          0.66,
+          0.55
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Tip follows the lower rim leftward as the handle tilts down-left.",
+        "hand": "both",
+        "xy": [
+          0.6,
+          0.52
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Handle reaches its strongest down-left angle.",
+        "hand": "both",
+        "xy": [
+          0.57,
+          0.56
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Grinder remains at the lower-left rim with both hands engaged.",
+        "hand": "both",
+        "xy": [
+          0.6,
+          0.54
+        ]
+      }
+    ],
+    "fixed": "Inner rim of the central circular metal mold bore",
+    "goal": "Grinder tip at the lower-left bore rim with the handle angled down-left.",
+    "grasp": "Guide the nose with the right hand and support the rear with the left throughout the clockwise sweep.",
+    "mode": "reorient",
+    "risk": "Gloves intermittently obscure the bit and its contact depth. No release is visible."
+  },
+  "frames": [
+    0,
+    24,
+    49,
+    73,
+    98,
+    122,
+    147,
+    171,
+    196,
+    220,
+    245,
+    269
+  ],
+  "call_ids": [
+    "e347b1e77d9d4084ba744d20e1c8e7b0"
+  ]
+}

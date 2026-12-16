@@ -1,0 +1,114 @@
+{
+  "program": {
+    "active": [
+      "small turquoise and white tube",
+      "yellow sponge with green underside"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies diagonally outside the upper-left rim.",
+        "hand": "none",
+        "xy": [
+          0.37,
+          0.47
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies diagonally outside the upper-right rim, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.59,
+          0.47
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Left fingers close around the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 3,
+        "event": "Right fingers grasp the sponge edges.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Tube lifts toward the bin's left side.",
+        "hand": "left",
+        "xy": [
+          0.41,
+          0.42
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Sponge lifts over the right rim.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.54
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left hand lowers the tube inside the left rim.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 7,
+        "event": "Sponge settles flat with its edges aligned to the bin.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.6
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand clears the released tube.",
+        "hand": "left",
+        "xy": [
+          0.44,
+          0.59
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand clears the released sponge.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.58
+        ]
+      }
+    ],
+    "fixed": "Clear rectangular bin centered on the white tabletop.",
+    "goal": "Tube lies nearly front-to-back along the bin's left wall. Sponge rests flat on the right, yellow face up, with its long edges parallel to the front rim.",
+    "grasp": "Pinch the tube with the left hand and grip the sponge edges with the right, then lift, lower and release each independently inside the bin.",
+    "mode": "two_object",
+    "risk": "The left hand obscures tube placement. Both objects are released by cell 8, but their exact release order is unclear."
+  },
+  "frames": [
+    38,
+    44,
+    50,
+    55,
+    61,
+    67,
+    73,
+    79,
+    85,
+    90,
+    96,
+    102
+  ],
+  "call_ids": [
+    "8284529a48114c33bc923fde0c63d9a8",
+    "89bbec00ac4946519873ad4320b26337"
+  ]
+}

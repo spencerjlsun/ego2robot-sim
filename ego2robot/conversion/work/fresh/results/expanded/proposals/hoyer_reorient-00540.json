@@ -1,0 +1,95 @@
+{
+  "program": {
+    "active": [
+      "small clear cup"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup stands upright on the tabletop in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.54,
+          0.64
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right hand closes around the cup's sides.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.68
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Cup lifts and tilts slightly toward the basket.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.46
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Cup straightens above the basket opening.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.37
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand lowers the upright cup into the basket.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.46
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers release the cup and withdraw.",
+        "hand": "right",
+        "xy": [
+          0.5,
+          0.45
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains upright inside the basket with both hands clear.",
+        "hand": "none",
+        "xy": [
+          0.48,
+          0.37
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop.",
+    "goal": "Cup stands near the basket center with its pale circular end facing upward.",
+    "grasp": "Grasp the cup around its sides with the right hand, lift over the rim, straighten, lower and release after support.",
+    "mode": "reorient",
+    "risk": "The exact tilt during transfer is uncertain. The left hand makes no visible cup contact."
+  },
+  "frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    35,
+    41,
+    47,
+    53,
+    59,
+    65
+  ],
+  "call_ids": [
+    "2a9ad9cc10a94c0d809ea8ea15c3ee39",
+    "cd1dbdc0904d46ef88eda2e413f51b1a"
+  ]
+}

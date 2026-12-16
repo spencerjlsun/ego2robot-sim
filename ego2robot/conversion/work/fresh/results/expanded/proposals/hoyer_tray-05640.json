@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "teal-and-white tube"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Tray rests open side up on the mat, with sponge left and tube right.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.65
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left hand grips left rim and right hand grips right rim.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.68
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Loaded tray lifts level over the near basket wall.",
+        "hand": "both",
+        "xy": [
+          0.53,
+          0.44
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Both hands lower the tray inside the basket.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.54
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands have released the rims and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.51
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray rests inside the basket with both loose loads retained.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.46
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat.",
+    "goal": "Tray rests open side up inside the basket, long axis left to right, sponge left and tube right.",
+    "grasp": "Grip opposite side rims with corresponding hands, lift level, lower into the basket and release once supported.",
+    "mode": "loaded_tray",
+    "risk": "Release order is unresolved between cells 9 and 10. Simulate the sponge and tube independently with tray contact and friction."
+  },
+  "frames": [
+    9,
+    21,
+    34,
+    46,
+    58,
+    70,
+    83,
+    95,
+    107,
+    119,
+    132,
+    144
+  ],
+  "call_ids": [
+    "b07176a559a542d887cf28ce52d4c7ed"
+  ]
+}

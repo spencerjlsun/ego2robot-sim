@@ -1,0 +1,89 @@
+{
+  "total": {
+    "available": 3573,
+    "visible": 2725,
+    "episodes": 34,
+    "median_pct": 4.724841761241102,
+    "p90_pct": 14.774759108395173,
+    "fixed_pct": 11.093032810922352,
+    "mean_pct": 6.418839496465959,
+    "mean_fixed_pct": 11.345345730177447,
+    "below5_pct": 51.22935779816514
+  },
+  "interior": {
+    "available": 3204,
+    "visible": 2356,
+    "episodes": 34,
+    "median_pct": 5.237542721759146,
+    "p90_pct": 15.196833388032116,
+    "fixed_pct": 11.13909282103889,
+    "mean_pct": 6.810075483291384,
+    "mean_fixed_pct": 11.407687389911832,
+    "below5_pct": 48.64176570458404
+  },
+  "groups": {
+    "Two objects": {
+      "available": 1505,
+      "visible": 1213,
+      "episodes": 19,
+      "median_pct": 3.11939082491765,
+      "p90_pct": 14.162939143418589,
+      "fixed_pct": 8.438877277482442,
+      "mean_pct": 5.175224620435527,
+      "mean_fixed_pct": 7.7212711175924325,
+      "below5_pct": 64.46826051112943
+    },
+    "Loaded tray": {
+      "available": 2068,
+      "visible": 1512,
+      "episodes": 15,
+      "median_pct": 7.22266689388097,
+      "p90_pct": 14.930747121891798,
+      "fixed_pct": 14.749080597888835,
+      "mean_pct": 7.41652788576815,
+      "mean_fixed_pct": 14.252754794374288,
+      "below5_pct": 40.60846560846561
+    }
+  },
+  "improved_clips": 33,
+  "elapsed_s": 88.225594997406,
+  "recordings": 2,
+  "threshold_sweep": [
+    {
+      "min_area": 1200,
+      "available": 3573,
+      "visible": 2725,
+      "episodes": 34,
+      "median_pct": 4.724841761241102,
+      "p90_pct": 14.774759108395173,
+      "fixed_pct": 11.093032810922352,
+      "mean_pct": 6.418839496465959,
+      "mean_fixed_pct": 11.345345730177447,
+      "below5_pct": 51.22935779816514
+    },
+    {
+      "min_area": 1800,
+      "available": 3573,
+      "visible": 2314,
+      "episodes": 34,
+      "median_pct": 3.8919292202792093,
+      "p90_pct": 14.618218384783491,
+      "fixed_pct": 11.366681497982714,
+      "mean_pct": 6.103853443252149,
+      "mean_fixed_pct": 11.575037616055171,
+      "below5_pct": 54.62402765773552
+    },
+    {
+      "min_area": 2400,
+      "available": 3573,
+      "visible": 1869,
+      "episodes": 34,
+      "median_pct": 2.751419214262153,
+      "p90_pct": 12.77029687911237,
+      "fixed_pct": 11.035287023867795,
+      "mean_pct": 5.208178166871677,
+      "mean_fixed_pct": 11.395935453074749,
+      "below5_pct": 61.904761904761905
+    }
+  ]
+}

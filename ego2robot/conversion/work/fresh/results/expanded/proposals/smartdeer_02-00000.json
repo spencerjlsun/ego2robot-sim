@@ -1,0 +1,92 @@
+{
+  "program": {
+    "active": [
+      "short clear bottle",
+      "red cap"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Left hand grips the upright bottle.",
+        "hand": "left",
+        "xy": [
+          0.35,
+          0.68
+        ]
+      },
+      {
+        "cell": 1,
+        "event": "Left hand lifts the bottle toward the center.",
+        "hand": "left",
+        "xy": [
+          0.46,
+          0.76
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "Right fingers pinch the red cap.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.73
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Right fingers twist the cap while the left stabilizes the slightly tilted bottle.",
+        "hand": "both",
+        "xy": [
+          0.54,
+          0.72
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers continue turning the cap at the neck.",
+        "hand": "right",
+        "xy": [
+          0.54,
+          0.72
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Right hand withdraws from the neck.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 11,
+        "event": "Left hand holds the bottle upright beside the standing bottles.",
+        "hand": "left",
+        "xy": [
+          0.58,
+          0.7
+        ]
+      }
+    ],
+    "fixed": "Dark tabletop at the right end of the bottle row.",
+    "goal": "Bottle upright beside the row, still supported by the left hand with the right hand clear.",
+    "grasp": "Brace the bottle body with the left hand, twist the red cap about the neck axis with the right, then release the right grip first.",
+    "mode": "cap",
+    "risk": "Twist direction, cap separation and final left-hand release are unclear."
+  },
+  "frames": [
+    0,
+    33,
+    65,
+    98,
+    131,
+    163,
+    196,
+    228,
+    261,
+    294,
+    326,
+    359
+  ],
+  "call_ids": [
+    "6584ca2f479743dd86297fd8241be736"
+  ]
+}

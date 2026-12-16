@@ -1,0 +1,94 @@
+{
+  "program": {
+    "active": [
+      "small clear cup with green band"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup lies horizontally on the tabletop, white end facing left.",
+        "hand": "none",
+        "xy": [
+          0.54,
+          0.61
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right fingers close around the cup body.",
+        "hand": "right",
+        "xy": [
+          0.54,
+          0.67
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Cup lifts and rotates white end upward.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Upright cup moves above the basket opening.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.37
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand lowers the upright cup into the basket.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.51
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers open around the placed cup.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.44
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Both hands are clear and the cup remains upright.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.4
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop.",
+    "goal": "Cup standing upright near the center of the basket, white end up.",
+    "grasp": "Grasp the cup body with the right hand, lift, rotate approximately 90 degrees upright, lower into the basket and release.",
+    "mode": "reorient",
+    "risk": "The basket wall obscures exact base contact. The left hand has no visible cup contact."
+  },
+  "frames": [
+    40,
+    46,
+    51,
+    57,
+    63,
+    68,
+    74,
+    79,
+    85,
+    91,
+    96,
+    102
+  ],
+  "call_ids": [
+    "3f15c29f58ec443f91dce767764a5d81"
+  ]
+}

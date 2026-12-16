@@ -1,0 +1,88 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small teal-and-white item"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests diagonally on the white mat, right end farther away.",
+        "hand": "none",
+        "xy": [
+          0.56,
+          0.69
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left and right hands grasp their respective tray rims.",
+        "hand": "both",
+        "xy": [
+          0.56,
+          0.72
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Hands lift the tray toward the basket and straighten its orientation.",
+        "hand": "both",
+        "xy": [
+          0.54,
+          0.55
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Hands lower the tray inside the basket.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.58
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release the supported tray and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.53
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated inside the basket with both loads retained.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.49
+        ]
+      }
+    ],
+    "fixed": "Light blue perforated basket on the white mat.",
+    "goal": "Tray rests flat inside the basket, long edges parallel to its front rim, with the teal item on the left and yellow sponge on the right resting independently on the tray.",
+    "grasp": "Grip opposite short rims with corresponding hands, carry level, and release after basket support.",
+    "mode": "loaded_tray",
+    "risk": "Individual hand release order is unresolved between cells 9 and 10. Both loose loads may slide during transfer."
+  },
+  "frames": [
+    136,
+    149,
+    163,
+    176,
+    189,
+    203,
+    216,
+    230,
+    243,
+    256,
+    270,
+    283
+  ],
+  "call_ids": [
+    "9a47be57bf054c0da7a56ced6e928af4",
+    "36361c082ec943c293b742886d31eab4"
+  ]
+}

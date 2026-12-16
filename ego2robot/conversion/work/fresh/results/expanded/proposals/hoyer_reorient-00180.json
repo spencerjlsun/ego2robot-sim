@@ -1,0 +1,94 @@
+{
+  "program": {
+    "active": [
+      "small clear container with a white top"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container stands upright on the tabletop in front of the basket's right corner.",
+        "hand": "none",
+        "xy": [
+          0.61,
+          0.61
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right fingers grasp the container around its sides. Left hand stays clear.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.6
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Container lifts from the table with its white top tilted slightly right.",
+        "hand": "right",
+        "xy": [
+          0.61,
+          0.43
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Container moves left over the basket rim and straightens.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.36
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand lowers the container upright into the basket.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.44
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers release and withdraw.",
+        "hand": "right",
+        "xy": [
+          0.5,
+          0.43
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.39
+        ]
+      }
+    ],
+    "fixed": "Blue perforated rectangular basket on the white tabletop.",
+    "goal": "Container standing near the basket center with its white top upward.",
+    "grasp": "Grip the sides below the white top with the right hand, lift over the rim, straighten, lower until supported, then release.",
+    "mode": "reorient",
+    "risk": "The apparent tilt may partly reflect viewpoint changes. The basket wall obscures exact base contact."
+  },
+  "frames": [
+    60,
+    67,
+    74,
+    81,
+    88,
+    95,
+    101,
+    108,
+    115,
+    122,
+    129,
+    136
+  ],
+  "call_ids": [
+    "0f3328b8570d4bbe84b2aa9e9208c27d"
+  ]
+}

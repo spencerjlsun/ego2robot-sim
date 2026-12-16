@@ -1,190 +1,35 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ego2Robot — Object-Centric Replay of Human Video Across Robot Embodiments</title>
-<meta name="description" content="Jianli Sun presents Ego2Robot. Compare human video with robot motion, inspect synchronized trajectories and explore five experiments in MuJoCo.">
-<meta name="theme-color" content="#f5f8f6">
-<meta property="og:title" content="Ego2Robot — From human video to robot motion">
-<meta property="og:description" content="Explore object-centric replay across eight task families. Jianli Sun, Institute of Automation, Chinese Academy of Science.">
-<meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/social.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website"><meta property="og:url" content="https://spencerjlsun.github.io/ego2robot-sim/">
-<link rel="canonical" href="https://spencerjlsun.github.io/ego2robot-sim/">
-<script>
-document.documentElement.classList.add('js');
-</script>
-<link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="site.css">
-<script defer src="cases.js"></script><script defer src="study-data.js"></script>
-<script defer src="transfer.js"></script><script defer src="site.js"></script><script defer src="results.js"></script>
-</head>
-<body id="top">
-<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.9Q6 2.3 7.5 3.1l13 8.1q1.3.8 0 1.6l-13 8.1Q6 21.7 6 20.1Z"/></symbol>
-<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.26.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.07 0 0 .97-.32 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.62 1.59.23 2.77.11 3.07.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 4v16M17 4v16"/></symbol>
-<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-<symbol id="page" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h5"/></symbol>
-<symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6M4 14v6h6m4 0h6v-6m0-4V4h-6"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
-<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-<symbol id="backstep" viewBox="0 0 24 24"><path d="M5 5v14M19 5v14L9 12Z"/></symbol>
-<symbol id="step" viewBox="0 0 24 24"><path d="M19 5v14M5 5v14l10-7Z"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-<symbol id="v" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
-<symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
-<symbol id="chain" viewBox="0 0 24 24"><path d="M10 14 14 10M12 16l-3 3a4 4 0 0 1-6-6l4-4a4 4 0 0 1 5-1M12 8l3-3a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-5 1"/></symbol>
-<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
-<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-</defs></svg>
-
-<header><div class="container bar">
-<a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">Ego2Robot</a>
-<nav id="links"><a href="#gallery">Demos</a><button data-library>Library</button><a href="#method">Method</a><a href="#transfer">Transfer</a><a href="#results">Experiments</a><a href="#costs">Costs</a><a href="#cite">Citation</a></nav>
-<a href="https://github.com/spencerjlsun/ego2robot-sim" class="github" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#up"/></svg></a>
-<button id="menuBtn" aria-controls="links" aria-expanded="false" aria-label="Navigation"><svg aria-hidden="true"><use href="#menu"/></svg></button>
-</div></header>
-<main>
-<section class="hero">
-<div class="field" aria-hidden="true"><svg viewBox="0 0 360 280" fill="currentColor"><polyline points="288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 287.6,121.5 285.1,120.9 279.5,123.6 271.4,125.6 262.1,128.0 250.8,128.8 240.2,127.3 229.6,122.8 218.4,116.5 205.3,107.0 191.0,97.9 179.1,86.5 167.3,79.5 156.7,75.1 148.6,74.2 141.0,76.6 136.7,84.7 133.0,94.8 131.2,107.9 128.7,120.4 126.1,133.0 123.1,145.1 118.1,155.5 113.8,160.7 106.9,165.2 98.9,168.7 90.0,168.7 84.5,169.9 79.5,171.5 76.9,172.3 75.7,172.7 74.4,173.2 73.2,175.0 73.2,176.5 71.9,178.4 71.9,179.8 71.9,182.8 71.9,184.2 71.2,186.5 71.2,188.0 71.2,190.9 71.2,193.8 72.4,194.9 71.7,197.2 71.7,200.1 73.0,202.6 73.0,204.1 72.2,206.4 73.5,208.9 73.5,210.4 73.5,213.3 74.0,213.7 74.0,215.2 74.0,216.6 74.0,216.6 74.5,217.1 74.5,217.1 74.5,217.1 74.5,215.6 75.8,210.8 77.1,206.0 78.3,199.7 80.8,193.1 82.6,184.3 87.6,173.9 93.9,161.6 99.5,148.7 107.1,136.0 115.1,122.2 125.2,111.6 133.3,102.3 143.9,95.0 154.5,92.2 168.3,90.6 182.7,90.9 196.3,92.1 211.9,94.9 226.3,98.1 240.7,101.4 252.5,103.9 261.3,108.4 269.4,110.7 275.7,113.1 280.0,116.7 285.1,118.0 287.6,120.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,121.1 288.8,122.6 288.8,122.6 288.8,122.6 288.8,122.6 288.8,122.6 288.8,122.6 288.8,122.6 288.8,122.6 288.8,121.1 287.6,121.5 285.1,119.4 282.5,117.3 279.5,116.3 274.5,113.5 269.4,110.7 263.9,109.0 257.6,106.7 249.5,104.3 240.2,102.4 230.8,99.0 219.0,97.9 207.1,95.3 195.3,94.1 183.4,93.0 172.8,91.5 163.5,92.5 153.4,92.8 145.3,96.3 137.3,101.3 130.4,107.3 122.9,115.6 117.3,124.1 109.8,133.9 104.2,145.4 99.9,154.9 94.9,165.4 90.6,174.9 86.8,183.5 84.3,190.2 81.8,196.8 81.2,202.3 80.0,207.1 78.7,211.9 78.7,214.8 77.5,218.1 77.5,219.6 77.5,219.6 77.5,219.6 77.5,219.6 77.5,219.6 77.5,219.6 77.5,219.6 76.2,220.0 76.2,218.5 76.2,218.5 76.2,218.5 76.2,217.1 76.2,217.1 74.9,216.0 74.9,216.0 74.9,214.6 74.9,214.6 74.9,213.1 73.7,212.0 74.9,210.2 77.5,207.9 81.2,205.2 84.3,198.9 88.1,190.4 88.1,175.8 86.8,157.2 84.3,137.5 83.0,118.9 84.3,106.8 87.3,102.0 93.6,105.8 103.0,115.0 112.3,127.2 122.4,138.6 131.7,146.4 137.3,149.6 143.5,147.5 148.6,144.4 151.6,141.1 156.7,139.4 161.0,138.6 164.7,138.9 169.8,138.7 174.1,136.4 177.8,133.7 179.1,128.9 180.4,121.2 179.6,108.9 179.6,97.2 179.6,85.5 178.4,75.6 179.6,66.4 182.2,61.2 185.9,60.0 191.5,61.7 199.0,68.0 208.4,75.8 217.7,86.6 228.3,98.3 238.9,108.7 249.0,117.1 257.0,122.4 263.9,125.1 268.9,126.4 274.5,125.2 279.5,125.0 283.8,122.8 287.6,123.0" fill="none" stroke="currentColor" stroke-width="1.35"/><circle cx="288.8" cy="121.1" r="2.5"/><circle cx="288.8" cy="121.1" r="2.5"/><circle cx="288.8" cy="121.1" r="2.5"/><circle cx="156.7" cy="75.1" r="2.5"/><circle cx="74.4" cy="173.2" r="2.5"/><circle cx="73.5" cy="210.4" r="2.5"/><circle cx="107.1" cy="136.0" r="2.5"/><circle cx="287.6" cy="120.1" r="2.5"/><circle cx="288.8" cy="121.1" r="2.5"/><circle cx="263.9" cy="109.0" r="2.5"/><circle cx="104.2" cy="145.4" r="2.5"/><circle cx="77.5" cy="219.6" r="2.5"/><circle cx="88.1" cy="175.8" r="2.5"/><circle cx="169.8" cy="138.7" r="2.5"/><circle cx="249.0" cy="117.1" r="2.5"/><circle cx="288.8" cy="121.1" r="5.5" fill="#f6faf8" stroke="currentColor" stroke-width="2"/><circle cx="287.6" cy="123.0" r="5.5" fill="#f6faf8" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 360 280" fill="currentColor"><polyline points="330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.9,67.7 330.4,67.3 326.4,68.0 317.2,66.5 305.1,66.6 292.0,64.7 278.8,64.0 266.2,63.6 253.6,62.2 241.4,61.3 229.3,60.3 219.2,60.0 208.6,60.4 201.5,60.5 195.3,61.6 192.7,63.5 192.6,66.5 194.0,69.8 196.3,72.8 197.7,76.1 199.2,79.4 201.1,83.1 203.9,85.5 206.4,89.7 208.4,92.4 210.8,96.6 213.3,99.7 216.7,103.6 219.1,106.8 221.6,109.9 224.6,113.5 227.1,116.7 230.0,120.3 232.5,123.4 235.5,127.0 238.0,129.1 241.0,132.7 243.4,135.9 245.5,138.7 248.0,140.8 250.5,144.0 252.9,146.1 254.5,148.5 257.0,150.6 258.5,153.0 260.5,153.6 261.5,155.5 263.5,157.2 264.0,157.6 265.0,158.5 265.6,160.0 265.6,160.0 265.6,160.0 265.6,160.0 265.0,160.6 264.5,161.2 262.0,161.2 260.1,162.7 257.6,162.7 254.6,163.3 252.2,165.3 249.2,165.9 244.8,167.4 241.8,168.0 238.3,169.2 234.4,171.1 230.9,171.2 227.9,172.9 224.0,173.7 221.0,175.4 218.0,176.0 215.0,176.5 212.5,177.6 210.1,178.6 208.1,179.0 207.1,180.2 205.7,180.1 205.1,180.7 205.1,180.7 205.7,181.1 206.2,181.6 207.2,182.5 208.8,183.8 209.8,184.7 211.4,186.1 212.5,187.0 214.0,188.3 215.5,188.5 216.0,188.9 216.5,189.4 216.5,189.4 216.5,189.4 217.4,189.1 217.8,188.3 217.8,188.3 218.1,187.6 218.5,186.9 219.4,186.6 219.8,185.8 220.2,185.1 220.6,184.3 221.8,183.3 222.2,181.5 222.6,180.8 223.9,179.7 224.2,179.0 225.5,178.0 225.9,177.2 226.3,176.5 227.5,175.4 227.9,173.7 228.3,172.9 229.6,171.9 229.9,171.1 230.3,170.4 230.7,169.6 231.1,167.9 231.5,167.1 231.8,166.4 232.2,165.6 233.1,164.3 232.6,163.8 233.5,163.6 233.5,163.6 233.0,162.1 233.0,162.1 233.0,161.0 230.8,160.2 229.1,157.8 224.8,155.3 220.1,151.3 214.0,147.4 208.0,142.4 200.8,137.4 193.5,132.5 185.3,127.8 176.8,122.8 169.1,117.5 160.5,113.5 152.0,109.6 144.3,106.4 137.2,104.7 130.5,103.3 124.2,104.4 118.4,105.8 113.0,108.8 108.6,113.5 104.2,119.3 99.0,126.6 93.4,134.6 87.8,142.6 80.5,151.2 74.5,159.9 68.1,168.2 61.2,177.3 55.7,185.3 49.6,192.9 44.4,200.1 39.1,206.2 35.0,211.2 32.2,215.3 30.7,218.2 29.5,219.3 29.1,220.0 29.1,220.0 30.0,219.7 30.4,219.0 31.3,218.7 32.5,217.6 33.8,216.6 35.6,216.0 37.8,214.7 40.0,213.4 40.7,211.9 43.8,210.3 46.0,208.9 48.1,207.6 50.7,205.5 53.8,203.9 56.3,201.8 58.5,200.5 61.0,198.4 63.6,196.4 66.7,194.7 70.1,192.4 72.7,190.3 75.7,188.7 78.3,186.6 80.8,184.5 83.4,182.5 85.0,180.7 88.1,179.1 89.8,177.3 92.3,175.2 94.5,173.9 96.2,172.1 97.8,170.3 100.4,168.3 102.5,166.9 104.2,165.2 106.7,163.1 109.3,161.0 110.9,159.3 113.0,156.7 115.5,154.7 117.2,152.9 119.7,150.8 122.3,148.7 123.4,146.5 126.0,144.4 127.6,142.7 129.6,140.1 131.3,138.4 132.9,136.6 134.1,134.4 135.7,132.6 137.4,130.8 137.6,128.9 139.3,127.1 140.0,125.6 140.8,124.1 140.6,122.9 140.5,121.7 140.3,120.5 140.2,119.4 140.0,118.2 139.9,117.0 138.8,116.1 138.7,114.9 139.1,115.2 138.0,114.3 137.9,113.1 137.4,113.7 137.2,112.5 137.6,111.8 137.4,111.6 136.9,111.2 136.8,111.0 137.1,111.3 136.6,110.9 137.0,111.2 136.9,111.0 137.2,111.3 136.7,110.9 137.1,111.2 136.9,111.0 137.3,111.3 136.8,111.9 137.2,112.2 137.5,113.6 137.9,113.9 138.3,114.2 137.2,114.3 137.6,115.7 138.0,116.0 138.4,116.3 138.8,117.6 139.1,119.0 139.5,119.3 139.0,120.9 138.8,120.8 139.2,122.1 139.6,123.5 140.0,124.8 139.8,125.7 140.2,127.1 140.6,128.4 141.0,129.8 140.8,130.7 141.2,132.0 141.0,132.9 141.4,134.3 141.3,136.2 141.6,137.6 141.5,138.5 141.9,140.9 141.7,141.8 141.6,143.7 141.4,144.6 141.3,146.6 141.1,148.5 141.0,150.4 140.8,151.3 141.6,153.0 141.5,154.9 141.3,156.9 139.7,159.7 138.7,163.0 135.3,169.6 130.5,177.0 124.8,184.7 119.7,194.0 116.3,199.5" fill="none" stroke="currentColor" stroke-width="1.35"/><circle cx="330.9" cy="67.7" r="2.5"/><circle cx="330.9" cy="67.7" r="2.5"/><circle cx="330.9" cy="67.7" r="2.5"/><circle cx="266.2" cy="63.6" r="2.5"/><circle cx="232.5" cy="123.4" r="2.5"/><circle cx="254.6" cy="163.3" r="2.5"/><circle cx="212.5" cy="187.0" r="2.5"/><circle cx="228.3" cy="172.9" r="2.5"/><circle cx="169.1" cy="117.5" r="2.5"/><circle cx="29.1" cy="220.0" r="2.5"/><circle cx="83.4" cy="182.5" r="2.5"/><circle cx="135.7" cy="132.6" r="2.5"/><circle cx="136.9" cy="111.0" r="2.5"/><circle cx="141.0" cy="129.8" r="2.5"/><circle cx="330.9" cy="67.7" r="5.5" fill="#f6faf8" stroke="currentColor" stroke-width="2"/><circle cx="116.3" cy="199.5" r="5.5" fill="#f6faf8" stroke="currentColor" stroke-width="2"/></svg></div>
-<div class="container">
-<h1>Ego<em>2</em>Robot</h1>
-<p class="sub">Object-Centric Replay of Human Video Across Robot Embodiments</p>
-<p class="author"><b>Jianli Sun</b><span>Institute of Automation, Chinese Academy of Science</span></p>
-<div class="actions">
-<button class="primary" data-film><svg aria-hidden="true"><use href="#play"/></svg> Watch film</button>
-<a href="Ego2Robot_Paper.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#page"/></svg> Paper</a>
-<a href="https://github.com/spencerjlsun/ego2robot-sim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
-<a class="plain" href="#cite"><span aria-hidden="true">{ }</span> BibTeX</a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot · Object-centric robot replay from human video</title>
+<meta name="description" content="Explore 59 synchronized robot replays with source and workcell cameras, downloadable motion and five controlled studies by Jianli Sun."><meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/cover.jpg"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css"></head>
+<body><header><div class="wrap row"><a href="./" class="mark"><img src="mark.svg" width="33" alt="">Ego2Robot</a><nav><a href="#library">Demos</a><a href="#method">Method</a><a href="#study">Experiments</a><a href="#data">Data</a></nav><a class="git" href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a></div></header>
+<main><div class="wrap">
+<section class="hero"><div><div class="kicker">Robot learning &nbsp; / &nbsp; Human demonstrations</div><h1>Ego<span>2</span>Robot</h1><p class="lead">Object-centric robot replay from human video</p><p class="by"><b>Jianli Sun</b> <span>Institute of Automation, Chinese Academy of Science</span></p></div>
+<div class="actions"><button id="watch" class="solid">▶ &nbsp; Watch film <small>01:21</small></button><a class="button" href="Ego2Robot_Paper.pdf">Read paper ↗</a></div></section>
+<section id="viewer"><div class="row viewbar"><div><span class="kicker" id="ordinal"></span><h2 id="title"></h2></div><div class="switch"><button id="sourceView" aria-pressed="true">Source view</button><button id="wideView" aria-pressed="false">Workcell</button><button id="other" hidden>iiwa</button></div></div>
+<div class="pair"><div class="screen"><video muted playsinline id="human" preload="metadata"></video><div id="embed" hidden><div id="yt"></div></div><span class="tag" id="leftTitle">Human video</span></div><div class="screen"><video id="bot" muted playsinline preload="metadata"></video><span class="tag" id="rightTitle">Dual Panda</span></div></div>
+<div class="controls"><button id="play" aria-label="Play or pause" title="Play / pause">▶</button><span id="time"></span><input aria-label="Robot frame" type="range" id="seek" min="0" max="100" step="1" value="0"><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="prev" aria-label="Previous episode">←</button><button id="next" aria-label="Next episode">→</button><button id="expand" aria-label="Full screen">⛶</button></div>
+<div class="telemetry"><span id="clock"></span><span id="phase"></span><span id="tcp"></span></div>
+<div class="row context"><div><p id="goal"></p><p id="provenance" class="small"></p></div><div class="actions"><button id="contact">First contact</button><a id="download" class="button">Motion ↓</a></div></div>
+<details><summary>Episode details</summary><p id="details"></p><a id="openSingle">Open robot video ↗</a></details></section>
+<section id="library" class="block"><div class="row"><div><div class="kicker">01 &nbsp; / &nbsp; Collection</div><h2>Explore the replays</h2></div><input aria-label="Search episodes" type="search" id="search" placeholder="Search by task, source or ID"></div>
+<div id="filters" role="group" aria-label="Tasks"></div><div id="cards"></div><div class="row footbar"><span class="small" id="count"></span><button id="more">Show more</button></div></section>
 </div>
-</div>
-</section>
-<section class="container" id="gallery" aria-label="Synchronized gallery">
-<noscript>Enable JavaScript to compare trajectories or <a href="film.mp4">watch the project film</a>.</noscript>
-<div class="player">
-<div class="selector">
-<div class="caseBar">
-<div class="navigators"><button id="prevCase" title="Previous clip" aria-label="Previous clip"><svg aria-hidden="true"><use href="#prev"/></svg></button><span id="idx"></span><button id="nextCase" title="Next clip" aria-label="Next clip"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
-<div class="dropdown"><span id="clipTitle"></span><svg aria-hidden="true"><use href="#v"/></svg><select id="pick" aria-label="Choose an interaction"></select></div>
-</div>
-<div class="viewTools"><button class="browse" data-library title="Browse every episode"><svg aria-hidden="true"><use href="#grid"/></svg> <span>Library</span></button><div class="camera" role="group" aria-label="Robot camera"><button data-view="ego" aria-pressed="true">Ego view</button><button data-view="wide" aria-pressed="false">Wide view</button></div></div>
-</div>
-<div class="screens">
-<div class="panel source"><video muted playsinline preload="none" id="human" aria-label="Human demonstration"></video><div id="external" hidden></div><span>Human</span></div>
-<div class="panel robot"><video muted playsinline preload="none" id="ego" aria-label="Source-aligned robot"></video><video muted playsinline preload="none" id="wide" aria-label="Wide robot view" hidden></video><span>Robot <i id="robotName"></i></span></div>
-<div id="warn" role="status" hidden></div>
-</div>
-<div class="transport">
-<button id="toggle" aria-label="Play" title="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
-<button id="backward" aria-label="Previous frame" title="Previous frame"><svg aria-hidden="true"><use href="#backstep"/></svg></button>
-<button id="forward" aria-label="Next frame" title="Next frame"><svg aria-hidden="true"><use href="#step"/></svg></button>
-<output id="time"></output>
-<input id="seek" type="range" aria-label="Frame" min="0" step="1" value="0">
-<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
-<button id="expand" title="Full screen" aria-label="Full screen"><svg aria-hidden="true"><use href="#zoom"/></svg></button>
-</div>
-<div class="telemetry"><div id="pose"></div><div class="downloads"><svg aria-hidden="true"><use href="#down"/></svg> Motion <a download id="json">JSON</a><a download id="csv">CSV</a></div></div>
-</div>
-<div class="explanation">
-<div><small id="tag"></small><p id="action"></p></div>
-<div class="sourceInfo"><span id="credit"></span><div class="sourceLinks"><button id="recordButton"><svg aria-hidden="true"><use href="#page"/></svg> Episode details</button><button id="share"><svg aria-hidden="true"><use href="#chain"/></svg> Copy link</button></div></div>
-</div>
-<div id="episodeInfo" hidden></div><div class="browser">
-<div class="browserHead"><h2>Explore <span id="count"></span> episodes</h2><button class="libraryLink" data-library><svg aria-hidden="true"><use href="#grid"/></svg> All episodes</button>
-<div class="family dropdown"><span id="familyText">All tasks</span><svg aria-hidden="true"><use href="#v"/></svg><select id="family" aria-label="Filter by task family"></select></div>
-<div class="scrollBtns"><button id="scrollBack" aria-label="Earlier clips"><svg aria-hidden="true"><use href="#prev"/></svg></button><button id="scrollMore" aria-label="More clips"><svg aria-hidden="true"><use href="#next"/></svg></button></div></div>
-<div id="strip" role="group" aria-label="Choose a clip"></div>
-</div>
-</section>
-<section class="section white" id="method">
-<div class="container">
-<div class="kicker">01 &nbsp; / &nbsp; Method</div>
-<div class="heading"><h2>Follow the object.</h2><p>People and robots can move differently while producing the same change in an object. Ego2Robot uses the object’s motion to plan the grasp, the approach and the release.</p></div>
-<div class="methodGrid">
-<ol>
-<li><h3>Read the demonstration</h3><p>OpenCV separates camera motion from local optical flow. GPT-6.3-Astra at Max effort reads 12 selected frames to identify objects, supports and contact events.</p></li>
-<li><h3>Rebuild the interaction</h3><p>A second reading adds masks and secondary objects. The renderer blends aligned frames to repair the background and keeps the moving view for mobile tasks.</p></li>
-<li><h3>Plan for the target robot</h3><p>A drawer handle becomes a grasp along a rail. A carried panel couples two arms to a moving base. Inverse kinematics respects the robot’s joint limits.</p></li>
-<li><h3>Verify and repair</h3><p>A separate MuJoCo trial tests the physical goal. The local critic checks contact, reachability and image alignment, then tests up to two changes to control and camera calibration.</p></li>
-</ol>
-<div><figure><button class="figure" data-fig="2" aria-label="Enlarge the architecture diagram"><img src="assets/fig2.webp" alt="Architecture of the agent from video analysis to replay and verification" loading="lazy"><svg aria-hidden="true"><use href="#zoom"/></svg></button><figcaption>Fig. 2 &nbsp; Agent architecture</figcaption></figure></div>
-</div>
-<div class="motion">
-<div><h3>One trajectory, two cameras</h3>
-<p>The gallery pairs each of the <span data-number="motion_n"></span> source clips with a registered replay. A solver selects the robot mount, fits the wrist path and retimes the motion. Both cameras use the same joint states and the original robot geometry.</p>
-<a href="#gallery">Inspect the frame data <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-<div id="triptych"></div>
-</div>
-<div id="motionMetrics" class="metrics"></div>
-</div>
-</section>
-<section class="section" id="transfer"><div class="container">
-<div class="kicker">02 &nbsp; / &nbsp; Robot transfer</div>
-<div class="heading"><h2>One scene, four robots.</h2><p>Change the target arm while holding the object path, camera and timing fixed. Each robot solves for its own joints and wrist orientation.</p></div>
-<div class="transferHead"><div class="dropdown"><span id="transferName"></span><svg aria-hidden="true"><use href="#v"/></svg><select id="transferScene" aria-label="Transfer scene"></select></div><a href="data/exp2_native_transfer.csv" download>Transfer CSV <svg aria-hidden="true"><use href="#down"/></svg></a></div>
-<div class="transferVisual"><div id="targets" role="group" aria-label="Target robot"></div><div class="transferViews">
-<figure><img loading="lazy" id="targetEgo" alt="Target robot in source camera view"><figcaption>Ego view</figcaption></figure>
-<figure><img loading="lazy" id="targetWide" alt="Target robot and object geometry"><figcaption>Wide view</figcaption></figure></div></div>
-<div class="transferResults"><div id="transferState"></div><div id="transferNumbers"></div></div>
-<p id="transferStats"></p>
-</div></section>
-<section class="section" id="results"><div class="container">
-<div class="kicker">03 &nbsp; / &nbsp; Experiments</div>
-<div class="heading"><h2>Five experiments.</h2><p id="summary"></p></div>
-<div id="tabs" role="group" aria-label="Experiment"></div>
-<div id="resultsDetail"></div>
-</div></section>
-<section class="section ledger" id="costs"><div class="container">
-<div class="kicker">04 &nbsp; / &nbsp; Time and cost</div>
-<div class="heading"><h2>Conversion API usage</h2><p id="costNote"></p></div>
-<div class="metrics" id="costMetrics"></div>
-<div id="costStages"></div>
-<div class="ledgerBottom">
-<div><h3>Experiment wall time</h3><div id="times"></div></div>
-<div class="dataLinks"><h3>Reproduce the results</h3>
-<a href="https://github.com/spencerjlsun/ego2robot-sim#readme">Source and run instructions <svg aria-hidden="true"><use href="#up"/></svg></a>
-<a download href="data/study.json">Experiment summaries <svg aria-hidden="true"><use href="#down"/></svg></a>
-<a download href="data/manifest.csv">Corpus manifest <svg aria-hidden="true"><use href="#down"/></svg></a>
-<a download href="data/media-checks.csv">Video and trajectory checksums <svg aria-hidden="true"><use href="#down"/></svg></a>
-<a download href="data/usage.csv">Conversion accounting <svg aria-hidden="true"><use href="#down"/></svg></a></div>
-</div>
-</div></section>
-<section class="section white" id="cite"><div class="container">
-<div class="kicker">05 &nbsp; / &nbsp; Citation</div>
-<div class="citeGrid"><div><h2>Cite Ego2Robot</h2><p>Jianli Sun<br>Institute of Automation, Chinese Academy of Science</p>
-<div class="actions"><a href="Ego2Robot_Paper.pdf" class="primary"><svg aria-hidden="true"><use href="#page"/></svg> Paper PDF</a><a href="citation.bib" download><svg aria-hidden="true"><use href="#down"/></svg> BibTeX</a></div></div>
-<div class="bibtex"><pre id="bib">@techreport{sun2026ego2robot,
-  title = {{Ego2Robot}: Object-Centric Replay of Human Video Across Robot Embodiments},
-  author = {Sun, Jianli},
-  institution = {Institute of Automation, Chinese Academy of Science},
-  year = {2026},
-  url = {https://spencerjlsun.github.io/ego2robot-sim/}
-}</pre><button id="copyBib"><svg aria-hidden="true"><use href="#copy"/></svg> Copy</button></div></div>
-<details class="credits"><summary>Source videos, models and licenses</summary>
-<p>Project film by Jianli Sun, Institute of Automation, Chinese Academy of Science. Original score <i>Glass / Contact</i> by Jianli Sun.</p>
-<p>Source imagery belongs to the credited creators. The <a href="data/media-credits.csv">gallery credits</a> and <a href="data/film-credits.csv">film credits</a> identify the recordings, authors and adaptations. See the <a href="data/manifest.csv">full manifest</a> for source terms, including <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. The two linked cooking references open on YouTube.</p>
-<p>Robot assets draw on <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>, <a href="https://github.com/ARISE-Initiative/robosuite">robosuite</a> and Clearpath Ridgeback. The Allegro hand uses fitted visual meshes. The project repository includes model provenance and third-party notices. Fonts include <a href="assets/fonts/manrope-LICENSE.txt">Manrope</a>, <a href="assets/fonts/space-grotesk-LICENSE.txt">Space Grotesk</a> and <a href="assets/fonts/ibm-plex-mono-LICENSE.txt">IBM Plex Mono</a>.</p>
-</details>
-</div></section>
-</main>
-<footer><div class="container"><a class="brand" href="#top"><img src="mark.svg" width="25" height="25" alt="">Ego2Robot</a><button data-library>Episode library <svg aria-hidden="true"><use href="#grid"/></svg></button><a href="https://github.com/spencerjlsun/ego2robot-sim">GitHub <svg aria-hidden="true"><use href="#up"/></svg></a><a href="#top">Back to top ↑</a></div></footer>
-<dialog id="library" aria-labelledby="libraryTitle">
-<div class="libHead"><h2 id="libraryTitle">Episode library</h2><span id="libTotal" aria-live="polite"></span><button id="closeLibrary" aria-label="Close library"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
-<div class="filters">
-<label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="keyword" placeholder="Search tasks or episode IDs" aria-label="Search tasks or episode IDs"></label>
-<label><select id="taskFilter" aria-label="Task family"></select><svg aria-hidden="true"><use href="#v"/></svg></label>
-<label><select id="robotFilter" aria-label="Robot"></select><svg aria-hidden="true"><use href="#v"/></svg></label>
-<label><select id="qualityFilter" aria-label="Evaluation"><option value="all">All outcomes</option><option value="motion">Motion passed</option><option value="strict">Strict pass</option><option value="physics">Physical task passed</option><option value="review">Motion review</option></select><svg aria-hidden="true"><use href="#v"/></svg></label>
-<button id="clearFilters">Clear</button>
-</div>
-<div id="libGrid"></div>
-</dialog>
-<dialog id="modal"><div class="dialogHead"><span id="modalTitle"></span><a id="save" download>Download <svg aria-hidden="true"><use href="#down"/></svg></a><button id="closeModal" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div id="modalBody"></div></dialog>
-</body>
-</html>
+<section id="method"><div class="wrap"><div class="kicker">02 &nbsp; / &nbsp; Method</div><h2>Reconstruct the interaction.</h2><p class="sub">A changing camera can make a stationary object look mobile. Ego2Robot anchors the task to its support surface and follows the physical change the person produces.</p>
+<div class="steps"><article><img src="assets/observe.webp" alt="Three moments from a human demonstration"><h3>Read the video</h3><p>OpenCV locates shot changes. Astra Max proposes the moving bodies, grasp order and destination. We select a continuous interval with an observable outcome.</p></article><article><img src="assets/fit.webp" alt="Calibrated hand positions and the destination"><h3>Fit the active geometry</h3><p>Fit landmarks on the work surface. Reuse the static surroundings as an image layer and model the objects that carry load or constrain the motion.</p></article><article><img src="assets/verify.webp" alt="Two Panda arms holding a tray in MuJoCo"><h3>Replay and check</h3><p>Solve for the wrists and fingers. MuJoCo evaluates contact at 960 Hz. A failed grip, unstable release or image mismatch directs the next revision.</p></article></div>
+<div class="numbers"><div><strong>135</strong>source clips screened</div><div><strong>63</strong>clips contributing intervals</div><div><strong>59</strong>robot trajectories</div><div><strong>21,780</strong>robot frames</div></div></div></section>
+<div class="wrap"><section id="study" class="block"><div class="kicker">03 &nbsp; / &nbsp; Five studies</div><h2>What changes the outcome?</h2>
+<div class="studygrid"><div id="studies"></div><figure><img id="plot" alt=""><figcaption id="legend"></figcaption></figure></div>
+<div class="callout"><h3>What does a conversion cost?</h3><div id="cost"></div><a href="usage.json">Generation ledger ↗</a></div>
+<details id="mobile"><summary>Earlier mobile benchmarks · navigation and manipulation</summary><p>Two archived demonstrations from the separate mobile protocol. The base traces and camera checks were recomputed alongside this study.</p><div id="archive"></div></details></section>
+<section id="data" class="block"><div class="kicker">04 &nbsp; / &nbsp; Data and code</div><h2>Inspect the evidence</h2><div class="resources">
+<a href="Ego2Robot_Paper.pdf"><strong>Paper ↗</strong><span>Method, figures and experiments</span></a>
+<a href="Motion.zip"><strong>Motion data ↓</strong><span>MuJoCo scenes, trajectories and checks</span></a>
+<a href="screening.csv"><strong>Source decisions ↓</strong><span>135 records with selection reasons</span></a>
+<a href="https://github.com/spencerjlsun/ego2robot-sim/tree/main/paper/tables"><strong>Experiment tables ↗</strong><span>Trial records and statistics</span></a>
+<a href="https://github.com/spencerjlsun/ego2robot-sim"><strong>Repository ↗</strong><span>Generator, simulation and evaluation</span></a>
+<a href="Source.zip"><strong>Conversion source ↓</strong><span>Programs, simulation scripts and workflow</span></a>
+<a href="checks.csv"><strong>Verification ↓</strong><span>Frame counts, speeds and checks by trajectory</span></a>
+<a href="citation.bib"><strong>Cite the work ↓</strong><span>BibTeX entry</span></a></div>
+<p class="small">The collection contains 51 new reconstructions and eight verified replays. Six industrial clips form a single continuous operation. Two YouCook2 videos yield three shots. Each source retains its original terms. <a href="credits.html">Footage and model credits ↗</a></p>
+</section><footer class="row"><strong>Ego2Robot</strong><span>Jianli Sun · Institute of Automation, Chinese Academy of Science</span><a href="#">Back to top ↑</a></footer></div></main>
+<dialog id="movie"><div class="row"><strong>Ego2Robot &nbsp; / &nbsp; Project film</strong><button id="close" aria-label="Close film">×</button></div><video playsinline controls src="film.mp4" preload="none" id="film"></video></dialog>
+<script src="cases.js"></script><script src="results.js"></script><script src="site.js"></script></body></html>

@@ -1,0 +1,89 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small teal-and-white bottle"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Tray rests flat on the mat with loose sponge left and bottle right.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.68
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands close around opposite side rims.",
+        "hand": "both",
+        "xy": [
+          0.54,
+          0.67
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Lift the loaded tray level toward the basket.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.57
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Lower the tray inside the basket while holding both rims.",
+        "hand": "both",
+        "xy": [
+          0.45,
+          0.56
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.48,
+          0.53
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated with both items inside.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.47
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat.",
+    "goal": "Tray rests upright inside the basket, long edges running left to right, sponge left and bottle right.",
+    "grasp": "Grip each side rim with the corresponding hand, carry level over the basket wall, lower onto the base, then release both rims.",
+    "mode": "loaded_tray",
+    "risk": "Exact hand release order is unseen. Sponge and bottle must retain independent sliding contacts with the tray."
+  },
+  "frames": [
+    14,
+    27,
+    39,
+    52,
+    65,
+    77,
+    90,
+    102,
+    115,
+    128,
+    140,
+    153
+  ],
+  "call_ids": [
+    "4fd94bef11ea42ca88366dd218e81d1e",
+    "a5b2ad1357ce403781f11e79376ac660",
+    "1370858dce274ac7975d55a8f8c235aa"
+  ]
+}

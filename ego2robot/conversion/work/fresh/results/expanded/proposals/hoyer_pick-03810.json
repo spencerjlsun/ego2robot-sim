@@ -1,0 +1,134 @@
+{
+  "program": {
+    "mode": "two_object",
+    "active": [
+      "yellow sponge",
+      "teal tube"
+    ],
+    "fixed": "Open translucent bin on the white tabletop",
+    "events": [
+      {
+        "cell": 0,
+        "event": "Sponge lies yellow face up, diagonally left of bin.",
+        "hand": "none",
+        "xy": [
+          0.34,
+          0.48
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Tube lies angled down-right beside the bin.",
+        "hand": "none",
+        "xy": [
+          0.6,
+          0.48
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers close around tube.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Left fingers grasp sponge.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 6,
+        "event": "Sponge lifts toward left rim.",
+        "hand": "left",
+        "xy": [
+          0.38,
+          0.48
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Tube lifts toward right rim.",
+        "hand": "right",
+        "xy": [
+          0.55,
+          0.54
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Sponge turns inward over bin.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.59
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Tube moves over bin opening.",
+        "hand": "right",
+        "xy": [
+          0.54,
+          0.59
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right fingers open, releasing tube inside bin.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.67
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Left fingers open as sponge settles beside tube.",
+        "hand": "left",
+        "xy": [
+          0.44,
+          0.62
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Sponge rests tilted against left wall, yellow face visible.",
+        "hand": "none",
+        "xy": [
+          0.45,
+          0.6
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tube rests diagonally down-right beside sponge.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.65
+        ]
+      }
+    ],
+    "goal": "Both objects rest independently inside the bin, sponge on the left and tube on the right.",
+    "grasp": "Pinch the tube with the right hand and grip the sponge with the left, lift independently over the rim, then release the tube followed by the sponge.",
+    "risk": "Finger occlusion obscures exact grasp points and the precise sponge release instant."
+  },
+  "frames": [
+    55,
+    62,
+    68,
+    75,
+    81,
+    88,
+    94,
+    101,
+    107,
+    114,
+    120,
+    127
+  ],
+  "call_ids": [
+    "7dd024948e1e4444a272b2ceae06a9c9"
+  ]
+}

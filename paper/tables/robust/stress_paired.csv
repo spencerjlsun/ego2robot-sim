@@ -1,0 +1,4 @@
+metric,clips,draws,fixed,shifted,gains,losses,delta_pp,lo_pp,hi_pp,bootstrap
+task,24,120,67,118,51,0,42.5,30.0,55.83333333333332,"10,000 paired resamples by clip, conditional on these recordings"
+strict,24,120,48,105,60,3,47.5,34.166666666666664,60.0,"10,000 paired resamples by clip, conditional on these recordings"
+continuous,24,120,63,113,54,4,41.66666666666667,30.83333333333333,53.333333333333336,"10,000 paired resamples by clip, conditional on these recordings"

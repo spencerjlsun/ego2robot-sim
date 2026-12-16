@@ -1,0 +1,109 @@
+{
+  "program": {
+    "active": [
+      "small turquoise tube",
+      "yellow rectangular sponge"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies diagonally on the tabletop left of the bin.",
+        "hand": "none",
+        "xy": [
+          0.37,
+          0.69
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies flat, yellow face up, right of the bin.",
+        "hand": "none",
+        "xy": [
+          0.64,
+          0.65
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left fingers close around the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers grasp the sponge edges.",
+        "hand": "right",
+        "xy": [
+          0.63,
+          0.65
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Sponge moves over the bin first.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.46
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Sponge lowers into the right side of the bin.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.5
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand lowers the tube beside the sponge.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 9,
+        "event": "Left hand withdraws from the resting tube.",
+        "hand": "left",
+        "xy": [
+          0.46,
+          0.48
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right hand opens away from the resting sponge.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.45
+        ]
+      }
+    ],
+    "fixed": "Open translucent plastic bin on the white tabletop.",
+    "goal": "Both objects rest inside the stationary bin, tube on its side at left and sponge flat with yellow face up at right.",
+    "grasp": "Pinch the tube with the left hand and grip the sponge edges with the right, then carry and release each independently inside the bin.",
+    "mode": "two_object",
+    "risk": "The sponge reaches the bin first. Finger occlusion obscures the exact release order."
+  },
+  "frames": [
+    142,
+    150,
+    159,
+    167,
+    175,
+    184,
+    192,
+    201,
+    209,
+    217,
+    226,
+    234
+  ],
+  "call_ids": [
+    "7919e6d0a7c54e3da60d265eb5d4e72e",
+    "a564490cb4db42cfb6340ccf8f24d393",
+    "3f03a7be27d54ea0a644a1124b601ed5"
+  ]
+}

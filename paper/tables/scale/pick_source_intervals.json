@@ -1,0 +1,800 @@
+{
+  "hoyer_pick-00156": {
+    "frames": 324,
+    "stable_brackets": [
+      [
+        "apart",
+        0,
+        27
+      ],
+      [
+        "near",
+        85,
+        111
+      ],
+      [
+        "apart",
+        168,
+        204
+      ],
+      [
+        "near",
+        271,
+        302
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 13,
+        "end": 98,
+        "kind": "load"
+      },
+      {
+        "start": 98,
+        "end": 186,
+        "kind": "unload"
+      },
+      {
+        "start": 186,
+        "end": 286,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-00510": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        23,
+        51
+      ],
+      [
+        "near",
+        107,
+        140
+      ],
+      [
+        "apart",
+        197,
+        225
+      ],
+      [
+        "near",
+        286,
+        309
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 37,
+        "end": 123,
+        "kind": "load"
+      },
+      {
+        "start": 123,
+        "end": 211,
+        "kind": "unload"
+      },
+      {
+        "start": 211,
+        "end": 297,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-00900": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        0,
+        17
+      ],
+      [
+        "near",
+        78,
+        101
+      ],
+      [
+        "apart",
+        155,
+        179
+      ],
+      [
+        "near",
+        242,
+        270
+      ],
+      [
+        "apart",
+        323,
+        329
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 8,
+        "end": 89,
+        "kind": "load"
+      },
+      {
+        "start": 89,
+        "end": 167,
+        "kind": "unload"
+      },
+      {
+        "start": 167,
+        "end": 256,
+        "kind": "load"
+      },
+      {
+        "start": 256,
+        "end": 326,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-01260": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        46,
+        70
+      ],
+      [
+        "apart",
+        136,
+        159
+      ],
+      [
+        "near",
+        223,
+        243
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 58,
+        "end": 147,
+        "kind": "unload"
+      },
+      {
+        "start": 147,
+        "end": 233,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-01620": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        0,
+        13
+      ],
+      [
+        "near",
+        78,
+        97
+      ],
+      [
+        "apart",
+        172,
+        194
+      ],
+      [
+        "near",
+        253,
+        277
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 6,
+        "end": 87,
+        "kind": "load"
+      },
+      {
+        "start": 87,
+        "end": 183,
+        "kind": "unload"
+      },
+      {
+        "start": 183,
+        "end": 265,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-01980": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        17,
+        37
+      ],
+      [
+        "near",
+        98,
+        119
+      ],
+      [
+        "apart",
+        166,
+        189
+      ],
+      [
+        "near",
+        255,
+        276
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 27,
+        "end": 108,
+        "kind": "load"
+      },
+      {
+        "start": 108,
+        "end": 177,
+        "kind": "unload"
+      },
+      {
+        "start": 177,
+        "end": 265,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-02340": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        55,
+        59
+      ],
+      [
+        "apart",
+        138,
+        158
+      ],
+      [
+        "near",
+        224,
+        245
+      ],
+      [
+        "apart",
+        293,
+        314
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 148,
+        "end": 234,
+        "kind": "load"
+      },
+      {
+        "start": 234,
+        "end": 303,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-02700": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        13,
+        35
+      ],
+      [
+        "apart",
+        105,
+        126
+      ],
+      [
+        "near",
+        185,
+        202
+      ],
+      [
+        "apart",
+        291,
+        299
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 24,
+        "end": 115,
+        "kind": "unload"
+      },
+      {
+        "start": 115,
+        "end": 193,
+        "kind": "load"
+      },
+      {
+        "start": 193,
+        "end": 295,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-03060": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        11,
+        27
+      ],
+      [
+        "apart",
+        98,
+        115
+      ],
+      [
+        "near",
+        176,
+        199
+      ],
+      [
+        "apart",
+        285,
+        299
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 19,
+        "end": 106,
+        "kind": "unload"
+      },
+      {
+        "start": 106,
+        "end": 187,
+        "kind": "load"
+      },
+      {
+        "start": 187,
+        "end": 292,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-03450": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        44,
+        61
+      ],
+      [
+        "near",
+        121,
+        135
+      ],
+      [
+        "apart",
+        259,
+        285
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 52,
+        "end": 128,
+        "kind": "load"
+      },
+      {
+        "start": 128,
+        "end": 272,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-03810": {
+    "frames": 300,
+    "stable_brackets": [
+      [
+        "apart",
+        38,
+        69
+      ],
+      [
+        "near",
+        117,
+        141
+      ],
+      [
+        "apart",
+        206,
+        222
+      ],
+      [
+        "apart",
+        249,
+        269
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 53,
+        "end": 129,
+        "kind": "load"
+      },
+      {
+        "start": 129,
+        "end": 214,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-04140": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        0,
+        27
+      ],
+      [
+        "apart",
+        79,
+        106
+      ],
+      [
+        "near",
+        153,
+        175
+      ],
+      [
+        "apart",
+        228,
+        261
+      ],
+      [
+        "near",
+        308,
+        324
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 13,
+        "end": 92,
+        "kind": "unload"
+      },
+      {
+        "start": 92,
+        "end": 164,
+        "kind": "load"
+      },
+      {
+        "start": 164,
+        "end": 244,
+        "kind": "unload"
+      },
+      {
+        "start": 244,
+        "end": 316,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-04500": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        15,
+        39
+      ],
+      [
+        "near",
+        89,
+        95
+      ],
+      [
+        "apart",
+        96,
+        100
+      ],
+      [
+        "near",
+        101,
+        104
+      ],
+      [
+        "apart",
+        152,
+        172
+      ],
+      [
+        "near",
+        241,
+        248
+      ],
+      [
+        "apart",
+        297,
+        324
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 27,
+        "end": 92,
+        "kind": "load"
+      },
+      {
+        "start": 102,
+        "end": 162,
+        "kind": "unload"
+      },
+      {
+        "start": 162,
+        "end": 244,
+        "kind": "load"
+      },
+      {
+        "start": 244,
+        "end": 310,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-04860": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        108,
+        139
+      ],
+      [
+        "near",
+        198,
+        205
+      ],
+      [
+        "apart",
+        309,
+        329
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 123,
+        "end": 201,
+        "kind": "load"
+      },
+      {
+        "start": 201,
+        "end": 319,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-05250": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        0,
+        11
+      ],
+      [
+        "apart",
+        82,
+        116
+      ],
+      [
+        "apart",
+        155,
+        173
+      ],
+      [
+        "near",
+        227,
+        250
+      ],
+      [
+        "apart",
+        319,
+        329
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 5,
+        "end": 99,
+        "kind": "unload"
+      },
+      {
+        "start": 164,
+        "end": 238,
+        "kind": "load"
+      },
+      {
+        "start": 238,
+        "end": 324,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-05640": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        2,
+        25
+      ],
+      [
+        "apart",
+        77,
+        117
+      ],
+      [
+        "apart",
+        154,
+        170
+      ],
+      [
+        "near",
+        218,
+        237
+      ],
+      [
+        "apart",
+        300,
+        318
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 13,
+        "end": 97,
+        "kind": "unload"
+      },
+      {
+        "start": 162,
+        "end": 227,
+        "kind": "load"
+      },
+      {
+        "start": 227,
+        "end": 309,
+        "kind": "unload"
+      }
+    ]
+  },
+  "hoyer_pick-06000": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        14,
+        28
+      ],
+      [
+        "apart",
+        95,
+        115
+      ],
+      [
+        "near",
+        165,
+        184
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 21,
+        "end": 105,
+        "kind": "unload"
+      },
+      {
+        "start": 105,
+        "end": 174,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-06360": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "near",
+        60,
+        72
+      ],
+      [
+        "apart",
+        127,
+        162
+      ],
+      [
+        "apart",
+        204,
+        222
+      ],
+      [
+        "near",
+        275,
+        292
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 66,
+        "end": 144,
+        "kind": "unload"
+      },
+      {
+        "start": 213,
+        "end": 283,
+        "kind": "load"
+      }
+    ]
+  },
+  "hoyer_pick-06720": {
+    "frames": 330,
+    "stable_brackets": [
+      [
+        "apart",
+        23,
+        39
+      ],
+      [
+        "near",
+        87,
+        104
+      ],
+      [
+        "apart",
+        157,
+        182
+      ],
+      [
+        "apart",
+        221,
+        238
+      ],
+      [
+        "near",
+        290,
+        308
+      ]
+    ],
+    "visual_candidates": [
+      {
+        "start": 31,
+        "end": 95,
+        "kind": "load"
+      },
+      {
+        "start": 95,
+        "end": 169,
+        "kind": "unload"
+      },
+      {
+        "start": 229,
+        "end": 299,
+        "kind": "load"
+      }
+    ]
+  }
+}

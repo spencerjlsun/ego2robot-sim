@@ -1,0 +1,690 @@
+{
+  "aggregate": {
+    "accepted": 16,
+    "distinct_arm_trajectories": 16,
+    "frames": 4328,
+    "physics_samples": 138000,
+    "summed_processing_s": 411.5875401694793,
+    "minimum_visible_fraction": 1.0,
+    "mean_photographic_fraction": 0.8524303137954378,
+    "mean_initial_anchor_discrepancy_px": 9.232025378963655,
+    "max_initial_anchor_discrepancy_px": 21.04582471674062,
+    "sum_bilateral_gap_substeps": 0,
+    "maximum": {
+      "position_drift_at_base_mm": 1.1111675645926944,
+      "position_drift_at_grasp_mm": 0.5339833056328251,
+      "relative_rotation_deg": 0.42160708922229245,
+      "peak_contact_overlap_mm": 0.37128615169082346,
+      "source_video_max_mae": 0.7980902777777777,
+      "peak_linear_m_s": 0.3761901016493325,
+      "peak_angular_rad_s": 0.9165170201198066,
+      "peak_joint_rad_s": 2.087979279291211
+    }
+  },
+  "episodes": {
+    "hoyer_reorient-00180": {
+      "window": [
+        60,
+        136
+      ],
+      "sha256_arm_motion": "2f4b02e89d7a19ddeaf82e1da2d65765c14a2d29034dcc4fcf298ffaff8371c2",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.36183785248640393,
+      "position_drift_at_grasp_mm": 0.35480139052597054,
+      "relative_rotation_deg": 0.023129516442736215,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        8.117677435855182,
+        9.587543157100697
+      ],
+      "source_video_max_mae": 0.7810763888888889,
+      "source_reference_frame": 60,
+      "wall_donor_frame": 40,
+      "vertical_reframing_px": 16,
+      "peak_contact_overlap_mm": 0.28879928791472725,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.862433060766394,
+      "peak_linear_m_s": 0.3235737268884212,
+      "peak_angular_rad_s": 3.559824716791069e-05,
+      "peak_joint_rad_s": 0.992755793765583,
+      "runtime_s": 23.071425250265747,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-00540": {
+      "window": [
+        0,
+        65
+      ],
+      "sha256_arm_motion": "80f16facc1c8a7d9dcfdfb8d7b3cb8e7eb0d539c78084e2abc620ba97c72149e",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.40142219857301,
+      "position_drift_at_grasp_mm": 0.36088435600461544,
+      "relative_rotation_deg": 0.0469173288130684,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        10.574911677972384,
+        12.601878567476687
+      ],
+      "source_video_max_mae": 0.68671875,
+      "source_reference_frame": 0,
+      "wall_donor_frame": 10,
+      "vertical_reframing_px": 56,
+      "peak_contact_overlap_mm": 0.3175557606706422,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8297509319384321,
+      "peak_linear_m_s": 0.3734007753579784,
+      "peak_angular_rad_s": 9.920707187118313e-06,
+      "peak_joint_rad_s": 0.8422532932829562,
+      "runtime_s": 26.970502082956955,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-00900": {
+      "window": [
+        80,
+        144
+      ],
+      "sha256_arm_motion": "7c21eaf5f33ceeb8433524b714da454c5a6f14960f8feb8bde40376fb6ceff3c",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.5023095607276211,
+      "position_drift_at_grasp_mm": 0.4461096376475036,
+      "relative_rotation_deg": 0.043912738641893934,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        12.816771397700176,
+        15.720896850774757
+      ],
+      "source_video_max_mae": 0.7549479166666667,
+      "source_reference_frame": 80,
+      "wall_donor_frame": 100,
+      "vertical_reframing_px": 86,
+      "peak_contact_overlap_mm": 0.31108554200440924,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8006958724146226,
+      "peak_linear_m_s": 0.3483726121304664,
+      "peak_angular_rad_s": 1.1530060281136805e-05,
+      "peak_joint_rad_s": 0.8646326726502577,
+      "runtime_s": 20.61116133397445,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-01260": {
+      "window": [
+        0,
+        65
+      ],
+      "sha256_arm_motion": "5078ceae44c120611073567d173cf39e1868b78be707e2bfbda5546049e5bbc6",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.17618830021094806,
+      "position_drift_at_grasp_mm": 0.1807706891737904,
+      "relative_rotation_deg": 0.02031540443915816,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        10.976866349606896,
+        12.79598928669081
+      ],
+      "source_video_max_mae": 0.7239583333333334,
+      "source_reference_frame": 0,
+      "wall_donor_frame": 260,
+      "vertical_reframing_px": 44,
+      "peak_contact_overlap_mm": 0.2973881128139809,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8615826669472505,
+      "peak_linear_m_s": 0.27135674655681596,
+      "peak_angular_rad_s": 2.284795797604791e-05,
+      "peak_joint_rad_s": 0.8579115253653959,
+      "runtime_s": 15.446418999927118,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-01620": {
+      "window": [
+        80,
+        144
+      ],
+      "sha256_arm_motion": "9254e2a1f517c752b05dd527ba73757a29da5aecbebb637bd46a0be22a29acc3",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.3682502686872665,
+      "position_drift_at_grasp_mm": 0.36539481444438326,
+      "relative_rotation_deg": 0.027463496547703487,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        15.514286995886575,
+        18.149104700522106
+      ],
+      "source_video_max_mae": 0.6684244791666667,
+      "source_reference_frame": 80,
+      "wall_donor_frame": 70,
+      "vertical_reframing_px": 32,
+      "peak_contact_overlap_mm": 0.28914647151519507,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8792168042862488,
+      "peak_linear_m_s": 0.3761901016493325,
+      "peak_angular_rad_s": 4.0217969297205466e-05,
+      "peak_joint_rad_s": 0.9239343164452397,
+      "runtime_s": 13.806993790902197,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-01980": {
+      "window": [
+        0,
+        68
+      ],
+      "sha256_arm_motion": "b0cd083c017b48925b8151434ecdcbedc43b3348fd8e1c58f680d32e055086af",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.3927882931107509,
+      "position_drift_at_grasp_mm": 0.3978934703404904,
+      "relative_rotation_deg": 0.02417725140666281,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        14.683614323709314,
+        16.927411420052756
+      ],
+      "source_video_max_mae": 0.6659071180555556,
+      "source_reference_frame": 0,
+      "wall_donor_frame": 260,
+      "vertical_reframing_px": 8,
+      "peak_contact_overlap_mm": 0.2895886212666797,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8803120824648603,
+      "peak_linear_m_s": 0.36102489116158987,
+      "peak_angular_rad_s": 4.509887618390581e-05,
+      "peak_joint_rad_s": 0.9499157574983678,
+      "runtime_s": 11.948680958943442,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-02340": {
+      "window": [
+        190,
+        253
+      ],
+      "sha256_arm_motion": "44679751260515d07393a659ead5179ff7225969845b40a60f2a1faa001b52c2",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.33743054578218157,
+      "position_drift_at_grasp_mm": 0.333134763219778,
+      "relative_rotation_deg": 0.025723391423821393,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        17.6774227060204,
+        21.04582471674062
+      ],
+      "source_video_max_mae": 0.6885199652777778,
+      "source_reference_frame": 190,
+      "wall_donor_frame": 170,
+      "vertical_reframing_px": 40,
+      "peak_contact_overlap_mm": 0.2889350847225205,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8860029027042916,
+      "peak_linear_m_s": 0.34913039418302694,
+      "peak_angular_rad_s": 3.478241811201923e-05,
+      "peak_joint_rad_s": 0.9028540003033105,
+      "runtime_s": 13.943659292068332,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-02700": {
+      "window": [
+        100,
+        165
+      ],
+      "sha256_arm_motion": "b743a70b5cff970f8701ef65ccf4cee7d62a6a6513b0f58008ee014774e4490c",
+      "frames": 231,
+      "physics_samples": 7361,
+      "mode": "upright_transfer",
+      "axis_change_deg": 0.0,
+      "position_drift_at_base_mm": 0.19594911142768703,
+      "position_drift_at_grasp_mm": 0.20358194363794851,
+      "relative_rotation_deg": 0.029970531278406768,
+      "bilateral_substeps": [
+        1144,
+        5064
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        14.561960504374579,
+        17.55953658392895
+      ],
+      "source_video_max_mae": 0.6901909722222223,
+      "source_reference_frame": 100,
+      "wall_donor_frame": 270,
+      "vertical_reframing_px": 61,
+      "peak_contact_overlap_mm": 0.302445527755604,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8883324982630538,
+      "peak_linear_m_s": 0.3441863848255339,
+      "peak_angular_rad_s": 1.995032448396245e-05,
+      "peak_joint_rad_s": 0.8315280880128487,
+      "runtime_s": 17.48867820808664,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-03060": {
+      "window": [
+        40,
+        102
+      ],
+      "sha256_arm_motion": "f0f60f1f455e2fa719e30c449e12bc594b1e4cfe27a28bd66a9762cbf556a42b",
+      "frames": 315,
+      "physics_samples": 10049,
+      "mode": "quarter_turn",
+      "axis_change_deg": 89.99999999999959,
+      "position_drift_at_base_mm": 0.7820338486555697,
+      "position_drift_at_grasp_mm": 0.31199285548157274,
+      "relative_rotation_deg": 0.3321465855781976,
+      "bilateral_substeps": [
+        1144,
+        7752
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        0.03186019574919301,
+        0.032414548822102006
+      ],
+      "source_video_max_mae": 0.6802951388888889,
+      "source_reference_frame": 40,
+      "wall_donor_frame": 60,
+      "vertical_reframing_px": 103,
+      "peak_contact_overlap_mm": 0.37128615169082346,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8375744353811483,
+      "peak_linear_m_s": 0.2724737080129715,
+      "peak_angular_rad_s": 0.9128216862299949,
+      "peak_joint_rad_s": 1.6461664533764944,
+      "runtime_s": 36.07698849984445,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-03420": {
+      "window": [
+        80,
+        150
+      ],
+      "sha256_arm_motion": "75821370cf46dac7aa79590c1ed01f028943341756a337fbc97a4ca9b5c6226d",
+      "frames": 295,
+      "physics_samples": 9409,
+      "mode": "quarter_turn",
+      "axis_change_deg": 90.00000000000098,
+      "position_drift_at_base_mm": 0.9204311591102465,
+      "position_drift_at_grasp_mm": 0.4665007031215102,
+      "relative_rotation_deg": 0.3429178374961216,
+      "bilateral_substeps": [
+        1144,
+        7112
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        6.131482866101316,
+        7.504562323114669
+      ],
+      "source_video_max_mae": 0.7980902777777777,
+      "source_reference_frame": 80,
+      "wall_donor_frame": 30,
+      "vertical_reframing_px": 87,
+      "peak_contact_overlap_mm": 0.23324437057573041,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8303285271500315,
+      "peak_linear_m_s": 0.27209504739911555,
+      "peak_angular_rad_s": 0.9083602748674516,
+      "peak_joint_rad_s": 1.671425785083364,
+      "runtime_s": 33.176034584175795,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-03780": {
+      "window": [
+        10,
+        75
+      ],
+      "sha256_arm_motion": "085af008e6a57cacece32e66c5a703e0ca3a9f3b33c7fbbc5937370d9f401dcf",
+      "frames": 364,
+      "physics_samples": 11617,
+      "mode": "quarter_turn",
+      "axis_change_deg": 89.99999999999933,
+      "position_drift_at_base_mm": 0.6700793948853048,
+      "position_drift_at_grasp_mm": 0.35487815369471215,
+      "relative_rotation_deg": 0.3331910036681439,
+      "bilateral_substeps": [
+        1144,
+        9319
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        5.43571552695672,
+        4.22774562395823
+      ],
+      "source_video_max_mae": 0.6691189236111111,
+      "source_reference_frame": 10,
+      "wall_donor_frame": 20,
+      "vertical_reframing_px": 73,
+      "peak_contact_overlap_mm": 0.2376513443155494,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8715488379290464,
+      "peak_linear_m_s": 0.2743817821520577,
+      "peak_angular_rad_s": 0.9165170201198066,
+      "peak_joint_rad_s": 1.4348766196071898,
+      "runtime_s": 40.14644645922817,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-04140": {
+      "window": [
+        60,
+        136
+      ],
+      "sha256_arm_motion": "faab096948a1c925869b405543d53b2e55235df3f84a876991fe51eb8070ad43",
+      "frames": 293,
+      "physics_samples": 9345,
+      "mode": "quarter_turn",
+      "axis_change_deg": 90.00000000000061,
+      "position_drift_at_base_mm": 0.9545701710704498,
+      "position_drift_at_grasp_mm": 0.4926929981896633,
+      "relative_rotation_deg": 0.35133224951070374,
+      "bilateral_substeps": [
+        1144,
+        7048
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        2.2394144272102907,
+        2.80923223552744
+      ],
+      "source_video_max_mae": 0.7859157986111112,
+      "source_reference_frame": 60,
+      "wall_donor_frame": 90,
+      "vertical_reframing_px": 105,
+      "peak_contact_overlap_mm": 0.2171848296883442,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.7947494522394978,
+      "peak_linear_m_s": 0.27393593421956147,
+      "peak_angular_rad_s": 0.9050200978412745,
+      "peak_joint_rad_s": 1.7369021936694393,
+      "runtime_s": 21.11300175008364,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-04500": {
+      "window": [
+        20,
+        90
+      ],
+      "sha256_arm_motion": "b642aae010eeffcc92d06723d866a9e8c7e0a1036ec501dfcf4ef636b447244c",
+      "frames": 332,
+      "physics_samples": 10593,
+      "mode": "quarter_turn",
+      "axis_change_deg": 90.00000000000007,
+      "position_drift_at_base_mm": 0.8077689978710466,
+      "position_drift_at_grasp_mm": 0.21248853406152712,
+      "relative_rotation_deg": 0.3884935450841156,
+      "bilateral_substeps": [
+        1144,
+        8296
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        6.037592550931845,
+        7.513778932168832
+      ],
+      "source_video_max_mae": 0.7747612847222223,
+      "source_reference_frame": 20,
+      "wall_donor_frame": 40,
+      "vertical_reframing_px": 81,
+      "peak_contact_overlap_mm": 0.21029919085891827,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8336921121987952,
+      "peak_linear_m_s": 0.27453012792174497,
+      "peak_angular_rad_s": 0.9151813111565302,
+      "peak_joint_rad_s": 1.8796596090819762,
+      "runtime_s": 38.87788475002162,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-04860": {
+      "window": [
+        80,
+        145
+      ],
+      "sha256_arm_motion": "4f29b424daaeaec07d12a1a43a5c353bad941f6419e9f408745fb8c707d9d1cd",
+      "frames": 298,
+      "physics_samples": 9505,
+      "mode": "quarter_turn",
+      "axis_change_deg": 90.00000000000026,
+      "position_drift_at_base_mm": 1.047956144380265,
+      "position_drift_at_grasp_mm": 0.4810954614835534,
+      "relative_rotation_deg": 0.4089514882876458,
+      "bilateral_substeps": [
+        1144,
+        7208
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        2.081841100278502,
+        1.9610827406921365
+      ],
+      "source_video_max_mae": 0.7149088541666667,
+      "source_reference_frame": 80,
+      "wall_donor_frame": 70,
+      "vertical_reframing_px": 68,
+      "peak_contact_overlap_mm": 0.2471953270844476,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8638404240720028,
+      "peak_linear_m_s": 0.27171971488215135,
+      "peak_angular_rad_s": 0.9029233757336369,
+      "peak_joint_rad_s": 1.8887473913048827,
+      "runtime_s": 36.951451959088445,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-05220": {
+      "window": [
+        10,
+        85
+      ],
+      "sha256_arm_motion": "aa8e27dc4db7435a05b31e632426b84bf7ac3fb2c96c080484c6880b4150a64a",
+      "frames": 292,
+      "physics_samples": 9313,
+      "mode": "quarter_turn",
+      "axis_change_deg": 89.99999999999942,
+      "position_drift_at_base_mm": 1.1091226224344803,
+      "position_drift_at_grasp_mm": 0.5339833056328251,
+      "relative_rotation_deg": 0.41756833860289283,
+      "bilateral_substeps": [
+        1144,
+        7016
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        4.133978398547772,
+        3.535607788350294
+      ],
+      "source_video_max_mae": 0.7652777777777777,
+      "source_reference_frame": 10,
+      "wall_donor_frame": 10,
+      "vertical_reframing_px": 47,
+      "peak_contact_overlap_mm": 0.2216032767489776,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8641563015284119,
+      "peak_linear_m_s": 0.2715346313325302,
+      "peak_angular_rad_s": 0.9075320892679396,
+      "peak_joint_rad_s": 2.0002859354232045,
+      "runtime_s": 33.139494290808216,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    },
+    "hoyer_reorient-05550": {
+      "window": [
+        130,
+        193
+      ],
+      "sha256_arm_motion": "0b5c6c51dedbe395c5723d204ed1a800251360cc0625ee333e700bce4f96acba",
+      "frames": 291,
+      "physics_samples": 9281,
+      "mode": "quarter_turn",
+      "axis_change_deg": 90.00000000000057,
+      "position_drift_at_base_mm": 1.1111675645926944,
+      "position_drift_at_grasp_mm": 0.525749728437436,
+      "relative_rotation_deg": 0.42160708922229245,
+      "bilateral_substeps": [
+        1144,
+        6984
+      ],
+      "bilateral_gap_substeps": 0,
+      "source_anchor_error_px": [
+        6.82506145621026,
+        5.611744737804551
+      ],
+      "source_video_max_mae": 0.7094184027777778,
+      "source_reference_frame": 130,
+      "wall_donor_frame": 0,
+      "vertical_reframing_px": 74,
+      "peak_contact_overlap_mm": 0.2426324904032448,
+      "visible_fraction": 1.0,
+      "mean_photo_fraction": 0.8546681104429171,
+      "peak_linear_m_s": 0.27175529988668673,
+      "peak_angular_rad_s": 0.8908384085179483,
+      "peak_joint_rad_s": 2.087979279291211,
+      "runtime_s": 28.818717959104106,
+      "checks": {
+        "continuous_during_carry": true,
+        "upright": true,
+        "axis_change": true,
+        "contact_slip": true,
+        "contact_depth": true
+      }
+    }
+  },
+  "protocol": {
+    "label_texture": "hoyer_reorient-03060 frame 40, extracted from the same bottle at x=518..597, y=316..345.",
+    "background": "First frame of each selected window. A strip of the wall from the same recording fills the upward crop. A local color fit removes the moving bottle and its shadow.",
+    "body": "Estimated empty rigid 32 g clear PET bottle. Free rigid body, no motion constraint. Finger servos use 14 N saturation. Only the seven arm joints use prescribed position, velocity, acceleration compensation and passive-force compensation.",
+    "basket": "A fixed contact floor and four walls align to the photographed basket. The original perforated surface remains as imagery.",
+    "visibility": "Fraction of captured frames with at least 200 visible pixels belonging to the bottle, cap or neck.",
+    "clocks": "Temporary simulation plus rendering durations are summed across episodes and exclude external inference. Parallel wall time is shorter."
+  }
+}

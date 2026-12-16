@@ -1,0 +1,212 @@
+{
+  "start_epoch": 1797422074.2082062,
+  "end_epoch": 1797422169.574498,
+  "wall_s": 95.36629176139832,
+  "workers": 3,
+  "substeps": 828000,
+  "station": "Mount position = original minus setback times local unit X. The base is static during each trial. A single half turn of the symmetric jaw can be applied at all times.",
+  "hardware": "KUKA LBR iiwa 14 with the exact same Panda hand, collision pads and TCP from the primary scene attached at its flange. Per-frame arm position servo with 960 Hz clamped cubic interpolation and force-limited jaws (14 N per finger).",
+  "test": "All 16 source scenes at each station. Simulate even if IK or motion fails. Combined pass requires the fixed-clock arm checks and all contact and outcome checks. Kinematic rejections remain failures. Bottle, basket, tabletop and jaw commands are unchanged. The bottle is a six-DoF free body.",
+  "contact": "More than 0.01 N on each pad throughout lift to lowering, drift below 3 mm, no other robot contacts, depth at most 3 mm. The final 0.4 s require no opposed grip and continuous basket support.",
+  "placement": "Origin rises above 113 mm. Terminal x within 53 mm of 521 mm, |y| below 103 mm and z within 1 mm of 4 mm. Minimum axis Z above 0.999 over the final 12 sampled poses. Maximum distance to final pose below 0.5 mm across those 12 poses.",
+  "cases": [
+    {
+      "robot": "panda",
+      "setback_m": 0.0,
+      "n": 16,
+      "motion_pass": 16,
+      "terminal_pass": 16,
+      "physics_pass": 16,
+      "task_and_motion": 16,
+      "end_x_m_range": [
+        0.5089528548503726,
+        0.5417822430332533
+      ],
+      "end_y_m_range": [
+        -0.018886101162027887,
+        0.011281014559091163
+      ],
+      "end_z_m_range": [
+        0.003995627991030257,
+        0.00399562799103027
+      ],
+      "weakest_pad_N_range": [
+        6.485056967510991,
+        7.3944321380205835
+      ],
+      "max_drift_mm_range": [
+        0.17673387931476764,
+        1.1077378746817237
+      ],
+      "max_overlap_mm_range": [
+        0.21029919085891827,
+        0.37128615169082346
+      ]
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.0,
+      "n": 16,
+      "motion_pass": 4,
+      "terminal_pass": 15,
+      "physics_pass": 14,
+      "task_and_motion": 4,
+      "end_x_m_range": [
+        0.5301332947224368,
+        0.5359524472588069
+      ],
+      "end_y_m_range": [
+        -0.013668376701313318,
+        0.011329724991845133
+      ],
+      "end_z_m_range": [
+        0.003995627991030263,
+        0.003995627991030269
+      ],
+      "weakest_pad_N_range": [
+        6.479627066123669,
+        7.380077079494171
+      ],
+      "max_drift_mm_range": [
+        0.29476349926336604,
+        1.150483412161245
+      ],
+      "max_overlap_mm_range": [
+        0.20260555279411613,
+        0.3357667204646565
+      ]
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.05,
+      "n": 16,
+      "motion_pass": 12,
+      "terminal_pass": 16,
+      "physics_pass": 15,
+      "task_and_motion": 12,
+      "end_x_m_range": [
+        0.5088380612942432,
+        0.5386682850109819
+      ],
+      "end_y_m_range": [
+        -0.018869086710279415,
+        0.011341574841718082
+      ],
+      "end_z_m_range": [
+        0.0039956279910302595,
+        0.003995627991030269
+      ],
+      "weakest_pad_N_range": [
+        6.47768444758859,
+        7.379751429991849
+      ],
+      "max_drift_mm_range": [
+        0.24674470235101179,
+        1.2119975155089342
+      ],
+      "max_overlap_mm_range": [
+        0.1888272998869915,
+        0.3438640863646627
+      ]
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.1,
+      "n": 16,
+      "motion_pass": 12,
+      "terminal_pass": 16,
+      "physics_pass": 15,
+      "task_and_motion": 12,
+      "end_x_m_range": [
+        0.5088589851407722,
+        0.5386990333987705
+      ],
+      "end_y_m_range": [
+        -0.01888330793104423,
+        0.011350087885949486
+      ],
+      "end_z_m_range": [
+        0.0039956279910302595,
+        0.003995627991030269
+      ],
+      "weakest_pad_N_range": [
+        6.477680478290164,
+        7.379496412605311
+      ],
+      "max_drift_mm_range": [
+        0.23234544551894679,
+        1.2553781910215418
+      ],
+      "max_overlap_mm_range": [
+        0.2053991210742256,
+        0.34204155760568167
+      ]
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.15,
+      "n": 16,
+      "motion_pass": 13,
+      "terminal_pass": 16,
+      "physics_pass": 15,
+      "task_and_motion": 13,
+      "end_x_m_range": [
+        0.5088738321827944,
+        0.5387221059654592
+      ],
+      "end_y_m_range": [
+        -0.018893990697979687,
+        0.011355761601573316
+      ],
+      "end_z_m_range": [
+        0.003995627991030259,
+        0.003995627991030269
+      ],
+      "weakest_pad_N_range": [
+        6.47739878229153,
+        7.379288243232805
+      ],
+      "max_drift_mm_range": [
+        0.22186949054218816,
+        1.4912476373307078
+      ],
+      "max_overlap_mm_range": [
+        0.20358293754147994,
+        0.34061714142878596
+      ]
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.2,
+      "n": 16,
+      "motion_pass": 16,
+      "terminal_pass": 16,
+      "physics_pass": 15,
+      "task_and_motion": 15,
+      "end_x_m_range": [
+        0.5088862397101038,
+        0.538736903467413
+      ],
+      "end_y_m_range": [
+        -0.01890173231103911,
+        0.011358932468743487
+      ],
+      "end_z_m_range": [
+        0.003995627991030262,
+        0.00399562799103027
+      ],
+      "weakest_pad_N_range": [
+        6.476770676325606,
+        7.379943124154494
+      ],
+      "max_drift_mm_range": [
+        0.21361178008814066,
+        1.5347623472953131
+      ],
+      "max_overlap_mm_range": [
+        0.20984329119929515,
+        0.33954789414946474
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "scope": "Fixed protocol. Retest 60 frozen networks on the original five simulator fixtures. The policy experiment has a separate denominator from the curated replays.",
+  "seeds": [
+    19,
+    43,
+    97
+  ],
+  "reset_seeds": [
+    50000,
+    50049
+  ],
+  "control_hz": 25,
+  "rollouts": 3000,
+  "by_regime": [
+    {
+      "fixture": "all",
+      "regime": "direct",
+      "training_examples": 1,
+      "rollouts": 750,
+      "task_success": 114,
+      "motion_valid": 0,
+      "mean_final_error_m": 0.48113147373425286,
+      "mean_ik": 0.7218791478696741
+    },
+    {
+      "fixture": "all",
+      "regime": "corrected",
+      "training_examples": 1,
+      "rollouts": 750,
+      "task_success": 296,
+      "motion_valid": 296,
+      "mean_final_error_m": 0.15506979401023463,
+      "mean_ik": 0.9607322472848788
+    },
+    {
+      "fixture": "all",
+      "regime": "10_corrected",
+      "training_examples": 10,
+      "rollouts": 750,
+      "task_success": 499,
+      "motion_valid": 499,
+      "mean_final_error_m": 0.03411346621745005,
+      "mean_ik": 0.9993214285714285
+    },
+    {
+      "fixture": "all",
+      "regime": "25_corrected",
+      "training_examples": 25,
+      "rollouts": 750,
+      "task_success": 486,
+      "motion_valid": 486,
+      "mean_final_error_m": 0.025376276950338367,
+      "mean_ik": 0.9996785714285714
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "outcome": "task",
+      "change": "corrected \u2212 direct",
+      "from_regime": "0",
+      "to_regime": "1",
+      "n": "750",
+      "gained": "182",
+      "lost": "0",
+      "delta_pp": "24.2667",
+      "lo_pp": "21.3333",
+      "hi_pp": "27.3333",
+      "resamples": "10000"
+    },
+    {
+      "outcome": "task",
+      "change": "10 \u2212 1",
+      "from_regime": "1",
+      "to_regime": "2",
+      "n": "750",
+      "gained": "208",
+      "lost": "5",
+      "delta_pp": "27.0667",
+      "lo_pp": "22.8",
+      "hi_pp": "32.0",
+      "resamples": "10000"
+    },
+    {
+      "outcome": "task",
+      "change": "25 \u2212 10",
+      "from_regime": "2",
+      "to_regime": "3",
+      "n": "750",
+      "gained": "23",
+      "lost": "36",
+      "delta_pp": "-1.7333",
+      "lo_pp": "-5.3333",
+      "hi_pp": "1.4667",
+      "resamples": "10000"
+    },
+    {
+      "outcome": "motion_valid",
+      "change": "corrected \u2212 direct",
+      "from_regime": "0",
+      "to_regime": "1",
+      "n": "750",
+      "gained": "296",
+      "lost": "0",
+      "delta_pp": "39.4667",
+      "lo_pp": "37.3333",
+      "hi_pp": "41.8667",
+      "resamples": "10000"
+    },
+    {
+      "outcome": "motion_valid",
+      "change": "10 \u2212 1",
+      "from_regime": "1",
+      "to_regime": "2",
+      "n": "750",
+      "gained": "208",
+      "lost": "5",
+      "delta_pp": "27.0667",
+      "lo_pp": "22.8",
+      "hi_pp": "32.0",
+      "resamples": "10000"
+    },
+    {
+      "outcome": "motion_valid",
+      "change": "25 \u2212 10",
+      "from_regime": "2",
+      "to_regime": "3",
+      "n": "750",
+      "gained": "23",
+      "lost": "36",
+      "delta_pp": "-1.7333",
+      "lo_pp": "-5.3333",
+      "hi_pp": "1.4667",
+      "resamples": "10000"
+    }
+  ],
+  "parity": {
+    "hoyer_pick-00156": {
+      "seed": 50000,
+      "max_qpos_delta": 0.0,
+      "metric_parity": true
+    },
+    "v6_open_drawer": {
+      "seed": 50000,
+      "max_qpos_delta": 0.0,
+      "metric_parity": true
+    },
+    "humyn_terminal-00150": {
+      "seed": 50000,
+      "max_qpos_delta": 0.0,
+      "metric_parity": true
+    },
+    "hoyer_reorient-01620": {
+      "seed": 50000,
+      "max_qpos_delta": 0.0,
+      "metric_parity": true
+    },
+    "humyn_36258d50-01260": {
+      "seed": 50000,
+      "max_qpos_delta": 0.0,
+      "metric_parity": true
+    }
+  }
+}

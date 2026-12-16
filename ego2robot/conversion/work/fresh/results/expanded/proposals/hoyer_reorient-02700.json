@@ -1,0 +1,96 @@
+{
+  "program": {
+    "active": [
+      "small clear cup with white top"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup stands upright on the tabletop in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.46,
+          0.63
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Left fingers close around the cup's sides. Right hand stays clear.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.74
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Cup lifts toward the basket with a slight tilt.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.41
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Cup clears the near rim and straightens above the basket.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.49
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand lowers the cup upright inside the basket.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.46
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Left hand releases and withdraws.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.36
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.35
+        ]
+      }
+    ],
+    "fixed": "Light blue perforated basket on the white tabletop.",
+    "goal": "Cup stands near the center of the basket with its white top upward.",
+    "grasp": "Grip the cup's sides with the left hand, lift over the rim, straighten, lower onto the basket floor, then release.",
+    "mode": "reorient",
+    "risk": "The slight tilt may reflect camera perspective. Exact base contact is obscured."
+  },
+  "frames": [
+    100,
+    106,
+    112,
+    118,
+    124,
+    130,
+    135,
+    141,
+    147,
+    153,
+    159,
+    165
+  ],
+  "call_ids": [
+    "2643940b1c524d778656511dfcbb3b88",
+    "f12cb7fe90d1401db4f0480e4753de69",
+    "cb7f9316b486469eb141ce14579d3dc1"
+  ]
+}

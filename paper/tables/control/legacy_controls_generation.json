@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "cap/anchors.json": "f20338a967404a23539a5bb9f5ae9c8c8f8c7938f8ae1fcb3243b144bb01f15b",
+    "terminal/anchors.json": "5f1aaedb472b7f5959d897382fcd1fe97e8a8c6b4928937c1184ee0c99ebe8b4",
+    "packing/events.json": "e471d849520b9e512ff38ad21811cbd2b218f8c65ccf05869eec2dffc9bdaa54"
+  },
+  "products": {
+    "cap/scene.xml": "df7c774aead4192ec013e88db95b2760ae52742fba9d8de396666042d1431838",
+    "terminal/scene.xml": "af109cd369c4ff039ffe945ae3eca77edb2215ffdc33290f3451922884b31c93",
+    "packing/scene.xml": "607a04250e1c6bcc0888f0d9ff67b58a3ac1ebf262537d06a925d7ce1154f8e4",
+    "packing/motion.json": "91b84ad42cdbdba302672f15b88650f736458be3d8346c127b2f4bea5443bbb5",
+    "packing/operations.json": "3b240e6101f608a17510c6d45a424a58c84a5a87f6cee2844dffb6b9801890ea"
+  },
+  "panda_xml": "c047a49f3c770ff2393e2a74f7e0fbd9d99080a305407254f8ff53ac053cde3b",
+  "meshes": 67,
+  "start_utc": "2026-12-16T11:48:48.442842+00:00",
+  "end_utc": "2026-12-16T11:48:49.712836+00:00",
+  "wall_s": 1.2699644160456955,
+  "frames": 2782,
+  "moves": 40,
+  "ik_max_m": 9.908070294602305e-10,
+  "ik_max_rad": 1.6933992917675713e-11
+}

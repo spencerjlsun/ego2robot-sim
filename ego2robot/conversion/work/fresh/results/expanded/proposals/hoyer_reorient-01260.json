@@ -1,0 +1,96 @@
+{
+  "program": {
+    "active": [
+      "small clear container with white top"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container stands upright on the tabletop in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.56,
+          0.54
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right hand grasps the container around its sides.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.61
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Container lifts from the tabletop with a slight tilt.",
+        "hand": "right",
+        "xy": [
+          0.58,
+          0.45
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Right hand carries the container over the basket opening.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.42
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Container lowers upright into the basket.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.48
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right hand releases and withdraws.",
+        "hand": "right",
+        "xy": [
+          0.5,
+          0.46
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.42
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop",
+    "goal": "Container stands near the basket center with its white top facing upward.",
+    "grasp": "Grasp the sides with the right hand, lift over the rim, lower upright onto the basket floor, then release.",
+    "mode": "other",
+    "risk": "The hand obscures exact base contact. A slight transport tilt is visible, but no lasting orientation change is evident."
+  },
+  "frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    35,
+    41,
+    47,
+    53,
+    59,
+    65
+  ],
+  "call_ids": [
+    "79a4a22107e54693846a6fc2d31c8546",
+    "edf03d80d5f545aba858a7a600228929",
+    "068c1a6cec6a43ffb379db464b351ae9"
+  ]
+}

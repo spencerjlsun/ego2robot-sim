@@ -1,0 +1,77 @@
+{
+  "program": {
+    "active": [
+      "hand grinder",
+      "flexible hose"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Grinder points left toward the upper-right bore rim.",
+        "hand": "both",
+        "xy": [
+          0.81,
+          0.32
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "Both hands raise the grinder to a nearly horizontal position.",
+        "hand": "both",
+        "xy": [
+          0.82,
+          0.24
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Grinder begins pivoting clockwise along the right rim.",
+        "hand": "both",
+        "xy": [
+          0.83,
+          0.29
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Rear grip lowers and the hose bends downward.",
+        "hand": "both",
+        "xy": [
+          0.81,
+          0.38
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Grinder points steeply up-left at the lower-right rim. Both grips remain engaged.",
+        "hand": "both",
+        "xy": [
+          0.74,
+          0.46
+        ]
+      }
+    ],
+    "fixed": "Inner rim of the large upper-right circular mold bore",
+    "goal": "Grinder tip at the lower-right bore rim near 5 o'clock, with the handle angled down-right.",
+    "grasp": "Brace the grinder nose with the left hand and guide the rear clockwise with the right while allowing the hose to flex.",
+    "mode": "reorient",
+    "risk": "Gloves obscure the exact tip contact and insertion depth. No release is visible."
+  },
+  "frames": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    179,
+    209,
+    239,
+    269,
+    299,
+    329
+  ],
+  "call_ids": [
+    "54517b128c024b04a43b2f7b4f9f62fc"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "total": 2,
+  "passed": 1,
+  "eligible": 1,
+  "manual_review": 1,
+  "start_utc": "2026-12-16T11:49:15.563398+00:00",
+  "end_utc": "2026-12-16T11:49:20.294980+00:00",
+  "wall_s": 4.731276375008747,
+  "process_wall_s": 4.692891873884946,
+  "frames": 580,
+  "angle_deg": 218.03070953322194,
+  "confidences": [
+    0.72,
+    0.98
+  ],
+  "dependencies_sha256": "19fcbe38e6c2b42b08855ee515fbe8242e7ec52f3b41fccf33ede5779c8464f5",
+  "scope": "Historical annotation control. Cold simulation and independent state readback on the rebuilt 960 Hz station."
+}

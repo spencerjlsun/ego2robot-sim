@@ -1,0 +1,89 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small teal-and-white tube"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests diagonally on the white mat, left end nearer.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.68
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Both hands approach opposite tray rims.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.68
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand grips the left rim and right hand grips the right rim.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.7
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Tray lifts over the basket and turns slightly clockwise to align with its opening.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.53
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Tray settles inside the basket as both hands release.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.57
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Hands withdraw and the loaded tray remains seated.",
+        "hand": "none",
+        "xy": [
+          0.55,
+          0.52
+        ]
+      }
+    ],
+    "fixed": "Gray perforated basket on the white mat.",
+    "goal": "Tray rests open side up inside the basket, long edges parallel to the front rim, sponge on the left and tube on the right.",
+    "grasp": "Grip opposite end rims with matching hands, lift level, align over the basket, lower until supported, then release both grips.",
+    "mode": "loaded_tray",
+    "risk": "Exact release order is unclear. The sponge and tube have independent contact with the tray and may slide separately."
+  },
+  "frames": [
+    104,
+    116,
+    129,
+    141,
+    153,
+    165,
+    178,
+    190,
+    202,
+    214,
+    227,
+    239
+  ],
+  "call_ids": [
+    "68961303f93340c0b15274dc28020de3",
+    "ec6919356b854eaca0d166bb4d2f202e",
+    "85974d89d0fa4b0ba2fbfe3f55977f17"
+  ]
+}

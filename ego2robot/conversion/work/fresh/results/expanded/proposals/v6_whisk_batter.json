@@ -1,0 +1,96 @@
+{
+  "program": {
+    "active": [
+      "metal balloon whisk",
+      "viscous pale yellow batter"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Whisk points down-left into batter while left fingers brace the far rim.",
+        "hand": "both",
+        "xy": [
+          0.69,
+          0.7
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right hand sweeps the immersed whisk leftward.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.51
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Whisk circles through the lower right of the bowl.",
+        "hand": "right",
+        "xy": [
+          0.69,
+          0.75
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Whisk tilts upward with batter coating the wires.",
+        "hand": "right",
+        "xy": [
+          0.73,
+          0.49
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Raised whisk draws a thick ribbon of batter upward.",
+        "hand": "right",
+        "xy": [
+          0.74,
+          0.21
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Batter falls and folds onto the central pool.",
+        "hand": "none",
+        "xy": [
+          0.59,
+          0.69
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Whisk remains raised diagonally above the right half of the bowl.",
+        "hand": "right",
+        "xy": [
+          0.8,
+          0.55
+        ]
+      }
+    ],
+    "fixed": "Glass mixing bowl resting on a wooden board, stabilized at the far rim.",
+    "goal": "Whisk above the batter with wire tip upper-left and handle lower-right, leaving batter folds in the center.",
+    "grasp": "Brace the far rim with the left hand and continuously grip, sweep and lift the whisk with the right hand.",
+    "mode": "reorient",
+    "risk": "The right grip moves out of view during lifting. Neither hand visibly releases. Batter drains independently from the wires."
+  },
+  "frames": [
+    108,
+    116,
+    124,
+    132,
+    140,
+    148,
+    156,
+    164,
+    172,
+    180,
+    188,
+    196
+  ],
+  "call_ids": [
+    "b5439dd817d94a15b72e153bf8c620f0",
+    "6629aa8366b0469fa6d213628d39e331"
+  ]
+}

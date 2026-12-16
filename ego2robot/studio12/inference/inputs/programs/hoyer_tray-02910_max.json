@@ -1,0 +1,18 @@
+{
+  "id": "hoyer_tray-02910",
+  "effort": "max",
+  "program": {
+    "primitive": "tray",
+    "initial_attribute": "right",
+    "goal": "inside_container",
+    "anchor_xy_px": [
+      536.5,
+      369.0
+    ],
+    "confidence": 0.99
+  },
+  "image_sha256": [
+    "124fb2e01159315287df7f0cb65639dead1224901ae61ac5fbcb50a739914ba6",
+    "2d241e6eed1f6096c178b0f9091ebec1ccb464e58116d48131779fc3ec41b37d"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "max",
+  "programs": 61,
+  "attempts": 136,
+  "metered": 61,
+  "unmetered_http_503": 75,
+  "covered_proposals": 59,
+  "price_usd_per_million": {
+    "uncached_input": 8,
+    "cached_input": 0.4,
+    "output": 40
+  },
+  "uncached_input_tokens": 459475,
+  "cached_input_tokens": 3328,
+  "output_tokens": 121352,
+  "total_tokens": 584155,
+  "est_cost_usd": 8.5312112,
+  "elapsed_s": 1819.662,
+  "start": "2026-12-16T19:16:56+08:00",
+  "last_render_or_source_remap": "2026-12-16T19:37:18+08:00",
+  "production_wall_s": 1222.6,
+  "scope": "From the local batch marker through the final retained render or source remap, including concurrent fitting and retries. API seconds are summed across metered requests and can overlap. Cost covers source program generation in this batch, including candidates later screened out. Requests without usage are reported separately. No previous run is rebilled."
+}

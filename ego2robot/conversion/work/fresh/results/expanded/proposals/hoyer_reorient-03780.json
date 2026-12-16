@@ -1,0 +1,101 @@
+{
+  "program": {
+    "active": [
+      "small clear cylindrical container with a white top and green band"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container lies on its side on the tabletop in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.56,
+          0.6
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right hand closes around the container body.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 4,
+        "event": "Right hand lifts the container and tips its white end upward.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.67
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Container is held upright above the tabletop.",
+        "hand": "right",
+        "xy": [
+          0.55,
+          0.47
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Right hand carries the upright container over the basket opening.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.4
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand lowers the container inside the basket.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.54
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers release and withdraw while the container remains upright.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.43
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container stands independently inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.31
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop.",
+    "goal": "Container standing upright near the basket center, white end upward.",
+    "grasp": "Grip the middle with the right hand, lift and rotate upright, lower into the basket, then release once supported.",
+    "mode": "reorient",
+    "risk": "The right hand obscures the initial grasp, and the basket wall obscures exact base contact. The left hand makes no visible contact."
+  },
+  "frames": [
+    10,
+    16,
+    22,
+    28,
+    34,
+    40,
+    45,
+    51,
+    57,
+    63,
+    69,
+    75
+  ],
+  "call_ids": [
+    "9afbbf1823a34d22bac49084eae23e4c",
+    "4f2ad371180040d28c46f6edd0ff77f4"
+  ]
+}

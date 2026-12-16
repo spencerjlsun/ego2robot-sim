@@ -1,0 +1,65 @@
+{
+  "episodes": 18,
+  "simulations": 72,
+  "solver_steps": 859080,
+  "simulation_hz": 960,
+  "cohort": "All newly reconstructed sponge and tube windows, excluding the older reference.",
+  "timing": {
+    "start_utc": "2026-12-16T12:00:57.757666+00:00",
+    "end_utc": "2026-12-16T12:01:20.507920+00:00",
+    "workers": 2,
+    "wall_s": 22.74959129211493
+  },
+  "task": "Both objects sit stably in the bin after release for the final 12 samples (30 Hz). Scores require support, footprint margin >= -1 mm, each bottom below rim, speeds below 0.01 m/s and 0.1 rad/s, plus both jaws unloaded during the last 384 physics steps.",
+  "contact": "Also requires no unintended hand or arm contact and less than 3 mm contact overlap.",
+  "control": "Each opening ramp starts on the earlier, rounded mean or later of the two hand-specific onsets. The independent condition preserves both original opening onsets. All 14 arm positions, grab phases, ramp shapes, final widths and force limits remain fixed.",
+  "paired_nominal_max_qpos_error": 0.0,
+  "arm_max_rad": 0.0,
+  "payload_readback_maxima": {
+    "payload_max_mm": 0.0,
+    "payload_final_mm": 0.0,
+    "payload_max_deg": 5.366197532040764e-15,
+    "payload_final_deg": 3.617860504181297e-15
+  },
+  "readback": "Compare sampled joint commands in all four variants and free-body poses in independent replays with the stored states. The prescribed joints are reconstructed from their pre-spline IK knots. Small numerical differences can amplify after sponge impact and settling.",
+  "median_independent_onset_separation_s": 4.033333333333333,
+  "episodes_pass_any_shared": 0,
+  "by_variant": {
+    "shared_first": {
+      "task_pass": 0,
+      "contact_pass": 0,
+      "inside_count": 18,
+      "sponge_inside": 5,
+      "tube_inside": 13,
+      "released": 18,
+      "single_object_only": 18
+    },
+    "shared_midpoint": {
+      "task_pass": 0,
+      "contact_pass": 0,
+      "inside_count": 0,
+      "sponge_inside": 0,
+      "tube_inside": 0,
+      "released": 18,
+      "single_object_only": 0
+    },
+    "shared_last": {
+      "task_pass": 0,
+      "contact_pass": 0,
+      "inside_count": 17,
+      "sponge_inside": 12,
+      "tube_inside": 5,
+      "released": 18,
+      "single_object_only": 17
+    },
+    "independent": {
+      "task_pass": 18,
+      "contact_pass": 18,
+      "inside_count": 36,
+      "sponge_inside": 18,
+      "tube_inside": 18,
+      "released": 18,
+      "single_object_only": 0
+    }
+  }
+}

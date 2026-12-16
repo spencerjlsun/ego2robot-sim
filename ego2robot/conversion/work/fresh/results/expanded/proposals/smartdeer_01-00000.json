@@ -1,0 +1,105 @@
+{
+  "program": {
+    "active": [
+      "purple bottle",
+      "large cap with attached white tube"
+    ],
+    "events": [
+      {
+        "cell": 1,
+        "event": "Bottle stands upright with cap seated.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "Left hand grips the bottle body.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.69
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Right hand grips the cap.",
+        "hand": "right",
+        "xy": [
+          0.5,
+          0.66
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Right hand twists the cap while the left braces the bottle.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.66
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Cap separates to the right, drawing out the white tube.",
+        "hand": "right",
+        "xy": [
+          0.6,
+          0.63
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left hand sets the open bottle upright.",
+        "hand": "left",
+        "xy": [
+          0.54,
+          0.64
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand releases the bottle as the right lowers the inverted cap beside it.",
+        "hand": "right",
+        "xy": [
+          0.65,
+          0.68
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Detached cap rests independently with its tube pointing upward.",
+        "hand": "none",
+        "xy": [
+          0.61,
+          0.7
+        ]
+      }
+    ],
+    "fixed": "Dark wooden tabletop",
+    "goal": "Open purple bottle upright on the tabletop with the inverted cap resting to its right.",
+    "grasp": "Brace the bottle with the left hand, twist and withdraw the cap with the right, then release the bottle before the cap.",
+    "mode": "cap",
+    "risk": "Hand occlusion obscures the exact twist direction, rotation angle and cap release instant."
+  },
+  "frames": [
+    0,
+    46,
+    93,
+    139,
+    185,
+    231,
+    278,
+    324,
+    370,
+    416,
+    463,
+    509
+  ],
+  "call_ids": [
+    "bf229f92c6cf413795e76a6a72d2fc02",
+    "7dcdbb8b04924eb98252c8edfd7a7a7c"
+  ]
+}

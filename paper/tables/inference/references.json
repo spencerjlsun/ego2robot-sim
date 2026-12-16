@@ -1,0 +1,522 @@
+{
+  "hoyer_pick-00156": {
+    "id": "hoyer_pick-00156",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      604.9118041992188,
+      286.1470642089844
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        603.771802054155,
+        286.6375350140056
+      ]
+    ]
+  },
+  "hoyer_pick-00900": {
+    "id": "hoyer_pick-00900",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      613.0640869140625,
+      356.12249755859375
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        613.3714497865232,
+        356.9326155559681
+      ]
+    ]
+  },
+  "hoyer_pick-01620": {
+    "id": "hoyer_pick-01620",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      608.9945678710938,
+      287.767578125
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        608.7563089963398,
+        288.9233288383741
+      ]
+    ]
+  },
+  "hoyer_pick-02340": {
+    "id": "hoyer_pick-02340",
+    "semantic": [
+      "pack",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      341.83306884765625,
+      365.6561279296875
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        342.8215498610682,
+        367.2522383451683
+      ]
+    ]
+  },
+  "hoyer_pick-03450": {
+    "id": "hoyer_pick-03450",
+    "semantic": [
+      "pack",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      397.00006103515625,
+      355.5
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        398.6304688861774,
+        357.45110685027015
+      ]
+    ]
+  },
+  "hoyer_pick-03810": {
+    "id": "hoyer_pick-03810",
+    "semantic": [
+      "pack",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      331.1991271972656,
+      256.98675537109375
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        331.1014675052411,
+        258.3098532494759
+      ]
+    ]
+  },
+  "hoyer_pick-04500": {
+    "id": "hoyer_pick-04500",
+    "semantic": [
+      "pack",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      269.7058753967285,
+      234.82351684570312
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        270.1985636645963,
+        235.95943322981367
+      ]
+    ]
+  },
+  "hoyer_pick-05250": {
+    "id": "hoyer_pick-05250",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      547.0000610351562,
+      238.99999237060547
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        546.9039187913125,
+        240.2348914069877
+      ]
+    ]
+  },
+  "hoyer_pick-06000": {
+    "id": "hoyer_pick-06000",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      582.85302734375,
+      238.91179656982422
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        581.7501189909567,
+        239.8031889576392
+      ]
+    ]
+  },
+  "hoyer_pick-06720": {
+    "id": "hoyer_pick-06720",
+    "semantic": [
+      "pack",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      569.2986450195312,
+      250.64093780517578
+    ],
+    "height": 0.037,
+    "yellow_candidates": [
+      [
+        569.4114898295767,
+        252.08576140736668
+      ]
+    ]
+  },
+  "hoyer_reorient-00180": {
+    "id": "hoyer_reorient-00180",
+    "semantic": [
+      "bottle",
+      "upright",
+      "inside_container"
+    ],
+    "xy": [
+      610,
+      291
+    ],
+    "height": 0.155,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-00900": {
+    "id": "hoyer_reorient-00900",
+    "semantic": [
+      "bottle",
+      "upright",
+      "inside_container"
+    ],
+    "xy": [
+      530,
+      284
+    ],
+    "height": 0.155,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-01260": {
+    "id": "hoyer_reorient-01260",
+    "semantic": [
+      "bottle",
+      "upright",
+      "inside_container"
+    ],
+    "xy": [
+      539,
+      255
+    ],
+    "height": 0.155,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-01980": {
+    "id": "hoyer_reorient-01980",
+    "semantic": [
+      "bottle",
+      "upright",
+      "inside_container"
+    ],
+    "xy": [
+      351,
+      358
+    ],
+    "height": 0.155,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-02700": {
+    "id": "hoyer_reorient-02700",
+    "semantic": [
+      "bottle",
+      "upright",
+      "inside_container"
+    ],
+    "xy": [
+      434,
+      305
+    ],
+    "height": 0.155,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-03060": {
+    "id": "hoyer_reorient-03060",
+    "semantic": [
+      "bottle",
+      "horizontal",
+      "inside_container"
+    ],
+    "xy": [
+      448,
+      339
+    ],
+    "height": 0.027,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-03780": {
+    "id": "hoyer_reorient-03780",
+    "semantic": [
+      "bottle",
+      "horizontal",
+      "inside_container"
+    ],
+    "xy": [
+      512,
+      256
+    ],
+    "height": 0.027,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-04500": {
+    "id": "hoyer_reorient-04500",
+    "semantic": [
+      "bottle",
+      "horizontal",
+      "inside_container"
+    ],
+    "xy": [
+      454,
+      420
+    ],
+    "height": 0.027,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-04860": {
+    "id": "hoyer_reorient-04860",
+    "semantic": [
+      "bottle",
+      "horizontal",
+      "inside_container"
+    ],
+    "xy": [
+      516,
+      327
+    ],
+    "height": 0.027,
+    "yellow_candidates": []
+  },
+  "hoyer_reorient-05550": {
+    "id": "hoyer_reorient-05550",
+    "semantic": [
+      "bottle",
+      "horizontal",
+      "inside_container"
+    ],
+    "xy": [
+      519,
+      287
+    ],
+    "height": 0.027,
+    "yellow_candidates": []
+  },
+  "hoyer_tray-00150": {
+    "id": "hoyer_tray-00150",
+    "semantic": [
+      "tray",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      496.76510163183514,
+      376.0183223590037
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        496.7472838219973,
+        376.6364042268195
+      ]
+    ]
+  },
+  "hoyer_tray-00540": {
+    "id": "hoyer_tray-00540",
+    "semantic": [
+      "tray",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      548.6062161787152,
+      351.1293187179131
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        548.5347964192896,
+        351.78833381461163
+      ]
+    ]
+  },
+  "hoyer_tray-01350": {
+    "id": "hoyer_tray-01350",
+    "semantic": [
+      "tray",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      563.1009931458946,
+      362.9730032172332
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        563.2001735608909,
+        363.97237489152445
+      ]
+    ]
+  },
+  "hoyer_tray-01740": {
+    "id": "hoyer_tray-01740",
+    "semantic": [
+      "tray",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      515.2678345959596,
+      348.92629419191917
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        515.153354108578,
+        349.6139084795801
+      ]
+    ]
+  },
+  "hoyer_tray-02910": {
+    "id": "hoyer_tray-02910",
+    "semantic": [
+      "tray",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      536.5040567951319,
+      369.8580121703854
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        536.3896826590465,
+        370.3666716799519
+      ]
+    ]
+  },
+  "hoyer_tray-03300": {
+    "id": "hoyer_tray-03300",
+    "semantic": [
+      "tray",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      450.22082296090207,
+      390.07717088885636
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        450.44848114791637,
+        390.4458861242558
+      ]
+    ]
+  },
+  "hoyer_tray-04080": {
+    "id": "hoyer_tray-04080",
+    "semantic": [
+      "tray",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      483.22670982268505,
+      373.7160146355193
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        483.45027257993223,
+        374.7333136879328
+      ]
+    ]
+  },
+  "hoyer_tray-04470": {
+    "id": "hoyer_tray-04470",
+    "semantic": [
+      "tray",
+      "left",
+      "on_table"
+    ],
+    "xy": [
+      468.8795229161083,
+      343.5829536317341
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        468.87459167731856,
+        344.50873455475073
+      ]
+    ]
+  },
+  "hoyer_tray-05250": {
+    "id": "hoyer_tray-05250",
+    "semantic": [
+      "tray",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      473.98034260039316,
+      292.46517832069645
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        474.32970798569727,
+        293.3790226460072
+      ]
+    ]
+  },
+  "hoyer_tray-05640": {
+    "id": "hoyer_tray-05640",
+    "semantic": [
+      "tray",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      448.21641379310347,
+      371.8844137931035
+    ],
+    "height": 0.045,
+    "yellow_candidates": [
+      [
+        448.2421083116131,
+        372.6353895163626
+      ]
+    ]
+  }
+}

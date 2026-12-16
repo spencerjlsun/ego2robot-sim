@@ -1,0 +1,755 @@
+{
+  "start_epoch": 1797421965.4459121,
+  "end_epoch": 1797421982.44285,
+  "wall_s": 16.9969379901886,
+  "workers": 3,
+  "protocol": "Static setback along each base negative X axis. World targets, object paths, finger schedules, orientation plane and frame times stay fixed. Both arms, if present, receive the same setback along their own X axes. One constant 180-degree pad exchange is allowed for each sequence.",
+  "stations": [
+    {
+      "setback_m": 0.0,
+      "n": 59,
+      "passed": 10,
+      "ik": 10,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 27555,
+      "median_rms_mm": 4.524955914146652,
+      "fail": {
+        "ik": 49,
+        "speed": 1,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 23
+      },
+      "by_family": {
+        "Bottle": {
+          "n": 16,
+          "passed": 4,
+          "ik": 4,
+          "frames": 4328,
+          "arm_samples": 4328,
+          "tracked": 3442,
+          "median_rms_mm": 5.298458417734842,
+          "fail": {
+            "ik": 12,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Cap removal": {
+          "n": 2,
+          "passed": 0,
+          "ik": 0,
+          "frames": 946,
+          "arm_samples": 1892,
+          "tracked": 1878,
+          "median_rms_mm": 1.531395691387143,
+          "fail": {
+            "ik": 2,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Drawer": {
+          "n": 1,
+          "passed": 0,
+          "ik": 0,
+          "frames": 322,
+          "arm_samples": 322,
+          "tracked": 256,
+          "median_rms_mm": 5.484959182584633,
+          "fail": {
+            "ik": 1,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Fruit": {
+          "n": 1,
+          "passed": 1,
+          "ik": 1,
+          "frames": 186,
+          "arm_samples": 186,
+          "tracked": 186,
+          "median_rms_mm": 0.03858811752831712,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Loaded tray": {
+          "n": 15,
+          "passed": 0,
+          "ik": 0,
+          "frames": 6497,
+          "arm_samples": 12994,
+          "tracked": 12655,
+          "median_rms_mm": 1.21055161477297,
+          "fail": {
+            "ik": 15,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 15
+          }
+        },
+        "Surface contact": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 1417,
+          "arm_samples": 1417,
+          "tracked": 1417,
+          "median_rms_mm": 0.03064714276433718,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Two objects": {
+          "n": 19,
+          "passed": 0,
+          "ik": 0,
+          "frames": 7051,
+          "arm_samples": 14102,
+          "tracked": 6688,
+          "median_rms_mm": 57.31136914362321,
+          "fail": {
+            "ik": 19,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 8
+          }
+        },
+        "Whisking": {
+          "n": 3,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1033,
+          "arm_samples": 1033,
+          "tracked": 1033,
+          "median_rms_mm": 0.03471853420999018,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        }
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    {
+      "setback_m": 0.05,
+      "n": 59,
+      "passed": 21,
+      "ik": 35,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 32731,
+      "median_rms_mm": 0.0410408975225669,
+      "fail": {
+        "ik": 24,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 18
+      },
+      "by_family": {
+        "Bottle": {
+          "n": 16,
+          "passed": 12,
+          "ik": 12,
+          "frames": 4328,
+          "arm_samples": 4328,
+          "tracked": 4210,
+          "median_rms_mm": 0.03623026782433543,
+          "fail": {
+            "ik": 4,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Cap removal": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 946,
+          "arm_samples": 1892,
+          "tracked": 1892,
+          "median_rms_mm": 0.06517714685198209,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Drawer": {
+          "n": 1,
+          "passed": 1,
+          "ik": 1,
+          "frames": 322,
+          "arm_samples": 322,
+          "tracked": 322,
+          "median_rms_mm": 0.035226827144559096,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Fruit": {
+          "n": 1,
+          "passed": 1,
+          "ik": 1,
+          "frames": 186,
+          "arm_samples": 186,
+          "tracked": 186,
+          "median_rms_mm": 0.03953528939683885,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Loaded tray": {
+          "n": 15,
+          "passed": 0,
+          "ik": 14,
+          "frames": 6497,
+          "arm_samples": 12994,
+          "tracked": 12983,
+          "median_rms_mm": 0.039523687335896916,
+          "fail": {
+            "ik": 1,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 15
+          }
+        },
+        "Surface contact": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 1417,
+          "arm_samples": 1417,
+          "tracked": 1417,
+          "median_rms_mm": 0.030897874614413335,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Two objects": {
+          "n": 19,
+          "passed": 0,
+          "ik": 0,
+          "frames": 7051,
+          "arm_samples": 14102,
+          "tracked": 10688,
+          "median_rms_mm": 10.911636763456201,
+          "fail": {
+            "ik": 19,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 3
+          }
+        },
+        "Whisking": {
+          "n": 3,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1033,
+          "arm_samples": 1033,
+          "tracked": 1033,
+          "median_rms_mm": 0.03377722472548617,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        }
+      },
+      "gains": 11,
+      "losses": 0
+    },
+    {
+      "setback_m": 0.1,
+      "n": 59,
+      "passed": 36,
+      "ik": 54,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 35957,
+      "median_rms_mm": 0.03980992716727142,
+      "fail": {
+        "ik": 5,
+        "speed": 1,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 18
+      },
+      "by_family": {
+        "Bottle": {
+          "n": 16,
+          "passed": 12,
+          "ik": 12,
+          "frames": 4328,
+          "arm_samples": 4328,
+          "tracked": 4271,
+          "median_rms_mm": 0.03565501507249816,
+          "fail": {
+            "ik": 4,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Cap removal": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 946,
+          "arm_samples": 1892,
+          "tracked": 1892,
+          "median_rms_mm": 0.06537709439834616,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Drawer": {
+          "n": 1,
+          "passed": 1,
+          "ik": 1,
+          "frames": 322,
+          "arm_samples": 322,
+          "tracked": 322,
+          "median_rms_mm": 0.03649602723283012,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Fruit": {
+          "n": 1,
+          "passed": 0,
+          "ik": 1,
+          "frames": 186,
+          "arm_samples": 186,
+          "tracked": 186,
+          "median_rms_mm": 0.03988547531750229,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Loaded tray": {
+          "n": 15,
+          "passed": 0,
+          "ik": 15,
+          "frames": 6497,
+          "arm_samples": 12994,
+          "tracked": 12994,
+          "median_rms_mm": 0.03874606634633348,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 15
+          }
+        },
+        "Surface contact": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 1417,
+          "arm_samples": 1417,
+          "tracked": 1417,
+          "median_rms_mm": 0.030103971994771734,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Two objects": {
+          "n": 19,
+          "passed": 16,
+          "ik": 18,
+          "frames": 7051,
+          "arm_samples": 14102,
+          "tracked": 13842,
+          "median_rms_mm": 0.054158130780430996,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 3
+          }
+        },
+        "Whisking": {
+          "n": 3,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1033,
+          "arm_samples": 1033,
+          "tracked": 1033,
+          "median_rms_mm": 0.03453618558754312,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        }
+      },
+      "gains": 27,
+      "losses": 1
+    },
+    {
+      "setback_m": 0.15,
+      "n": 59,
+      "passed": 36,
+      "ik": 54,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36153,
+      "median_rms_mm": 0.03914608002829641,
+      "fail": {
+        "ik": 5,
+        "speed": 2,
+        "workspace": 2,
+        "limits": 0,
+        "geometry": 17
+      },
+      "by_family": {
+        "Bottle": {
+          "n": 16,
+          "passed": 13,
+          "ik": 13,
+          "frames": 4328,
+          "arm_samples": 4328,
+          "tracked": 4311,
+          "median_rms_mm": 0.03565525444637176,
+          "fail": {
+            "ik": 3,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Cap removal": {
+          "n": 2,
+          "passed": 2,
+          "ik": 2,
+          "frames": 946,
+          "arm_samples": 1892,
+          "tracked": 1892,
+          "median_rms_mm": 0.0657038540816486,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Drawer": {
+          "n": 1,
+          "passed": 1,
+          "ik": 1,
+          "frames": 322,
+          "arm_samples": 322,
+          "tracked": 322,
+          "median_rms_mm": 0.03613737873318081,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Fruit": {
+          "n": 1,
+          "passed": 0,
+          "ik": 0,
+          "frames": 186,
+          "arm_samples": 186,
+          "tracked": 172,
+          "median_rms_mm": 5.69472826558325,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Loaded tray": {
+          "n": 15,
+          "passed": 0,
+          "ik": 15,
+          "frames": 6497,
+          "arm_samples": 12994,
+          "tracked": 12994,
+          "median_rms_mm": 0.03811863926803117,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 15
+          }
+        },
+        "Surface contact": {
+          "n": 2,
+          "passed": 1,
+          "ik": 2,
+          "frames": 1417,
+          "arm_samples": 1417,
+          "tracked": 1417,
+          "median_rms_mm": 0.03335052443849193,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Two objects": {
+          "n": 19,
+          "passed": 16,
+          "ik": 18,
+          "frames": 7051,
+          "arm_samples": 14102,
+          "tracked": 14012,
+          "median_rms_mm": 0.05357301370834194,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 2
+          }
+        },
+        "Whisking": {
+          "n": 3,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1033,
+          "arm_samples": 1033,
+          "tracked": 1033,
+          "median_rms_mm": 0.037191775847544524,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        }
+      },
+      "gains": 28,
+      "losses": 2
+    },
+    {
+      "setback_m": 0.2,
+      "n": 59,
+      "passed": 36,
+      "ik": 54,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 35860,
+      "median_rms_mm": 0.03800948655694756,
+      "fail": {
+        "ik": 5,
+        "speed": 7,
+        "workspace": 5,
+        "limits": 0,
+        "geometry": 16
+      },
+      "by_family": {
+        "Bottle": {
+          "n": 16,
+          "passed": 16,
+          "ik": 16,
+          "frames": 4328,
+          "arm_samples": 4328,
+          "tracked": 4328,
+          "median_rms_mm": 0.035756381996730105,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Cap removal": {
+          "n": 2,
+          "passed": 0,
+          "ik": 2,
+          "frames": 946,
+          "arm_samples": 1892,
+          "tracked": 1892,
+          "median_rms_mm": 0.06596799050655253,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 2,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Drawer": {
+          "n": 1,
+          "passed": 0,
+          "ik": 1,
+          "frames": 322,
+          "arm_samples": 322,
+          "tracked": 322,
+          "median_rms_mm": 0.03459229178388431,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Fruit": {
+          "n": 1,
+          "passed": 0,
+          "ik": 0,
+          "frames": 186,
+          "arm_samples": 186,
+          "tracked": 94,
+          "median_rms_mm": 19.13549295081569,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Loaded tray": {
+          "n": 15,
+          "passed": 0,
+          "ik": 15,
+          "frames": 6497,
+          "arm_samples": 12994,
+          "tracked": 12994,
+          "median_rms_mm": 0.03772388725515145,
+          "fail": {
+            "ik": 0,
+            "speed": 2,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 15
+          }
+        },
+        "Surface contact": {
+          "n": 2,
+          "passed": 1,
+          "ik": 1,
+          "frames": 1417,
+          "arm_samples": 1417,
+          "tracked": 1343,
+          "median_rms_mm": 5.277519254761021,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 1,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
+        "Two objects": {
+          "n": 19,
+          "passed": 16,
+          "ik": 16,
+          "frames": 7051,
+          "arm_samples": 14102,
+          "tracked": 13854,
+          "median_rms_mm": 0.05517089124407259,
+          "fail": {
+            "ik": 3,
+            "speed": 3,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 1
+          }
+        },
+        "Whisking": {
+          "n": 3,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1033,
+          "arm_samples": 1033,
+          "tracked": 1033,
+          "median_rms_mm": 0.03696278854303468,
+          "fail": {
+            "ik": 0,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        }
+      },
+      "gains": 28,
+      "losses": 2
+    }
+  ],
+  "any_station": 41
+}

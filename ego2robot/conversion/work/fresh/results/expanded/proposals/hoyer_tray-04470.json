@@ -1,0 +1,115 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small teal-and-white item"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Loaded tray rests inside the basket, long edges parallel to the basket rim.",
+        "hand": "none",
+        "xy": [
+          0.49,
+          0.5
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Hands reach into the basket toward opposite tray rims.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.58
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left hand grips the left rim and right hand grips the right rim.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.62
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Tray rises above the basket rim with both loose items inside.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.5
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Tray moves toward the operator and turns slightly counterclockwise.",
+        "hand": "both",
+        "xy": [
+          0.51,
+          0.47
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands lower the tray onto the white mat in front of the empty basket.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.69
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left fingers open while the right hand remains near the opposite rim.",
+        "hand": "left",
+        "xy": [
+          0.51,
+          0.64
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right hand withdraws and both rims are clear.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.63
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray and contents remain at rest.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.63
+        ]
+      }
+    ],
+    "fixed": "White mat and stationary blue perforated basket.",
+    "goal": "Tray rests open-side up on the mat in front of the empty basket, right end angled toward the basket. The sponge rests loose on the left and the teal item on the right.",
+    "grasp": "Grip opposite side rims with corresponding hands, lift level, carry forward, lower onto the mat and release.",
+    "mode": "loaded_tray",
+    "risk": "Left release appears first, but the exact release order is uncertain. Both contents require independent tray contacts."
+  },
+  "frames": [
+    290,
+    296,
+    302,
+    308,
+    314,
+    320,
+    327,
+    333,
+    339,
+    345,
+    351,
+    357
+  ],
+  "call_ids": [
+    "5baa02ede08541d699538780b99a70df",
+    "afafc651b9314d86ae4e8e3f3a6f0850"
+  ]
+}

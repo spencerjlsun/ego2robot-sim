@@ -1,0 +1,86 @@
+{
+  "program": {
+    "active": [
+      "wire whisk",
+      "egg yolks and whites"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Two yolks and clear whites are visible in the bowl.",
+        "hand": "none",
+        "xy": [
+          0.45,
+          0.5
+        ]
+      },
+      {
+        "cell": 1,
+        "event": "Left hand braces the far-left rim while the right brings the whisk in from the left.",
+        "hand": "both",
+        "xy": [
+          0.36,
+          0.5
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "Right hand angles the whisk downward into the eggs.",
+        "hand": "right",
+        "xy": [
+          0.4,
+          0.46
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Circular whisk strokes break the yolks into yellow streaks.",
+        "hand": "right",
+        "xy": [
+          0.46,
+          0.51
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "The eggs swirl and become more uniformly yellow.",
+        "hand": "right",
+        "xy": [
+          0.45,
+          0.51
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "The whisk remains angled into the mostly blended eggs.",
+        "hand": "right",
+        "xy": [
+          0.46,
+          0.52
+        ]
+      }
+    ],
+    "fixed": "Glass bowl resting on the granite countertop.",
+    "goal": "Beaten yellow eggs pooled at the bottom of the bowl with the whisk wires immersed.",
+    "grasp": "Brace the far-left rim with the left hand and sweep the whisk in small circles with the right hand, keeping the wires submerged.",
+    "mode": "other",
+    "risk": "Egg cracking precedes the visible sequence. Motion blur obscures rotation direction, and the cut at cell 11 obscures release order."
+  },
+  "frames": [
+    96,
+    103,
+    111,
+    118,
+    125,
+    132,
+    140,
+    147,
+    154,
+    161,
+    169,
+    176
+  ],
+  "call_ids": [
+    "dfeda133f447493f9acb43ad47f35cc4"
+  ]
+}

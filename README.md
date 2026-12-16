@@ -1,57 +1,52 @@
 # Ego2Robot
+## Object-Centric Robot Replay from Human Video
 
-**Object-Centric Replay of Human Video Across Robot Embodiments**
+**Jianli Sun**  
+Institute of Automation, Chinese Academy of Science
 
-Jianli Sun · Institute of Automation, Chinese Academy of Science
+[Interactive gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Paper](docs/Ego2Robot_Paper.pdf) · [81-second film](https://spencerjlsun.github.io/ego2robot-sim/film.mp4) · [Motion archive](https://spencerjlsun.github.io/ego2robot-sim/Motion.zip) · [Experiment tables](paper/tables)
 
-[Explore 135 demonstrations](https://spencerjlsun.github.io/ego2robot-sim/) · [Paper](paper/Ego2Robot_Paper.pdf) · [Film](https://spencerjlsun.github.io/ego2robot-sim/film.mp4) · [Per-clip evidence](paper/tables/lineage.csv)
+[![Human demonstration and robot replay](docs/assets/cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
-![Three source-registered robot replays, each shown alongside its input and workspace](docs/assets/fig1.webp)
+A loaded tray needs two hands that rotate together. A sponge and tube can land at different times. Ego2Robot reads the object transition, fits a camera and the surfaces involved in contact, and plans motion for the robot. The photographed background preserves visual context while MuJoCo simulates the interaction. The gallery lets you change cameras, jump to contact and inspect the tool positions on the same trajectory.
 
-Ego2Robot takes an object transition from a human video and searches for a feasible way to achieve it with a robot. Each episode preserves its own frame range, primary object, contact schedule, scale estimate, camera transform and gripper geometry. The gallery offers motion downloads and two robot views for every episode. It synchronizes 133 sources locally. The two internet references use the original YouTube player.
+## Collection
 
-## From camera motion to robot motion
+We screened [135 clips](docs/screening.csv) and selected windows from 63 of them. Six adjacent industrial clips form one continuous operation. One cooking excerpt supplies two shots. The result is **59 trajectories** with 21,780 robot frames and 36,274 arm samples. We generated 51 trajectories and re-executed eight earlier controllers, retaining their checked robot imagery. Fifty trajectories come from three tabletop recordings. Group windows by recording when constructing evaluation splits.
 
-![From motion sampling and scene registration to robot control and evaluation](docs/assets/fig2.webp)
+The [episode index](docs/episodes.csv) links to both cameras and individual motion files. Three cooking shots use the original publishers' players with independent clocks. The [mobile demonstrations](https://spencerjlsun.github.io/ego2robot-sim/#mobile) belong to the earlier mobile protocol. See [source and model credits](https://spencerjlsun.github.io/ego2robot-sim/credits.html) for attribution.
 
-1. OpenCV decodes 51,589 frames from 135 clips. Dense flow and a robust background transform locate intervals of object movement. Twelve frames enter the first model request for each clip.
-2. A second image request examines a higher-resolution reference and six disjoint frames. It estimates removal regions, supports and other moving parts. The six primary point observations are reserved for measuring image agreement. Both passes use GPT-6.3-Astra at Max effort.
-3. A 20 Hz renderer combines the original camera background with depth-tested robot and object meshes. The solver retains the original hands, adaptively retimes fast intervals, and uses the same time map for the human and robot streams. Object states in this replay are scripted. The [motion audit](paper/tables/validation.csv) reads joint coordinates back from disk and evaluates forward kinematics, speeds, joint limits and penetrations.
-4. The contact experiment compiles a separate 25 Hz servo program and a simplified MuJoCo world from the first reading. Its controller can make two verifier-guided revisions. The [action-to-test mapping](paper/tables/action_to_test.csv) gives the measured goal for every source action.
+## Five studies
 
-## Results
-
-| Study | Protocol | Result |
+| Study | Comparison | Result |
 |---|---|---|
-| [Scale](paper/tables/exp1_full_135.csv) | One dynamics trial and one registered trajectory per clip | 94 → 100 strict simulation passes, 135/135 registered paths pass motion checks |
-| [Transfer](paper/tables/exp2_cross_embodiment.csv) | Replan a simulated goal, then test fixed Cartesian sequences in a separate protocol | 62/88 task passes, 23/60 changes of arm pass fixed-timing checks |
-| [Correction](paper/tables/exp3_correction.csv) | Seven mechanisms, three controls per mechanism | Terminal outcomes, contact loads and motion validity for all 21 trials |
-| [Inference](paper/tables/exp4_agent_ablation.csv) | Three readings per clip on 30 matched clips | Six policies, 180 paired evaluations |
-| [Robustness](paper/tables/exp5_robustness.csv) | 30 perturbations for each of 24 scenes | 402/720 task passes |
-| [Imitation](paper/tables/policy_contrasts.csv) | 60 state-feedback policies, 50 shared resets each | 3,000 evaluations on five fixed fixtures |
+| [Image agreement](paper/tables/scale) | Visible sponge center in 2,725 frame pairs from 34 trajectories | Median error was 11.09% of image diagonal for a stationary reference and 4.72% for replay. |
+| [Robot transfer](paper/tables/transfer) | Three substitutions on 59 trajectories | 124 of 177 solved every pose and 74 passed motion and geometry checks. Moving the iiwa mount back 200 mm raised strict bottle passes from 4 to 15 of 16. |
+| [Contact and timing](paper/tables/control) | Independent and shared release times | Independent release seated both objects in 18 of 18 staggered placements. No shared timing passed both placements. Six of seven historical fixtures passed after correction. |
+| [Program inference](paper/tables/inference) | 90 generated programs for 30 matched scenes | Max passed 27 strict trials. Local fitting raised the count to 29. The six evaluation rules share the same programs. |
+| [Robustness](paper/tables/robust) | Position, mass and friction variation | 475 of 720 met the object goal and 303 met all criteria. With known initial offsets, replanning raised strict passes from 48 to 105 on 120 paired trials. |
 
-The image comparison has 454 usable points out of 810. Median error is 4.07% of image diagonal against another reading by the same model. Holding the first position fixed gives 10.32%. See the [image measurements](paper/tables/holdout.csv), [recording-level intervals](paper/tables/cluster.json) and [full registration-shift experiment](paper/tables/native_sensitivity_all.csv). Earlier fixture, transfer and mobile protocols have separate result tables under [paper/tables](paper/tables).
-
-## Conversion API usage
-
-The [usage ledger](ego2robot/ledger/costs.csv) covers 342 attempts, including metered retries. The two Max passes use 5,928,682 tokens and cost an estimated USD 197.66 for 135 clips (USD 1.464 per clip). The additional 60 Medium and High requests use 338,379 tokens and add USD 5.83. Total measured usage is 6,267,061 tokens, estimated at USD 203.49. Rates per million tokens are USD 8 for uncached input, 0.40 for cached input and 40 for output. The concurrent experiment took 94.5 minutes from source decoding through evaluation. [Stage times](paper/tables/times.csv) overlap.
+The earlier protocols include the [camera and mobile audit](paper/tables/control/legacy_mobile.json) and [3,000 evaluations of 60 frozen policies](paper/tables/robust/policy_summary.json). Each table identifies its own unit of analysis.
 
 ## Reproduction
 
-Install the packages with CPython 3.10 and a C++17 compiler. Follow [corpus preparation and attribution](ego2robot/corpus/README.md) to obtain the source excerpts in `ego2robot/corpus/clips/`. The 130 open clips and five external or project references have different terms. A full replay requires the exact source hashes in the manifest.
+Use Python 3.10 and a C/C++ compiler. Starting at the repository root, run the independent trajectory check.
 
 ```sh
 python -m pip install -r requirements.txt
 cd ego2robot
-python reproduce.py restore
-python reproduce.py simulate --workers 2
-python reproduce.py render --workers 4
-python reproduce.py experiments --workers 2
-python reproduce.py verify
+export E2R_EXPANDED="$PWD/motion"
+python -m zipfile -e ../docs/Motion.zip "$E2R_EXPANDED"
+python "$E2R_EXPANDED/verify.py" "$E2R_EXPANDED"
 ```
 
-The restoration step installs the [source observations](ego2robot/inputs/observations.json.gz) and rebuilds the contact sheets. Simulation and rendering regenerate the worlds, control programs, joint sequences and videos. For new paid readings, use a clean checkout, supply `OPENAI_API_KEY` and `ASTRA_BASE_URL` through the process environment and replace the restore step with `python reproduce.py generate --live --workers 3`. The gateway must support the Responses API and the specified model and effort settings. Fresh readings can differ from the published measurements.
+- The [study guide](ego2robot/studio12/README.md) provides commands for all five studies. The supplied programs and checkpoints support offline evaluation.
+- The [conversion workflow](ego2robot/conversion) preserves the source generator, reviewed proposals and simulation modules in the original workspace layout. Running the complete video conversion requires the corresponding recordings and project assets.
+- [Per-trajectory checks](docs/checks.csv) cover the sampled kinematics. The archive also includes the contact reports from generation.
+- [Figure code](paper/source/figures.py) reads the frozen tables. From the repository root, run `python paper/source/figures.py` followed by `python ego2robot/studio12/build.py` with Tectonic installed to rebuild the report and the website results. The [film script](ego2robot/studio12/film/cut.py) uses the same tables and published media.
 
-The [fixture protocols](ego2robot/legacy_controls), [mobile audit](ego2robot/legacy_mobile) and [two-clip transfer](ego2robot/legacy_transfer) document their own source requirements. The [report source](paper/source) reads the frozen tables. Run `python figures.py`, `python facts.py` and `tectonic Ego2Robot_Paper.tex` from that directory. The project page is a static site under [docs](docs). A local preview is available with `python -m http.server 8000 --directory docs` at the repository root. The [film source](ego2robot/studio) uses macOS Helvetica Neue and Menlo, OpenCV, FFmpeg and a synthesized score.
+## Generation cost
 
-See [CITATION.cff](CITATION.cff) for attribution and [SHA256SUMS](SHA256SUMS) for file integrity.
+The conversion batch took 20 min 23 s and used 584,155 metered tokens, estimated at USD 8.53. The matched inference study added 328,970 tokens, estimated at USD 2.74. The combined estimate is **USD 11.27 for 913,125 metered tokens**. Requests with no usage response are listed separately. The parallel study took 15 min 56 s. See the [accounting record](paper/tables/usage.json), [conversion receipts](paper/tables/scale/generation_receipts.csv) and [matched inference receipts](paper/tables/inference/receipts.csv).
+
+[Citation](docs/citation.bib) · [LaTeX](paper/source/Ego2Robot_Paper.tex) · [File checksums](SHA256SUMS) · [Earlier release and its baseline scripts](https://github.com/spencerjlsun/ego2robot-sim/tree/402e2deeda9e2b5df440a8915d47873695cf77fb)

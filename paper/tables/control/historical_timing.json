@@ -1,0 +1,66 @@
+[
+  {
+    "start": "2026-12-16T11:48:48.124147+00:00",
+    "end": "2026-12-16T11:48:49.755797+00:00",
+    "wall_s": 1.63148795790039,
+    "processes": 1,
+    "returncode": 0,
+    "script": "legacy_controls/rebuild.py"
+  },
+  {
+    "start": "2026-12-16T11:48:48.124377+00:00",
+    "end": "2026-12-16T11:49:25.097332+00:00",
+    "wall_s": 36.97185637499206,
+    "processes": 1,
+    "returncode": 0,
+    "script": "experiments/run_exp3_correction.py"
+  },
+  {
+    "start": "2026-12-16T11:48:49.756820+00:00",
+    "end": "2026-12-16T11:48:59.878405+00:00",
+    "wall_s": 10.121309833135456,
+    "processes": 1,
+    "returncode": 0,
+    "script": "legacy_controls/run_fixtures.py"
+  },
+  {
+    "start": "2026-12-16T11:48:59.989781+00:00",
+    "end": "2026-12-16T11:49:14.341113+00:00",
+    "wall_s": 14.350925625069067,
+    "processes": 1,
+    "returncode": 0,
+    "script": "legacy_mobile/replay.py"
+  },
+  {
+    "start": "2026-12-16T11:49:15.532861+00:00",
+    "end": "2026-12-16T11:49:20.301843+00:00",
+    "wall_s": 4.768649332923815,
+    "processes": 1,
+    "returncode": 0,
+    "script": "legacy_transfer/transfer.py"
+  },
+  {
+    "start": "2026-12-16T11:49:25.105721+00:00",
+    "end": "2026-12-16T11:49:26.499487+00:00",
+    "wall_s": 1.393751250114292,
+    "processes": 1,
+    "returncode": 0,
+    "script": "experiments/verify_mechanisms.py"
+  },
+  {
+    "start": "2026-12-16T11:49:26.507718+00:00",
+    "end": "2026-12-16T11:58:55.030381+00:00",
+    "wall_s": 568.5059597499203,
+    "processes": 2,
+    "returncode": 0,
+    "script": "legacy_controls/run_packing.py"
+  },
+  {
+    "start": "2026-12-16T11:58:55.067568+00:00",
+    "end": "2026-12-16T11:59:04.198742+00:00",
+    "wall_s": 9.13094783294946,
+    "processes": 1,
+    "returncode": 0,
+    "script": "legacy_controls/audit.py"
+  }
+]

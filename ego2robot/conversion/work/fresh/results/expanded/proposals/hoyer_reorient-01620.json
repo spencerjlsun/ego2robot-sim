@@ -1,0 +1,96 @@
+{
+  "program": {
+    "active": [
+      "small clear cup"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup stands upright on the tabletop in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.41,
+          0.67
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Left hand closes around the cup's sides while the right hand stays clear.",
+        "hand": "left",
+        "xy": [
+          0.43,
+          0.8
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Cup lifts from the tabletop with a slight tilt.",
+        "hand": "left",
+        "xy": [
+          0.43,
+          0.56
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Left hand carries the cup over the basket rim and straightens it.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.48
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Cup lowers upright into the basket.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.6
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left fingers open and withdraw from the cup.",
+        "hand": "left",
+        "xy": [
+          0.5,
+          0.49
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains upright inside the basket with both hands clear.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.36
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket resting on the white tabletop.",
+    "goal": "Cup rests upright near the center of the basket.",
+    "grasp": "Grip the cup's sides with the left hand, lift over the rim, straighten, lower and release once supported.",
+    "mode": "reorient",
+    "risk": "The apparent tilt may partly reflect camera motion. The exact instant of basket-floor contact is obscured."
+  },
+  "frames": [
+    80,
+    86,
+    92,
+    97,
+    103,
+    109,
+    115,
+    121,
+    127,
+    132,
+    138,
+    144
+  ],
+  "call_ids": [
+    "185e206515a34c73a95878b6f850197a",
+    "cb8a1c91c5a24d7d9de5a2c9b8423ae2",
+    "724664cfba9b4b60ad32fa84cbc62309"
+  ]
+}

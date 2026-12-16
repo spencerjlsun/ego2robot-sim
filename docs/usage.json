@@ -1,0 +1,37 @@
+{
+  "prices_per_million_usd": {
+    "uncached_input": 8,
+    "cached_input": 0.4,
+    "output": 40
+  },
+  "conversion": {
+    "total_tokens": 584155,
+    "uncached_input_tokens": 459475,
+    "cached_input_tokens": 3328,
+    "output_tokens": 121352,
+    "est_cost_usd": 8.5312112,
+    "metered": 61,
+    "attempts": 136
+  },
+  "matched": {
+    "total_tokens": 328970.0,
+    "uncached_input_tokens": 267791.0,
+    "cached_input_tokens": 46798.0,
+    "output_tokens": 14381.0,
+    "est_cost_usd": 2.7362872000000005,
+    "metered": 91,
+    "attempts": 92
+  },
+  "combined": {
+    "total_tokens": 913125.0,
+    "uncached_input_tokens": 727266.0,
+    "cached_input_tokens": 50126.0,
+    "output_tokens": 135733.0,
+    "est_cost_usd": 11.2674984
+  },
+  "production_wall_s": 1222.6,
+  "study_wall_s": 956.19,
+  "study_start_utc": "2026-12-16T11:47:57+00:00",
+  "last_simulation_utc": "2026-12-16T12:03:53.193431+00:00",
+  "scope": "The conversion batch includes reviewed proposals for skipped clips. Eight replays retain archived RGB. The inference study adds three new programs per matched clip. Alternative routing rows reuse these calls. Totals include every metered response. No usage was returned for 75 conversion attempts and one matched attempt. Cost estimates use recorded token categories. Clocks for conversion and study are separate. Study time starts at experiment setup and ends at the final scheduled evaluation batch."
+}

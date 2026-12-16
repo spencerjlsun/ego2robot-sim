@@ -1,0 +1,69 @@
+{
+  "program": {
+    "active": [
+      "blue hose-fed hand grinder"
+    ],
+    "events": [
+      {
+        "cell": 8,
+        "event": "Grinder held upright below and right of the bore.",
+        "hand": "right",
+        "xy": [
+          0.73,
+          0.71
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Handle tilts down-right as the tip approaches the right rim.",
+        "hand": "right",
+        "xy": [
+          0.68,
+          0.53
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Left hand braces the grinder nose at the bore edge.",
+        "hand": "both",
+        "xy": [
+          0.79,
+          0.38
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Both hands guide the tip along the upper-right inner rim.",
+        "hand": "both",
+        "xy": [
+          0.81,
+          0.34
+        ]
+      }
+    ],
+    "fixed": "Inner rim of the central metal mold bore",
+    "goal": "Grinder tip at the upper-right inner rim with the handle angled down-right.",
+    "grasp": "Tilt the handle with the right hand, then steady the nose with the left and retain both grips.",
+    "mode": "reorient",
+    "risk": "The earlier handoff is obscured. No final release is visible."
+  },
+  "frames": [
+    0,
+    27,
+    54,
+    82,
+    109,
+    136,
+    163,
+    190,
+    217,
+    245,
+    272,
+    299
+  ],
+  "call_ids": [
+    "2fe4364e60c140e799cc9e4b43d408a2",
+    "3bfed11524374a7f86d58cb23e929a0b",
+    "c55c52e296c140ac9ceb22753a079aba"
+  ]
+}

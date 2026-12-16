@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "teal-and-white cylinder",
+      "yellow rectangular sponge"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests open side up on the mat, cylinder left and sponge right.",
+        "hand": "none",
+        "xy": [
+          0.48,
+          0.64
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left and right hands grasp their respective tray rims.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.63
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Tray lifts over the near basket rim with both loads inside.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.47
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Hands lower the tray into the basket, aligning its long edges with the basket.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.58
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release the rims and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.54
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Loaded tray remains seated inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.55,
+          0.44
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat.",
+    "goal": "Tray rests open side up inside the basket, with the cylinder on the left and sponge on the right independently supported by the tray floor.",
+    "grasp": "Grip opposite side rims with corresponding hands, carry level, lower until supported, then release.",
+    "mode": "loaded_tray",
+    "risk": "The basket obscures bottom contact, and the relative hand release order is unresolved."
+  },
+  "frames": [
+    216,
+    231,
+    245,
+    260,
+    274,
+    289,
+    303,
+    318,
+    332,
+    347,
+    361,
+    376
+  ],
+  "call_ids": [
+    "b1fd5c365528421f9d9e21861dc25988"
+  ]
+}

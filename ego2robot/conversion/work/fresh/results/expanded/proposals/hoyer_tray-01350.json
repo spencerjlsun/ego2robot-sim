@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "loose teal-and-white cylinder",
+      "loose yellow sponge"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests open side up on the white mat, long edges left to right.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.65
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands grasp their respective side rims.",
+        "hand": "both",
+        "xy": [
+          0.54,
+          0.75
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Hands lift the level tray over the near basket rim.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.49
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Hands lower the tray inside the basket.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.64
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.5,
+          0.51
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains seated inside the basket with both loads aboard.",
+        "hand": "none",
+        "xy": [
+          0.54,
+          0.43
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white mat",
+    "goal": "Tray rests open side up inside the basket without rotation, independently supporting the cylinder on the left and sponge on the right.",
+    "grasp": "Grip the left rim with the left hand and right rim with the right hand, lift level, lower into the basket and release once supported.",
+    "mode": "loaded_tray",
+    "risk": "Exact release order between cells 9 and 10 is unclear."
+  },
+  "frames": [
+    139,
+    153,
+    167,
+    181,
+    195,
+    209,
+    223,
+    237,
+    251,
+    265,
+    279,
+    293
+  ],
+  "call_ids": [
+    "793aeade1fdb4bec96b7be9366b1f0cb"
+  ]
+}

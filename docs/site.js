@@ -1,408 +1,99 @@
-'use strict';
-const by = id => document.getElementById(id);
-const all = selector => Array.from(document.querySelectorAll(selector));
-const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
-const esc = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const robotNames = {
-  iiwa:'KUKA iiwa', ur5e:'UR5e', panda:'Franka Panda', precision_panda:'Panda · precision',
-  dual_panda:'Dual Panda', mobile_panda:'Mobile Panda', mobile_bimanual:'Mobile dual Panda',
-  dexterous_allegro:'Panda + Allegro'
-};
-const families = {
-  mobile_bimanual:'Mobile dual-arm', bimanual:'Dual-arm', tabletop_rigid:'Tabletop', articulated:'Mechanisms & tools',
-  mobile_nav_manip:'Mobile manipulation', precision:'Precision', dexterous:'Reorientation', internet_wild:'Everyday tasks'
-};
-const labels = ['Object-centric replay', 'Agent architecture', 'Cross-robot transfer', 'Physical traces', 'Agent costs', 'Policy rollouts','Held-out object positions and source area'];
-const figureNumber=key=>[1,2,7,3,4,5,6].indexOf(Number(key))+1;
-function activate(b, txt) { b.title=txt; b.setAttribute('aria-label',txt); }
-function copyButton(el, getValue) {
-  let t, label = el.innerHTML;
-  el.onclick = async () => {
-    try { await navigator.clipboard.writeText(getValue()); }
-    catch {
-      const text=document.createElement('textarea');
-      text.value=getValue(); document.body.append(text);
-      text.select();
-      let copied=false;
-      try { copied=document.execCommand('copy'); } catch {}
-      text.remove();
-      if(!copied) { window.prompt('Copy this text',getValue()); return; }
-    }
-    clearTimeout(t); el.textContent='Copied';
-    t=setTimeout(()=>el.innerHTML=label,1500);
-  };
+'use strict'
+const $=s=>document.getElementById(s), put=(id,t)=>$(id).textContent=t, vid=$('bot'), human=$('human')
+let chosen='All', limit=9, list=cases, active, camera='ego', last=-1,yt=null
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),root=()=> 'media/'+active.id+'/'
+const groups=['All',...new Set(cases.map(t=>t.name))]
+function report(){
+ const i=Math.max(0,Math.min(active.n-1,Math.floor((vid.currentTime||0)*active.hz+.001)))
+ if(i===last)return
+ last=i;$('seek').value=i;put('time',clock(i/active.hz)+' / '+clock(active.n/active.hz))
+ const p=active.phase.find(x=>i>=x[0]&&i<=x[1])
+ put('clock','SOURCE '+active.src[i]+'  /  ROBOT '+i)
+ put('phase',p[2].replaceAll('_',' ')+(p[3].some(Boolean)?'  •  CONTACT':''))
+ put('tcp',active.xyz[i].map((a,j)=>(active.arms===1?'TCP':j?'R':'L')+'  '+a.join(' ')).join('   /   ')+' mm')
+ if(!active.video&&human.readyState>=1&&Math.abs(human.currentTime-vid.currentTime)>.085)human.currentTime=vid.currentTime
 }
-
-const clips=window.EPISODES;
-const params=new URLSearchParams(location.search);
-const player=document.querySelector('.player');
-const screens=document.querySelector('.screens');
-const videos=all('.screens video');
-const urlFor=(clip,view,ext)=>'media/'+clip.id+'/'+view+'.'+ext;
-const pad=x=>String(x).padStart(2,'0');
-const linkTo=()=>'?case='+encodeURIComponent(current.id)+(mode==='wide'?'&view=wide':'')+'#gallery';
-const saveLocation=()=>{
-  if(location.protocol!=='file:') history.replaceState(null,'',linkTo());
-};
-let mode=params.get('view')==='wide'?'wide':'ego';
-let current, filtered, frame=0, playing=false, generation=0, raf=0;
-let inSight=false, wantsPlay=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-let yt=null, ytReady=false, ytLast=0;
-const externalTime=()=>current.offset+(current.sourceMs?.[frame]/1000||frame/current.fps);
-function externalMessage(allow=true) {
-  by('external').innerHTML='<a href="'+esc(current.url)+'" target="_blank" rel="noopener">Source on YouTube ↗</a>'+
-    (allow?'<button id="embed">Load excerpt</button>':'');
-  if(allow) by('embed').onclick=loadExternal;
+function pause(){vid.pause();human.pause();put('play','▶')}
+function play(){vid.play().catch(()=>{});if(!active.video)human.play().catch(()=>{})}
+function go(s){
+ vid.currentTime=s;if(!active.video&&human.readyState>=1)human.currentTime=s;last=-1;report()
 }
-function loadExternal(){
-  const cur=current;
-  const valid=()=>current===cur;
-  const create=()=>{
-    if(!valid()) return;
-    by('external').innerHTML='<div id="yt"></div>';
-    yt=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:cur.videoId,
-      playerVars:{start:Math.floor(externalTime()),playsinline:1,controls:1,rel:0},events:{
-        onReady:e=>{
-          if(!valid())return;
-          ytReady=true; e.target.mute(); e.target.seekTo(externalTime(),true);
-          if(playing)e.target.playVideo();
-        },
-        onError:()=>{if(valid()){ytReady=false;externalMessage(false);}}
-      }});
-  };
-  if(window.YT?.Player)return create();
-  by('embed').textContent='Loading…'; by('embed').disabled=true;
-  window.onYouTubeIframeAPIReady=create;
-  const script=document.createElement('script');
-  script.src='https://www.youtube.com/iframe_api';
-  script.onerror=()=>{if(valid())externalMessage(false);};
-  document.head.append(script);
+function mode(name,first=false){
+ const time=first ? .001 : vid.currentTime,run=!first&&!vid.paused;pause();camera=name
+ for(const id of ['sourceView','wideView','other'])$(id).setAttribute('aria-pressed',String(({sourceView:'ego',wideView:'wide',other:'iiwa'})[id]===name))
+ put('rightTitle',name==='iiwa'?'iiwa · 200 mm back':active.arms===2?'Dual Panda':'Panda')
+ vid.poster=name==='ego'?root()+'main.webp':'';vid.src=root()+name+'.mp4';vid.playbackRate=human.playbackRate=+$('rate').value
+ vid.onloadedmetadata=()=>{go(time);if(run)play()};vid.load()
 }
-function syncControl(){
-  by('toggle').innerHTML=icon(playing?'pause':'play');
-  activate(by('toggle'),playing?'Pause':'Play');
+function select(t,start=false){
+ if(!t)return;pause();active=t;last=-1
+ $('other').hidden=t.id!=='hoyer_reorient-03060';put('sourceView',t.video?'Tool view':'Source view')
+ $('seek').max=t.n-1
+ put('ordinal',String(cases.indexOf(t)+1).padStart(2,'0')+' / '+cases.length)
+ put('title',t.title);put('goal',t.goal)
+ put('details',t.note+' '+t.mode+'. '+t.n+' frames at '+t.hz+' Hz. Source window '+t.first+'–'+t.last+'. Positions use the base of each arm.'+(t.video?' The robot views use a rendered countertop and granular material.':''))
+ $('provenance').replaceChildren();const label=document.createElement(t.link?'a':'span');label.textContent=t.source+(t.link?' ↗':'')
+ if(t.link){label.href=t.link;label.target='_blank';label.rel='noopener'}
+ $('provenance').append(label,'   /   '+t.sourceId+'   /   '+t.license)
+ $('download').href='data/'+t.id+'.npz';$('download').download=t.id+'.npz'
+ $('openSingle').href=root()+'ego.mp4'
+ $('embed').replaceChildren();human.hidden=Boolean(t.video);$('embed').hidden=!t.video
+ $('leftTitle').hidden=Boolean(t.video)
+ if(t.video){
+  human.removeAttribute('src');human.load()
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+t.video+'?start='+Math.floor(t.offset+t.first/t.rawFPS)+'&end='+Math.ceil(t.offset+(t.last+1)/t.rawFPS)+'&playsinline=1&rel=0';f.title=t.source;f.allowFullscreen=true
+  $('embed').append(f);$('provenance').append(' · Play the original separately at source speed.')
+ }else{human.poster=root()+'source.webp';human.src=root()+'human.mp4';human.load()}
+ mode(camera==='iiwa'?'wide':camera,true);report()
+ document.querySelectorAll('.card').forEach(el=>el.setAttribute('aria-current',el.dataset.key===t.id))
+ if(start){
+  const u=new URL(location.href);u.searchParams.set('task',t.id);u.hash='viewer';history.replaceState(null,'',u)
+  $('viewer').scrollIntoView({block:'start'});play()
+ }
 }
-function stop(){
-  playing=false; ++generation; cancelAnimationFrame(raf);
-  videos.forEach(v=>v.pause()); if(ytReady) yt.pauseVideo(); syncControl();
+function find(){
+ const term=$('search').value.toLowerCase().trim()
+ list=cases.filter(t=>(chosen==='All'||t.name===chosen)&&[t.id,t.name,t.title,t.goal,t.source,t.sourceId].join(' ').toLowerCase().includes(term))
+ $('cards').replaceChildren()
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===chosen)))
+ for(const t of list.slice(0,limit)){
+  const b=document.createElement('button');b.className='card';b.dataset.key=t.id;b.setAttribute('aria-current',t.id===active?.id)
+  const img=new Image();img.src='media/'+t.id+'/main.webp';img.alt='';img.loading='lazy'
+  const a=document.createElement('strong'),d=document.createElement('span'),n=document.createElement('span')
+  a.textContent=t.title;d.className='minor';d.textContent=t.sourceId+' · '+(t.n/t.hz).toFixed(1)+' s';n.className='num';n.textContent=t.arms===2?'DUAL':'SINGLE'
+  b.append(img,n,a,d);b.onclick=()=>select(t,true);$('cards').append(b)
+ }
+ put('count',Math.min(list.length,limit)+' of '+list.length+' trajectories');$('more').hidden=list.length<=limit
+ if(!list.length)put('cards','No matching episodes. Try a different task or source.')
 }
-function updateFrame(n,force=false){
-  n=Math.max(0,Math.min(current.frames-1,n));
-  if(n===frame&&!force)return;
-  frame=n;
-  by('seek').value=n;
-  by('seek').style.setProperty('--progress',100*n/(current.frames-1)+'%');
-  by('time').textContent=(n/current.fps).toFixed(2)+' / '+(current.frames/current.fps).toFixed(2)+'s';
-  let out='<span>Frame '+(n+1)+' / '+current.frames+'</span>';
-  const lines=current.trace?.slice(n*current.arms,(n+1)*current.arms)||[];
-  for(const [i,[x,y,z,touch,phase]] of lines.entries()){
-    const name=current.arms>1?'Arm '+(i+1):'EEF';
-    out+='<span><b>'+name+' XYZ</b> ['+[x,y,z].join(', ')+'] mm <i class="'+(touch?'on':'')+'">'+
-      esc(current.phases[phase].replaceAll('_',' '))+'</i></span>';
-  }
-  by('pose').innerHTML=out;
+for(const g of groups){let b=document.createElement('button');b.textContent=g;b.onclick=()=>{chosen=g;limit=9;find()};$('filters').append(b)}
+$('search').oninput=()=>{limit=9;find()};$('more').onclick=()=>{limit+=12;find()}
+function step(d){const group=list.includes(active)?list:cases;select(group[(group.indexOf(active)+group.length+d)%group.length],true)}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1)
+vid.ontimeupdate=report;vid.onseeked=report;vid.onplay=()=>{put('play','Ⅱ');if(!active.video)human.play().catch(()=>{})};vid.onpause=()=>{put('play','▶');human.pause()};vid.onended=()=>{go(0);play()}
+$('play').onclick=vid.onclick=human.onclick=()=>vid.paused?play():pause()
+$('seek').oninput=()=>go(+$('seek').value/active.hz)
+$('rate').onchange=()=>human.playbackRate=vid.playbackRate=+$('rate').value
+$('expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('viewer').requestFullscreen)$('viewer').requestFullscreen();else vid.webkitEnterFullscreen?.()}
+$('contact').onclick=()=>{pause();const p=active.phase.find(a=>a[3].some(Boolean));go((p[0]+.1)/active.hz)}
+$('sourceView').onclick=()=>mode('ego');$('wideView').onclick=()=>mode('wide');$('other').onclick=()=>mode('iiwa')
+$('watch').onclick=()=>{pause();$('movie').showModal();$('film').play().catch(()=>{})};$('close').onclick=()=>$('movie').close();$('movie').onclose=()=>$('film').pause()
+if('requestVideoFrameCallback'in vid){const tick=()=>{report();vid.requestVideoFrameCallback(tick)};vid.requestVideoFrameCallback(tick)}
+function study(i){
+ const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png';$('plot').alt=s.title;put('legend',s.caption)
+ document.querySelectorAll('#studies button').forEach((el,k)=>{el.setAttribute('aria-pressed',k===i);el.nextSibling.hidden=k!==i})
 }
-const active=()=>videos.filter(v=>!v.hidden);
-function seek(n){
-  loadActive();updateFrame(n);
-  for(const v of active()) v.currentTime=(frame+.01)/current.fps;
-  if(ytReady)yt.seekTo(externalTime(),true);
+results.studies.forEach((s,i)=>{const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('p');n.textContent='0'+(i+1);b.append(n,s.title);b.onclick=()=>study(i);text.textContent=s.copy;$('studies').append(b,text)})
+for (const s of results.cost){const p=document.createElement('p');p.textContent=s;$('cost').append(p)}
+let embedded=false
+$('mobile').ontoggle=()=>{
+ if(embedded||!$('mobile').open)return;embedded=true
+ for (const [k,s]of [['nav','TurtleBot3 Burger · indoor navigation'],['pick','Ridgeback and Panda · mobile manipulation']]){
+  const box=document.createElement('div');$('archive').append(s,box)
+  for (const name of ['human','ego','wide']){const v=document.createElement('video');v.preload='metadata';v.src='v6/'+k+'-'+name+'.mp4';v.controls=true;v.playsInline=true;v.muted=true;v.title=name;box.append(v)}
+  const vs=[...box.children];for(const v of vs){v.onplay=()=>{pause();for(const u of vs)if(v!==u&&u.paused){u.currentTime=v.currentTime;u.play().catch(()=>{})}};v.onpause=()=>vs.forEach(u=>u.pause());v.onseeked=()=>vs.forEach(u=>{if(Math.abs(u.currentTime-v.currentTime)>.15)u.currentTime=v.currentTime})}
+ }
 }
-function tick(){
-  if(!playing)return;
-  const lead=by(mode), t=lead.currentTime;
-  if(lead.ended||t>=current.frames/current.fps-.003){ stop(); seek(0); start(); return; }
-  updateFrame(Math.floor(t*current.fps+.0001));
-  const human=by('human');
-  if(!human.hidden && human.readyState>=2 && !human.seeking && Math.abs(human.currentTime-t)>.045){
-    human.currentTime=t;
-  }
-  if(ytReady&&performance.now()-ytLast>450){
-    ytLast=performance.now();
-    if(Math.abs(yt.getCurrentTime()-externalTime())>.36)yt.seekTo(externalTime(),true);
-  }
-  raf=requestAnimationFrame(tick);
-}
-async function start(){
-  if(playing || document.hidden || by('modal').open || library.open)return;
-  loadActive();const key=++generation;
-  playing=true; syncControl(); by('warn').hidden=true;
-  if(frame>=current.frames-1)seek(0);
-  if(ytReady)yt.playVideo();
-  const tracks=active();
-  for(const v of tracks){
-    if(Math.abs(v.currentTime-frame/current.fps)>.046)v.currentTime=(frame+.01)/current.fps;
-    v.playbackRate=Number(by('speed').value);
-  }
-  const result=await Promise.allSettled(tracks.map(v=>v.play()));
-  if(generation!==key||!playing)return;
-  if(result.some(r=>r.status==='rejected')){
-    stop(); wantsPlay=false;
-    if(tracks.some(v=>v.error)){
-      by('warn').textContent='Could not open the video. Press play to retry.';
-      by('warn').hidden=false;
-    }
-    return;
-  }
-  tick();
-}
-function auto(){
-  if(inSight&&!document.hidden&&!by('modal').open&&!library.open){
-    loadActive();
-    if(wantsPlay)start();
-  }else stop();
-}
-function toggle(){
-  wantsPlay=!playing;
-  if(wantsPlay){
-    for(const v of active())if(v.error)v.load();
-    start();
-  }else stop();
-}
-function step(n){wantsPlay=false; stop(); seek(n);}
-function view(){
-  by('ego').hidden=mode!=='ego'; by('wide').hidden=mode!=='wide';
-  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
-  const ratio=current.dimensions[0]/current.dimensions[1];
-  screens.classList.toggle('portrait',mode==='ego'&&ratio<1.3);
-  screens.style.setProperty('--ratio',Math.max(.85,ratio)*2);
-}
-for(const b of all('[data-view]'))b.onclick=()=>{
-  if(mode===b.dataset.view)return;
-  stop(); mode=b.dataset.view; view(); seek(frame); saveLocation(); auto();
-};
-by('toggle').onclick=toggle;
-for(const v of videos)v.onclick=toggle;
-by('forward').onclick=()=>step(frame+1);
-by('backward').onclick=()=>step(frame-1);
-by('seek').oninput=()=>step(Number(by('seek').value));
-by('speed').onchange=()=>{
-  videos.forEach(v=>v.playbackRate=Number(by('speed').value));
-  if(ytReady)yt.setPlaybackRate(Number(by('speed').value));
-};
-by('expand').onclick=async()=>{
-  if(document.fullscreenElement)return document.exitFullscreen();
-  if(player.classList.contains('full')){player.classList.remove('full');return;}
-  try{await player.requestFullscreen();}catch{player.classList.add('full');}
-};
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){player.classList.remove('full');closeMenu();}
-  if(library.open||!inSight||e.altKey||e.ctrlKey||e.metaKey||by('modal').open||e.target.matches('select,button,input,a,summary'))return;
-  if(e.key===' '){e.preventDefault();toggle();}
-  if(e.key==='ArrowLeft'){e.preventDefault();step(frame-1);}
-  if(e.key==='ArrowRight'){e.preventDefault();step(frame+1);}
-});
-function reflectSelection(){
-  const strip=by('strip');
-  for(const b of all('#strip button')){
-    const selected=b.dataset.id===current.id;
-    b.setAttribute('aria-pressed',String(selected));
-    if(!selected) continue;
-    const x=b.offsetLeft;
-    if(x<strip.scrollLeft||x+b.offsetWidth>strip.scrollLeft+strip.clientWidth)
-      strip.scrollLeft=Math.max(0,x-(strip.clientWidth-b.offsetWidth)/2);
-  }
-  by('pick').value=current.id;
-  by('idx').textContent=pad(filtered.indexOf(current)+1)+' / '+pad(filtered.length);
-}
-function choose(clip,action=false){
-  stop(); current=clip; frame=-1; by('warn').hidden=true;
-  if(yt){yt.destroy();yt=null;} ytReady=false;
-  by('external').replaceChildren();
-  by('external').hidden=!clip.external;by('human').hidden=clip.external;
-  if(clip.external)externalMessage();
-  by('clipTitle').textContent=clip.title;
-  by('pick').title=clip.title;
-  by('seek').max=clip.frames-1;refreshReport();
-  by('action').textContent=clip.action.replace(/;\s+([a-z])/gi,(_,letter)=>'. '+letter.toUpperCase());
-  by('tag').textContent=(families[clip.family]||clip.family)+'  /  '+(robotNames[clip.robot]||clip.robot);
-  by('robotName').textContent=robotNames[clip.robot];
-  let name=esc(clip.source);
-  if(clip.url)name='<a target="_blank" rel="noopener" href="'+esc(clip.url)+'">'+name+' ↗</a>';
-  by('credit').innerHTML='Source &nbsp;'+name+' &nbsp;·&nbsp; <small>'+esc(clip.license)+'</small>';
-  for(const ext of ['csv','json']){
-    by(ext).href='data/'+clip.id+'.'+ext;
-    by(ext).download=clip.id+'-motion.'+ext;
-  }
-  view();
-  for(const v of videos){
-    v.pause();v.removeAttribute('src');v.removeAttribute('poster');v.preload='none';v.load();
-    if(v.id==='human'&&clip.external)continue;
-    v.muted=true;
-    if(!v.hidden)v.poster=urlFor(clip,v.id,'webp');
-  }
-  updateFrame(0); reflectSelection();
-  if(action){
-    saveLocation();
-    const rect=screens.getBoundingClientRect();
-    if(rect.y<5||rect.bottom>innerHeight)by('gallery').scrollIntoView({block:'start'});
-  }
-  auto();
-}
-function family(val){
-  filtered=clips.filter(c=>val==='all'||c.family===val);
-  by('familyText').textContent=val==='all'?'All tasks':families[val];
-  by('family').value=val;
-  stripImages.disconnect();by('strip').replaceChildren();by('pick').replaceChildren();
-  for(const [i,c] of filtered.entries()){
-    by('pick').add(new Option(pad(i+1)+'  /  '+c.title+'  ·  '+c.id,c.id));
-    const b=document.createElement('button');
-    b.dataset.id=c.id;
-    b.innerHTML='<div><img alt="" loading="lazy" data-src="'+urlFor(c,'tile','webp')+'"><span>'+pad(i+1)+'</span></div><strong>'+esc(c.title)+'</strong>';
-    b.onclick=()=>choose(c,true);by('strip').append(b);stripImages.observe(b.querySelector('img'));
-  }
-  by('strip').scrollLeft=0; updateScroll();
-}
-function updateScroll(){
-  const el=by('strip');
-  by('scrollBack').disabled=el.scrollLeft<1;
-  by('scrollMore').disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-1;
-}
-by('strip').onscroll=updateScroll;
-new ResizeObserver(updateScroll).observe(by('strip'));
-for(const [btn,dir] of [['scrollBack',-1],['scrollMore',1]]){
-  by(btn).onclick=()=>by('strip').scrollBy({left:dir*by('strip').clientWidth*.9,behavior:'smooth'});
-}
-const clipIndex=new Map(clips.map(c=>[c.id,c]));
-const outcomes=c=>window.STUDY?.episodes?.[c.id]||{};
-const library=by('library');
-const report=by('episodeInfo');
-const loadingTrace=new Set();
-window.attachTrace=([id,trace,times])=>{
-  const clip=clipIndex.get(id);
-  if(!clip)return;
-  clip.trace=trace;clip.sourceMs=times;
-  loadingTrace.delete(id);
-  if(clip===current)updateFrame(frame,true);
-};
-function loadActive(){
-  for(const v of active())if(!v.getAttribute('src')){
-    v.preload='auto';
-    v.src=urlFor(current,v.id,'mp4');
-    if(frame>0)v.currentTime=(frame+.01)/current.fps;
-  }
-  if(current.trace||loadingTrace.has(current.id))return;
-  const id=current.id,script=document.createElement('script');
-  loadingTrace.add(id);
-  script.src=urlFor(current,'trace','js');
-  script.onerror=()=>{loadingTrace.delete(id);script.remove();};
-  script.onload=()=>script.remove();
-  document.head.append(script);
-}
-function detail(label,value){
-  return '<span><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></span>';
-}
-function refreshReport(){
-  const scores=outcomes(current);
-  const score=(key)=>scores[key]===undefined?'Pending':scores[key]?'Passed':'Review';
-  const err=scores.ik_error_mm??current.error;
-  report.innerHTML=detail('Episode ID',current.id)+detail('Source frames',current.first+'–'+current.last)+
-    detail('Replay clock',current.frames+' frames · '+current.fps+' Hz')+
-    detail('Peak position error',Number.isFinite(err)?err.toFixed(3)+' mm':'—')+
-    (scores.video_action?detail('Video action',scores.video_action.replaceAll('_',' '))+detail('Dynamics test',scores.dynamics_test.replaceAll('_',' ')):'')+
-    detail('Native motion',score('motion_check'))+detail('Physical task',score('physics_post'))+
-    detail('Strict acceptance',score('strict_post'))+
-    (Number.isFinite(scores.preserved)?detail('Original image area',(100*scores.preserved).toFixed(1)+'% on average'):'')+
-    (Number.isFinite(scores.median_pct)?detail('Held-out median offset',scores.median_pct.toFixed(2)+'% of diagonal'):'')+
-    (Number.isFinite(scores.api_usd)?detail('Conversion API','$'+scores.api_usd.toFixed(4)+' · '+scores.api_tokens.toLocaleString('en-US')+' tokens'):'')+
-    '<p>Native motion evaluates the displayed joint track. Physical and strict outcomes come from the corresponding MuJoCo task trial. <a href="#results">See the criteria '+icon('arrow')+'</a></p>';
-}
-by('recordButton').onclick=()=>{
-  report.hidden=!report.hidden;
-  by('recordButton').setAttribute('aria-expanded',String(!report.hidden));
-};
-function observeImages(root){
-  return new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting){
-      const img=entry.target;
-      if(!img.getAttribute('src'))img.src=img.dataset.src;
-    }
-  },{root,rootMargin:'180px 240px'});
-}
-const stripImages=observeImages(by('strip')), gridImages=observeImages(by('libGrid'));
-function fillLibrary(){
-  const f=by('taskFilter').value,bot=by('robotFilter').value,quality=by('qualityFilter').value;
-  const q=by('keyword').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const entries=clips.filter(c=>{
-    if(f!=='all'&&c.family!==f||bot!=='all'&&c.robot!==bot)return false;
-    const measured=outcomes(c);
-    if(quality==='motion'&&!measured.motion_check||quality==='review'&&measured.motion_check!==false||
-      quality==='strict'&&!measured.strict_post||quality==='physics'&&!measured.physics_post)return false;
-    const text=[c.id,c.title,c.action,c.subject,c.family,c.source,c.robot,robotNames[c.robot],families[c.family]].join(' ').toLowerCase();
-    return q.every(term=>text.includes(term));
-  });
-  const grid=by('libGrid');
-  gridImages.disconnect();grid.replaceChildren();grid.scrollTop=0;
-  by('libTotal').textContent=entries.length+' / '+clips.length;
-  if(!entries.length)grid.innerHTML='<p class="empty">No matching episodes. Try another task or clear the filters.</p>';
-  for(const c of entries){
-    const b=document.createElement('button');
-    b.dataset.id=c.id;b.setAttribute('aria-pressed',String(c.id===current.id));
-    b.innerHTML='<div><img alt="" loading="lazy" data-src="'+urlFor(c,'tile','webp')+'"><span>'+esc(robotNames[c.robot]||c.robot)+
-      '</span><i>'+(c.frames/c.fps).toFixed(1)+' s</i></div><strong>'+esc(c.title)+'</strong><small>'+esc(c.id)+'</small>';
-    b.onclick=()=>{
-      library.close();
-      if(!filtered.includes(c))family('all');
-      choose(c,true);
-      if(!document.fullscreenElement)by('gallery').scrollIntoView({block:'start'});
-    };
-    grid.append(b);gridImages.observe(b.querySelector('img'));
-  }
-}
-by('taskFilter').add(new Option('All task families','all'));
-by('robotFilter').add(new Option('All robot configurations','all'));
-for(const fam of new Set(clips.map(c=>c.family)))by('taskFilter').add(new Option(families[fam]||fam,fam));
-for(const id of new Set(clips.map(c=>c.robot)))by('robotFilter').add(new Option(robotNames[id]||id,id));
-for(const id of ['taskFilter','robotFilter','qualityFilter'])by(id).onchange=fillLibrary;
-by('keyword').oninput=fillLibrary;
-by('clearFilters').onclick=()=>{
-  by('keyword').value='';
-  for(const id of ['taskFilter','robotFilter','qualityFilter'])by(id).value='all';
-  fillLibrary();
-};
-for(const b of all('[data-library]'))b.onclick=()=>{
-  closeMenu();stop();library.showModal();fillLibrary();
-};
-by('closeLibrary').onclick=()=>library.close();
-library.onclose=auto;
-library.onclick=e=>{if(e.target===library)library.close();};
-
-by('family').add(new Option('All tasks','all'));
-for(const [id,f] of Object.entries(families))if(clips.some(c=>c.family===id))by('family').add(new Option(f+' ('+clips.filter(c=>c.family===id).length+')',id));
-by('family').onchange=()=>{family(by('family').value);choose(filtered.includes(current)?current:filtered[0],true);};
-by('pick').onchange=()=>choose(filtered.find(c=>c.id===by('pick').value),true);
-by('nextCase').onclick=()=>choose(filtered[(filtered.indexOf(current)+1)%filtered.length],true);
-by('prevCase').onclick=()=>choose(filtered[(filtered.indexOf(current)+filtered.length-1)%filtered.length],true);
-by('count').textContent=clips.length;
-family('all'); choose(clips.find(c=>c.id===params.get('case'))||clips[0]);
-new IntersectionObserver(([entry])=>{inSight=entry.isIntersecting;auto();},{threshold:0.01}).observe(screens);
-document.addEventListener('visibilitychange',auto);
-copyButton(by('share'),()=>new URL(linkTo(),location.protocol==='file:'?'https://spencerjlsun.github.io/ego2robot-sim/':location.href).href);
-copyButton(by('copyBib'),()=>by('bib').textContent);
-
-const example=clips.find(c=>c.family==='bimanual'&&!c.external)||clips.find(c=>!c.external);
-for(const [track,label] of [['human','Human'],['ego','Ego view'],['wide','Wide view']]){
-  by('triptych').insertAdjacentHTML('beforeend','<figure><img alt="'+label+' of '+esc(example.title)+'" src="'+urlFor(example,track,'webp')+'" loading="lazy"><figcaption>'+label+'</figcaption></figure>');
-}
-
-function closeMenu(){by('links').classList.remove('visible');by('menuBtn').setAttribute('aria-expanded','false');}
-by('menuBtn').onclick=()=>by('menuBtn').setAttribute('aria-expanded',String(by('links').classList.toggle('visible')));
-document.addEventListener('click',e=>{
-  if(!e.target.closest('#menuBtn'))closeMenu();
-  const b=e.target.closest('[data-fig],[data-film]');
-  if(b)openMedia(b.dataset.fig);
-});
-function openMedia(fig){
-  stop();
-  const src=fig?'assets/fig'+fig+'.webp':'film.mp4';
-  by('modalTitle').textContent=fig?'Fig. '+figureNumber(fig)+' · '+labels[fig-1]:'Ego2Robot · Project film';
-  by('save').href=src;
-  by('modalBody').innerHTML=fig?'<img src="'+src+'" alt="'+labels[fig-1]+'">':'<video controls playsinline autoplay src="'+src+'"></video>';
-  by('modal').showModal();
-}
-by('closeModal').onclick=()=>by('modal').close();
-by('modal').onclick=e=>{if(e.target===by('modal'))by('modal').close();};
-by('modal').onclose=()=>{
-  by('modalBody').querySelector('video')?.pause();by('modalBody').replaceChildren();auto();
-};
-if(location.hash==='#film')openMedia();
+const key=new URL(location.href).searchParams.get('task')
+select(cases.find(t=>t.id===key||t.sourceId===key)||cases[0]);find();study(0)
+if(key==='nav'||key==='pick'){$('mobile').open=true;$('mobile').scrollIntoView()}

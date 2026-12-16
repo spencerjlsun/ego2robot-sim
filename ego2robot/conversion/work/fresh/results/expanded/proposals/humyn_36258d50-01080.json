@@ -1,0 +1,70 @@
+{
+  "program": {
+    "active": [
+      "lower cabinet door"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "The door projects outward. The person on the left holds its free upper edge.",
+        "hand": "right",
+        "xy": [
+          0.44,
+          0.81
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "The hand guides the free edge inward toward the cabinet frame.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 8,
+        "event": "The opening narrows as the door approaches the cabinet front.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 9,
+        "event": "The hand withdraws from the closed door.",
+        "hand": "none",
+        "xy": [
+          0.4,
+          0.81
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "The door remains flush with the cabinet front.",
+        "hand": "none",
+        "xy": [
+          0.33,
+          0.69
+        ]
+      }
+    ],
+    "fixed": "Cabinet frame beneath the countertop, with an apparent right-side vertical hinge.",
+    "goal": "Door rotated from outward-open to flush with the cabinet front.",
+    "grasp": "Push the upper left free edge inward about the right hinge and release when flush.",
+    "mode": "hinge",
+    "risk": "The hinge side is inferred from the swing. Partial occlusion obscures the exact release. The earlier cloth movement is separate."
+  },
+  "frames": [
+    0,
+    16,
+    33,
+    49,
+    65,
+    81,
+    98,
+    114,
+    130,
+    146,
+    163,
+    179
+  ],
+  "call_ids": [
+    "2cab212ffaf54595b2a699f43e375388"
+  ]
+}

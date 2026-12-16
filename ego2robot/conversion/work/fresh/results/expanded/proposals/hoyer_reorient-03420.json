@@ -1,0 +1,103 @@
+{
+  "program": {
+    "active": [
+      "small clear container with a green band"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container lies on its side diagonally in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.6
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers contact the container.",
+        "hand": "right",
+        "xy": [
+          0.54,
+          0.7
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Right hand closes around the container while the left stays clear.",
+        "hand": "right",
+        "xy": [
+          0.55,
+          0.78
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Container lifts and rotates upright with the white end upward.",
+        "hand": "right",
+        "xy": [
+          0.55,
+          0.5
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Upright container passes over the basket rim.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.48
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Right hand lowers the container into the basket.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.54
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers open to release the upright container.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.44
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container remains upright after both hands withdraw.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.35
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop.",
+    "goal": "Container stands upright near the basket center with its white end upward.",
+    "grasp": "Grip the container sides with the right hand, lift and rotate upright, then lower into the basket and release once supported.",
+    "mode": "reorient",
+    "risk": "The basket wall obscures the exact moment of base contact."
+  },
+  "frames": [
+    80,
+    86,
+    93,
+    99,
+    105,
+    112,
+    118,
+    125,
+    131,
+    137,
+    144,
+    150
+  ],
+  "call_ids": [
+    "032b7e2d8503470790b5ddc9417fdc43"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "start": "2026-12-16T11:53:36.203775+00:00",
+  "mode": "fixed",
+  "workers": 1,
+  "ids": [
+    23,
+    7,
+    15,
+    22,
+    6,
+    14,
+    21,
+    5,
+    13
+  ],
+  "end": "2026-12-16T11:59:36.490096+00:00",
+  "wall_s": 360.2863211631775,
+  "status": "Paused by nominal parity guard. Remaining episodes resumed with the original pre-spline knots.",
+  "completed_ids": [
+    23,
+    7,
+    15,
+    22,
+    6,
+    14,
+    21
+  ]
+}

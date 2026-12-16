@@ -1,0 +1,124 @@
+{
+  "program": {
+    "active": [
+      "small teal and white tube",
+      "yellow rectangular sponge"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies lengthwise toward the viewer left of the bin.",
+        "hand": "none",
+        "xy": [
+          0.36,
+          0.55
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies diagonally on the right, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.63,
+          0.54
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Left fingers reach around the tube.",
+        "hand": "left",
+        "xy": [
+          0.39,
+          0.55
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left hand closes over the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers grasp the sponge.",
+        "hand": "right",
+        "xy": [
+          0.62,
+          0.57
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Right hand lifts the sponge toward the bin.",
+        "hand": "right",
+        "xy": [
+          0.55,
+          0.41
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Left hand carries the concealed tube toward the left rim.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 7,
+        "event": "Sponge settles crosswise as right fingers open.",
+        "hand": "right",
+        "xy": [
+          0.51,
+          0.55
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left fingers open beside the sponge, revealing part of the tube.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 11,
+        "event": "Tube rests inside the bin along the sponge's left edge.",
+        "hand": "none",
+        "xy": [
+          0.47,
+          0.48
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Sponge rests flat across the right side of the bin.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.46
+        ]
+      }
+    ],
+    "fixed": "Clear rectangular bin centered on the white tabletop.",
+    "goal": "Both objects independently supported inside the bin, tube on the left and sponge crosswise on the right with yellow face up.",
+    "grasp": "Pinch the tube with the left hand and grip the sponge with the right, then lower and release the sponge first and the tube beside it.",
+    "mode": "two_object",
+    "risk": "Hand occlusion obscures the tube's final angle and makes the apparent sponge-first release order uncertain."
+  },
+  "frames": [
+    0,
+    9,
+    17,
+    26,
+    35,
+    43,
+    52,
+    60,
+    69,
+    78,
+    86,
+    95
+  ],
+  "call_ids": [
+    "253b5a6cd60f4aae82cfeb7aa2599521",
+    "92427ed747794eb5981393ef986cf975",
+    "087884c21a704633856fb079827be150"
+  ]
+}

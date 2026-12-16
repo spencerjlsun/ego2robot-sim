@@ -1,0 +1,94 @@
+{
+  "program": {
+    "active": [
+      "small clear cup"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup stands on the tabletop in front of the basket, pale circular end up.",
+        "hand": "none",
+        "xy": [
+          0.42,
+          0.65
+        ]
+      },
+      {
+        "cell": 3,
+        "event": "Left fingers close around the cup; right hand remains clear.",
+        "hand": "left",
+        "xy": [
+          0.42,
+          0.72
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Left hand lifts the cup toward the basket with a slight tilt.",
+        "hand": "left",
+        "xy": [
+          0.45,
+          0.51
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Cup passes over the near basket rim.",
+        "hand": "left",
+        "xy": [
+          0.5,
+          0.42
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand straightens and lowers the cup inside the basket.",
+        "hand": "left",
+        "xy": [
+          0.5,
+          0.44
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Left fingers open and withdraw after placement.",
+        "hand": "left",
+        "xy": [
+          0.51,
+          0.33
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains standing independently inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.25
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on the white tabletop.",
+    "goal": "Cup standing near the basket center, pale circular end up, with both hands clear.",
+    "grasp": "Grip the cup sides with the left hand, lift over the rim, straighten, lower onto the basket floor, then release.",
+    "mode": "reorient",
+    "risk": "Viewpoint changes obscure the exact tilt; no complete inversion is visible."
+  },
+  "frames": [
+    190,
+    196,
+    201,
+    207,
+    213,
+    219,
+    224,
+    230,
+    236,
+    242,
+    247,
+    253
+  ],
+  "call_ids": [
+    "88494a3e3f9c450586b58465e915b645"
+  ]
+}

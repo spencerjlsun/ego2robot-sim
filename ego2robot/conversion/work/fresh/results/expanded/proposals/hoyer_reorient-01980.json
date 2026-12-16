@@ -1,0 +1,96 @@
+{
+  "program": {
+    "active": [
+      "small clear container with white top"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container stands on tabletop in front of basket.",
+        "hand": "none",
+        "xy": [
+          0.39,
+          0.73
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "Left fingers close around container sides.",
+        "hand": "left",
+        "xy": [
+          0.4,
+          0.79
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Container lifts toward basket with a slight tilt.",
+        "hand": "left",
+        "xy": [
+          0.44,
+          0.55
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Container straightens above basket opening.",
+        "hand": "left",
+        "xy": [
+          0.47,
+          0.48
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Left hand lowers container upright into basket.",
+        "hand": "left",
+        "xy": [
+          0.46,
+          0.55
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left fingers open and withdraw.",
+        "hand": "left",
+        "xy": [
+          0.47,
+          0.48
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container remains upright without hand contact.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.39
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on white tabletop",
+    "goal": "Container rests base-down near the basket center with its white top upward.",
+    "grasp": "Grip the sides with the left hand, lift over the rim, straighten, lower onto the basket floor, then release.",
+    "mode": "reorient",
+    "risk": "Camera motion makes the exact tilt correction uncertain. The right hand shows no contact."
+  },
+  "frames": [
+    0,
+    6,
+    12,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49,
+    56,
+    62,
+    68
+  ],
+  "call_ids": [
+    "d319115b22d945a5aa54534159684f62",
+    "02f7042ff75e41b4a4211ce4b4a566fd",
+    "0d5fb354c72247009987b0d64a354065"
+  ]
+}

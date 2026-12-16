@@ -1,0 +1,144 @@
+{
+  "source": {
+    "file": "outputs/research/14_transfer/source/ep0003_left.mp4",
+    "sha256": "09f7a6f553d5b94566119b211375f3b26083ebeac177fea31312faad9f95a4e3",
+    "frames": 570,
+    "hz": 30.0,
+    "width": 960,
+    "height": 720,
+    "pts_max_error_ms": 3.637978807091713e-12
+  },
+  "source_url": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0003_left.mp4",
+  "comparison_size": [
+    128,
+    96
+  ],
+  "clips": [
+    {
+      "id": "smartdeer_03-00000",
+      "start": 0,
+      "end": 569,
+      "metadata": {
+        "file": "work/fresh/corpus/clips/smartdeer_03-00000.mp4",
+        "sha256": "8ff371a33abb36d0a8dc1804032b97ab151b46db04f4cb7667f63d5a64dc5bbb",
+        "frames": 570,
+        "hz": 30.0,
+        "width": 960,
+        "height": 720,
+        "pts_max_error_ms": 3.637978807091713e-12
+      },
+      "versus_original": {
+        "mean": 0.5720461839820906,
+        "p99": 0.673659939236111,
+        "max": 0.7132975260416666,
+        "worst_output": 568,
+        "worst_input": 568
+      },
+      "offset_test": {
+        "offsets_frames": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "mean_absolute_error": [
+          1.7189258002863061,
+          1.1603372376797025,
+          0.5720461839820906,
+          1.1749879595364279,
+          1.741402252375731
+        ],
+        "count_center_best": 557
+      }
+    }
+  ],
+  "source_frames_outside_corpus": 0,
+  "boundaries": [],
+  "corpus_all_vs_raw": {
+    "mean": 0.5720461839820906,
+    "p99": 0.673659939236111,
+    "max": 0.7132975260416666,
+    "worst_output": 568,
+    "worst_input": 568
+  },
+  "clock_provenance": {
+    "mapping": "display_source_frame_idx",
+    "old_mapping": "training_source_frame_idx",
+    "anchor_count": 9,
+    "old_clock_changed_frames": 555,
+    "mean_delta": 8.901724137931035,
+    "max_delta": 21,
+    "human_vs_old_reference": {
+      "mean": 3.8035448563966714,
+      "p99": 12.521618109809028,
+      "max": 12.660481770833334,
+      "worst_output": 524,
+      "worst_input": 472
+    }
+  },
+  "human": {
+    "file": "outputs/Ego2Robot_Expanded/tallcap/human.mp4",
+    "sha256": "dc4eaa8aae93de24e2c392aa5ecb4c91dda020213863665224545cd7cb500a2d",
+    "frames": 580,
+    "hz": 30.0,
+    "width": 960,
+    "height": 720,
+    "pts_max_error_ms": 3.637978807091713e-12
+  },
+  "robot": {
+    "file": "outputs/Ego2Robot_Expanded/tallcap/robot_reconstructed.mp4",
+    "sha256": "02f2ce61c27afdf1b87b212287beeda28b782f314faf1a008f5a342f45ab671f",
+    "frames": 580,
+    "hz": 30.0,
+    "width": 960,
+    "height": 720,
+    "pts_max_error_ms": 3.637978807091713e-12
+  },
+  "human_vs_raw": {
+    "mean": 1.170682733177682,
+    "p99": 1.2834554036458332,
+    "max": 1.3310275607638888,
+    "worst_output": 579,
+    "worst_input": 488
+  },
+  "human_vs_manifest_clips": {
+    "mean": 1.1373013200431035,
+    "p99": 1.238390299479167,
+    "max": 1.2947048611111112,
+    "worst_output": 497,
+    "worst_input": 433
+  },
+  "human_lag_test": {
+    "offsets_frames": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "mean_absolute_error": [
+      2.2062263342612547,
+      1.669920705744133,
+      1.170682733177682,
+      1.6884493889936545,
+      2.23101156534363
+    ],
+    "count_center_best": 493
+  },
+  "source_first": 27,
+  "source_last": 488,
+  "mapped_distinct": 450,
+  "source_stride_histogram": {
+    "0": 130,
+    "1": 437,
+    "2": 12
+  },
+  "first_hold_frames": 2,
+  "last_hold_frames": 1,
+  "source_time_seconds": 15.366666666666667,
+  "output_span_seconds": 19.3,
+  "original_clock_map_anchors": 12,
+  "max_original_clock_anchor_delta": 0,
+  "passes": true
+}

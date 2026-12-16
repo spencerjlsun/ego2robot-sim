@@ -1,0 +1,40 @@
+{
+  "closed_deg": 112.26623176314862,
+  "open_deg": 218.41045121530354,
+  "aligned_mm": 8.000487851671831,
+  "packing_passed": 23,
+  "packing_n": 30,
+  "wall_s": 577.7220135841053,
+  "scope": "Union of fixture and packing simulation intervals. Independent verification recorded separately.",
+  "generation_wall_s": 1.2699644160456955,
+  "generated_products": 5,
+  "fixtures_wall_s": 9.762525417143479,
+  "packing_wall_s": 567.9594881669618,
+  "audit_wall_s": 7.245160707971081,
+  "concurrent_s": 0.0,
+  "physics_hz": 960,
+  "start_utc": "2026-12-16T11:48:50.073058+00:00",
+  "end_utc": "2026-12-16T11:58:54.826462+00:00",
+  "detachment_s": 9.364583333334044,
+  "final_right_mm": 116.89588698796808,
+  "final_clearance_mm": 66.80814853202472,
+  "aligned_offset_mm": 0.47436873036024374,
+  "aligned_rim_N": 0.0,
+  "direct_rim_N": 23.757251202287406,
+  "direct_depth_mm": 0.0012325352087561026,
+  "terminal_jerk_m_s3": {
+    "direct": 22.162273022359305,
+    "smoothed": 0.31230318705465837,
+    "corrected": 0.06191740310734512
+  },
+  "packing_nominal_pass": true,
+  "packing_transfers_passed": 1193,
+  "packing_transfer_n": 1200,
+  "packing_failure_tags": {
+    "contact_window": 7
+  },
+  "matched_panda_meshes": 67,
+  "v8_arm_frames": 4654,
+  "v8_tracking_passed": 4654,
+  "v8_fwd_max_error_mm": 0.10000075421782724
+}

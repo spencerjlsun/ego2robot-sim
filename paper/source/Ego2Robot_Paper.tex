@@ -6,13 +6,13 @@
 \usepackage{graphicx,booktabs,array,tabularx,xcolor,caption,fancyhdr,titlesec}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
-\definecolor{ink}{HTML}{132C42}\definecolor{teal}{HTML}{067968}\definecolor{steel}{HTML}{496576}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ego2Robot: Object-Centric Replay of Human Video Across Robot Embodiments},pdfauthor={Jianli Sun}}
+\definecolor{ink}{HTML}{132C42}\definecolor{teal}{HTML}{097666}\definecolor{steel}{HTML}{496576}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ego2Robot: Object-Centric Robot Replay from Human Video},pdfauthor={Jianli Sun}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\color{teal}\small\sffamily\bfseries Ego2Robot}
 \fancyhead[R]{\footnotesize\sffamily\color{steel}Jianli Sun\quad / \quad Institute of Automation, Chinese Academy of Science}
-\fancyfoot[L]{\footnotesize\sffamily\color{steel}Object-Centric Replay of Human Video Across Robot Embodiments}
+\fancyfoot[L]{\footnotesize\sffamily\color{steel}Object-Centric Robot Replay from Human Video}
 \fancyfoot[R]{\small\sffamily\bfseries\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16}{18}\selectfont}{\textcolor{teal}{\thesection}}{.7em}{}
@@ -28,124 +28,113 @@
 \newcommand{\project}{https://spencerjlsun.github.io/ego2robot-sim/}
 \newcommand{\repo}{https://github.com/spencerjlsun/ego2robot-sim}
 \newcommand{\USD}[1]{\$#1}
-\input{facts.tex}
+\newcommand{\panel}[3][1]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}\captionof{figure}{#3}\end{minipage}\par}
+\newcommand{\page}[2]{\clearpage\topic{#1}\section{#2}}
 \raggedbottom\emergencystretch=2em
 \begin{document}
 \color{ink}\thispagestyle{empty}
 \topic{ROBOT LEARNING \quad / \quad TECHNICAL REPORT \qquad 2026}
-{\sffamily\bfseries\fontsize{31}{33}\selectfont Ego\textcolor{teal}{2}Robot\par}
-{\sffamily\bfseries\fontsize{19}{22}\selectfont Object-Centric Replay of Human Video\\Across Robot Embodiments\par}
+{\sffamily\bfseries\fontsize{34}{36}\selectfont Ego\textcolor{teal}{2}Robot\par}
+{\sffamily\bfseries\fontsize{19}{22}\selectfont Object-Centric Robot Replay from Human Video\par}
 \vspace{3pt}
 {\sffamily\bfseries Jianli Sun}\qquad {\small Institute of Automation, Chinese Academy of Science}\par
-\href{\project}{Project and video library}\qquad\href{\repo}{Code and experimental data}
-\par\vspace{4pt}
-\head{Abstract.} A person can turn a cap through several revolutions, release it briefly and resume the turn. A robot needs a sequence of feasible wrist motions that produces the same change in the cap. We present Ego2Robot, an agent that recovers object states and contact events from monocular video and compiles them into robot trajectories. A geometric model registers visible parts to the source camera. A separate dynamics model tests the selected object constraint under servo control. Across \AllClips{} clips from 45 recordings, \NativePass{} registered replays satisfy all motion checks, and \Strict{} compiled dynamics trials pass the strict test. A comparison of 60 changes of arm measures transfer at fixed timing. In 3,000 closed-loop trials, policies trained with ten corrected demonstrations attain \BCTen{} successes in 750 runs, compared with \BCCorrect{} from one corrected demonstration.
-\fig[.99]{1}{Synchronized excerpts from the new conversions. Every row shows the same instant in three views. The registered camera preserves the source background and allows the original robot links to occlude objects. The workspace camera reveals the full kinematic chain.}
-\head{Research question.} Which parts of a human demonstration can a robot reuse after the hand, camera and reachable space change? We isolate three outcomes throughout the study. We measure agreement in the image, feasibility of the joint trajectory and simulated completion of a specified object transition.
-
-\newpage
-\section{From video to an executable scene description}
-Human video carries information about object affordances even when the demonstrator and robot have different hands \citep{qin2022dexmv,shaw2022videodex}. Scene reconstruction methods recover articulated structures and simulation assets \citep{chen2024urdformer,mandi2025real2code}. We combine sparse visual inference with explicit control primitives \citep{liang2023code,huang2023voxposer} and use a common scene program for rendering and controlled tests.
-\fig{2}{The conversion pipeline. The initial model receives a twelve-frame contact sheet. A separate request reads six additional frames and a high-resolution reference. It supplies masks and secondary objects. Its six position measurements are reserved for evaluation.}
-\subsection{Observation and geometry}
-OpenCV decodes every source frame. We subtract a RANSAC estimate of image motion from dense optical flow and sample peaks, low-motion boundaries and the largest remaining temporal gaps. GPT-6.3-Astra at Max effort estimates the active object, its component shapes, orientation, support, grasp offset and contact phases. A second reading adds more objects in \Secondary{} clips. The primary has \Parts{} parts on average. We combine aligned background observations with inpainting and fit local shading on uniform work surfaces. We merge duplicate cargo using geometry and color. A mobile camera retains the changing background.
-
-For image position $u_t$ in homogeneous pixels, estimated height $h_t$, camera center $c$ and camera rotation $R$, the ray $d_t=R^\top K^{-1}u_t$ intersects the height plane at
+\href{\project}{Project and film}\qquad\href{\repo}{Code and experimental data}\qquad\href{\project Motion.zip}{Motion archive}
+\par\vspace{5pt}
+\head{Abstract.}
+A human can rotate a tray with two hands or release two objects at different times. The geometry of the load determines which coordination rule a robot should use. Ego2Robot converts a visible object transition into a robot program and tests the program in contact simulation. It preserves the surroundings in a camera layer and reconstructs the bodies needed for the interaction. Screening 135 clips yields 59 trajectories from 63 clips. Across 34 packing and tray replays, the median image error of the visible sponge center falls from 11.09\% of the diagonal for a stationary reference to 4.72\% for replay. Under joint perturbations of position, mass and friction, 475 of 720 trials reach their task goal. A stricter contact and motion test accepts 303. Given the initial displacement on 120 paired trials, replanning the grasp raises strict passes from 48 to 105.
+\panel{hero}{\textbf{Two interaction patterns.} The upper sequence places two objects with independent grippers. The lower sequence turns a horizontal bottle upright. The two robot cameras share the same joint and object states.}
+\subsection{What should the robot reproduce?}
+Video-based manipulation uses demonstrations from wearables and internet recordings \citep{qin2022dexmv,shaw2022videodex}. Scene-based methods recover geometry for simulation or represent articulated objects in code \citep{torne2024rialto,mandi2025real2code}. We use a small scene for each contact sequence. A physical predicate defines success, such as a bottle resting upright in a basket. This representation lets us change the wrist path, mounting position or release time while preserving a common goal.
+\page{METHOD \quad / \quad STUDY 1}{From image evidence to a robot program}
+\panel[.88]{method}{\textbf{Loaded tray example.} The image supplies the surface and load landmarks. The orange curves show projected wrist paths. Simulation checks support, clearance and gripper pressure.}
+\subsection{Source selection and registration}
+OpenCV decodes 51,589 frames from 130 public ego clips, three project recordings and two YouCook2 excerpts. We select a visible transition with continuous footage and a stable support. A vision agent proposes objects, grasps and event order. We manually review the proposals and fit camera and object landmarks. We archive proposals and fitted parameters separately.
+For homogeneous pixel $u$, a plane of height $h$ and camera center $c$, the back-projected point is
 \[
- p_t=c+\frac{h_t-c_z}{d_{t,z}}d_t,\qquad
- x^{\mathrm{tcp}}_t=p_t+R^{\mathrm{obj}}_t\,g ,
+ d=R^\top K^{-1}u,\qquad p=c+(h-c_z)d/d_z .
 \]
-where $g$ is a local grasp offset. We use a bounded search over camera registration and wrist orientation. A rail reduces a moving grasp to one translation axis. Two arms can use distinct time-indexed grasp sites. A planar base transform carries the arm targets into world coordinates.
-\subsection{Two complementary executions}
-The 20 Hz registered replay interpolates object states, solves inverse kinematics (IK) and stretches fast intervals. The object follows the inferred path. In the physical trial, a 25 Hz controller drives contact geometry in MuJoCo \citep{todorov2012mujoco,zakka2022menagerie}. This second representation reduces the event to a testable goal. A tray can stand in for a shared load and a transfer can represent repositioning a tool. In \ToolProxies{} tool-use or wiping clips, the dynamics score measures tool delivery. The registered replay retains the longer action sequence. The released action-to-test table identifies the predicate used for each clip.
-
-\newpage
-\section{Scale and visual agreement}
-The 51,589 source frames come from 130 open clips, three project recordings and two internet references. Each of the \CompleteM{} records links source hashes and model calls to a scene, controls, joint states and four synchronized videos.
-\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
-Family & Clips & Task & Strict before & Strict after & Motion\\ \midrule
-\FamilyRows\\\midrule
-\textbf{All} & \AllClips & \Physical & \Before & \Strict & \NativePass\\\bottomrule
-\end{tabular*}\captionof{table}{Counts with one trial per clip. Task and strict refer to contact simulation. Motion refers to the registered trajectory with native hands.}}
-\subsection{Physical replay and local repair}
-Each trial checks a terminal predicate such as displacement, seating depth or coverage. The strict gate additionally requires IK success on at least 98\% of controller samples, no self-collision or workspace violation, peak rim load at most 5 N and projection residual at most 40 pixels. For transfers it checks yaw within $15^\circ$ and tilt within $10^\circ$. The agent can revise control or camera parameters twice. It accepts a proposal only if verifier rank improves and no new check fails.
-Strict passes rise from \Before{} to \Strict{} (\Lift{} percentage points, 95\% interval \DeltaInterval). We observe \Gain{} gains and \Loss{} losses. We resample recordings as clusters in 10,000 bootstrap draws. The final strict rate is \Rate\% (95\% interval \StrictInterval\%). Both gates pass on \FullPassed{} clips.
-\fig[.91]{7}{The first-position baseline fixes the object at its initial location. Source area excludes the robot, synthetic objects and repair mask. We average this fraction within each clip.}
-\head{Additional frame test.} The second request identifies the object from its name and action without seeing the initial track. Of 810 frames, \Visible{} have an identifiable point and \Compare{} also have usable registration. Median error is \Median\% of the image diagonal (95\% interval \HoldInterval\%, 3,000 recording bootstrap draws), versus \First\% for the baseline. At 5\% tolerance, coverage rises from \WithinBase\% to \Within\%. Median error is \Stationary\% on fixed arms and \Mobile\% on mobile platforms. Both readings use the same model and may share errors.
-
-\newpage
-\section{Robot transfer and timing}
-Changing the robot can change the task outcome through both its gripper design and its reach. We separate two questions. The first keeps the registered Cartesian target and time sequence fixed. The second keeps the simulated goal and allows a new controller.
-\fig{3}{Two transfer protocols with different denominators. The left panel measures terminal task completion under embodiment-specific control. The right panel measures the stricter whole-trajectory motion check after a change of arm. Counts above bars include failures.}
-\subsection{Native motion}
-We reload each trajectory in a fresh robot model, evaluate forward kinematics at every sample and decode the four streams. The position and orientation tolerances are 1 mm and 0.01 rad. A path must stay within the arm's 0.25--0.80 m radial envelope and at least 10 mm above the support plane. We bound linear speed at 0.6 m/s, angular speed at 1.5 rad/s and arm joint speed at 2.175 rad/s. The check also enforces joint limits and rejects self or table penetration beyond 1 mm.
-
-Across \AllFrames{} video frames and \Samples{} arm samples, \WeightedIK\% of frames meet IK tolerances. All \NativePass{} paths pass. Peak linear, angular and joint speeds are \Lin{} m/s, \Ang{} rad/s and \Joint{} rad/s. Radial distance spans \ReachMin--\ReachMax{} m. The average unmasked source area is \Retained\%.
-For \TrayScenes{} shared loads, we compute the signed distance from each of the four native finger pads to the nearest tray component. Both hands request at least 99.5\% closure in \TrayClosed{} frames. In \TrayNear{} of those frames all four absolute distances are below 1 mm. This measures geometric proximity. Contact forces are evaluated in the separate mechanism study.
-
-\head{Retiming control.} We also resample the physical controllers' commands with native hands. Local time stretching changes speed acceptance from \TimingPre/135 to \TimingPost/135 and complete motion acceptance from \ScaleBegin/135 to \ScaleEnd/135. This comparison uses the same waypoints before and after stretching.
-\subsection{Changing the embodiment}
-Twenty fixed workstations each run on four arms. The reference robot passes \Reference/20. Among the 60 changes, \TransferIK{} meet IK tolerances on every frame and \Transfer{} pass all checks. The second protocol crosses 16 scenes with four arms and eight scenes with three station configurations. \CrossAll{} of \CrossAllN{} complete the simulated goal. The simulator records \CrossRepeat/\CrossRepeatN{} successes on the original platform and \CrossChanged/\CrossChangedN{} after a change of platform. The pooled result includes \CrossPins{} of \CrossPinsN{} trials in an insertion fixture with a two-pin gauge. An additional cap comparison completes \CrossCap{} of \CrossCapN{} trials. The gauge tests use a dedicated fixture. All registered videos use the specified hands.
-
-\newpage
-\section{Mechanism-specific control}
-We compare a direct mapping, Gaussian smoothing over three command periods and a controller that enforces the selected object constraint. For the screw-cap trial we instead compare a closed reset, an open reset and a dexterous finger gait. The seven mechanisms yield 21 trials and \CountTraces{} physics samples. Integration runs at 500 Hz or 800 Hz for the precision fixtures.
-\fig{4}{Raw dynamics traces subsampled for display. The cap panel separates three reset strategies. The insertion panel magnifies the last millimetres near the socket. Tray tilt is measured relative to gravity.}
-\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-Measurement & Direct & Filtered & Corrected\\\midrule
-Task completion & \DirectTask/7 & \SmoothTask/7 & \CorrectTask/7\\
-Task and motion & \DirectBoth/7 & \SmoothBoth/7 & \CorrectBoth/7\\
-Peak off-axis drawer load (N)& \DirectDrawer & \SmoothDrawer & \CorrectDrawer\\
-Pin engagement (mm)& \DirectInsert & \SmoothInsert & \CorrectInsert\\
-Maximum tray tilt ($^\circ$)& \DirectTray & \SmoothTray & \CorrectTray\\
-Cap rotation ($^\circ$)& \DirectSpin & \SmoothSpin & \CorrectSpin\\\bottomrule
-\end{tabular*}\captionof{table}{Mechanism comparisons. The three cap columns use the alternative reset strategies in the order described above.}}
-\subsection{A reached goal can hide a large tracking error}
-Direct replay can push a drawer through the target distance with excessive lateral force. The rail controller instead commands motion along the slider. The additional motion gate requires at least 98\% IK coverage, no self-collision or workspace violation and nonnegative clearance at modeled obstacles. It removes cases where the object reaches its target during a failed approach.
-
-The remaining tests cover a bottom-hinged door, a wiping surface and an annular bore. The hinge test deliberately transfers a cabinet demonstration to a bottom hinge. Opening through the entire arc remains difficult. A trajectory can begin at a reachable handle and end outside the useful orientation range. For wiping and polishing, fixed-normal motion and short overlapping strokes make contact coverage measurable.
-
-\subsection{Where does the actual gripper sit?}
-We separately measure the distance from the native tool center to the grasp point registered in the object frame. The audit covers \ToolTotal{} single-arm tool and mobile sequences. A closure request above 0.94 selects \ToolFrames{} frames from \ToolEligible{} clips. The pooled median distance is \ToolMedian{} mm and the 95th percentile is \ToolTail{} mm. A wrist can follow its commanded path closely while clearance adjustments move that path away from the original grasp.
-\newpage
-\section{Inference allocation and cost}
-A stratified set of 30 clips receives three independent readings of the same twelve images. We compare six routing rules. Single-pass rules use the first simulation result. Escalation rules call the Max branch when the initial strict gate fails. The local repair rule reuses the Max interpretation and searches over control and calibration parameters. All strategies share the compiled task predicates.
-\fig[.96]{5}{Cost and strict pass rate on the same 30 clips. The bars use measured token counts and the project rate card. Visual review is common to final media production and excluded from the routing comparison.}
-\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
-Route & Escalations & Task & Strict & USD per clip\\\midrule
-\RouteRows\\\bottomrule
-\end{tabular*}\captionof{table}{Each strategy has 30 trials. The 180 route evaluations share 90 image interpretations. Each request is charged once in the total below.}}
-The Medium-first route costs \RouteSaving\% less per clip than Max with local repair. It gains \RouteWins{} strict passes and loses \RouteLosses{} on the same 30 clips. Only five recordings contribute differences. The two-sided sign-flip test by recording gives $p=\RouteP$. This small matched set supports a cost comparison and leaves the success-rate ranking uncertain.
-\subsection{Cost of producing a registered episode}
-The main dataset uses \Token{} tokens. The initial interpretations cost \USD{\RegistrationCost} and the independent visual pass costs \USD{\Review}. The combined estimate is \USD{\Price}, or \USD{\UnitCost} per clip. The two extra inference levels add \USD{\Extra}. All experiment requests together use \AllToken{} tokens and cost \USD{\TotalPrice}. The interval from source decoding to the last evaluation spans \RunTime{} minutes with concurrent workers.
-
-The provider reports input, cached input and output usage. We subtract cached input tokens from total input before applying the rate card. With token counts in millions, estimated USD is $8I_{\rm uncached}+0.4I_{\rm cached}+40O$. We include metered retries and four overlapping first-pass requests. Only the readings bound to the compiled worlds contribute to the evaluation. The ledger contains \Attempts{} attempts, of which \Metered{} report usage. A repeated experiment can change both token counts and cache utilization. The public records distinguish server-side input caching from the source-specific response that produced each trajectory.
-
-\newpage
-\section{Robustness and learning from replay}
-\subsection{Registration perturbations}
-We shift the whole object path and its TCP targets by up to 10 mm per horizontal axis. For each of 30 paired draws per clip, we compare replaying the saved joint angles with solving IK again given the shift. On the original 32-clip cohort, the fixed and recomputed paths pass \SmallFixed{} and \SmallRetarget{} of \SmallDraws{} checks respectively. The expanded test covers all 135 clips, with \LargeFixed{} and \LargeRetarget{} passes in \LargeDraws{} draws. The correction assumes a known offset. Across the full corpus, the gain is \ShiftGain{} percentage points (95\% interval \ShiftLow--\ShiftHigh{} by clip bootstrap).
-
-A separate dynamics study changes position, mass and friction while keeping the controller fixed. It uses three clips for each of eight robot configurations and 30 parameter draws per clip. The original task predicate holds in \Stress{} of \StressN{} trials.
-\fig[.97]{6}{Closed-loop outcomes. Each cell averages three training seeds with 50 held-out parameter draws per seed. The left panel also requires valid motion. Demonstration counts refer to the corrected regimes.}
-\subsection{State-feedback imitation}
-We train 60 behavior-cloning policies on five simulated tasks. Inputs include measured end-effector pose, gripper and base state, object displacement, goal displacement and phase. A two-layer tanh network predicts command residuals. We use 1,800 Adam updates per model and a 25 Hz control rate. Following the use of demonstration diversification in robot learning \citep{mandlekar2023mimicgen}, we compare direct labels, a corrected demonstration and sets of 10 and 25 corrected examples.
-
-Each regime contributes 750 evaluations. Task completion counts are \BCMapping, \BCCorrect, \BCTen{} and \BCTwenty, respectively. Requiring valid robot motion changes those counts to \BCMappingValid, \BCCorrectValid, \BCTenValid{} and \BCTwentyValid. For the five fixed tasks, we separately resample training seeds and test resets 10,000 times, preserving regime pairings. Moving from one to ten corrected examples changes task completion by \TenVsOne{} percentage points (95\% interval \TenVsOneInterval). Going from ten to 25 changes it by \MoreVsTen{} points (\MoreVsTenInterval). The second interval includes zero.
-
-\newpage
-\section{Earlier protocols and reproducibility}
-\subsection{Independent fixtures}
-We regenerate the three earlier fixtures from the original geometry and event annotations. At 960 Hz, the closed and open resets produce \CapClosed$^\circ$ and \CapOpen$^\circ$ of cap rotation. In the terminal fixture, alignment yields \Engage{} mm of insertion. Direct contact produces a peak rim load of \Load{} N. In the repeated-packing protocol, \Steps{} of 1,200 transfers pass and \Packing{} of 30 perturbed sequences complete all 40 transfers. The full sequence exposes the effect of occasional errors. The original transfer gate admits one of two additional cap clips. Its replay spans \TransferAngle$^\circ$.
-
-\subsection{Earlier camera and mobile protocols}
-An independent audit of the earlier 15 demonstrations covers \Movies{} decoded frames across 39 camera views. It verifies \Readback{} native Panda poses, a \Path{} m navigation path and a three-glass transport with \Loaded{} m of loaded travel. These checks use the original recordings and protocol annotations. Their denominators stay separate from the 135-clip study.
-
-\subsection{Interpretation and access}
-Monocular scale, hidden grasps and hand occlusions remain sources of uncertainty. The registered track captures the inferred sequence, while the dynamics branch tests the selected mechanism in a simplified environment. A pair of nearby clips can share the same task, operator and room. Reporting intervals by recording reduces the effect of this dependence.
-
-The \href{\project}{project page} synchronizes source and robot views with the same time map and provides per-episode motion data. The \href{\repo}{repository} supplies manifests, the scene compiler, verifier, source-specific inference records and analysis scripts. The lineage table connects both Max readings to the exported commands, scene, trajectory and videos using SHA-256 digests.
-\begingroup\small\setlength{\bibsep}{2pt}
+We estimate scale and height from the task geometry. A fixed camera and repaired image patches retain background objects. MuJoCo models the contacts and supports \citep{todorov2012mujoco,zakka2022menagerie}. Grasp, motion and release checks guide revisions to the fitted poses and control program.
+\subsection{Agreement with source video}
+We measure the yellow sponge in both videos for every unique mapped source frame, taking the midpoint robot sample for repeated indices. A connected component must cover at least 1,200 pixels in each $960\times540$ image. The normalized error is $100\lVert u_{\mathrm{human}}-u_{\mathrm{robot}}\rVert_2/\sqrt{960^2+540^2}$. The stationary comparison fixes the first visible robot center. Camera motion, occlusion and timing all contribute to the image residual.
+\panel[.84]{plot1}{\textbf{Image agreement.} Both views meet the visibility threshold on 2,725 of 3,573 pairs. Mean error is smaller for replay on 33 of 34 clips. The two recordings contribute multiple clips each.}
+The replay median is 4.72\% and the 90th percentile is 14.77\%. Excluding the three-frame neighborhoods of endpoints and tray placement leaves 2,356 pairs (5.24\% vs.\ 11.14\%). At 2,400 visible pixels the median falls to 2.75\% across 1,869 pairs.
+\page{STUDY 2}{Robot transfer and workspace placement}
+\subsection{The same target path on different arms}
+We retain the world-space tool center point (TCP) poses, timing and support plane for each trajectory. We test the original Panda and substitute three arm--hand combinations. Both arms change in dual-arm trials. A geometric Jacobian solver uses the preceding joint solution for every new pose. A symmetric jaw may exchange its two pads through a constant half turn.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+System & All-frame IK & Motion pass & Replanned\\\midrule
+Panda with Panda hand & 59 & 59 & 59\\
+KUKA LBR iiwa 14 with Panda hand & 10 & 10 & 10\\
+UR5e with Robotiq 2F-85 & 59 & 52 & 52\\
+Panda with Allegro hand & 55 & 12 & 14\\\midrule
+Changed systems only & 124/177 & 74/177 & 76/177\\\bottomrule
+\end{tabular*}}
+\note{Each row tests 59 trajectories. The motion test evaluates joint limits, speed, workspace and modeled geometric interference. A free-body transfer is evaluated separately for the bottle.}
+A pose must track within 1 mm and 0.01 rad at every sample. The comparison limits TCP speed to 0.6 m/s, angular rate to 1.5 rad/s and arm joint speed to 2.175 rad/s. The permitted base radius is 0.25--0.80 m. Self, inter-arm and support overlap must remain within 1 mm. Reverse seeding, additional elbow seeds and independent pad exchange recover two trajectories without extending their duration.
+\panel{plot2}{\textbf{Installation sensitivity.} At the original station the iiwa reaches ten complete trajectories. Moving the fixed mount along its negative local X axis improves reach while preserving the scene.}
+\subsection{Free-body transfer}
+The iiwa carries the same Panda hand in 16 bottle scenes. Testing setbacks of 0, 50, 100, 150 and 200 mm yields 4, 12, 12, 13 and 15 strict passes, respectively. At 200 mm all 16 bottles reach their destination. One trial loses pad pressure for four substeps and records an unintended contact. At 100 mm the motion test over all 59 tasks rises from 10 to 36 passes.
+\subsection{Known registration shifts}
+Thirty random in-plane displacements per trajectory yield 1,770 pairs. Replaying unchanged joints passes 19 tracking tests. Recomputing IK for the known shift passes 1,770. The median RMS position residual decreases from 8.109 to 0.039 mm. This comparison isolates the robot solver given the displacement.
+\page{STUDY 3}{Contact timing and mechanical constraints}
+\subsection{When should hands move together?}
+For a rigid tray, let $T_o(t)$ denote its planned pose and $G_i$ the grasp transform of hand $i$. Setting the target $T_i(t)=T_o(t)G_i$ preserves hand separation during rotation. We compare this rule with interpolating the wrist positions independently between identical endpoints. The tray and payloads remain free bodies. Each of 14 trials uses the same grasp and actuation schedule under both conditions.
+Independent interpolation interrupts at least one pad force in three transfers. Coupled transport maintains all pad contacts across 14 transfers. The largest modeled contact overlap decreases from 1.583 to 0.573 mm. A pressure interruption is counted at any 960 Hz transport step with a pad force at or below 0.01 N.
+\subsection{When should hands act separately?}
+A sponge and a tube approach the bin along staggered paths. We fix all 14 arm coordinates and each gripper's opening profile, changing only the release onset. Both items must settle inside the bin, remain supported and clear the grippers for the final 12 samples. All 18 independent schedules pass. Opening both hands at the earlier onset, the midpoint or the later onset yields zero passes in each group of 18. This timing ablation holds the sequential placement paths fixed.
+\panel{plot3}{\textbf{Complementary tests.} The seven mechanisms use the original benchmark fixtures. The grasp test uses the new sequence archive and measures sensitivity to the alignment of simulator states.}
+\subsection{Seven benchmark mechanisms}
+The earlier protocol tests insertion, cap turning, a drawer, a hinged door, a board stroke, a bore pass and mobile tray transport. Direct mapping, Gaussian smoothing and constrained control meet the task predicate in 2, 3 and 6 of 7 trials. Requiring valid motion yields 0, 1 and 6. The constrained controller reduces the peak modeled drawer load from 2,181 to 1.38 N. The hinged door still fails. The original cap controls also differ in reset behavior, so their comparison includes that intervention.
+\subsection{Grasp consistency}
+For each of 120 loaded intervals, we fix the first TCP point in the object frame and predict its subsequent world position. Both pads must register more than 0.01 N. Across 16,554 later samples from 55 replays, median error is 0.467 mm. Lagging the object by one 30 Hz frame increases it to 2.254 mm. The median increases in all eight recordings. This residual measures internal grasp consistency.
+\page{STUDY 4}{Visual inference and local correction}
+\subsection{A paired test of generated programs}
+We take ten evenly spaced clips by identifier from each of the new packing, bottle and tray groups. Each effort level receives the same reference image and nine chronological frames. The requested program specifies the primitive, initial side or orientation, final support, image anchor and confidence. The anchor is the sponge center for packing and tray transport, or the bottle cap for reorientation.
+For each predicted anchor, we back-project its displacement relative to the fitted landmark onto the working plane. The controller applies this spatial error to the planned grasp while the simulated objects stay at their nominal positions. The offset fades during transport. This test isolates visual localization given the fitted scene and a fixed approach program. Errors in semantic fields also fail the corresponding task.
+\panel{plot4}{\textbf{Three inference levels and a local fit.} The same 30 clips enter every row. Local fitting uses the nearest eligible yellow region within 72 pixels for sponge tasks. The measured costs include metered retries.}
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Escalations & Task / 30 & Strict / 30 & USD per program\\\midrule
+Medium & 0 & 29 & 28 & 0.0247\\
+High & 0 & 29 & 27 & 0.0380\\
+Max & 0 & 29 & 27 & 0.0285\\
+Medium $\rightarrow$ Max & 0 & 29 & 28 & 0.0247\\
+High $\rightarrow$ Max & 0 & 29 & 27 & 0.0380\\
+Max and local fitting & 0 & 30 & 29 & 0.0285\\\bottomrule
+\end{tabular*}}
+The confidence routes switch to Max below 0.90 or on an incompatible primitive and attribute. No program triggers either rule. The 90 generated programs yield 180 policy outcomes and 95 distinct controller inputs. The two additional strict passes after local fitting both come from packing. The fit and the sponge reference share a color cue, so the pixel comparison measures agreement with the fitted landmark.
+\subsection{Generation cost}
+The conversion batch generated 61 Max programs, including two screened out. Its 584,155 tokens cost an estimated USD 8.53. The matched comparison adds 328,970 tokens and USD 2.74. The combined estimate is USD 11.27 for 913,125 metered tokens, at USD 8, 0.40 and 40 per million uncached input, cached input and output tokens. Unmetered attempts are listed separately in the receipts. Replays incur no repeat charge for earlier programs.
+\page{STUDY 5}{Robustness and feedback policies}
+\subsection{Dynamics under uncertain initial conditions}
+Eight new scenes from each of three tasks receive 30 draws each. We vary both planar coordinates by up to 10 mm, scale payload mass and inertia by 0.8--1.2, and scale sliding friction at the fingers by 0.65--1.4. The two packing objects move independently. The tray and its contents share a translation. The targets stay fixed. Each nominal scene passes replay verification.
+The task test checks the required lift, placement, support and release. The strict test also requires continuous pad load, kinematic validity, no unexpected robot contact and at most 3 mm of modeled contact overlap. Overall, 475/720 trials reach the task goal and 303/720 meet the strict test. Bottles have the highest strict count (165/240), followed by packing (78/240) and trays (60/240).
+\panel{plot5}{\textbf{Contact under perturbation.} On the right, both controllers face the first five draws from each of the 24 scenes. Only the recentered controller receives the true initial translation.}
+\subsection{Recenter the grasp}
+For 120 matched draws, we translate the grasp target by the known displacement, solve the new joint path and return to the nominal placement path. Mass and friction remain unknown. Task passes increase from 67 to 118. Strict passes rise from 48 to 105, comprising 60 gains and three losses. The gain is 47.5 percentage points (95\% interval 34.2--60.0, 10,000 paired resamples by clip). The interval describes these recordings. The controller receives the displacement directly, so the effect measures the value of accurate registration.
+\subsection{Frozen policy evaluation}
+We re-evaluate the original 60 state-feedback networks on five fixed simulation tasks, with three seeds and 50 matched resets per network. The 3,000 rollouts reproduce the earlier outcomes. The policies retain their original training sets.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Demonstrations per policy & Task / 750 & Valid task / 750 & Mean final error (m)\\\midrule
+One direct & 114 & 0 & 0.481\\
+One corrected & 296 & 296 & 0.155\\
+Ten corrected & 499 & 499 & 0.034\\
+Twenty-five corrected & 486 & 486 & 0.025\\\bottomrule
+\end{tabular*}}
+The ten-example condition improves task completion by 27.07 points relative to one corrected example. The change from ten to twenty-five is $-1.73$ points (95\% interval $[-5.33,1.47]$).
+\page{EVIDENCE AND REPRODUCTION}{Coverage and earlier protocols}
+\subsection{Selection and clocks}
+Of 135 clips, 58 public ego clips, three project demonstrations and two YouCook2 clips contribute to the collection. Six adjacent factory segments form one trajectory. The original bore recording supplies 22 additional tail frames. Two continuous shots of mixing batter and one shot of beating eggs yield three kitchen trajectories. We model the whisk and 144 planar particles to measure containment and redistribution. The sponge is a rigid proxy. Scale and occluded geometry are estimated from monocular evidence.
+The remaining 72 clips comprise excluded tasks (17), moving workspaces (18), deformation (12), fine contacts (13), hidden transitions (9) and material changes (3). The 59 retained trajectories contain 19 packing, 16 bottle, 15 tray, three whisking, two cap, two surface-contact, one fruit and one drawer sequence. Fifty of these come from three tabletop recordings. Evaluation splits should group clips by recording.
+\subsection{Verification and timing}
+We generated 51 new trajectories and re-executed eight archived controllers, retaining their checked robot images. The archive contains 21,780 frames and 36,274 arm samples at 30 Hz, except the bore task at 15 Hz. Every pose was reconstructed by forward kinematics. Peak TCP speed, angular rate and joint speed are 0.563 m/s, 1.476 rad/s and 2.088 rad/s. Peak modeled overlap is 2.204 mm. The production clock spans 20 min 23 s. The subsequent parallel study spans 15 min 56 s from setup to the last scheduled evaluation.
+\subsection{Earlier fixtures, camera views and mobile tasks}
+A separate 960 Hz reset test turns the cap by $112.27^\circ$ with closed fingers and $218.41^\circ$ after releasing for the reset. Aligned insertion reaches 8.00 mm. In long packing, 23 of 30 perturbed runs complete all 40 transfers, with 1,193 of 1,200 successful transfers overall. One of two additional cap recordings qualifies for transfer and reaches $218.03^\circ$. The earlier 15-case camera audit covers 39 views, 26,395 decoded frames and 9,906 arm samples. Mobile traces measure 6.910 m of navigation and 0.852 m of loaded travel.
+\subsection{Data access}
+The \href{\project}{gallery} provides paired views, source attribution and motion files. The \href{\repo/tree/main/paper/tables}{tables} identify each protocol, including the earlier fixtures. The \href{\repo/tree/main/ego2robot/studio12}{reproduction guide} describes how to verify the states and rerun the evaluations. Internet references link to the publishers' players.
+\begingroup\footnotesize\setlength{\bibsep}{1.5pt}
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \endgroup

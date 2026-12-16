@@ -1,0 +1,19 @@
+{
+  "v8_trajectories": 8,
+  "v8_motion_pass": 8,
+  "v8_total_frames": 4654,
+  "v8_tracked_frames": 4654,
+  "v8_max_error_mm": 0.10000075421782724,
+  "physics_hz": 960,
+  "paired_cap_q": true,
+  "matched_insert_reset_jaw_z": true,
+  "packing_trials": 31,
+  "packing_nominal_pass": true,
+  "packing_perturbed_pass": 23,
+  "packing_perturbed_total": 30,
+  "packing_transfer_pass": 1193,
+  "packing_transfer_total": 1200,
+  "start_utc": "2026-12-16T11:58:56.744403+00:00",
+  "end_utc": "2026-12-16T11:59:03.989739+00:00",
+  "wall_s": 7.245160707971081
+}

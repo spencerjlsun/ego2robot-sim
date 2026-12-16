@@ -1,0 +1,116 @@
+{
+  "verified": true,
+  "wall_s": 38.43142104148865,
+  "transfer_rows": 472,
+  "transfer_frames": 174240,
+  "arm_samples": 290192,
+  "max_fk_m": 0.0,
+  "max_rotation_element": 0.0,
+  "max_overlap_discrepancy_m": 0.0,
+  "offset_comparison_rows": 3540,
+  "station_rows": 295,
+  "dynamic_trials": 96,
+  "registration_gain_pp": {
+    "recordings": 11,
+    "seed": 31047,
+    "samples": 10000,
+    "estimate": 98.92655367231639,
+    "ci95_pp": [
+      98.39080459770115,
+      99.26553672316383
+    ]
+  },
+  "iiwa_100mm_gain_pp": {
+    "recordings": 11,
+    "seed": 31047,
+    "samples": 10000,
+    "estimate": 44.067796610169495,
+    "ci95_pp": [
+      2.5,
+      73.75
+    ]
+  },
+  "source_groups": [
+    [
+      "hoyer_pick-00156",
+      "hoyer_pick-00510",
+      "hoyer_pick-00900",
+      "hoyer_pick-01260",
+      "hoyer_pick-01620",
+      "hoyer_pick-01980",
+      "hoyer_pick-02340",
+      "hoyer_pick-02700",
+      "hoyer_pick-03450",
+      "hoyer_pick-03810",
+      "hoyer_pick-04140",
+      "hoyer_pick-04500",
+      "hoyer_pick-04860",
+      "hoyer_pick-05250",
+      "hoyer_pick-05640",
+      "hoyer_pick-06000",
+      "hoyer_pick-06360",
+      "hoyer_pick-06720",
+      "pack"
+    ],
+    [
+      "hoyer_reorient-00180",
+      "hoyer_reorient-00540",
+      "hoyer_reorient-00900",
+      "hoyer_reorient-01260",
+      "hoyer_reorient-01620",
+      "hoyer_reorient-01980",
+      "hoyer_reorient-02340",
+      "hoyer_reorient-02700",
+      "hoyer_reorient-03060",
+      "hoyer_reorient-03420",
+      "hoyer_reorient-03780",
+      "hoyer_reorient-04140",
+      "hoyer_reorient-04500",
+      "hoyer_reorient-04860",
+      "hoyer_reorient-05220",
+      "hoyer_reorient-05550"
+    ],
+    [
+      "hoyer_tray-00150",
+      "hoyer_tray-00540",
+      "hoyer_tray-00960",
+      "hoyer_tray-01350",
+      "hoyer_tray-01740",
+      "hoyer_tray-02130",
+      "hoyer_tray-02910",
+      "hoyer_tray-03300",
+      "hoyer_tray-03690",
+      "hoyer_tray-04080",
+      "hoyer_tray-04470",
+      "hoyer_tray-04860",
+      "hoyer_tray-05250",
+      "hoyer_tray-05640",
+      "return"
+    ],
+    [
+      "redcap"
+    ],
+    [
+      "tallcap"
+    ],
+    [
+      "polish"
+    ],
+    [
+      "batter_in",
+      "batter_out"
+    ],
+    [
+      "eggs"
+    ],
+    [
+      "fruit"
+    ],
+    [
+      "drawer"
+    ],
+    [
+      "erase"
+    ]
+  ]
+}

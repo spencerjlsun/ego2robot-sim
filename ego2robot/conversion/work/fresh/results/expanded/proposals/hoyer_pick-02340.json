@@ -1,0 +1,107 @@
+{
+  "program": {
+    "active": [
+      "yellow rectangular sponge",
+      "small teal tube"
+    ],
+    "mode": "two_object",
+    "fixed": "Clear rectangular bin centered on the white tabletop.",
+    "events": [
+      {
+        "cell": 0,
+        "event": "Sponge rests yellow face up, angled from lower left to upper right.",
+        "hand": "none",
+        "xy": [
+          0.36,
+          0.68
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Tube rests to the right, angled from upper left to lower right.",
+        "hand": "none",
+        "xy": [
+          0.63,
+          0.61
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Left fingers close around sponge.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Right fingers pinch tube.",
+        "hand": "right",
+        "xy": null
+      },
+      {
+        "cell": 7,
+        "event": "Sponge lifts toward left side of bin.",
+        "hand": "left",
+        "xy": [
+          0.42,
+          0.5
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Tube lifts toward right side of bin.",
+        "hand": "right",
+        "xy": [
+          0.56,
+          0.47
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Right fingers open, leaving tube diagonally inside bin.",
+        "hand": "right",
+        "xy": [
+          0.53,
+          0.55
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Left hand lowers sponge beside tube.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.51
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Left fingers open around the diagonal, yellow-face-up sponge.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.46
+        ]
+      }
+    ],
+    "goal": "Both objects rest inside the bin, sponge on the left and tube visible on the right.",
+    "grasp": "Grip the sponge with the left hand and pinch the tube with the right, transfer independently, then release the tube before the sponge.",
+    "risk": "Finger occlusion makes the exact release instants uncertain. The tube appears to settle first."
+  },
+  "frames": [
+    142,
+    149,
+    156,
+    163,
+    170,
+    177,
+    183,
+    190,
+    197,
+    204,
+    211,
+    218
+  ],
+  "call_ids": [
+    "ddcff1cccf0c4b16ae1ff10a44ec9dc2"
+  ]
+}

@@ -1,0 +1,2459 @@
+{
+  "author": "Jianli Sun",
+  "institution": "Institute of Automation, Chinese Academy of Science",
+  "input_clips": 135,
+  "input_frames": 51589,
+  "accepted_source_clips": 63,
+  "accepted_by_collection": {
+    "Own demonstrations": 3,
+    "Public Ego": 58,
+    "YouCook2": 2
+  },
+  "skipped": 72,
+  "skip_counts": {
+    "excluded_task": 17,
+    "deformation": 12,
+    "fine_contact": 13,
+    "moving_workspace": 18,
+    "hidden_state": 9,
+    "material_change": 3
+  },
+  "trajectories": 59,
+  "production": {
+    "New": 51,
+    "Reference replay": 4,
+    "Archive replay": 4
+  },
+  "by_category": {
+    "Bottle": 16,
+    "Whisking": 3,
+    "Loaded tray": 15,
+    "Two objects": 19,
+    "Drawer": 1,
+    "Cap removal": 2,
+    "Surface contact": 2,
+    "Fruit": 1
+  },
+  "frames": 21780,
+  "seconds": 763.3333,
+  "solver_steps": 730939,
+  "arm_samples": 36274,
+  "peak": {
+    "max_linear_m_s": 0.5626094186122887,
+    "max_angular_rad_s": 1.4756663969486363,
+    "max_joint_rad_s": 2.0879212239116782,
+    "max_width_m": 0.08000132792573325,
+    "max_command_m": 0.08,
+    "max_overlap_mm": 2.2043603145956574,
+    "source_readback_peak": 2.007080078125,
+    "max_radius_m": 0.7430437402985205
+  },
+  "minimum": {
+    "min_radius_m": 0.3312959402105603,
+    "min_height_m": 0.01929999999991756
+  },
+  "tasks": [
+    {
+      "id": "hoyer_reorient-03060",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-03060"
+      ],
+      "first": 40,
+      "last": 102,
+      "frames": 315,
+      "hz": 30,
+      "poster": 84,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 right approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 207,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.37128615169082346,
+      "speed": 0.27202028011922064,
+      "time_s": 10.5,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "batter_out",
+      "family": "Whisking",
+      "mode": "New",
+      "sources": [
+        "v6_whisk_batter"
+      ],
+      "first": 108,
+      "last": 196,
+      "frames": 315,
+      "hz": 30,
+      "poster": 314,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "adapter_whisk"
+      ],
+      "title": "Whisk batter and lift the tool",
+      "goal": "Lift the whisk clear of the bowl.",
+      "notes": "One continuous shot. The whisk is fixed in the hand. Planar particles model redistribution. Turn count and direction are prescribed.",
+      "contact_frames": 215,
+      "correction": "continuous_in_bowl_path",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.3543674371956032,
+      "speed": 0.21406012541093,
+      "time_s": 10.5,
+      "contact_marks": [
+        16,
+        30,
+        53,
+        82,
+        143,
+        201,
+        240,
+        243,
+        248
+      ]
+    },
+    {
+      "id": "hoyer_tray-03300",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-03300"
+      ],
+      "first": 104,
+      "last": 239,
+      "frames": 468,
+      "hz": 30,
+      "poster": 234,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 03300",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 176. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 223,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5610528442654724,
+      "speed": 0.4240287874926762,
+      "time_s": 15.6,
+      "contact_marks": [
+        70,
+        288
+      ]
+    },
+    {
+      "id": "hoyer_pick-02340",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-02340"
+      ],
+      "first": 142,
+      "last": 235,
+      "frames": 385,
+      "hz": 30,
+      "poster": 329,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Rolling the sponge beside a tube",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The rigid sponge rotates at release and settles under gravity. The photographed foam can deform.",
+      "contact_frames": 233,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.7004921511251827,
+      "speed": 0.3662611661246967,
+      "time_s": 12.8333,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "drawer",
+      "family": "Drawer",
+      "mode": "Reference replay",
+      "sources": [
+        "v6_open_drawer"
+      ],
+      "first": 0,
+      "last": 180,
+      "frames": 322,
+      "hz": 30,
+      "poster": 225,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "drawer",
+        "cube"
+      ],
+      "title": "Open the drawer",
+      "goal": "Slide the drawer open and place the block inside.",
+      "notes": "The drawer travels along one fitted rail.",
+      "contact_frames": 121,
+      "correction": "rail_constrained",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2425988782707425,
+      "speed": 0.3690976692419056,
+      "time_s": 10.7333,
+      "contact_marks": [
+        58,
+        211
+      ]
+    },
+    {
+      "id": "tallcap",
+      "family": "Cap removal",
+      "mode": "Archive replay",
+      "sources": [
+        "smartdeer_03-00000"
+      ],
+      "first": 27,
+      "last": 488,
+      "frames": 580,
+      "hz": 30,
+      "poster": 306,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bottle",
+        "obj_cap"
+      ],
+      "title": "Open the tall bottle",
+      "goal": "Brace the bottle and lift the released cap clear.",
+      "notes": "The second hand covers part of the cap during the turn.",
+      "contact_frames": 548,
+      "correction": "brace_and_turn",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.49451368172201005,
+      "speed": 0.24283743913114583,
+      "time_s": 19.3333,
+      "contact_marks": [
+        32
+      ]
+    },
+    {
+      "id": "polish",
+      "family": "Surface contact",
+      "mode": "Archive replay",
+      "sources": [
+        "galafinger_00-00000",
+        "galafinger_00-00360",
+        "galafinger_00-00630",
+        "galafinger_00-00930",
+        "galafinger_00-01260",
+        "galafinger_00-01620"
+      ],
+      "first": 0,
+      "last": 1971,
+      "frames": 1120,
+      "hz": 15,
+      "poster": 600,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "flex"
+      ],
+      "title": "Two passes inside a bore",
+      "goal": "Trace two loaded arcs against the inner wall with a compliant tool.",
+      "notes": "One continuous recording spans six adjacent clips and 22 additional source frames. The measured outcome is tool contact.",
+      "contact_frames": 965,
+      "correction": "maintain_surface_load",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.6264844086070129,
+      "speed": 0.1134462271333968,
+      "time_s": 74.6667,
+      "contact_marks": [
+        33,
+        527
+      ]
+    },
+    {
+      "id": "eggs",
+      "family": "Whisking",
+      "mode": "New",
+      "sources": [
+        "v6_beat_eggs"
+      ],
+      "first": 97,
+      "last": 170,
+      "frames": 359,
+      "hz": 30,
+      "poster": 82,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "adapter_whisk"
+      ],
+      "title": "Beat the eggs in the glass bowl",
+      "goal": "Move the whisk through both material regions and keep it in the bowl.",
+      "notes": "One continuous shot. The whisk is fixed in the hand. Planar particles model redistribution. Turn count and direction are prescribed.",
+      "contact_frames": 287,
+      "correction": "continuous_in_bowl_path",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.1385851849754336,
+      "speed": 0.21060454527416306,
+      "time_s": 11.9667,
+      "contact_marks": [
+        32,
+        47,
+        64,
+        71,
+        77,
+        150,
+        182,
+        214,
+        230,
+        245,
+        315,
+        334,
+        350
+      ]
+    },
+    {
+      "id": "fruit",
+      "family": "Fruit",
+      "mode": "Reference replay",
+      "sources": [
+        "v6_sort_fruit"
+      ],
+      "first": 0,
+      "last": 142,
+      "frames": 186,
+      "hz": 30,
+      "poster": 95,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "fruit"
+      ],
+      "title": "Sort the green fruit",
+      "goal": "Set the green fruit into the bowl.",
+      "notes": "One transfer is shown.",
+      "contact_frames": 75,
+      "correction": "top_grasp_and_release",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.396669467195656,
+      "speed": 0.3848360361254677,
+      "time_s": 6.2,
+      "contact_marks": [
+        58
+      ]
+    },
+    {
+      "id": "hoyer_pick-03810",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-03810"
+      ],
+      "first": 55,
+      "last": 127,
+      "frames": 383,
+      "hz": 30,
+      "poster": 327,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Packing over the rear rim",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The right wrist clears the workspace before the left hand rolls the sponge. It settles against the tube at an angle of 48 degrees.",
+      "contact_frames": 231,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.3801235173386333,
+      "speed": 0.4655798432550885,
+      "time_s": 12.7667,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "erase",
+      "family": "Surface contact",
+      "mode": "Archive replay",
+      "sources": [
+        "v6_erase_board"
+      ],
+      "first": 0,
+      "last": 221,
+      "frames": 297,
+      "hz": 30,
+      "poster": 159,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "eraser",
+        "compliant_felt"
+      ],
+      "title": "A single loaded stroke",
+      "goal": "Sweep the felt across the marked board under normal load.",
+      "notes": "The measurement is the loaded path on the board.",
+      "contact_frames": 185,
+      "correction": "maintain_surface_load",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.02211375154286,
+      "speed": 0.36119301862828274,
+      "time_s": 9.9,
+      "contact_marks": [
+        67
+      ]
+    },
+    {
+      "id": "batter_in",
+      "family": "Whisking",
+      "mode": "New",
+      "sources": [
+        "v6_whisk_batter"
+      ],
+      "first": 0,
+      "last": 107,
+      "frames": 359,
+      "hz": 30,
+      "poster": 358,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "adapter_whisk"
+      ],
+      "title": "Stir flour into the wet center",
+      "goal": "Move the whisk through both material regions and keep it in the bowl.",
+      "notes": "One continuous shot. The whisk is fixed in the hand. Planar particles model redistribution. Turn count and direction are prescribed.",
+      "contact_frames": 274,
+      "correction": "continuous_in_bowl_path",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.0959071855884874,
+      "speed": 0.21405662550283563,
+      "time_s": 11.9667,
+      "contact_marks": [
+        32,
+        47,
+        77,
+        102,
+        199,
+        256,
+        260,
+        292,
+        313,
+        321,
+        337,
+        342
+      ]
+    },
+    {
+      "id": "redcap",
+      "family": "Cap removal",
+      "mode": "Archive replay",
+      "sources": [
+        "smartdeer_02-00000"
+      ],
+      "first": 24,
+      "last": 323,
+      "frames": 366,
+      "hz": 30,
+      "poster": 199,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bottle",
+        "obj_cap"
+      ],
+      "title": "Open the red cap",
+      "goal": "Brace the bottle, turn the cap, regrasp and remove it.",
+      "notes": "The bottle is stabilized during the turn. Packaging geometry is approximate.",
+      "contact_frames": 334,
+      "correction": "brace_and_turn",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.494736479598831,
+      "speed": 0.24283743913114583,
+      "time_s": 12.2,
+      "contact_marks": [
+        32
+      ]
+    },
+    {
+      "id": "pack",
+      "family": "Two objects",
+      "mode": "Reference replay",
+      "sources": [
+        "hoyer_pick-03060"
+      ],
+      "first": 112,
+      "last": 191,
+      "frames": 322,
+      "hz": 30,
+      "poster": 154,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Pack the sponge and tube",
+      "goal": "Place the two objects in the bin and release them separately.",
+      "notes": "The sponge is a rigid approximation.",
+      "contact_frames": 202,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.6148192270368653,
+      "speed": 0.3704484999442238,
+      "time_s": 10.7333,
+      "contact_marks": [
+        53
+      ]
+    },
+    {
+      "id": "return",
+      "family": "Loaded tray",
+      "mode": "Reference replay",
+      "sources": [
+        "hoyer_tray-02520"
+      ],
+      "first": 40,
+      "last": 187,
+      "frames": 445,
+      "hz": 30,
+      "poster": 272,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_basket",
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Return the loaded tray",
+      "goal": "Move the loaded tray to the tabletop and back.",
+      "notes": "Both items are free to move on the tray.",
+      "contact_frames": 210,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.583505928989866,
+      "speed": 0.36637359814878456,
+      "time_s": 14.8333,
+      "contact_marks": [
+        68,
+        272
+      ]
+    },
+    {
+      "id": "hoyer_reorient-05220",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-05220"
+      ],
+      "first": 10,
+      "last": 85,
+      "frames": 292,
+      "hz": 30,
+      "poster": 82,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 left approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 184,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2216032767489776,
+      "speed": 0.2710827585856217,
+      "time_s": 9.7333,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_tray-03690",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-03690"
+      ],
+      "first": 264,
+      "last": 341,
+      "frames": 245,
+      "hz": 30,
+      "poster": 244,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Basket to worktop \u2022 03690",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 337. The wrists partly hide the tray during transport. The selected interval ends after the first set-down.",
+      "contact_frames": 111,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.43708937716871005,
+      "speed": 0.4241731566322059,
+      "time_s": 8.1667,
+      "contact_marks": [
+        70
+      ]
+    },
+    {
+      "id": "hoyer_pick-00156",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-00156"
+      ],
+      "first": 15,
+      "last": 101,
+      "frames": 346,
+      "hz": 30,
+      "poster": 302,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Parallel pickup on opposite sides",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 204,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.8320461612048684,
+      "speed": 0.36006206488127707,
+      "time_s": 11.5333,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-00510",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-00510"
+      ],
+      "first": 41,
+      "last": 122,
+      "frames": 344,
+      "hz": 30,
+      "poster": 302,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Packing two lengthwise objects",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 203,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.6700599871891213,
+      "speed": 0.3785577452570728,
+      "time_s": 11.4667,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-00900",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-00900"
+      ],
+      "first": 0,
+      "last": 94,
+      "frames": 387,
+      "hz": 30,
+      "poster": 344,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Reorienting a crosswise tube",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The left gripper grasps 16 mm off the tube center to clear the box rim while preserving the initial placement.",
+      "contact_frames": 246,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.5472380936316452,
+      "speed": 0.3762275515328419,
+      "time_s": 12.9,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-01260",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-01260"
+      ],
+      "first": 142,
+      "last": 234,
+      "frames": 340,
+      "hz": 30,
+      "poster": 302,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Packing from diagonal starts",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 203,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.7695038601030968,
+      "speed": 0.4239264437659453,
+      "time_s": 11.3333,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-01620",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-01620"
+      ],
+      "first": 0,
+      "last": 95,
+      "frames": 371,
+      "hz": 30,
+      "poster": 329,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Turning the sponge across the box",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 230,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.669595309009234,
+      "speed": 0.3750551833925113,
+      "time_s": 12.3667,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-01980",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-01980"
+      ],
+      "first": 25,
+      "last": 102,
+      "frames": 340,
+      "hz": 30,
+      "poster": 302,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loading with the sponge on the left",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 204,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.8819384429556343,
+      "speed": 0.40381811532889916,
+      "time_s": 11.3333,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "hoyer_pick-02700",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-02700"
+      ],
+      "first": 117,
+      "last": 193,
+      "frames": 462,
+      "hz": 30,
+      "poster": 424,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Staggered pickup in a narrow workspace",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The right gripper lifts the tube first to make room for the neighboring sponge grasp. Both grips overlap before placement.",
+      "contact_frames": 331,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.6340760552064757,
+      "speed": 0.4657172115527826,
+      "time_s": 15.4,
+      "contact_marks": [
+        56
+      ]
+    },
+    {
+      "id": "hoyer_pick-03450",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-03450"
+      ],
+      "first": 47,
+      "last": 121,
+      "frames": 461,
+      "hz": 30,
+      "poster": 423,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Separating two neighboring grasps",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The right gripper lifts the tube first to make room for the neighboring sponge grasp. Both grips overlap before placement.",
+      "contact_frames": 330,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.7720516219444076,
+      "speed": 0.4615626924137078,
+      "time_s": 15.3667,
+      "contact_marks": [
+        56
+      ]
+    },
+    {
+      "id": "hoyer_pick-04140",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-04140"
+      ],
+      "first": 99,
+      "last": 166,
+      "frames": 340,
+      "hz": 30,
+      "poster": 302,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Bringing in a diagonally placed sponge",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 203,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 2.2043603145956574,
+      "speed": 0.4399195690160544,
+      "time_s": 11.3333,
+      "contact_marks": [
+        62
+      ]
+    },
+    {
+      "id": "hoyer_pick-04500",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-04500"
+      ],
+      "first": 25,
+      "last": 98,
+      "frames": 410,
+      "hz": 30,
+      "poster": 372,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Turning two objects across the box",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The two grippers carry separate free bodies. Staggered placements keep the wrists clear of one another.",
+      "contact_frames": 273,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 2.090235130646845,
+      "speed": 0.4151618256134721,
+      "time_s": 13.6667,
+      "contact_marks": [
+        62
+      ]
+    },
+    {
+      "id": "hoyer_pick-04860",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-04860"
+      ],
+      "first": 132,
+      "last": 196,
+      "frames": 342,
+      "hz": 30,
+      "poster": 304,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Returning two items from the back edge",
+      "goal": "Place the yellow sponge on the left and the teal tube on the right inside the clear bin, then withdraw both hands.",
+      "notes": "The sponge initially straddles the green and white panels. The interval ends before the next removal.",
+      "contact_frames": 205,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.1965328137846332,
+      "speed": 0.40576682537328174,
+      "time_s": 11.4,
+      "contact_marks": [
+        62
+      ]
+    },
+    {
+      "id": "hoyer_pick-05250",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-05250"
+      ],
+      "first": 157,
+      "last": 243,
+      "frames": 366,
+      "hz": 30,
+      "poster": 323,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Turning the sponge from the right",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 225,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.9527142977029983,
+      "speed": 0.384677839658119,
+      "time_s": 12.2,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "hoyer_pick-05640",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-05640"
+      ],
+      "first": 163,
+      "last": 237,
+      "frames": 367,
+      "hz": 30,
+      "poster": 325,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Rotating a horizontal tube",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 228,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.560656116865293,
+      "speed": 0.4373496257281365,
+      "time_s": 12.2333,
+      "contact_marks": [
+        60
+      ]
+    },
+    {
+      "id": "hoyer_pick-06000",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-06000"
+      ],
+      "first": 109,
+      "last": 176,
+      "frames": 369,
+      "hz": 30,
+      "poster": 331,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Placing the sponge at an angle",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 233,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 2.005324416891993,
+      "speed": 0.3959338793231008,
+      "time_s": 12.3,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "hoyer_pick-06360",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-06360"
+      ],
+      "first": 1,
+      "last": 73,
+      "frames": 344,
+      "hz": 30,
+      "poster": 306,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Aligning two front-to-back placements",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 208,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.6847077532194674,
+      "speed": 0.40652084204468764,
+      "time_s": 11.4667,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "hoyer_pick-06720",
+      "family": "Two objects",
+      "mode": "New",
+      "sources": [
+        "hoyer_pick-06720"
+      ],
+      "first": 38,
+      "last": 102,
+      "frames": 372,
+      "hz": 30,
+      "poster": 333,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_bin",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Laying the sponge across the right side",
+      "goal": "Place the yellow sponge on the right and the teal tube on the left inside the clear bin, then withdraw both hands.",
+      "notes": "The two hands approach the bin together in the recording. The robot staggers its descents to clear the rim.",
+      "contact_frames": 235,
+      "correction": "independent_grasps",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 1.4264594885020128,
+      "speed": 0.38361691725083563,
+      "time_s": 12.4,
+      "contact_marks": [
+        61
+      ]
+    },
+    {
+      "id": "hoyer_reorient-00180",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-00180"
+      ],
+      "first": 60,
+      "last": 136,
+      "frames": 231,
+      "hz": 30,
+      "poster": 73,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 right approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.28879928791472725,
+      "speed": 0.3234759912348035,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-00540",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-00540"
+      ],
+      "first": 0,
+      "last": 65,
+      "frames": 231,
+      "hz": 30,
+      "poster": 75,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 right approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.3175557606706422,
+      "speed": 0.3732879395139212,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-00900",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-00900"
+      ],
+      "first": 80,
+      "last": 144,
+      "frames": 231,
+      "hz": 30,
+      "poster": 73,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 right approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.31108554200440924,
+      "speed": 0.3482673536529994,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-01260",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-01260"
+      ],
+      "first": 0,
+      "last": 65,
+      "frames": 231,
+      "hz": 30,
+      "poster": 74,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 right approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2973881128139809,
+      "speed": 0.2705543161583215,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-01620",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-01620"
+      ],
+      "first": 80,
+      "last": 144,
+      "frames": 231,
+      "hz": 30,
+      "poster": 73,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 left approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.28914647151519507,
+      "speed": 0.3760764105616443,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-01980",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-01980"
+      ],
+      "first": 0,
+      "last": 68,
+      "frames": 231,
+      "hz": 30,
+      "poster": 75,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 left approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2895886212666797,
+      "speed": 0.36091578465138296,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-02340",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-02340"
+      ],
+      "first": 190,
+      "last": 253,
+      "frames": 231,
+      "hz": 30,
+      "poster": 74,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 left approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2889350847225205,
+      "speed": 0.3490249184675872,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-02700",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-02700"
+      ],
+      "first": 100,
+      "last": 165,
+      "frames": 231,
+      "hz": 30,
+      "poster": 76,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "White cap \u00b7 left approach",
+      "goal": "Move the standing bottle from the tabletop into the basket and release it upright.",
+      "notes": "A cap grasp preserves the vertical axis during the transfer. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 123,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.302445527755604,
+      "speed": 0.3440823520727626,
+      "time_s": 7.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-03420",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-03420"
+      ],
+      "first": 80,
+      "last": 150,
+      "frames": 295,
+      "hz": 30,
+      "poster": 161,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 right approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 187,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.23324437057573041,
+      "speed": 0.27164224940597115,
+      "time_s": 9.8333,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-03780",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-03780"
+      ],
+      "first": 10,
+      "last": 75,
+      "frames": 364,
+      "hz": 30,
+      "poster": 109,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 right approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 256,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2376513443155494,
+      "speed": 0.27392531044043267,
+      "time_s": 12.1333,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-04140",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-04140"
+      ],
+      "first": 60,
+      "last": 136,
+      "frames": 293,
+      "hz": 30,
+      "poster": 162,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 right approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 185,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2171848296883442,
+      "speed": 0.27348010582266724,
+      "time_s": 9.7667,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-04500",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-04500"
+      ],
+      "first": 20,
+      "last": 90,
+      "frames": 332,
+      "hz": 30,
+      "poster": 109,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 left approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 224,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.21029919085891827,
+      "speed": 0.27407333924934374,
+      "time_s": 11.0667,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-04860",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-04860"
+      ],
+      "first": 80,
+      "last": 145,
+      "frames": 298,
+      "hz": 30,
+      "poster": 86,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 left approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 190,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2471953270844476,
+      "speed": 0.27126753294890366,
+      "time_s": 9.9333,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_reorient-05550",
+      "family": "Bottle",
+      "mode": "New",
+      "sources": [
+        "hoyer_reorient-05550"
+      ],
+      "first": 130,
+      "last": 193,
+      "frames": 291,
+      "hz": 30,
+      "poster": 83,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_bottle"
+      ],
+      "title": "Green seal \u00b7 left approach",
+      "goal": "Turn the horizontal bottle upright and set it inside the basket.",
+      "notes": "The wrist turns above the rim. The forearm briefly occludes the bottle during the turn. The basket and work surface are photographed. Bottle shape and camera are estimated.",
+      "contact_frames": 183,
+      "correction": "clear_rim_then_seat",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.2426324904032448,
+      "speed": 0.27130306853481667,
+      "time_s": 9.7,
+      "contact_marks": [
+        36
+      ]
+    },
+    {
+      "id": "hoyer_tray-00150",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-00150"
+      ],
+      "first": 210,
+      "last": 379,
+      "frames": 463,
+      "hz": 30,
+      "poster": 232,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 00150",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 294. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 217,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5476381696415512,
+      "speed": 0.45429158517343476,
+      "time_s": 15.4333,
+      "contact_marks": [
+        70,
+        286
+      ]
+    },
+    {
+      "id": "hoyer_tray-00540",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-00540"
+      ],
+      "first": 149,
+      "last": 312,
+      "frames": 453,
+      "hz": 30,
+      "poster": 226,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 00540",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 231. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 207,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5709485326332218,
+      "speed": 0.42632785955233593,
+      "time_s": 15.1,
+      "contact_marks": [
+        70,
+        280
+      ]
+    },
+    {
+      "id": "hoyer_tray-00960",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-00960"
+      ],
+      "first": 216,
+      "last": 376,
+      "frames": 456,
+      "hz": 30,
+      "poster": 228,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 00960",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 294. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 211,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5376821521817298,
+      "speed": 0.4628027553180064,
+      "time_s": 15.2,
+      "contact_marks": [
+        70,
+        282
+      ]
+    },
+    {
+      "id": "hoyer_tray-01350",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-01350"
+      ],
+      "first": 139,
+      "last": 293,
+      "frames": 454,
+      "hz": 30,
+      "poster": 227,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 01350",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 216. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 208,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5260653314504418,
+      "speed": 0.426565562233543,
+      "time_s": 15.1333,
+      "contact_marks": [
+        70,
+        281
+      ]
+    },
+    {
+      "id": "hoyer_tray-01740",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-01740"
+      ],
+      "first": 67,
+      "last": 233,
+      "frames": 453,
+      "hz": 30,
+      "poster": 226,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 01740",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 151. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated. The pickup yaw was reduced to clear the basket.",
+      "contact_frames": 208,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5358273152960846,
+      "speed": 0.4369824329131397,
+      "time_s": 15.1,
+      "contact_marks": [
+        70,
+        280
+      ]
+    },
+    {
+      "id": "hoyer_tray-02130",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-02130"
+      ],
+      "first": 136,
+      "last": 283,
+      "frames": 463,
+      "hz": 30,
+      "poster": 231,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 02130",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 212. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 217,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.573053535783471,
+      "speed": 0.42262427459713,
+      "time_s": 15.4333,
+      "contact_marks": [
+        70,
+        285
+      ]
+    },
+    {
+      "id": "hoyer_tray-02910",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-02910"
+      ],
+      "first": 80,
+      "last": 217,
+      "frames": 492,
+      "hz": 30,
+      "poster": 246,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 02910",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the right. The camera is fixed to frame 151. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated. The pickup yaw was reduced to clear the basket.",
+      "contact_frames": 246,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.5641095151991482,
+      "speed": 0.36233943117814116,
+      "time_s": 16.4,
+      "contact_marks": [
+        70,
+        300
+      ]
+    },
+    {
+      "id": "hoyer_tray-04080",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-04080"
+      ],
+      "first": 14,
+      "last": 153,
+      "frames": 495,
+      "hz": 30,
+      "poster": 248,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 04080",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 85. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated. The tube settles closer to the sponge axis than the diagonal tube in the original.",
+      "contact_frames": 250,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.4347539192183323,
+      "speed": 0.5137558207922064,
+      "time_s": 16.5,
+      "contact_marks": [
+        70,
+        302
+      ]
+    },
+    {
+      "id": "hoyer_tray-04470",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-04470"
+      ],
+      "first": 290,
+      "last": 358,
+      "frames": 238,
+      "hz": 30,
+      "poster": 237,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Basket to worktop \u2022 04470",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 356. The wrists partly hide the tray during transport. The selected interval ends after the first set-down.",
+      "contact_frames": 104,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.43152929836082937,
+      "speed": 0.422014930762406,
+      "time_s": 7.9333,
+      "contact_marks": [
+        70
+      ]
+    },
+    {
+      "id": "hoyer_tray-04860",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-04860"
+      ],
+      "first": 23,
+      "last": 151,
+      "frames": 466,
+      "hz": 30,
+      "poster": 232,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 04860",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 90. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated. The pickup yaw was reduced to clear the basket.",
+      "contact_frames": 221,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.43484899853880843,
+      "speed": 0.5626094186122887,
+      "time_s": 15.5333,
+      "contact_marks": [
+        70,
+        286
+      ]
+    },
+    {
+      "id": "hoyer_tray-05250",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-05250"
+      ],
+      "first": 140,
+      "last": 268,
+      "frames": 453,
+      "hz": 30,
+      "poster": 226,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 05250",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 208. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated. The pickup yaw was reduced to clear the basket.",
+      "contact_frames": 207,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.43165929805724307,
+      "speed": 0.3636494525748768,
+      "time_s": 15.1,
+      "contact_marks": [
+        70,
+        280
+      ]
+    },
+    {
+      "id": "hoyer_tray-05640",
+      "family": "Loaded tray",
+      "mode": "New",
+      "sources": [
+        "hoyer_tray-05640"
+      ],
+      "first": 9,
+      "last": 144,
+      "frames": 453,
+      "hz": 30,
+      "poster": 226,
+      "arms": [
+        "left",
+        "right"
+      ],
+      "objects": [
+        "obj_tray",
+        "obj_sponge",
+        "obj_tube"
+      ],
+      "title": "Loaded tray round trip \u2022 05640",
+      "goal": "Lift the loaded tray out of the blue basket and set it on the white panel, then return it to the basket with both items aboard.",
+      "notes": "The sponge is on the left. The camera is fixed to frame 74. The wrists partly hide the tray during transport. The basket rim hides the lower part of the tray when seated.",
+      "contact_frames": 207,
+      "correction": "support_both_rims",
+      "segment_fields": [
+        "first",
+        "last",
+        "phase",
+        "arm_contact_flags",
+        "source_first",
+        "source_last"
+      ],
+      "max_overlap_mm": 0.4317809437838048,
+      "speed": 0.42305747835403873,
+      "time_s": 15.1,
+      "contact_marks": [
+        70,
+        280
+      ]
+    }
+  ]
+}

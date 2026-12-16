@@ -47,3 +47,6 @@ MUJOCO_LOG.TXT
 /ego2robot/release/
 /ego2robot/studio/*.mp4
 /ego2robot/studio/*.wav
+
+/ego2robot/motion/
+/ego2robot/lab12/

@@ -1,0 +1,87 @@
+{
+  "program": {
+    "active": [
+      "blue hand grinder"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Both hands hold the grinder nearly upright beneath the bore.",
+        "hand": "both",
+        "xy": [
+          0.65,
+          0.52
+        ]
+      },
+      {
+        "cell": 1,
+        "event": "The handle tilts left toward the lower-left rim.",
+        "hand": "both",
+        "xy": [
+          0.58,
+          0.48
+        ]
+      },
+      {
+        "cell": 2,
+        "event": "The grinder returns to a nearly upright position.",
+        "hand": "both",
+        "xy": [
+          0.65,
+          0.53
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "The handle swings left again, pointing the grinder diagonally upward.",
+        "hand": "both",
+        "xy": [
+          0.59,
+          0.55
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "The grinder rises along the left side of the bore.",
+        "hand": "both",
+        "xy": [
+          0.6,
+          0.38
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "The grinder settles at the lower-left rim with both grips maintained.",
+        "hand": "both",
+        "xy": [
+          0.56,
+          0.5
+        ]
+      }
+    ],
+    "fixed": "Circular bore in the central metal mold block",
+    "goal": "Grinder angled upward and right toward the lower-left bore rim, with neither hand released.",
+    "grasp": "Steady the grinder near its nose with the right hand and pivot the rear handle with the left.",
+    "mode": "reorient",
+    "risk": "The gloves obscure the grinding tip and exact contact depth."
+  },
+  "frames": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    179,
+    209,
+    239,
+    269,
+    299,
+    329
+  ],
+  "call_ids": [
+    "120b12a94dc34514913d805ead7dca73",
+    "460239bfee6a453b87e1a7fe9a069455",
+    "42e812f9b05e4c84b3a23745383dd86e"
+  ]
+}

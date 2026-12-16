@@ -1,0 +1,316 @@
+{
+  "sensitivity": {
+    "fixed": {
+      "n": 1770,
+      "passed": 19,
+      "ik": 19,
+      "frames": 653400,
+      "arm_samples": 1088220,
+      "tracked": 11342,
+      "median_rms_mm": 8.108600828736389,
+      "fail": {
+        "ik": 1751,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    },
+    "retarget": {
+      "n": 1770,
+      "passed": 1770,
+      "ik": 1770,
+      "frames": 653400,
+      "arm_samples": 1088220,
+      "tracked": 1088220,
+      "median_rms_mm": 0.0388036207584045,
+      "fail": {
+        "ik": 0,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    },
+    "gain_pp": 98.9265536723164,
+    "episode_bootstrap_ci95": [
+      98.41807909604522,
+      99.37853107344633
+    ]
+  },
+  "fixed": {
+    "panda": {
+      "n": 59,
+      "passed": 59,
+      "ik": 59,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36274,
+      "median_rms_mm": 0.0,
+      "fail": {
+        "ik": 0,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    },
+    "iiwa": {
+      "n": 59,
+      "passed": 10,
+      "ik": 10,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 27555,
+      "median_rms_mm": 4.524955914146652,
+      "fail": {
+        "ik": 49,
+        "speed": 1,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 23
+      }
+    },
+    "ur5e": {
+      "n": 59,
+      "passed": 52,
+      "ik": 59,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36274,
+      "median_rms_mm": 0.044646201743460165,
+      "fail": {
+        "ik": 0,
+        "speed": 4,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 3
+      }
+    },
+    "dexterous_allegro": {
+      "n": 59,
+      "passed": 12,
+      "ik": 55,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36131,
+      "median_rms_mm": 0.04398938054758877,
+      "fail": {
+        "ik": 4,
+        "speed": 5,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 45
+      }
+    },
+    "changed": {
+      "n": 177,
+      "passed": 74,
+      "ik": 124,
+      "frames": 65340,
+      "arm_samples": 108822,
+      "tracked": 99960,
+      "median_rms_mm": 0.05137559716883643,
+      "fail": {
+        "ik": 53,
+        "speed": 10,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 71
+      }
+    },
+    "changed_single": {
+      "n": 69,
+      "passed": 41,
+      "ik": 55,
+      "frames": 21858,
+      "arm_samples": 21858,
+      "tracked": 20893,
+      "median_rms_mm": 0.03858811752831712,
+      "fail": {
+        "ik": 14,
+        "speed": 6,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 11
+      }
+    },
+    "changed_dual": {
+      "n": 108,
+      "passed": 33,
+      "ik": 69,
+      "frames": 43482,
+      "arm_samples": 86964,
+      "tracked": 79067,
+      "median_rms_mm": 0.05643739263822933,
+      "fail": {
+        "ik": 39,
+        "speed": 4,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 60
+      }
+    },
+    "changed_jaws": {
+      "n": 118,
+      "passed": 62,
+      "ik": 69,
+      "frames": 43560,
+      "arm_samples": 72548,
+      "tracked": 63829,
+      "median_rms_mm": 0.055754381810698736,
+      "fail": {
+        "ik": 49,
+        "speed": 5,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 26
+      }
+    },
+    "retimed": 0
+  },
+  "replan": {
+    "panda": {
+      "n": 59,
+      "passed": 59,
+      "ik": 59,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36274,
+      "median_rms_mm": 0.0,
+      "fail": {
+        "ik": 0,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    },
+    "iiwa": {
+      "n": 59,
+      "passed": 10,
+      "ik": 10,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 27559,
+      "median_rms_mm": 4.53101786643751,
+      "fail": {
+        "ik": 49,
+        "speed": 1,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 19
+      }
+    },
+    "ur5e": {
+      "n": 59,
+      "passed": 52,
+      "ik": 59,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36274,
+      "median_rms_mm": 0.044509817732506986,
+      "fail": {
+        "ik": 0,
+        "speed": 4,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 3
+      }
+    },
+    "dexterous_allegro": {
+      "n": 59,
+      "passed": 14,
+      "ik": 58,
+      "frames": 21780,
+      "arm_samples": 36274,
+      "tracked": 36203,
+      "median_rms_mm": 0.04432656046483793,
+      "fail": {
+        "ik": 1,
+        "speed": 1,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 45
+      }
+    },
+    "changed": {
+      "n": 177,
+      "passed": 76,
+      "ik": 127,
+      "frames": 65340,
+      "arm_samples": 108822,
+      "tracked": 100036,
+      "median_rms_mm": 0.04810741851665984,
+      "fail": {
+        "ik": 50,
+        "speed": 6,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 67
+      }
+    },
+    "changed_single": {
+      "n": 69,
+      "passed": 41,
+      "ik": 56,
+      "frames": 21858,
+      "arm_samples": 21858,
+      "tracked": 20906,
+      "median_rms_mm": 0.038047534098674604,
+      "fail": {
+        "ik": 13,
+        "speed": 4,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 11
+      }
+    },
+    "changed_dual": {
+      "n": 108,
+      "passed": 35,
+      "ik": 71,
+      "frames": 43482,
+      "arm_samples": 86964,
+      "tracked": 79130,
+      "median_rms_mm": 0.05581710573249195,
+      "fail": {
+        "ik": 37,
+        "speed": 2,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 56
+      }
+    },
+    "changed_jaws": {
+      "n": 118,
+      "passed": 62,
+      "ik": 69,
+      "frames": 43560,
+      "arm_samples": 72548,
+      "tracked": 63833,
+      "median_rms_mm": 0.05570452034693227,
+      "fail": {
+        "ik": 49,
+        "speed": 5,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 22
+      }
+    },
+    "retimed": 0
+  },
+  "gains": {
+    "panda": 0,
+    "iiwa": 0,
+    "ur5e": 0,
+    "dexterous_allegro": 2
+  },
+  "start_epoch": 1797421864.9894211,
+  "end_epoch": 1797421924.9948642,
+  "wall_s": 60.00544309616089,
+  "workers": 3,
+  "episodes": 59,
+  "mujoco": "3.17.0",
+  "seed_base": 62000
+}

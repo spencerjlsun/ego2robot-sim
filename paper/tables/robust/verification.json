@@ -1,0 +1,19 @@
+{
+  "nominal_pass": 24,
+  "max_qpos_difference": 1.1674382369847303e-06,
+  "fixed_trials": 720,
+  "fixed_steps": 8430480,
+  "shifted_trials": 120,
+  "shifted_steps": 1405080,
+  "max_shifted_ik_position_residual_mm": 0.0006019531939308013,
+  "max_shifted_ik_angle_residual_rad": 1.3767346637338977e-06,
+  "fixture_count": 5,
+  "frozen_models": 60,
+  "paired_rollouts": 3000,
+  "relative_reset_indices": [
+    0,
+    49
+  ],
+  "mujoco_version": "3.17.0",
+  "numpy_version": "2.2.6"
+}

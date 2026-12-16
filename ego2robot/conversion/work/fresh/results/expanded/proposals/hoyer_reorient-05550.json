@@ -1,0 +1,92 @@
+{
+  "program": {
+    "active": [
+      "small clear cup with green marking"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Cup lies on its side diagonally in front of the basket.",
+        "hand": "none",
+        "xy": [
+          0.48,
+          0.61
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left fingers close around the cup body. Right hand stays clear.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 5,
+        "event": "Left hand lifts the cup and begins turning it upright.",
+        "hand": "left",
+        "xy": [
+          0.47,
+          0.71
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Cup is upright over the basket opening.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.48
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Left hand lowers the upright cup into the basket.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.48
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Left fingers release and withdraw.",
+        "hand": "left",
+        "xy": [
+          0.49,
+          0.44
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Cup remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.49,
+          0.46
+        ]
+      }
+    ],
+    "fixed": "Light blue perforated basket on the white tabletop",
+    "goal": "Cup standing upright near the center of the basket.",
+    "grasp": "Grip the cup body with the left hand, lift and rotate it upright, then lower it into the basket and release once supported.",
+    "mode": "reorient",
+    "risk": "The fingers and basket wall obscure the exact moment of base contact."
+  },
+  "frames": [
+    130,
+    136,
+    141,
+    147,
+    153,
+    159,
+    164,
+    170,
+    176,
+    182,
+    187,
+    193
+  ],
+  "call_ids": [
+    "03c29e41bf5c44fdb9befc1d5188b4a7",
+    "1f0a0e6424cd43b0b6672856f469bef0"
+  ]
+}

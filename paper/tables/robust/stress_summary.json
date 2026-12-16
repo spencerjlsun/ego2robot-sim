@@ -1,0 +1,625 @@
+{
+  "parity": [
+    {
+      "id": "hoyer_pick-00156",
+      "sha256": "5da9b1faf8e10bfe197f14c8770d2f13437416b26eb0908ae403d2397ee9c5af",
+      "qpos_max_delta": 7.192689369453498e-13,
+      "qvel_max_delta": 2.2871123242501017e-10,
+      "peak_overlap_mm": 1.8320461612049515,
+      "steps": 11041,
+      "n": 346,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-00900",
+      "sha256": "decf7f2bd25b933dfcfbf15a663ee564686e5ede812e57a0eb133210ac728bec",
+      "qpos_max_delta": 2.1054745447113277e-10,
+      "qvel_max_delta": 3.278724832893648e-10,
+      "peak_overlap_mm": 1.547238093631576,
+      "steps": 12353,
+      "n": 387,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-01980",
+      "sha256": "eca09bf7ea3e3424bebde3898d1943383678a621e3eee1bac42ffc8eee35b34a",
+      "qpos_max_delta": 2.2715163083830703e-13,
+      "qvel_max_delta": 2.2890618017181178e-10,
+      "peak_overlap_mm": 1.8819384429555392,
+      "steps": 10849,
+      "n": 340,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-02700",
+      "sha256": "3babef3bc67606e356e5d4042405eb1662ff2a162e137e62216202321d5da566",
+      "qpos_max_delta": 1.3391222158931626e-11,
+      "qvel_max_delta": 1.0429221902318736e-09,
+      "peak_overlap_mm": 1.6340760552027018,
+      "steps": 14753,
+      "n": 462,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-04140",
+      "sha256": "8432df111a542c245f7a75ce61a522c472be8798feef53944acfda2539d2a4c7",
+      "qpos_max_delta": 1.1674382369847303e-06,
+      "qvel_max_delta": 9.895364688183861e-05,
+      "peak_overlap_mm": 2.2043566258107194,
+      "steps": 10849,
+      "n": 340,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-04860",
+      "sha256": "efd2125255409fdc6204f0b26aa01fc45eaf7dbfc2c870aed4b2a164f6ab8053",
+      "qpos_max_delta": 0.0,
+      "qvel_max_delta": 0.0,
+      "peak_overlap_mm": 1.1965328137846332,
+      "steps": 10913,
+      "n": 342,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-06000",
+      "sha256": "0ce8a23d80e5c7773d12b1e57ef2b3767f860ce844817b4f134737f4a3db00d2",
+      "qpos_max_delta": 4.162008411523477e-11,
+      "qvel_max_delta": 2.164264733012475e-10,
+      "peak_overlap_mm": 2.005324416892249,
+      "steps": 11777,
+      "n": 369,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_pick-06720",
+      "sha256": "f54656e9e12a658d38b09f333eef41e510675499ee376d2dd72c3131990a539e",
+      "qpos_max_delta": 4.85500528668581e-13,
+      "qvel_max_delta": 2.385712283513053e-10,
+      "peak_overlap_mm": 1.4264594885022401,
+      "steps": 11873,
+      "n": 372,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-00180",
+      "sha256": "0f50d3b28b848a9723acb2abac9866a600693a95225f46d409eae905199fe84f",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.070844801720483e-14,
+      "peak_overlap_mm": 0.28879928791472725,
+      "steps": 7361,
+      "n": 231,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-00900",
+      "sha256": "ef1af85ab0e316ed9d8835d782730b7e79fb1a7b9acfdecbd7d4b2735b5aea9a",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.31108554200440924,
+      "steps": 7361,
+      "n": 231,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-01620",
+      "sha256": "91953ace4d66d807d490f0974f4e29cd101df9bf24197c966a1c53196eb9084e",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0709315378942819e-14,
+      "peak_overlap_mm": 0.28914647151519507,
+      "steps": 7361,
+      "n": 231,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-02340",
+      "sha256": "0b8940543c31b5d2a4dae4986b63cd5b05fea43b7ddb889fd9b0a051bc2efd3c",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2889350847225205,
+      "steps": 7361,
+      "n": 231,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-03420",
+      "sha256": "874e32e3166c4dcedd53ce2b40a05ca28a7074244696a24b419d3d1146bad6d3",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.070844801720483e-14,
+      "peak_overlap_mm": 0.23324437057573041,
+      "steps": 9409,
+      "n": 295,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-04140",
+      "sha256": "de82b55d2921d1b673ffb66fb0c4b1c881346e878df275f35107bb2724484f8b",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2171848296883442,
+      "steps": 9345,
+      "n": 293,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-04860",
+      "sha256": "b1abb9a93008098826de3f4b7df43ecec9489243e659e6b678447017ce6f9213",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2471953270844476,
+      "steps": 9505,
+      "n": 298,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_reorient-05550",
+      "sha256": "2c9193c5bdbadef14d126665aaae9f04c6227a3f5e0420e5df09ffc1ac488ad8",
+      "qpos_max_delta": 2.220446049250313e-16,
+      "qvel_max_delta": 5.3550913703404035e-15,
+      "peak_overlap_mm": 0.2426324904032448,
+      "steps": 9281,
+      "n": 291,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-00150",
+      "sha256": "662d60b0b11e88ddb75330e5681f66363db62526f8ec2d282db9e394cb33c1c6",
+      "qpos_max_delta": 4.627357524933373e-13,
+      "qvel_max_delta": 8.28186899677956e-10,
+      "peak_overlap_mm": 0.5476381696412447,
+      "steps": 14785,
+      "n": 463,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-00960",
+      "sha256": "6589b3d1d96523c974edb787fb97d64d61db9bb2252cc7cdd7db98a2497474b7",
+      "qpos_max_delta": 4.918010443333287e-13,
+      "qvel_max_delta": 8.340019305630503e-10,
+      "peak_overlap_mm": 0.5376821521815286,
+      "steps": 14561,
+      "n": 456,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-01740",
+      "sha256": "dd273ca4b827636af18f59356c7ef6cb3f67d51ad8f67292a384d5dadcc40df7",
+      "qpos_max_delta": 9.953288193642607e-13,
+      "qvel_max_delta": 8.351698653409306e-10,
+      "peak_overlap_mm": 0.5358273152951043,
+      "steps": 14465,
+      "n": 453,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-02910",
+      "sha256": "27443dbbbda45829849b7dfd4b02756ffe8036ef2fd0e2bb4e84293cc1637829",
+      "qpos_max_delta": 1.3055112546567216e-12,
+      "qvel_max_delta": 5.778342782439449e-11,
+      "peak_overlap_mm": 0.5641095151983974,
+      "steps": 15713,
+      "n": 492,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-03300",
+      "sha256": "46e15d82ced8b98ccec2734f6bd2e07f7cfa75c6932993f9c51e7949d19474a5",
+      "qpos_max_delta": 0.0,
+      "qvel_max_delta": 0.0,
+      "peak_overlap_mm": 0.5610528442654724,
+      "steps": 14945,
+      "n": 468,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-04080",
+      "sha256": "053881ff21bfa30bf29dd37980389cbad6cf1e9dd079ec655271dae2275ffe25",
+      "qpos_max_delta": 1.2999323839579802e-12,
+      "qvel_max_delta": 8.597417559978725e-10,
+      "peak_overlap_mm": 0.43475391921833223,
+      "steps": 15809,
+      "n": 495,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-04860",
+      "sha256": "f076a429201f80b53a7bc0d3029974b552f4de8961d7e065df4d2fdbab14953e",
+      "qpos_max_delta": 3.6295672023456405e-10,
+      "qvel_max_delta": 1.0012983888210703e-09,
+      "peak_overlap_mm": 0.43484899853880854,
+      "steps": 14881,
+      "n": 466,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    },
+    {
+      "id": "hoyer_tray-05640",
+      "sha256": "5451239d20f0c9a72607532ae73c0c8e542d8afbfb062fc2d6ac1f40fbb24ebe",
+      "qpos_max_delta": 1.1272649480531527e-11,
+      "qvel_max_delta": 1.1571545875362424e-09,
+      "peak_overlap_mm": 0.43178094378379106,
+      "steps": 14465,
+      "n": 453,
+      "nominal_pass": 1,
+      "nominal_strict": 1
+    }
+  ],
+  "comparison": [
+    {
+      "metric": "task",
+      "clips": 24,
+      "draws": 120,
+      "fixed": 67,
+      "shifted": 118,
+      "gains": 51,
+      "losses": 0,
+      "delta_pp": 42.5,
+      "lo_pp": 30.0,
+      "hi_pp": 55.83333333333332,
+      "bootstrap": "10,000 paired resamples by clip, conditional on these recordings"
+    },
+    {
+      "metric": "strict",
+      "clips": 24,
+      "draws": 120,
+      "fixed": 48,
+      "shifted": 105,
+      "gains": 60,
+      "losses": 3,
+      "delta_pp": 47.5,
+      "lo_pp": 34.166666666666664,
+      "hi_pp": 60.0,
+      "bootstrap": "10,000 paired resamples by clip, conditional on these recordings"
+    },
+    {
+      "metric": "continuous",
+      "clips": 24,
+      "draws": 120,
+      "fixed": 63,
+      "shifted": 113,
+      "gains": 54,
+      "losses": 4,
+      "delta_pp": 41.66666666666667,
+      "lo_pp": 30.83333333333333,
+      "hi_pp": 53.333333333333336,
+      "bootstrap": "10,000 paired resamples by clip, conditional on these recordings"
+    }
+  ],
+  "shifted_parity": [
+    {
+      "id": "hoyer_pick-00156",
+      "sha256": "5da9b1faf8e10bfe197f14c8770d2f13437416b26eb0908ae403d2397ee9c5af",
+      "qpos_max_delta": 7.192689369453498e-13,
+      "qvel_max_delta": 2.2871123242501017e-10,
+      "peak_overlap_mm": 1.8320461612049515,
+      "steps": 11041,
+      "n": 346
+    },
+    {
+      "id": "hoyer_pick-00900",
+      "sha256": "decf7f2bd25b933dfcfbf15a663ee564686e5ede812e57a0eb133210ac728bec",
+      "qpos_max_delta": 2.1054745447113277e-10,
+      "qvel_max_delta": 3.278724832893648e-10,
+      "peak_overlap_mm": 1.547238093631576,
+      "steps": 12353,
+      "n": 387
+    },
+    {
+      "id": "hoyer_pick-01980",
+      "sha256": "eca09bf7ea3e3424bebde3898d1943383678a621e3eee1bac42ffc8eee35b34a",
+      "qpos_max_delta": 2.2715163083830703e-13,
+      "qvel_max_delta": 2.2890618017181178e-10,
+      "peak_overlap_mm": 1.8819384429555392,
+      "steps": 10849,
+      "n": 340
+    },
+    {
+      "id": "hoyer_pick-02700",
+      "sha256": "3babef3bc67606e356e5d4042405eb1662ff2a162e137e62216202321d5da566",
+      "qpos_max_delta": 1.3391222158931626e-11,
+      "qvel_max_delta": 1.0429221902318736e-09,
+      "peak_overlap_mm": 1.6340760552027018,
+      "steps": 14753,
+      "n": 462
+    },
+    {
+      "id": "hoyer_pick-04140",
+      "sha256": "8432df111a542c245f7a75ce61a522c472be8798feef53944acfda2539d2a4c7",
+      "qpos_max_delta": 1.1674382369847303e-06,
+      "qvel_max_delta": 9.895364688183861e-05,
+      "peak_overlap_mm": 2.2043566258107194,
+      "steps": 10849,
+      "n": 340
+    },
+    {
+      "id": "hoyer_pick-04860",
+      "sha256": "efd2125255409fdc6204f0b26aa01fc45eaf7dbfc2c870aed4b2a164f6ab8053",
+      "qpos_max_delta": 0.0,
+      "qvel_max_delta": 0.0,
+      "peak_overlap_mm": 1.1965328137846332,
+      "steps": 10913,
+      "n": 342
+    },
+    {
+      "id": "hoyer_pick-06000",
+      "sha256": "0ce8a23d80e5c7773d12b1e57ef2b3767f860ce844817b4f134737f4a3db00d2",
+      "qpos_max_delta": 4.162008411523477e-11,
+      "qvel_max_delta": 2.164264733012475e-10,
+      "peak_overlap_mm": 2.005324416892249,
+      "steps": 11777,
+      "n": 369
+    },
+    {
+      "id": "hoyer_pick-06720",
+      "sha256": "f54656e9e12a658d38b09f333eef41e510675499ee376d2dd72c3131990a539e",
+      "qpos_max_delta": 4.85500528668581e-13,
+      "qvel_max_delta": 2.385712283513053e-10,
+      "peak_overlap_mm": 1.4264594885022401,
+      "steps": 11873,
+      "n": 372
+    },
+    {
+      "id": "hoyer_reorient-00180",
+      "sha256": "0f50d3b28b848a9723acb2abac9866a600693a95225f46d409eae905199fe84f",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.070844801720483e-14,
+      "peak_overlap_mm": 0.28879928791472725,
+      "steps": 7361,
+      "n": 231
+    },
+    {
+      "id": "hoyer_reorient-00900",
+      "sha256": "ef1af85ab0e316ed9d8835d782730b7e79fb1a7b9acfdecbd7d4b2735b5aea9a",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.31108554200440924,
+      "steps": 7361,
+      "n": 231
+    },
+    {
+      "id": "hoyer_reorient-01620",
+      "sha256": "91953ace4d66d807d490f0974f4e29cd101df9bf24197c966a1c53196eb9084e",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0709315378942819e-14,
+      "peak_overlap_mm": 0.28914647151519507,
+      "steps": 7361,
+      "n": 231
+    },
+    {
+      "id": "hoyer_reorient-02340",
+      "sha256": "0b8940543c31b5d2a4dae4986b63cd5b05fea43b7ddb889fd9b0a051bc2efd3c",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2889350847225205,
+      "steps": 7361,
+      "n": 231
+    },
+    {
+      "id": "hoyer_reorient-03420",
+      "sha256": "874e32e3166c4dcedd53ce2b40a05ca28a7074244696a24b419d3d1146bad6d3",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.070844801720483e-14,
+      "peak_overlap_mm": 0.23324437057573041,
+      "steps": 9409,
+      "n": 295
+    },
+    {
+      "id": "hoyer_reorient-04140",
+      "sha256": "de82b55d2921d1b673ffb66fb0c4b1c881346e878df275f35107bb2724484f8b",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2171848296883442,
+      "steps": 9345,
+      "n": 293
+    },
+    {
+      "id": "hoyer_reorient-04860",
+      "sha256": "b1abb9a93008098826de3f4b7df43ecec9489243e659e6b678447017ce6f9213",
+      "qpos_max_delta": 4.440892098500626e-16,
+      "qvel_max_delta": 1.0710182740680807e-14,
+      "peak_overlap_mm": 0.2471953270844476,
+      "steps": 9505,
+      "n": 298
+    },
+    {
+      "id": "hoyer_reorient-05550",
+      "sha256": "2c9193c5bdbadef14d126665aaae9f04c6227a3f5e0420e5df09ffc1ac488ad8",
+      "qpos_max_delta": 2.220446049250313e-16,
+      "qvel_max_delta": 5.3550913703404035e-15,
+      "peak_overlap_mm": 0.2426324904032448,
+      "steps": 9281,
+      "n": 291
+    },
+    {
+      "id": "hoyer_tray-00150",
+      "sha256": "662d60b0b11e88ddb75330e5681f66363db62526f8ec2d282db9e394cb33c1c6",
+      "qpos_max_delta": 4.627357524933373e-13,
+      "qvel_max_delta": 8.28186899677956e-10,
+      "peak_overlap_mm": 0.5476381696412447,
+      "steps": 14785,
+      "n": 463
+    },
+    {
+      "id": "hoyer_tray-00960",
+      "sha256": "6589b3d1d96523c974edb787fb97d64d61db9bb2252cc7cdd7db98a2497474b7",
+      "qpos_max_delta": 4.918010443333287e-13,
+      "qvel_max_delta": 8.340019305630503e-10,
+      "peak_overlap_mm": 0.5376821521815286,
+      "steps": 14561,
+      "n": 456
+    },
+    {
+      "id": "hoyer_tray-01740",
+      "sha256": "dd273ca4b827636af18f59356c7ef6cb3f67d51ad8f67292a384d5dadcc40df7",
+      "qpos_max_delta": 9.953288193642607e-13,
+      "qvel_max_delta": 8.351698653409306e-10,
+      "peak_overlap_mm": 0.5358273152951043,
+      "steps": 14465,
+      "n": 453
+    },
+    {
+      "id": "hoyer_tray-02910",
+      "sha256": "27443dbbbda45829849b7dfd4b02756ffe8036ef2fd0e2bb4e84293cc1637829",
+      "qpos_max_delta": 1.3055112546567216e-12,
+      "qvel_max_delta": 5.778342782439449e-11,
+      "peak_overlap_mm": 0.5641095151983974,
+      "steps": 15713,
+      "n": 492
+    },
+    {
+      "id": "hoyer_tray-03300",
+      "sha256": "46e15d82ced8b98ccec2734f6bd2e07f7cfa75c6932993f9c51e7949d19474a5",
+      "qpos_max_delta": 0.0,
+      "qvel_max_delta": 0.0,
+      "peak_overlap_mm": 0.5610528442654724,
+      "steps": 14945,
+      "n": 468
+    },
+    {
+      "id": "hoyer_tray-04080",
+      "sha256": "053881ff21bfa30bf29dd37980389cbad6cf1e9dd079ec655271dae2275ffe25",
+      "qpos_max_delta": 1.2999323839579802e-12,
+      "qvel_max_delta": 8.597417559978725e-10,
+      "peak_overlap_mm": 0.43475391921833223,
+      "steps": 15809,
+      "n": 495
+    },
+    {
+      "id": "hoyer_tray-04860",
+      "sha256": "f076a429201f80b53a7bc0d3029974b552f4de8961d7e065df4d2fdbab14953e",
+      "qpos_max_delta": 3.6295672023456405e-10,
+      "qvel_max_delta": 1.0012983888210703e-09,
+      "peak_overlap_mm": 0.43484899853880854,
+      "steps": 14881,
+      "n": 466
+    },
+    {
+      "id": "hoyer_tray-05640",
+      "sha256": "5451239d20f0c9a72607532ae73c0c8e542d8afbfb062fc2d6ac1f40fbb24ebe",
+      "qpos_max_delta": 1.1272649480531527e-11,
+      "qvel_max_delta": 1.1571545875362424e-09,
+      "peak_overlap_mm": 0.43178094378379106,
+      "steps": 14465,
+      "n": 453
+    }
+  ],
+  "groups": [
+    {
+      "mode": "fixed",
+      "family": "all",
+      "clips": 24,
+      "trials": 720,
+      "task": 475,
+      "strict": 303,
+      "continuous": 420,
+      "within_overlap": 443,
+      "no_unexpected": 477,
+      "mean_contact_fraction": 0.7694946687737109
+    },
+    {
+      "mode": "fixed",
+      "family": "pick",
+      "clips": 8,
+      "trials": 240,
+      "task": 153,
+      "strict": 78,
+      "continuous": 114,
+      "within_overlap": 141,
+      "no_unexpected": 179,
+      "mean_contact_fraction": 0.8451640237671676
+    },
+    {
+      "mode": "fixed",
+      "family": "reorient",
+      "clips": 8,
+      "trials": 240,
+      "task": 222,
+      "strict": 165,
+      "continuous": 194,
+      "within_overlap": 205,
+      "no_unexpected": 237,
+      "mean_contact_fraction": 0.9353791480194453
+    },
+    {
+      "mode": "fixed",
+      "family": "tray",
+      "clips": 8,
+      "trials": 240,
+      "task": 100,
+      "strict": 60,
+      "continuous": 112,
+      "within_overlap": 97,
+      "no_unexpected": 61,
+      "mean_contact_fraction": 0.52794083453452
+    },
+    {
+      "mode": "shifted",
+      "family": "all",
+      "clips": 24,
+      "trials": 120,
+      "task": 118,
+      "strict": 105,
+      "continuous": 113,
+      "within_overlap": 119,
+      "no_unexpected": 113,
+      "mean_contact_fraction": 0.9998995235185432
+    },
+    {
+      "mode": "shifted",
+      "family": "pick",
+      "clips": 8,
+      "trials": 40,
+      "task": 38,
+      "strict": 31,
+      "continuous": 34,
+      "within_overlap": 40,
+      "no_unexpected": 39,
+      "mean_contact_fraction": 0.9997387419535941
+    },
+    {
+      "mode": "shifted",
+      "family": "reorient",
+      "clips": 8,
+      "trials": 40,
+      "task": 40,
+      "strict": 38,
+      "continuous": 39,
+      "within_overlap": 39,
+      "no_unexpected": 38,
+      "mean_contact_fraction": 0.9999598286020353
+    },
+    {
+      "mode": "shifted",
+      "family": "tray",
+      "clips": 8,
+      "trials": 40,
+      "task": 40,
+      "strict": 36,
+      "continuous": 40,
+      "within_overlap": 40,
+      "no_unexpected": 36,
+      "mean_contact_fraction": 1.0
+    }
+  ]
+}

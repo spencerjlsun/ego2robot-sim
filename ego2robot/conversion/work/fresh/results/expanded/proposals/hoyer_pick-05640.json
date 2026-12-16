@@ -1,0 +1,104 @@
+{
+  "program": {
+    "active": [
+      "small teal-and-white tube",
+      "yellow sponge"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Tube lies horizontally left of the bin.",
+        "hand": "none",
+        "xy": [
+          0.34,
+          0.44
+        ]
+      },
+      {
+        "cell": 0,
+        "event": "Sponge lies diagonally right of the bin, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.58,
+          0.42
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Left fingers pinch the tube.",
+        "hand": "left",
+        "xy": [
+          0.38,
+          0.51
+        ]
+      },
+      {
+        "cell": 4,
+        "event": "Right fingers grasp the sponge edges.",
+        "hand": "right",
+        "xy": [
+          0.59,
+          0.49
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Tube moves inward over the left rim.",
+        "hand": "left",
+        "xy": [
+          0.43,
+          0.54
+        ]
+      },
+      {
+        "cell": 6,
+        "event": "Sponge moves inward over the right rim.",
+        "hand": "right",
+        "xy": [
+          0.52,
+          0.59
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Tube rests released inside the bin, angled from lower left to upper right.",
+        "hand": "none",
+        "xy": [
+          0.45,
+          0.6
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Sponge rests released beside the tube, yellow face up.",
+        "hand": "none",
+        "xy": [
+          0.53,
+          0.61
+        ]
+      }
+    ],
+    "fixed": "Open translucent rectangular bin centered on the white tabletop.",
+    "goal": "Both objects rest independently inside the bin, tube on the left and sponge on the right.",
+    "grasp": "Pinch the tube with the left hand and the sponge edges with the right, lift over the rim, lower and release independently.",
+    "mode": "two_object",
+    "risk": "Both releases occur around cell 7. Finger occlusion prevents determining their exact order."
+  },
+  "frames": [
+    163,
+    170,
+    176,
+    183,
+    190,
+    197,
+    203,
+    210,
+    217,
+    224,
+    230,
+    237
+  ],
+  "call_ids": [
+    "6437a79262044e419db2a4e8821d3057"
+  ]
+}

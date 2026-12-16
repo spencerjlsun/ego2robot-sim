@@ -1,0 +1,18 @@
+{
+  "id": "hoyer_reorient-00900",
+  "effort": "high",
+  "program": {
+    "primitive": "bottle",
+    "initial_attribute": "upright",
+    "goal": "inside_container",
+    "anchor_xy_px": [
+      531.0,
+      284.0
+    ],
+    "confidence": 0.99
+  },
+  "image_sha256": [
+    "f58ed792615bbc6a277e94bd93ee6995b562630ab103cecb6ab1fef8912c20c9",
+    "f91105a854bb670f09dd3d62093ed992667b8ccea1f0a4ba231e9423eee1eeec"
+  ]
+}

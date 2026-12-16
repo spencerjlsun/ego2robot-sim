@@ -9,7 +9,7 @@ repository-code: "https://github.com/spencerjlsun/ego2robot-sim"
 url: "https://spencerjlsun.github.io/ego2robot-sim/"
 preferred-citation:
   type: report
-  title: "Ego2Robot: Object-Centric Replay of Human Video Across Robot Embodiments"
+  title: "Ego2Robot: Object-Centric Robot Replay from Human Video"
   authors:
     - family-names: Sun
       given-names: Jianli

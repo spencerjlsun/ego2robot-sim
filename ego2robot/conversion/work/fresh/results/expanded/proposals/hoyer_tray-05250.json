@@ -1,0 +1,89 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "loose yellow sponge",
+      "loose green-and-white cylinder"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests open side up on the white mat, long axis left to right.",
+        "hand": "none",
+        "xy": [
+          0.52,
+          0.54
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands approach opposite side rims.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.56
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand grips the left rim and right hand grips the right rim, lifting the tray toward the basket.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.4
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Both hands lower the level tray inside the basket.",
+        "hand": "both",
+        "xy": [
+          0.52,
+          0.41
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Both hands release the tray and withdraw.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.42
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Tray remains supported inside the basket with both loads retained.",
+        "hand": "none",
+        "xy": [
+          0.51,
+          0.46
+        ]
+      }
+    ],
+    "fixed": "Light blue perforated basket on the white mat",
+    "goal": "Tray rests open side up inside the basket, long axis left to right, with the sponge on the left and cylinder on the right.",
+    "grasp": "Grip opposite side rims with corresponding hands, carry level and release once supported.",
+    "mode": "loaded_tray",
+    "risk": "Exact hand release order is unclear. Both loose loads can slide independently on the tray."
+  },
+  "frames": [
+    140,
+    152,
+    163,
+    175,
+    187,
+    198,
+    210,
+    221,
+    233,
+    245,
+    256,
+    268
+  ],
+  "call_ids": [
+    "f400d58564354d1e9820307a55468303",
+    "fecc8dd0f31846b38fd503c89de4b9bb",
+    "7a8e759b5b1c4c3585d7e43a18fcc606"
+  ]
+}

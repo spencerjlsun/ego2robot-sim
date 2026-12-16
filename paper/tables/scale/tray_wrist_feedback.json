@@ -1,0 +1,290 @@
+{
+  "n": 14,
+  "independent": {
+    "passing": 11,
+    "missing_pad_force": 3,
+    "worst_overlap_mm": 1.5833565505830516
+  },
+  "coupled": {
+    "passing": 14,
+    "missing_pad_force": 0,
+    "worst_overlap_mm": 0.573053535783471
+  },
+  "additional_elapsed_s": 60.74290291615762,
+  "scope": "Per-episode ablation at the same accepted scene and wrist endpoints. Lower-level arm IK is re-solved. During horizontal transport either interpolate wrist XYZ independently, or carry both on the shared SE(2) tray transform. Missing pad force is any sampled 960 Hz substep in horizontal transfer where at least one finger has <=0.01 N against the tray. This gate is stricter than simply reaching the final support.",
+  "rows": [
+    {
+      "episode": "00150",
+      "max_rotation_deg": 9.940838178884366,
+      "chord_shortening_mm": 0.8158069686723763,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 9.782756042504852,
+        "max_overlap_mm": 0.5519113823908761,
+        "desk_error_mm": 0.9792230240016053
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.36464805526116,
+        "max_overlap_mm": 0.5476381696415512,
+        "desk_error_mm": 1.04940853924355
+      }
+    },
+    {
+      "episode": "00540",
+      "max_rotation_deg": 9.298881101270664,
+      "chord_shortening_mm": 0.7138991037701687,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 10.83241226418457,
+        "max_overlap_mm": 0.5816425021727926,
+        "desk_error_mm": 0.9902722864956136
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.538305250230685,
+        "max_overlap_mm": 0.5709485326332218,
+        "desk_error_mm": 1.05531149090502
+      }
+    },
+    {
+      "episode": "00960",
+      "max_rotation_deg": 19.30666179637828,
+      "chord_shortening_mm": 3.0718540607451215,
+      "independent": {
+        "physics_pass": false,
+        "failure_keys": [
+          "transfer_force_on_all_pads"
+        ],
+        "min_pad_N": 0.0,
+        "max_overlap_mm": 0.7540505439130142,
+        "desk_error_mm": 1.0350568894449212
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.27208305789392,
+        "max_overlap_mm": 0.5376821521817298,
+        "desk_error_mm": 1.1124502036224297
+      }
+    },
+    {
+      "episode": "01350",
+      "max_rotation_deg": 5.8434762365916315,
+      "chord_shortening_mm": 0.28200852117758074,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 11.82467540085735,
+        "max_overlap_mm": 0.5282959267893828,
+        "desk_error_mm": 1.0171175572062277
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.575513302738123,
+        "max_overlap_mm": 0.5260653314504418,
+        "desk_error_mm": 1.0583384834182512
+      }
+    },
+    {
+      "episode": "01740",
+      "max_rotation_deg": 11.574660818436058,
+      "chord_shortening_mm": 1.1057604448034288,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 8.519647129386032,
+        "max_overlap_mm": 0.5757103124671828,
+        "desk_error_mm": 1.0820247770294218
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.391922129585536,
+        "max_overlap_mm": 0.5358273152960846,
+        "desk_error_mm": 1.0869409417149318
+      }
+    },
+    {
+      "episode": "02130",
+      "max_rotation_deg": 14.91106082043478,
+      "chord_shortening_mm": 1.834078762181113,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 6.244448020254813,
+        "max_overlap_mm": 0.96161085800596,
+        "desk_error_mm": 0.6472093402310605
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.395885866090605,
+        "max_overlap_mm": 0.573053535783471,
+        "desk_error_mm": 1.042947721503266
+      }
+    },
+    {
+      "episode": "02910",
+      "max_rotation_deg": 16.384925507711564,
+      "chord_shortening_mm": 2.2139238188234285,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 7.523534147312402,
+        "max_overlap_mm": 0.6580002660796678,
+        "desk_error_mm": 0.6815360865378365
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.481697699871512,
+        "max_overlap_mm": 0.5641095151991482,
+        "desk_error_mm": 1.1241762821097503
+      }
+    },
+    {
+      "episode": "03300",
+      "max_rotation_deg": 31.596229002045675,
+      "chord_shortening_mm": 8.194662046097642,
+      "independent": {
+        "physics_pass": false,
+        "failure_keys": [
+          "transfer_force_on_all_pads",
+          "return_force_on_all_pads"
+        ],
+        "min_pad_N": 0.0,
+        "max_overlap_mm": 1.5833565505830516,
+        "desk_error_mm": 0.2073297607345415
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.088590278618076,
+        "max_overlap_mm": 0.5610528442654724,
+        "desk_error_mm": 1.0805524441551064
+      }
+    },
+    {
+      "episode": "03690",
+      "max_rotation_deg": 21.27121689006401,
+      "chord_shortening_mm": 3.726928380722901,
+      "independent": {
+        "physics_pass": false,
+        "failure_keys": [
+          "transfer_force_on_all_pads"
+        ],
+        "min_pad_N": 0.0,
+        "max_overlap_mm": 0.5711131555692603,
+        "desk_error_mm": 0.443932480725808
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.270181229329403,
+        "max_overlap_mm": 0.43708937716871005,
+        "desk_error_mm": 1.0089902124652579
+      }
+    },
+    {
+      "episode": "04080",
+      "max_rotation_deg": 8.623177752083672,
+      "chord_shortening_mm": 0.6139648444115764,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 11.435038077444869,
+        "max_overlap_mm": 0.49457030229758103,
+        "desk_error_mm": 0.7453083588544374
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.314836114660341,
+        "max_overlap_mm": 0.4347539192183323,
+        "desk_error_mm": 0.9494154975341139
+      }
+    },
+    {
+      "episode": "04470",
+      "max_rotation_deg": 10.467047246584196,
+      "chord_shortening_mm": 0.9043992009599521,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 10.325911986325089,
+        "max_overlap_mm": 0.4315286601542941,
+        "desk_error_mm": 0.8299740620371769
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.443530264771686,
+        "max_overlap_mm": 0.43152929836082937,
+        "desk_error_mm": 1.021585794508051
+      }
+    },
+    {
+      "episode": "04860",
+      "max_rotation_deg": 15.415624238238621,
+      "chord_shortening_mm": 1.9601122565703584,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 5.916139946288316,
+        "max_overlap_mm": 0.6719845279962102,
+        "desk_error_mm": 1.0671476524215928
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.396106215641739,
+        "max_overlap_mm": 0.43484899853880843,
+        "desk_error_mm": 1.0709885836787425
+      }
+    },
+    {
+      "episode": "05250",
+      "max_rotation_deg": 2.6142637983640777,
+      "chord_shortening_mm": 0.056453875503217246,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.467604257288112,
+        "max_overlap_mm": 0.43165866099246925,
+        "desk_error_mm": 0.9710062397447604
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.613454185885297,
+        "max_overlap_mm": 0.43165929805724307,
+        "desk_error_mm": 0.9797277445943485
+      }
+    },
+    {
+      "episode": "05640",
+      "max_rotation_deg": 7.077221402181449,
+      "chord_shortening_mm": 0.41361977481002726,
+      "independent": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 11.523475892501546,
+        "max_overlap_mm": 0.4317803349842158,
+        "desk_error_mm": 0.9906365182519496
+      },
+      "coupled": {
+        "physics_pass": true,
+        "failure_keys": [],
+        "min_pad_N": 12.472334968580935,
+        "max_overlap_mm": 0.4317809437838048,
+        "desk_error_mm": 1.0162047324827366
+      }
+    }
+  ]
+}

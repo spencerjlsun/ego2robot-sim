@@ -1,0 +1,88 @@
+{
+  "program": {
+    "active": [
+      "clear tray",
+      "yellow sponge",
+      "small green-and-white tube"
+    ],
+    "events": [
+      {
+        "cell": 6,
+        "event": "Loaded tray rests diagonally on white mat, sponge left and tube right.",
+        "hand": "none",
+        "xy": [
+          0.48,
+          0.7
+        ]
+      },
+      {
+        "cell": 7,
+        "event": "Hands approach opposite short rims.",
+        "hand": "both",
+        "xy": [
+          0.46,
+          0.71
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Grip both rims and lift tray toward basket.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.61
+        ]
+      },
+      {
+        "cell": 9,
+        "event": "Align tray with basket opening and lower inside.",
+        "hand": "both",
+        "xy": [
+          0.49,
+          0.56
+        ]
+      },
+      {
+        "cell": 10,
+        "event": "Right hand withdraws while left fingers remain near rim.",
+        "hand": "right",
+        "xy": [
+          0.49,
+          0.58
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Both hands clear the seated tray.",
+        "hand": "none",
+        "xy": [
+          0.5,
+          0.5
+        ]
+      }
+    ],
+    "fixed": "Blue perforated basket on white mat",
+    "goal": "Tray rests open side up inside basket, long edges parallel to basket front, sponge left and tube right.",
+    "grasp": "Grip corresponding short rims with both hands, carry level, lower until supported and release, allowing both loads to move independently.",
+    "mode": "loaded_tray",
+    "risk": "Right hand appears to release first, but exact left fingertip contact is obscured."
+  },
+  "frames": [
+    23,
+    35,
+    46,
+    58,
+    70,
+    81,
+    93,
+    104,
+    116,
+    128,
+    139,
+    151
+  ],
+  "call_ids": [
+    "a8f2b0ff84134eaaa5f2bf95b3610110",
+    "f2c45b2dfadc4da2bbff76508cb1f6ee"
+  ]
+}

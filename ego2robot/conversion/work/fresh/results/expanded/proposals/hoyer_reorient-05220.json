@@ -1,0 +1,79 @@
+{
+  "program": {
+    "active": [
+      "small clear container with a green mark"
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "Container lies on its side, narrow end pointing upper right.",
+        "hand": "none",
+        "xy": [
+          0.45,
+          0.71
+        ]
+      },
+      {
+        "cell": 5,
+        "event": "Left hand closes around the container body.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 6,
+        "event": "Left hand lifts and rotates the narrow end upward.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.46
+        ]
+      },
+      {
+        "cell": 8,
+        "event": "Left hand lowers the upright container into the basket.",
+        "hand": "left",
+        "xy": null
+      },
+      {
+        "cell": 9,
+        "event": "Left hand opens and withdraws, releasing the container.",
+        "hand": "left",
+        "xy": [
+          0.48,
+          0.47
+        ]
+      },
+      {
+        "cell": 11,
+        "event": "Container remains upright inside the basket.",
+        "hand": "none",
+        "xy": [
+          0.49,
+          0.36
+        ]
+      }
+    ],
+    "fixed": "Light blue perforated basket on the white tabletop",
+    "goal": "Container stands upright near the basket center, narrow end up.",
+    "grasp": "Grip the body with the left hand, lift, rotate upright, lower into the basket and release.",
+    "mode": "reorient",
+    "risk": "The hand and basket rim obscure exact bottom contact. The right hand hovers without visible contact."
+  },
+  "frames": [
+    10,
+    17,
+    24,
+    30,
+    37,
+    44,
+    51,
+    58,
+    65,
+    71,
+    78,
+    85
+  ],
+  "call_ids": [
+    "e9113db722bc4abe9dd42939dbe2bd62"
+  ]
+}

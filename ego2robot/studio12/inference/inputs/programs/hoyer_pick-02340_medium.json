@@ -1,0 +1,18 @@
+{
+  "id": "hoyer_pick-02340",
+  "effort": "medium",
+  "program": {
+    "primitive": "pack",
+    "initial_attribute": "left",
+    "goal": "inside_container",
+    "anchor_xy_px": [
+      342.0,
+      368.0
+    ],
+    "confidence": 0.99
+  },
+  "image_sha256": [
+    "e100a7a1e234cb5f49628cb41e175ab7dada4266a2cd6c9e8cb013753efc0f2c",
+    "b2be41a0404fce80a871b3a98bcd83be999a3f2489fd6c80de83dca025f43928"
+  ]
+}
