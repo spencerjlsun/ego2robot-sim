@@ -11,7 +11,14 @@ function report(){
  put('clock','SOURCE '+active.src[i]+'  /  ROBOT '+i)
  put('phase',p[2].replaceAll('_',' ')+(p[3].some(Boolean)?'  •  CONTACT':''))
  put('tcp',active.xyz[i].map((a,j)=>(active.arms===1?'TCP':j?'R':'L')+'  '+a.join(' ')).join('   /   ')+' mm')
- if(!active.video&&human.readyState>=1&&Math.abs(human.currentTime-vid.currentTime)>.085)human.currentTime=vid.currentTime
+ if(!active.video&&human.readyState>=1&&!human.seeking){
+  const delta=vid.currentTime-human.currentTime
+  if(Math.abs(delta)>.085)human.currentTime=vid.currentTime
+  else if(!vid.paused&&human.readyState>=2){
+   const target=vid.playbackRate*(1+Math.max(-.08,Math.min(.08,1.25*delta)))
+   if(Math.abs(target-human.playbackRate)>.008)human.playbackRate=target
+  }
+ }
 }
 function pause(){vid.pause();human.pause();put('play','▶')}
 function play(){vid.play().catch(()=>{});if(!active.video)human.play().catch(()=>{})}
@@ -71,6 +78,13 @@ for(const g of groups){let b=document.createElement('button');b.textContent=g;b.
 $('search').oninput=()=>{limit=9;find()};$('more').onclick=()=>{limit+=12;find()}
 function step(d){const group=list.includes(active)?list:cases;select(group[(group.indexOf(active)+group.length+d)%group.length],true)}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1)
+vid.onwaiting=()=>{if(!active.video)human.pause()}
+vid.onplaying=()=>{
+ if(!active.video&&!vid.paused){
+  if(human.readyState>=1&&Math.abs(human.currentTime-vid.currentTime)>.04)human.currentTime=vid.currentTime
+  human.play().catch(()=>{})
+ }
+}
 vid.ontimeupdate=report;vid.onseeked=report;vid.onplay=()=>{put('play','Ⅱ');if(!active.video)human.play().catch(()=>{})};vid.onpause=()=>{put('play','▶');human.pause()};vid.onended=()=>{go(0);play()}
 $('play').onclick=vid.onclick=human.onclick=()=>vid.paused?play():pause()
 $('seek').oninput=()=>go(+$('seek').value/active.hz)
@@ -92,7 +106,47 @@ $('mobile').ontoggle=()=>{
  for (const [k,s]of [['nav','TurtleBot3 Burger · indoor navigation'],['pick','Ridgeback and Panda · mobile manipulation']]){
   const box=document.createElement('div');$('archive').append(s,box)
   for (const name of ['human','ego','wide']){const v=document.createElement('video');v.preload='metadata';v.src='v6/'+k+'-'+name+'.mp4';v.controls=true;v.playsInline=true;v.muted=true;v.title=name;box.append(v)}
-  const vs=[...box.children];for(const v of vs){v.onplay=()=>{pause();for(const u of vs)if(v!==u&&u.paused){u.currentTime=v.currentTime;u.play().catch(()=>{})}};v.onpause=()=>vs.forEach(u=>u.pause());v.onseeked=()=>vs.forEach(u=>{if(Math.abs(u.currentTime-v.currentTime)>.15)u.currentTime=v.currentTime})}
+  const vs=[...box.children], programmatic=new WeakSet()
+  let driver=null,raf=0
+  function align(v,force=false){
+   for(const u of vs){
+    if(u===v||u.readyState<1||u.seeking)continue
+    const delta=v.currentTime-u.currentTime
+    if(Math.abs(delta)>(force ? .008 : .085)){
+     programmatic.add(u);u.currentTime=v.currentTime
+    }else if(!u.paused&&u.readyState>=2){
+     const target=v.playbackRate*(1+Math.max(-.08,Math.min(.08,delta*1.25)))
+     if(Math.abs(target-u.playbackRate)>.008)u.playbackRate=target
+    }
+   }
+  }
+  function tick(){
+   if(!driver||driver.paused)return
+   align(driver);raf=requestAnimationFrame(tick)
+  }
+  for(const v of vs){
+   v.onplay=()=>{
+    if(driver||v.paused)return
+    pause();driver=v
+    for(const u of $('archive').querySelectorAll('video'))if(!vs.includes(u))u.pause()
+    align(v,true)
+    for(const u of vs)if(v!==u&&u.paused)u.play().catch(()=>{})
+    tick()
+   }
+   v.onplaying=()=>{if(driver)align(driver)}
+   v.onpause=()=>{
+    if(!v.paused||!driver)return
+    const source=driver;driver=null;cancelAnimationFrame(raf)
+    for(const u of vs){u.pause();u.playbackRate=source.playbackRate}
+    align(source,true)
+   }
+   v.onseeked=()=>{
+    if(programmatic.delete(v))return
+    if(!driver||v===driver)align(v,true)
+    else if(Math.abs(v.currentTime-driver.currentTime)>.15)driver.currentTime=v.currentTime
+   }
+  }
+
  }
 }
 const key=new URL(location.href).searchParams.get('task')
