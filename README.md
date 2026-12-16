@@ -16,6 +16,8 @@ We screened [135 clips](docs/screening.csv) and selected windows from 63 of them
 
 The [episode index](docs/episodes.csv) links to both cameras and individual motion files. Three cooking shots use the original publishers' players with independent clocks. The [mobile demonstrations](https://spencerjlsun.github.io/ego2robot-sim/#mobile) belong to the earlier mobile protocol. See [source and model credits](https://spencerjlsun.github.io/ego2robot-sim/credits.html) for attribution.
 
+For [48 new tabletop trajectories](paper/tables/scale/photographic_area.csv), the compositor preserves an average of 65.64% of the registered photograph after foreground, repair and shadow masks. The [paired policy table](paper/tables/inference/paired.csv) records gains and losses for every inference comparison. Both strict gains from local fitting occurred in the same packing recording.
+
 ## Five studies
 
 | Study | Comparison | Result |

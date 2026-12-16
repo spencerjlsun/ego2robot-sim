@@ -32,6 +32,7 @@ function select(t,start=false){
  put('ordinal',String(cases.indexOf(t)+1).padStart(2,'0')+' / '+cases.length)
  put('title',t.title);put('goal',t.goal)
  put('details',t.note+' '+t.mode+'. '+t.n+' frames at '+t.hz+' Hz. Source window '+t.first+'–'+t.last+'. Positions use the base of each arm.'+(t.video?' The robot views use a rendered countertop and granular material.':''))
+ if(results.photo?.[t.id]!=null)$('details').append(' Unmasked source area '+results.photo[t.id].toFixed(1)+'% on average.')
  $('provenance').replaceChildren();const label=document.createElement(t.link?'a':'span');label.textContent=t.source+(t.link?' ↗':'')
  if(t.link){label.href=t.link;label.target='_blank';label.rel='noopener'}
  $('provenance').append(label,'   /   '+t.sourceId+'   /   '+t.license)

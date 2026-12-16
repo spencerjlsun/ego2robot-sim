@@ -1,0 +1,43 @@
+{
+  "measure": "Unmasked reference image pixels in the registered view, before encoding. Excludes the renderer repair, foreground and added shadow masks.",
+  "unit": "Average over frame pixels, then take the unweighted mean of trajectory averages. The pooled frame-weighted estimate is reported separately.",
+  "scope": "New packing, bottle and tray trajectories with mask measurements. The eight archived replays and three cooking views lack a comparable mask.",
+  "all": {
+    "trajectories": 48,
+    "frames": 17109,
+    "mean_pct": 65.63953730622558,
+    "frame_weighted_pct": 65.18897016018931,
+    "min_pct": 53.99573773859184,
+    "median_pct": 65.30154848309975,
+    "max_pct": 79.34284269128639
+  },
+  "groups": {
+    "Two objects": {
+      "trajectories": 18,
+      "frames": 6729,
+      "mean_pct": 68.71220736148602,
+      "frame_weighted_pct": 68.58023791209598,
+      "min_pct": 63.59736700275824,
+      "median_pct": 67.93694452388795,
+      "max_pct": 79.34284269128639
+    },
+    "Bottle": {
+      "trajectories": 16,
+      "frames": 4328,
+      "mean_pct": 65.64808330993277,
+      "frame_weighted_pct": 64.91786837717648,
+      "min_pct": 53.99573773859184,
+      "median_pct": 64.79277956643408,
+      "max_pct": 77.39608468948747
+    },
+    "Loaded tray": {
+      "trajectories": 14,
+      "frames": 6052,
+      "mean_pct": 61.67919465951105,
+      "frame_weighted_pct": 61.61221665957791,
+      "min_pct": 56.87725189424045,
+      "median_pct": 61.875499970920956,
+      "max_pct": 67.58393588354727
+    }
+  }
+}

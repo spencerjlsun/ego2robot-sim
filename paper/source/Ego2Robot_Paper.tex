@@ -45,6 +45,8 @@ A human can rotate a tray with two hands or release two objects at different tim
 \panel{hero}{\textbf{Two interaction patterns.} The upper sequence places two objects with independent grippers. The lower sequence turns a horizontal bottle upright. The two robot cameras share the same joint and object states.}
 \subsection{What should the robot reproduce?}
 Video-based manipulation uses demonstrations from wearables and internet recordings \citep{qin2022dexmv,shaw2022videodex}. Scene-based methods recover geometry for simulation or represent articulated objects in code \citep{torne2024rialto,mandi2025real2code}. We use a small scene for each contact sequence. A physical predicate defines success, such as a bottle resting upright in a basket. This representation lets us change the wrist path, mounting position or release time while preserving a common goal.
+\subsection{Which pixels come from the recording?}
+For 48 new tabletop trajectories, we measure the image area that the compositor takes directly from the registered photograph. The foreground, repair and added shadow masks exclude pixels before encoding. Averaging within each trajectory and then across trajectories gives 65.64\% overall, 68.71\% for packing, 65.65\% for bottle handling and 61.68\% for tray transport. Weighting all 17,109 frames equally gives 65.19\%. This measure describes background retention. Section 1 measures agreement of the moving object.
 \page{METHOD \quad / \quad STUDY 1}{From image evidence to a robot program}
 \panel[.88]{method}{\textbf{Loaded tray example.} The image supplies the surface and load landmarks. The orange curves show projected wrist paths. Simulation checks support, clearance and gripper pressure.}
 \subsection{Source selection and registration}
@@ -103,7 +105,7 @@ Medium $\rightarrow$ Max & 0 & 29 & 28 & 0.0247\\
 High $\rightarrow$ Max & 0 & 29 & 27 & 0.0380\\
 Max and local fitting & 0 & 30 & 29 & 0.0285\\\bottomrule
 \end{tabular*}}
-The confidence routes switch to Max below 0.90 or on an incompatible primitive and attribute. No program triggers either rule. The 90 generated programs yield 180 policy outcomes and 95 distinct controller inputs. The two additional strict passes after local fitting both come from packing. The fit and the sponge reference share a color cue, so the pixel comparison measures agreement with the fitted landmark.
+The confidence routes switch to Max below 0.90 or on an incompatible primitive and attribute. No program triggers either rule. The 90 generated programs yield 180 policy outcomes and 95 distinct controller inputs. Local fitting gains two strict passes and loses none. Both gains come from the same packing recording. The fit and the sponge reference share a color cue, so the pixel comparison measures agreement with the fitted landmark.
 \subsection{Generation cost}
 The conversion batch generated 61 Max programs, including two screened out. Its 584,155 tokens cost an estimated USD 8.53. The matched comparison adds 328,970 tokens and USD 2.74. The combined estimate is USD 11.27 for 913,125 metered tokens, at USD 8, 0.40 and 40 per million uncached input, cached input and output tokens. Unmetered attempts are listed separately in the receipts. Replays incur no repeat charge for earlier programs.
 \page{STUDY 5}{Robustness and feedback policies}

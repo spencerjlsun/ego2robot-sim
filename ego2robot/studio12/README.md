@@ -16,10 +16,13 @@ Keep the working directory at `ego2robot` and the variable set for the entire se
 
 ```sh
 python studio12/scale/visual.py
+python studio12/scale/photographic_area.py
 python studio12/control/measure_grips.py
 ```
 
 The visual measurement uses archived image centroids and areas from paired frames in 34 two-object and tray sequences. It computes visibility, pixel errors and temporal comparisons. To repeat the segmentation step, supply the exact paired 960 × 540 streams `human.mp4` and `robot_reconstructed.mp4` in each corresponding episode folder and use `--decode`. Motion.zip alone supports the default measurements. The grip check compares object-frame anchors, one-frame lag and static positions in 55 sequences with jaw contact.
+
+The photographic area script reads the original renderer statistics from the motion archive. The image support mask excludes foreground, repair and cast shadow. Its 48 records correspond to the new tabletop trajectories. The reported average gives every trajectory equal weight.
 
 ## E2 · Robot transfer and camera registration
 
@@ -46,9 +49,10 @@ The timing test compares four commands per episode on 18 packing trajectories. T
 ```sh
 python studio12/inference/evaluate.py --workers 2
 python studio12/inference/evaluate.py --verify-only
+python studio12/inference/paired.py --tables ../paper/tables --out results/study12/inference
 ```
 
-The first command verifies the frozen input hashes, samples ten episodes per family from three families and evaluates six decisions per episode. The input folder contains 90 generated programs across three inference settings, calibration and segmentation references, experimental design and usage receipts. The replay applies each predicted spatial offset to a common physical task. It reuses identical physical rollouts for matched decisions. The checker compares all 180 rows with the published table after evaluation. Both commands work without credentials or live requests.
+The first command verifies the frozen input hashes, samples ten episodes per family from three families and evaluates six decisions per episode. The input folder contains 90 generated programs across three inference settings, calibration and segmentation references, experimental design and usage receipts. The replay applies each predicted spatial offset to a common physical task. It reuses identical physical rollouts for matched decisions. The checker compares all 180 rows with the published table after evaluation. The paired analysis matches all six rules by clip. It reports descriptive sign tests on non-tied recording totals, with one recording per task family. All three commands run offline.
 
 ## E5 · Perturbations and fixed policies
 
