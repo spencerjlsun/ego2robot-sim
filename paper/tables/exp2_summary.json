@@ -1,0 +1,289 @@
+{
+  "groups": [
+    {
+      "group": "A",
+      "target_embodiment": "dexterous_allegro",
+      "n": 16,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 0.9743303571428572,
+        "max_ik_err_m": 0.004111155751689251,
+        "task_success": 0.4375,
+        "continuous_contact_rate": 0.2143838849126546,
+        "peak_jerk_m_s3": 657.6379505179058,
+        "self_collision_count": 624.5625,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 3.1176737943314947
+      },
+      "mean_clearance_m": null
+    },
+    {
+      "group": "A",
+      "target_embodiment": "iiwa",
+      "n": 16,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 0.9699367088607596,
+        "max_ik_err_m": 0.000229511184211673,
+        "task_success": 0.8125,
+        "continuous_contact_rate": 0.48130624322517457,
+        "peak_jerk_m_s3": 840.7786067265013,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 4.134502734275884
+      },
+      "mean_clearance_m": null
+    },
+    {
+      "group": "A",
+      "target_embodiment": "panda",
+      "n": 16,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 0.9758928571428571,
+        "max_ik_err_m": 0.000899966990226442,
+        "task_success": 1.0,
+        "continuous_contact_rate": 0.5467168846551189,
+        "peak_jerk_m_s3": 629.1578422564173,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 4.715516166790621
+      },
+      "mean_clearance_m": null
+    },
+    {
+      "group": "A",
+      "target_embodiment": "ur5e",
+      "n": 16,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 1.0,
+        "max_ik_err_m": 0.00023064377769995694,
+        "task_success": 1.0,
+        "continuous_contact_rate": 0.5159678108487052,
+        "peak_jerk_m_s3": 2337.595734984777,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 3.8333066979103023
+      },
+      "mean_clearance_m": null
+    },
+    {
+      "group": "B",
+      "target_embodiment": "dual_panda",
+      "n": 8,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 0.7567236396719156,
+        "max_ik_err_m": 0.11748964264834783,
+        "task_success": 0.5,
+        "continuous_contact_rate": 0.6703422007169442,
+        "peak_jerk_m_s3": 1031.24770187447,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 5.176992698281538
+      },
+      "mean_clearance_m": 0.17231497762488968
+    },
+    {
+      "group": "B",
+      "target_embodiment": "mobile_bimanual",
+      "n": 8,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 1.0,
+        "max_ik_err_m": 0.00016759081759210438,
+        "task_success": 1.0,
+        "continuous_contact_rate": 0.8387810986171651,
+        "peak_jerk_m_s3": 162.94753038922315,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 5.99077641160693
+      },
+      "mean_clearance_m": 0.13436316215784427
+    },
+    {
+      "group": "B",
+      "target_embodiment": "mobile_panda",
+      "n": 8,
+      "means": {
+        "compiled_ok": 1.0,
+        "ik_success_rate": 1.0,
+        "max_ik_err_m": 0.0001923129650971385,
+        "task_success": 0.25,
+        "continuous_contact_rate": 0.4683017364971794,
+        "peak_jerk_m_s3": 426.1481825120219,
+        "self_collision_count": 0.0,
+        "workspace_violation_count": 0.0,
+        "sim_wall_s": 2.8049040988553315
+      },
+      "mean_clearance_m": 0.085741382369086
+    }
+  ],
+  "stills": [
+    {
+      "time_s": 3.799999999999803,
+      "ego_hidden_links": [],
+      "index": 95,
+      "source_plate": 7,
+      "robot": "panda",
+      "episode_id": "hoyer_pick-00156"
+    },
+    {
+      "time_s": 3.799999999999803,
+      "ego_hidden_links": [],
+      "index": 95,
+      "source_plate": 7,
+      "robot": "iiwa",
+      "episode_id": "hoyer_pick-00156"
+    },
+    {
+      "time_s": 3.799999999999803,
+      "ego_hidden_links": [],
+      "index": 95,
+      "source_plate": 7,
+      "robot": "ur5e",
+      "episode_id": "hoyer_pick-00156"
+    },
+    {
+      "time_s": 3.799999999999803,
+      "ego_hidden_links": [],
+      "index": 95,
+      "source_plate": 7,
+      "robot": "dexterous_allegro",
+      "episode_id": "hoyer_pick-00156"
+    },
+    {
+      "time_s": 1.1200000000000008,
+      "ego_hidden_links": [],
+      "index": 28,
+      "source_plate": 1,
+      "robot": "panda",
+      "episode_id": "v6_open_drawer"
+    },
+    {
+      "time_s": 1.1200000000000008,
+      "ego_hidden_links": [],
+      "index": 28,
+      "source_plate": 1,
+      "robot": "iiwa",
+      "episode_id": "v6_open_drawer"
+    },
+    {
+      "time_s": 1.1200000000000008,
+      "ego_hidden_links": [],
+      "index": 28,
+      "source_plate": 1,
+      "robot": "ur5e",
+      "episode_id": "v6_open_drawer"
+    },
+    {
+      "time_s": 5.439999999999623,
+      "ego_hidden_links": [],
+      "index": 136,
+      "source_plate": 17,
+      "robot": "panda",
+      "episode_id": "hoyer_reorient-00180"
+    },
+    {
+      "time_s": 5.439999999999623,
+      "ego_hidden_links": [],
+      "index": 136,
+      "source_plate": 17,
+      "robot": "iiwa",
+      "episode_id": "hoyer_reorient-00180"
+    },
+    {
+      "time_s": 5.439999999999623,
+      "ego_hidden_links": [],
+      "index": 136,
+      "source_plate": 17,
+      "robot": "ur5e",
+      "episode_id": "hoyer_reorient-00180"
+    },
+    {
+      "time_s": 5.439999999999623,
+      "ego_hidden_links": [],
+      "index": 136,
+      "source_plate": 17,
+      "robot": "dexterous_allegro",
+      "episode_id": "hoyer_reorient-00180"
+    },
+    {
+      "time_s": 3.160000000000144,
+      "ego_hidden_links": [],
+      "index": 79,
+      "source_plate": 13,
+      "robot": "panda",
+      "episode_id": "humyn_terminal-00150"
+    },
+    {
+      "time_s": 2.999999999999891,
+      "ego_hidden_links": [],
+      "index": 75,
+      "source_plate": 15,
+      "robot": "dual_panda",
+      "episode_id": "hoyer_tray-00540"
+    },
+    {
+      "time_s": 2.999999999999891,
+      "ego_hidden_links": [],
+      "index": 75,
+      "source_plate": 15,
+      "robot": "mobile_bimanual",
+      "episode_id": "hoyer_tray-00540"
+    },
+    {
+      "time_s": 7.91999999999935,
+      "ego_hidden_links": [],
+      "index": 198,
+      "source_plate": 176,
+      "robot": "mobile_panda",
+      "episode_id": "humyn_36258d50-01440"
+    },
+    {
+      "time_s": 7.91999999999935,
+      "ego_hidden_links": [],
+      "index": 198,
+      "source_plate": 176,
+      "robot": "mobile_bimanual",
+      "episode_id": "humyn_36258d50-01440"
+    },
+    {
+      "time_s": 3.160000000000144,
+      "ego_hidden_links": [],
+      "index": 79,
+      "source_plate": 13,
+      "robot": "precision_panda",
+      "episode_id": "humyn_terminal-00150"
+    }
+  ],
+  "overall": {
+    "n": 88,
+    "compiled": 88,
+    "passed": 66,
+    "frames_ik_mean": 0.9633675896331693
+  },
+  "fixture_blocks": {
+    "standard": {
+      "n": 76,
+      "compiled": 76,
+      "passed": 54,
+      "frames_ik_mean": 0.9575835248384067
+    },
+    "dual_pin": {
+      "n": 12,
+      "compiled": 12,
+      "passed": 12,
+      "frames_ik_mean": 1.0
+    }
+  },
+  "cap_diagnostic": {
+    "n": 4,
+    "compiled": 4,
+    "passed": 1,
+    "frames_ik_mean": 1.0
+  },
+  "source_failures": [],
+  "notes": "The source cohort is fixed before replay. Group A has 16 scenes and four arms. Group B has eight scenes and three station configurations. The controlled insertion block uses a two-pin gauge. Cap trials and the reference image are separate. Infinite clearance denotes a scene without obstacles. Both views retain all robot links."
+}

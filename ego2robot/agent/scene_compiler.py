@@ -10,7 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from sim import kinematics as k
 from sim.embodiments import REGISTRY, compose_scene
 from sim.physics_verifier import verify
-# Sibling modules also import sim.* when used programmatically.
+sys.path.pop(0)
 
 MODES = ('astra_corrected','direct_1to1','gaussian_smooth')
 
@@ -66,17 +66,17 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
         mode = plan.get('task',plan.get('mode'))
         if mode in ('reach','mobile_nav') or (mode not in ('move','pick_place') and
                                                obj['role'] in ('fixture','obstacle')):
-            moving.update(type='box',pos=obj['est_pos_world_m'],size=[sx,sy,sz])
+            moving.update(type='box',pos=obj['est_pos_world_m'],size=[sx,sy,sz],ego_invisible=True)
             w['fixtures'].append(moving)
             w.update(task_family='reach')
         else:
             size = [clip(sx,.022,.05),clip(sy,.018,.031),clip(sz,.022,.047)]
-            moving.update(type='box',pos=[x,y,.75+size[2]],size=size)
+            moving.update(type='box',pos=[x,y,.75+size[2]],size=size,rgba=[.70,.68,.64,1])
             w['objects'].append(moving)
             w.update(task_family='pick_place',tolerance=.025)
             for i,(cx,cy,top) in enumerate([(x,y,.75),(goal[0],goal[1],goal[2]-size[2])]):
                 w['fixtures'].append(dict(type='box',name=f'support{i}',pos=[cx,cy,top-.012],
-                                          size=[.09,.09,.012]))
+                                          size=[.09,.09,.012],ego_invisible=True))
             w['proxy_notes'].append('Rigid handheld payload and two local support shelves.')
     elif kind=='threaded_cap' or (kind=='bottle' and (obj['role']=='articulated' or
               strategies.intersection(('open_jaw_wrist_reset','dexterous_finger_gait',
@@ -91,39 +91,52 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
         if not s.precision:
             raise ValueError('mating fixture needs precision_panda')
         w.update(task_family='precision_insert',hz=800,precision_tool='pins')
-        moving.update(type='socket',pos=[x,clip(y,-.12,.12),0])
+        moving.update(type='socket',pos=[x,clip(y,-.12,.12),0],ego_invisible=True)
         if kind=='collar':
             # Bore radius must clear both pin centres and the 4 mm tip radii.
             r = clip(min(sx,sy)-.008,.025,.05)
-            moving.update(type='collar',size=[r,clip(sz,.015,.05)])
+            moving.update(type='collar',size=[r,clip(sz,.015,.05)],ego_invisible=True)
             w.update(task_family='collar',polish=any(e['phase']=='manipulate'
                                                     for e in spec.get('event_graph',[])))
         elif kind!='socket':
             w['proxy_notes'].append('Tight mating represented by a dual-pin socket.')
         w['fixtures'].append(moving)
     elif kind in ('drawer','door','oven_door'):
-        travel = obj.get('joint_travel_m_or_deg') or (.16 if kind=='drawer' else 75)
+        travel = obj.get('joint_travel_m_or_deg') or (.14 if kind=='drawer' else 75)
         w['closing'] = travel<0
         travel = abs(travel)
-        travel = clip(travel,.12,.22) if kind=='drawer' else np.deg2rad(clip(travel,55,95))
-        moving.update(type=kind,pos=[clip(obj['est_pos_world_m'][0],.67,.72),y,
-                                     .085 if kind=='drawer' else .04],
-                      axis=[-1,0,0] if kind=='drawer' else [0,-1,0],travel=travel,mass=clip(mass,.25,1.5))
-        if kind=='door' and w['closing'] and abs((obj.get('joint_axis') or [0,0,0])[0])>.7:
-            # Thin horizontal lid. The joint origin is on the fixed outer edge.
-            axis = np.sign(obj['joint_axis'][0])
-            moving.update(axis=[axis,0,0],flap=True,size=[sx,sy,sz],mass=mass,
-                          pos=goal-[0,axis*sy,0],travel=np.deg2rad(abs(obj['joint_travel_m_or_deg'])))
-            w['proxy_notes'].append('Horizontal flap press with hinge resistance. Tape omitted.')
-        elif kind=='door' and abs((obj.get('joint_axis') or [0,0,0])[2])>.7:
-            moving.update(axis=[0,0,1],side_hinge=True)
-            moving['pos'][1] -= .17
+        if kind=='drawer':
+            travel = clip(travel,.055,.22)
+            dx,dy,dz = clip(sx,.055,.18),clip(sy,.045,.20),clip(sz,.016,.085)
+            dpos = [clip(obj['est_pos_world_m'][0],.40,.72),
+                    clip(obj['est_pos_world_m'][1],-.22,.22),
+                    max(dz,clip(obj['est_pos_world_m'][2],.018,.12))]
+            knob = dz<=.042
+            hx = -(dx+.070)
+            hz = min(.014,.32*dz) if not knob else .008
+            w['threshold'] = max(.042,.72*travel)
+            moving.update(type=kind,pos=dpos,axis=[-1,0,0],travel=travel,mass=clip(mass,.15,1.5),
+                          size=[dx,dy,dz],hollow=True,knob=knob,handle_offset=[hx,0.,hz],
+                          rgba=[.58,.58,.52,1])
+        else:
+            travel = np.deg2rad(clip(travel,55,95))
+            moving.update(type=kind,pos=[clip(obj['est_pos_world_m'][0],.67,.72),y,.04],
+                          axis=[0,-1,0],travel=travel,mass=clip(mass,.25,1.5))
+            if kind=='door' and w['closing'] and abs((obj.get('joint_axis') or [0,0,0])[0])>.7:
+                # Thin horizontal lid. The joint origin is on the fixed outer edge.
+                axis = np.sign(obj['joint_axis'][0])
+                moving.update(axis=[axis,0,0],flap=True,size=[sx,sy,sz],mass=mass,
+                              pos=goal-[0,axis*sy,0],travel=np.deg2rad(abs(obj['joint_travel_m_or_deg'])))
+                w['proxy_notes'].append('Horizontal flap press with hinge resistance. Tape omitted.')
+            elif kind=='door' and abs((obj.get('joint_axis') or [0,0,0])[2])>.7:
+                moving.update(axis=[0,0,1],side_hinge=True)
+                moving['pos'][1] -= .17
         w.update(task_family=kind)
         if embodiment_id=='iiwa':
             w['base_mounts'] = [[-.15,0,0]]
         w['objects'].append(moving)
     elif kind=='wiping_board' and s.arms==1:
-        moving.update(type=kind,pos=[x,y,.012],size=[clip(sx,.05,.13),clip(sy,.05,.18),.012])
+        moving.update(type=kind,pos=[x,y,.012],size=[clip(sx,.05,.13),clip(sy,.05,.18),.012],ego_invisible=True)
         w.update(task_family='wipe')
         w['fixtures'].append(moving)
     elif s.arms==2:
@@ -133,7 +146,7 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
         x,y = clip(x,.47,.54),clip(y,-.045,.045)
         z = clip(obj['est_pos_world_m'][2]-sz,.94,1.06) if s.mobile else .005
         moving.update(type='tray',pos=[x,y,z],size=[clip(sx,.085,.15),clip(sy,.16,.24),
-                      clip(sz,.022,.038)],mass=clip(mass,.075,.22))
+                      clip(sz,.022,.038)],mass=clip(mass,.075,.22),rgba=[.55,.60,.62,1])
         if s.mobile:
             end = np.array(plan['base_end'],float)
             w.update(task_family='mobile_bimanual',base_goal=end,
@@ -141,12 +154,10 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
         else:
             gx,gy = clip(goal[0],.37,.59),clip(goal[1],-.15,.15)
             if receiver and receiver['shape_primitive']=='bin':
-                # Bottom-centred MuJoCo tray origin, with fixed handles extending
-                # 36 mm beyond the rim. Provide additional finger clearance.
                 a,b,h = np.clip([sx,sy,sz],[.065,.09,.022],[.15,.24,.038])
                 bx,by,bh = np.array(receiver['est_size_m'])/2
                 moving.update(size=[a,b,h],pos=[x,y,max(.015,obj['est_pos_world_m'][2]-h)])
-                w['fixtures'].append(dict(name='receiver',type='bin',active=True,
+                w['fixtures'].append(dict(name='receiver',type='bin',active=True,ego_invisible=True,
                     pos=[gx,gy,.005],size=[max(bx,a+.022),max(by,b+.085),clip(bh,.02,.08)],
                     rgba=[.33,.59,.68,1]))
                 z = .015
@@ -163,12 +174,12 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
             radius = clip((sx+sy)/2,.031,.035)
             half = clip(sz,.037,.049)
             moving.update(type='cup',size=[radius-.008,half],pos=[x,y,0],
-                          mass=clip(mass,.018,.055))
+                          mass=clip(mass,.018,.055),rgba=[.74,.76,.78,1])
             z = 0.
         else:
             z = clip(sz,.022,.047)
             size = [clip(max(sx,sy),.023,.05),clip(min(sx,sy),.018,.031),z]
-            moving.update(type='box',size=size,pos=[x,y,z],rgba=[.95,.69,.09,1])
+            moving.update(type='box',size=size,pos=[x,y,z],rgba=[.70,.68,.64,1])
             if kind in ('cylinder','sphere'):
                 r = clip(min(sx,sy),.021,.03)
                 amount = [r,z] if kind=='cylinder' else [r]
@@ -179,7 +190,6 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
         if dest:
             gx,gy = dest['est_pos_world_m'][:2]
             gx,gy = clip(gx,.39,.56),clip(gy,-.20,.20)
-            # Ensure a clear source and a feasible entry over the receiving wall.
             bx,by = np.clip(np.array(dest['est_size_m'][:2])/2,[.065,.085],[.115,.104])
             if s.jaw_width is None:
                 bx,by = .115,.104
@@ -189,21 +199,22 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
                 w['proxy_notes'].append('Receiver shifted laterally for open-jaw and handle clearance.')
             height = clip(dest['est_size_m'][2]/2,.019,.036)
             w['fixtures'].append(dict(name='receiver',type='bin',pos=[gx,gy,.005],
-                size=[bx,by,height],active=True,rgba=[.33,.59,.68,1]))
+                size=[bx,by,height],active=True,ego_invisible=True,rgba=[.33,.59,.68,1]))
             z += .010
         else:
-            gx,gy = clip(goal[0],.37,.57),clip(goal[1],-.24,.24)
+            gx,gy = clip(goal[0],.37,.59),clip(goal[1],-.24,.24)
         w.update(task_family='pick_place',target=[gx,gy,z],tolerance=.025)
     for i,o in enumerate(objs):
         if o['role']=='obstacle' and o is not obj:
             size = np.clip(np.array(o['est_size_m'])/2,.01,.6)
             pos = np.array(o['est_pos_world_m'],float)
             pos[2] = max(pos[2],size[2])
-            w['obstacles'].append(dict(name=f'barrier{i}',type='box',pos=pos,size=size,active=True))
+            w['obstacles'].append(dict(name=f'barrier{i}',type='box',pos=pos,size=size,active=True,ego_invisible=True))
     if embodiment_id=='mobile_panda':
         # Pick the closest free initial chassis position, preserving every
         # barrier in world coordinates. Shell half widths plus 10 mm margin.
-        inflated = [(o['pos'][:2],o['size'][:2]+[.49,.4065]) for o in w['obstacles']]
+        inflated = [(o['pos'][:2],o['size'][:2]+[.49,.4065]) for o in w['obstacles']
+                    if o['pos'][2]-o['size'][2]<.73]
         def edges(axis):
             return [0.]+[c[axis]+sign*r[axis] for c,r in inflated for sign in (-1,1)]
         candidates = ([x,y,0.] for x in edges(0) for y in edges(1)
@@ -387,7 +398,10 @@ def motion_plan(scene,p):
                             for pt in interpolate(stop,raised,n(6)))
         return path
     if family=='drawer':
-        pull = k.adapt_parallel_jaw_drawer(pos+[-.18,0,.035]+delta,o['axis'],o['travel'],n(44),0.)
+        hoff = np.array(o.get('handle_offset',[-.18,0.,.035]),float)
+        grasp = pos+hoff+delta
+        grasp[2] = max(grasp[2],.022)
+        pull = k.adapt_parallel_jaw_drawer(grasp,o['axis'],o['travel'],n(44),0.)
         if w['closing']:
             pull.reverse()
         return [pull[0]]*n(12)+pull
@@ -455,7 +469,7 @@ def initial(scene,cmd):
     if scene.world['task_family'] in ('precision_insert','collar'):
         return scene.home.copy()
     if all(len(f)==2 for f in scene.fingers):
-        opening = dict(drawer=.014,door=.014,oven_door=.014,tray_transport=.024,
+        opening = dict(drawer=.030,door=.014,oven_door=.014,tray_transport=.024,
                        mobile_bimanual=.024).get(scene.world['task_family'],.04)
         args['fingers'] = [opening]*(scene.spec.arms*2)
     q = k.solve_ik(scene,**args).qpos

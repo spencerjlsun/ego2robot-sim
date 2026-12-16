@@ -1,0 +1,674 @@
+[
+  {
+    "episode": "hoyer_pick-03060",
+    "title": "Pack and unpack a sponge and tube",
+    "body_count": 3,
+    "events_per_arm": [
+      4
+    ],
+    "primary_excursion_xyz_m": [
+      0.12445660814188009,
+      0.03614342392929143,
+      0.11499596955173685
+    ],
+    "primary_path_m": 0.650549040158882,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "final_item_displacement_mm": [
+      0.0,
+      0.0
+    ],
+    "closest_xy_to_bin_mm": [
+      39.035900818474694,
+      49.110208649722495
+    ]
+  },
+  {
+    "episode": "galafinger_04-00450",
+    "title": "Intercept stacked cups on a conveyor",
+    "body_count": 16,
+    "events_per_arm": [
+      0
+    ],
+    "primary_excursion_xyz_m": [
+      0.26074812123586266,
+      0.1447285021206654,
+      4.440892098500626e-16
+    ],
+    "primary_path_m": 0.3079162334233081,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "humyn_c2f5f31f-01140",
+    "title": "Lift a blue floral lid from the stack",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.13079083254680313,
+      0.1193818992221252,
+      0.10784268169520117
+    ],
+    "primary_path_m": 0.5556178241015747,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "hoyer_pick-00156",
+    "title": "Return a tube and scrub pad to the mat",
+    "body_count": 3,
+    "events_per_arm": [
+      4
+    ],
+    "primary_excursion_xyz_m": [
+      0.06339576662859725,
+      0.10860942535600288,
+      0.11499914086265517
+    ],
+    "primary_path_m": 0.6497579575780881,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "final_item_displacement_mm": [
+      0.0,
+      0.0
+    ],
+    "closest_xy_to_bin_mm": [
+      33.369444583563386,
+      28.979251791287332
+    ]
+  },
+  {
+    "episode": "v6_open_drawer",
+    "title": "Open the drawer and stow the cube",
+    "body_count": 3,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.05552028857796654,
+      0.01559559407164153,
+      0.0
+    ],
+    "primary_path_m": 0.05766909916262002,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "rail_motion_mm": 57.66909916262003,
+    "rail_max_lateral_residual_mm": 1.734723475976807e-14,
+    "cube_relative_to_drawer_m": [
+      0.00026719980516957346,
+      0.05901348256236182,
+      0.0024999999999999467
+    ]
+  },
+  {
+    "episode": "humyn_27c96099-01170",
+    "title": "Release the tail-lamp connector",
+    "body_count": 3,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.009072025294161956,
+      0.048787617373255376,
+      0.05393952020136206
+    ],
+    "primary_path_m": 0.17536797694845233,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "axon_05-00090",
+    "title": "Brush the sneaker sidewall",
+    "body_count": 3,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.05600901698133742,
+      0.07741431592766225,
+      0.04893408083101203
+    ],
+    "primary_path_m": 0.6120276456928426,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "stroke_extrema_with_15mm_prominence": 1
+  },
+  {
+    "episode": "humyn_0fb53bfd-01050",
+    "title": "Press tape onto the carton seam",
+    "body_count": 3,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.1316256120272663,
+      0.05290133726218006,
+      0.06596550679135649
+    ],
+    "primary_path_m": 0.289527631529229,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "gridai_04-00720",
+    "title": "Stir vegetables in a wok",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.06224249232094148,
+      0.10083347836856899,
+      0.09956535640936015
+    ],
+    "primary_path_m": 0.5414036943904089,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "stroke_extrema_with_15mm_prominence": 3
+  },
+  {
+    "episode": "axon_06-00029",
+    "title": "Fold a sheet lengthwise",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "primary_path_m": 0.0,
+    "local_z_tilt_range_deg": [
+      0.059283417568198736,
+      178.49999999999997
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "v6_whisk_batter",
+    "title": "Whisk flour and egg into batter",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.05044442127954596,
+      0.10421166830897875,
+      0.10083643917014717
+    ],
+    "primary_path_m": 1.0020132312024383,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "stroke_extrema_with_15mm_prominence": 11
+  },
+  {
+    "episode": "gridai_02-06750",
+    "title": "Scrub a coir mat",
+    "body_count": 4,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.13702128106643852,
+      0.09136061364854989,
+      0.0
+    ],
+    "primary_path_m": 1.6263504840903409,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "stroke_extrema_with_15mm_prominence": 13
+  },
+  {
+    "episode": "hoyer_tray-05640",
+    "title": "Unload and return a clear tray",
+    "body_count": 3,
+    "events_per_arm": [
+      2,
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.21891531715953216,
+      0.04928709528279151,
+      0.1055269610946119
+    ],
+    "primary_path_m": 0.7349190400413925,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "galafinger_04-02640",
+    "title": "Nest a clear cup in the held stack",
+    "body_count": 3,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.2381130342750717,
+      0.21897041491717212,
+      0.12228563646946689
+    ],
+    "primary_path_m": 0.4743743401413817,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "humyn_d1571f17-00330",
+    "title": "Part the garments and inspect the plaid shirt",
+    "body_count": 1,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.04089767589431981,
+      0.06517127020105343,
+      0.04284602946811078
+    ],
+    "primary_path_m": 0.1380782005409519,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "galafinger_06-00000",
+    "title": "Consolidate the formed packaging",
+    "body_count": 3,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.13947613930060554,
+      0.13631762092250344,
+      0.1284467249973642
+    ],
+    "primary_path_m": 0.9432634872656657,
+    "local_z_tilt_range_deg": [
+      0.27506636241278853,
+      15.333751620259209
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "hoyer_reorient-04860",
+    "title": "Tip a bottle and return it upright",
+    "body_count": 2,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.17863516236207055,
+      0.04344937341795057,
+      0.16854362185274985
+    ],
+    "primary_path_m": 0.8090207721023879,
+    "local_z_tilt_range_deg": [
+      0.0,
+      90.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "closest_xy_to_basket_mm": 14.280288427328601,
+    "bottle_angle_deg": [
+      0.0,
+      90.0,
+      0.0
+    ]
+  },
+  {
+    "episode": "hoyer_reorient-03780",
+    "title": "Recover a bottle from its side",
+    "body_count": 2,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.17776316755323046,
+      0.11746064925652389,
+      0.16805158738765025
+    ],
+    "primary_path_m": 0.829735212589794,
+    "local_z_tilt_range_deg": [
+      0.0,
+      90.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "closest_xy_to_basket_mm": 14.575781375942803,
+    "bottle_angle_deg": [
+      90.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "episode": "hoyer_reorient-01260",
+    "title": "Move a capped bottle across the basket",
+    "body_count": 2,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.17458666475288387,
+      0.1505063254463005,
+      0.1396789777218126
+    ],
+    "primary_path_m": 0.7359767534425181,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "closest_xy_to_basket_mm": 14.09941338957252,
+    "bottle_angle_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "episode": "hoyer_reorient-00900",
+    "title": "Lift and replace an upright bottle",
+    "body_count": 2,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.1605786371538307,
+      0.14034173750449042,
+      0.13719122612443546
+    ],
+    "primary_path_m": 0.7628629257981694,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "closest_xy_to_basket_mm": 15.17680728782079,
+    "bottle_angle_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "episode": "humyn_36258d50-01440",
+    "title": "Collect a spoon on a service tray",
+    "body_count": 4,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.10285029155274206,
+      0.19885083062277664,
+      0.12613358244688855
+    ],
+    "primary_path_m": 0.41563022161407204,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "gridai_06-02220",
+    "title": "Sweep a marble floor",
+    "body_count": 1,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.17653254142134012,
+      0.4376764464419044,
+      4.336808689942018e-19
+    ],
+    "primary_path_m": 2.058714813777371,
+    "local_z_tilt_range_deg": [
+      0.0,
+      8.537736462515939e-07
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "stroke_extrema_with_15mm_prominence": 7
+  },
+  {
+    "episode": "humyn_af7435b8-00240",
+    "title": "Tip ice into a shaker",
+    "body_count": 13,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.07532892015656278,
+      0.1975398717171627,
+      0.09768719301295059
+    ],
+    "primary_path_m": 0.4871019887401612,
+    "local_z_tilt_range_deg": [
+      0.0,
+      43.766288528050815
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "modeled_ice_pieces": 9
+  },
+  {
+    "episode": "galafinger_03-00000",
+    "title": "Align a carriage tab",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.019851722082420142,
+      0.03176939630942335,
+      6.661338147750939e-16
+    ],
+    "primary_path_m": 0.03763972589613877,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "rail_motion_mm": 37.46178601592338,
+    "rail_max_lateral_residual_mm": 6.785994155080756e-13
+  },
+  {
+    "episode": "gridai_05-01290",
+    "title": "Gather a bedspread along its hem",
+    "body_count": 2,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.10492621977327349,
+      0.26261960876664814,
+      0.07561033246652915
+    ],
+    "primary_path_m": 0.5111260193035945,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "gridai_01-06506",
+    "title": "Turn an orange chair past the doorway",
+    "body_count": 2,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.13058400635443895,
+      0.41439015039948035,
+      0.06370776243402154
+    ],
+    "primary_path_m": 0.6368816313188235,
+    "local_z_tilt_range_deg": [
+      5.077845479216859,
+      16.953042093798768
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "gridai_01-05756",
+    "title": "Right and stack a lime chair",
+    "body_count": 2,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.4921617483181315,
+      0.47667255135104325,
+      0.09875783833298835
+    ],
+    "primary_path_m": 0.7547337545929375,
+    "local_z_tilt_range_deg": [
+      0.0,
+      96.97736281959413
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "gridai_03-30000",
+    "title": "Carry a white panel by its steel frame",
+    "body_count": 1,
+    "events_per_arm": [
+      1,
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.20956150906760046,
+      0.22054135814263492,
+      0.04994389244022568
+    ],
+    "primary_path_m": 0.416221579326455,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "galafinger_00-00630",
+    "title": "Polish the mold bore",
+    "body_count": 2,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.09984218385783705,
+      0.04022783149655003,
+      0.06012844102677972
+    ],
+    "primary_path_m": 0.2910151982107314,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "humyn_terminal-00150",
+    "title": "Load the terminal strip",
+    "body_count": 5,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.040400114158727185,
+      0.03403399791059236,
+      0.037644386630550475
+    ],
+    "primary_path_m": 0.10265848900794797,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json",
+    "final_insert_spacing_mm": 14.90987332078574
+  },
+  {
+    "episode": "humyn_54d4c08f-00000",
+    "title": "Finish the tube edge",
+    "body_count": 3,
+    "events_per_arm": [
+      2
+    ],
+    "primary_excursion_xyz_m": [
+      0.06774644401805585,
+      0.0822945691865039,
+      0.06669152396362188
+    ],
+    "primary_path_m": 0.34437128695005925,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  },
+  {
+    "episode": "axon_04-00090",
+    "title": "Mark the printed worksheet",
+    "body_count": 6,
+    "events_per_arm": [
+      1
+    ],
+    "primary_excursion_xyz_m": [
+      0.2847364004781233,
+      0.10607883731036719,
+      0.06899261646052013
+    ],
+    "primary_path_m": 0.3829077381246211,
+    "local_z_tilt_range_deg": [
+      0.0,
+      0.0
+    ],
+    "anchor": "model contact point or body origin, as defined in scene_plan.json"
+  }
+]

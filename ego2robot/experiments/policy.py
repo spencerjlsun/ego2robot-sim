@@ -1,5 +1,6 @@
 """Behavior cloning with measured-state feedback at 25 Hz, physics at 500/800 Hz."""
 from bench import *
+from time import perf_counter
 
 TASKS=['hoyer_pick-00156','v6_open_drawer','humyn_terminal-00150',
        'hoyer_reorient-01620','humyn_36258d50-01260']
@@ -24,7 +25,10 @@ def draw(eid,seed):
             o['rim_half_width']=.049*scale
             plan['insert_depth_m']=rng.uniform(.009,.014)
         elif o['type']=='drawer':
-            o['drawer_half_width']=.17*scale
+            if 'size' in o:
+                o['size'][1]*=scale
+            else:
+                o['drawer_half_width']=.17*scale
             o['travel']+=shift[0]
         elif o['type']=='tray':
             o['size'][1]*=scale
@@ -89,8 +93,9 @@ class Interface:
             c['base']=p[-3:]
         return c
 
-def train(x,y,seed):
+def train(x,y,seed,monitor=None):
     """Two tanh hidden layers, linear output, minibatch Adam."""
+    multiply=np.matmul if monitor is None else monitor.multiply
     rng=np.random.default_rng(seed)
     xm,ym=x.mean(0),y.mean(0)
     xs=np.maximum(x.std(0),.035)
@@ -105,16 +110,18 @@ def train(x,y,seed):
         ids=rng.integers(len(x),size=min(128,len(x)))
         z=x[ids]
         w,b,u,c,h,e=params
-        l=np.tanh(z@w+b)
-        r=np.tanh(l@u+c)
-        dy=(r@h+e-y[ids])/len(ids)
-        dr=(dy@h.T)*(1-r*r)
-        dl=(dr@u.T)*(1-l*l)
+        l=np.tanh(multiply(z,w)+b)
+        r=np.tanh(multiply(l,u)+c)
+        dy=(multiply(r,h)+e-y[ids])/len(ids)
+        dr=(multiply(dy,h.T))*(1-r*r)
+        dl=(multiply(dr,u.T))*(1-l*l)
         lr=.003*(.1+.9*(1-t/1800))
-        for i,g in enumerate((z.T@dl,dl.sum(0),l.T@dr,dr.sum(0),r.T@dy,dy.sum(0))):
+        for i,g in enumerate((multiply(z.T,dl),dl.sum(0),multiply(l.T,dr),dr.sum(0),multiply(r.T,dy),dy.sum(0))):
             m[i]=.9*m[i]+.1*g
             v[i]=.999*v[i]+.001*g*g
             params[i]-=lr*m[i]/(1-.9**t)/(np.sqrt(v[i]/(1-.999**t))+1e-8)
+            if monitor is not None:
+                monitor.optimizer(t,g,m[i],v[i],params[i])
     if not all(np.isfinite(a).all() for a in params):
         raise FloatingPointError('Non-finite policy weights')
     return xm,xs,ym,ys,*params
@@ -122,16 +129,15 @@ def train(x,y,seed):
 def dataset(eid):
     folder=CACHE/eid
     path=folder/'demonstrations.npz'
-    if path.exists():
-        return
     examples,records=[],[]
     for draw_id in range(-1,501):
         seed=None if draw_id<=0 else 10000+draw_id
         try:
             s,cmds,q,goal=draw(eid,seed)
-        except ValueError:
+        except ValueError as exc:
             if seed is None:
                 raise
+            records.append(dict(draw=draw_id,seed=seed,accepted=False,error=str(exc)))
             continue
         if draw_id<0:
             cmds=sc.baseline(s,source(eid),len(cmds),False)
@@ -161,19 +167,16 @@ def fit(job):
     eid,r,j=job
     folder=CACHE/eid
     path=folder/f'model_{r}_{j}.npz'
-    if not path.exists():
-        with np.load(folder/'demonstrations.npz') as data:
-            start=min(2,r)
-            xy=[np.concatenate(data[k][start:start+COUNTS[r]]) for k in ('x','y')]
-        weights=train(*xy,SEEDS[j])
-        np.savez(path,*weights)
+    with np.load(folder/'demonstrations.npz') as data:
+        start=min(2,r)
+        xy=[np.concatenate(data[k][start:start+COUNTS[r]]) for k in ('x','y')]
+    weights=train(*xy,SEEDS[j])
+    np.savez(path,*weights)
 
 def test(job):
     eid,trial=job
     folder=CACHE/eid
     path=folder/f'test_{trial:02}.json'
-    if path.exists():
-        return read(path)
     seed=50000+trial
     s,cmds,q,goal=draw(eid,seed)
     io=Interface(s,len(cmds),goal)
@@ -190,6 +193,7 @@ def test(job):
                     raise FloatingPointError('Non-finite action')
                 return io.command(p+delta)
             trace=[]
+            t0=perf_counter()
             metrics=pv.verify(s,[None]*len(cmds),initial_q=q,settle=1.,feedback=policy,
                               trace=trace,ik_options=dict(max_iter=12))
             d=s.data(trace[-1][1])
@@ -198,19 +202,25 @@ def test(job):
                         for k,x in enumerate((-.018,.018)))
             else:
                 err=np.linalg.norm(d.body('payload').xpos-goal)
-            rows.append(dict(regime=r,seed=SEEDS[j],test_seed=seed,final_error_m=err,**metrics))
+            rows.append(dict(wall_s=perf_counter()-t0,regime=r,seed=SEEDS[j],test_seed=seed,final_error_m=err,**metrics))
     dump(path,rows)
     return rows
 
-def policies(pool):
+def policies(pool,timings):
+    t=perf_counter()
     list(pool.map(dataset,TASKS))
+    timings['demonstrations_s']=perf_counter()-t
+    t=perf_counter()
     list(pool.map(fit,[(eid,r,j) for eid in TASKS for r in range(4) for j in range(3)]))
+    timings['fitting_s']=perf_counter()-t
+    t=perf_counter()
     jobs=[(eid,i) for i in range(50) for eid in TASKS]
     results={eid:[] for eid in TASKS}
     for (eid,i),rows in zip(jobs,pool.map(test,jobs)):
         results[eid].extend(rows)
         if i%5==0 and eid==TASKS[-1]:
             print('tested through',i,flush=True)
+    timings['closed_loop_s']=perf_counter()-t
     summary=[]
     for eid,data in results.items():
         for r,name in enumerate(REGIMES):

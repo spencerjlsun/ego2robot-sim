@@ -83,8 +83,8 @@ def main():
     ap.add_argument("--clip-dir", type=Path, default=CLIPS, help="Read video files from an alternate location")
     ap.add_argument("--published", action="store_true", help="Compare local clips to the paper hashes")
     args = ap.parse_args()
-    published = ROOT.parents[1] / "paper/tables/manifest.csv"
-    manifest_file = published if args.manifest_only or args.published else ROOT / "manifest.csv"
+    published = ROOT / "manifest.csv"
+    manifest_file = published if args.manifest_only or args.published else ROOT / "generated_manifest.csv"
     if not manifest_file.is_file():
         ap.error("Run build_corpus.py first, or use --manifest-only to check the published metadata.")
     sources = json.loads((ROOT / "sources.json").read_text())

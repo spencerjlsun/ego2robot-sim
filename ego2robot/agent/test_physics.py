@@ -30,7 +30,28 @@ def fixture(robot):
                 selective_partition=dict(active_3d_objects=objects,camera_fit=camera))
 
 
+def drawer_fixture(obj):
+    # Dimensions and rail travel of the registered tabletop drawer.
+    obj.update(shape_primitive='drawer',est_size_m=[.17,.144,.046],
+               est_pos_world_m=[.48,-.145,.025],joint_travel_m_or_deg=.07,
+               friction_prior=.45,mass_kg=.15)
+
+
 class PhysicsTests(unittest.TestCase):
+    def test_infeasible_drawer_rejected(self):
+        # A shallow tray at the base or an overlong rail stroke induces an IK miss.
+        # Keep both synthetic stress cases and verify that neither is accepted.
+        for robot,pos,size in [('panda',[.5,0,0],[.22,.26,.024]),
+                               ('iiwa',[.5,0,.775],[.087,.048,.05])]:
+            with self.subTest(robot=robot):
+                spec = fixture('panda')
+                objs = spec['selective_partition']['active_3d_objects']
+                objs[:] = objs[:1]
+                objs[0].update(shape_primitive='drawer',est_pos_world_m=pos,est_size_m=size)
+                _,_,m,_ = compile_scene(spec,robot)
+                self.assertFalse(m['task_success'],m)
+                self.assertIn('ik_success_rate',faults(m),m)
+
     def test_controllers(self):
         for robot in ['panda','precision_panda','dexterous_allegro','dual_panda','mobile_bimanual']:
             with self.subTest(robot=robot):
@@ -49,6 +70,8 @@ class PhysicsTests(unittest.TestCase):
                 objs[:] = objs[:1]
                 objs[0].update(shape_primitive=kind,est_pos_world_m=[.5,0,0],
                                joint_travel_m_or_deg=None,est_size_m=[.22,.26,.024])
+                if kind=='drawer':
+                    drawer_fixture(objs[0])
                 self.assertFalse(faults(compile_scene(spec,robot)[2]))
 
     def test_scale_adapters(self):
@@ -62,6 +85,8 @@ class PhysicsTests(unittest.TestCase):
                 objs = spec['selective_partition']['active_3d_objects']
                 objs[:] = objs[:1]
                 objs[0].update(shape_primitive=kind,est_pos_world_m=[.5,0,.775])
+                if kind=='drawer':
+                    drawer_fixture(objs[0])
                 if robot=='mobile_panda':
                     spec['plan'].update(base_end=[.55,.25,0],target_xyz_m=[1.05,.25,.775])
                     if kind=='fixture':

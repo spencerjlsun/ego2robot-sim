@@ -1,5 +1,10 @@
 """Perturbation stress and closed-loop imitation on held-out parameter draws."""
+import os
+for key in ('OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS','OPENBLAS_NUM_THREADS'):
+    os.environ[key]='1'
 from bench import *
+from datetime import datetime, timezone
+from time import perf_counter
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import json
@@ -18,11 +23,14 @@ humyn_terminal-00150 humyn_terminal-00000 humyn_terminal-00600'''.split()
 def stress(i):
     eid=STRESS[i]
     path=CACHE/'stress'/(eid+'.json')
-    if not path.exists():
-        scene,commands,q=original(eid)
-        runs=pv.evaluate_perturbed(scene,commands,30,5000+i,initial_q=q,settle=1.)
-        dump(path,runs)
-    return read(path)
+    t=perf_counter()
+    scene,commands,q=original(eid)
+    runs=pv.evaluate_perturbed(scene,commands,30,5000+i,initial_q=q,settle=1.)
+    for j,r in enumerate(runs):
+        r.update(draw_index=j,seed=5000+i)
+    dump(path,runs)
+    print('stress',eid,sum(int(r['task_success']) for r in runs),round(perf_counter()-t,3),flush=True)
+    return runs
 
 def robustness(pool):
     data={}
@@ -40,11 +48,17 @@ def robustness(pool):
 
 if __name__=='__main__':
     from policy import policies,SEEDS
-    with ProcessPoolExecutor(7) as pool:
+    start=perf_counter()
+    timings=dict(start_utc=datetime.now(timezone.utc).isoformat(),workers=int(os.environ.get('EXP5_WORKERS',4)),tokens=0,api_usd=0)
+    with ProcessPoolExecutor(timings['workers']) as pool:
         stress_rows=robustness(pool)
-        policy_rows=policies(pool)
+        timings['stress_s']=perf_counter()-start
+        policy_rows=policies(pool,timings)
+    timings.update(end_utc=datetime.now(timezone.utc).isoformat(),wall_s=perf_counter()-start)
+    dump(RESULTS/'exp5_runtime.json',timings)
+    print(timings,flush=True)
     dump(RESULTS/'exp5_summary.json',dict(robustness=stress_rows,policy=policy_rows,
-        seeds=SEEDS,held_out_seeds=[50000,50049],error_units='m',control_hz=25,
+        timings=timings,seeds=SEEDS,held_out_seeds=[50000,50049],error_units='m',control_hz=25,
         success='MuJoCo task predicate, seed population standard deviation',
         notes='Paired resets. State includes servo phase. Direct demonstrations may fail. '
         'Cousins gated on task, IK >= .98 and no self-collision. Fixed workpieces use pose perturbations; inertia has no dynamic effect on fixed bodies.'))

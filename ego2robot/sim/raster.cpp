@@ -47,8 +47,12 @@ struct Buffer {
             if(shade){shadow[i]=255;continue;}
             if(z>=depth[i])continue;
             depth[i]=z;mask[i]=active;
+            if(!rgb)continue;
             double value=z*((1-s-k)*a.light+s*b.light+k*c.light);
-            for(int j=0;j<3;j++)rgb[i*3+j]=min(255.,color[j]*value*255.+4.);
+            for(int j=0;j<3;j++){
+                double col=min(255.,color[j]*value*255.+3.);
+                rgb[i*3+j]=col*color[3]+(1.-color[3])*rgb[i*3+j];
+            }
         }
     }
     void clip(Vertex* a,bool shade){
@@ -69,6 +73,22 @@ extern "C" void draw(int w,int h,double f,float* depth,uint8_t* rgb,uint8_t* mas
                      const float* vertices,const int* faces,const float* normals,const int* ni,
                      const Mat* R,const Vec* pos,const Mat* view,const Vec* eye,double floor){
     Buffer out={w,h,f,depth,rgb,mask,shadow,color,(uint8_t)group};
+    // Mask passes use the same triangles, near-plane clipping, depth and
+    // pixel-center rules as RGB. Lighting and shadow layers have no effect.
+    if(!rgb){
+        for(int i=0;i<nf;i++){
+            Vertex a[3];
+            for(int j=0;j<3;j++){
+                auto v=vertices+3*faces[3*i+j];
+                Vec p=R->mul({v[0],v[1],v[2]})+*pos;
+                a[j]={view->mul(p-*eye),0};
+            }
+            if(a[0].p.z>=.015 && a[1].p.z>=.015 && a[2].p.z>=.015)
+                out.triangle(a[0],a[1],a[2],false);
+            else out.clip(a,false);
+        }
+        return;
+    }
     const Vec key=Vec{.35,-.42,1}.unit(),fill=Vec{-.65,.65,.3}.unit();
     for(int i=0;i<nf;i++){
         Vertex a[3],s[3];
@@ -76,8 +96,8 @@ extern "C" void draw(int w,int h,double f,float* depth,uint8_t* rgb,uint8_t* mas
             auto v=vertices+3*faces[3*i+j], n=normals+3*ni[3*i+j];
             Vec p=R->mul({v[0],v[1],v[2]})+*pos;
             Vec N=R->mul({n[0],n[1],n[2]}).unit();
-            double spec=pow(max(0.,N.dot((key+(*eye-p).unit()).unit())),32.);
-            double light=.47+.53*max(0.,N.dot(key))+.24*max(0.,N.dot(fill))+.25*spec;
+            double spec=max(0.,N.dot((key+(*eye-p).unit()).unit())); for(int m=0;m<5;m++)spec*=spec;
+            double light=.56+.45*max(0.,N.dot(key))+.23*max(0.,N.dot(fill))+.20*spec;
             a[j]={view->mul(p-*eye),light};
             s[j]={view->mul(p-key*((p.z-floor)/key.z)-*eye),1};
         }

@@ -25,11 +25,11 @@ def main():
         parser.error("--render requires --live")
     if args.live and not all(os.getenv(k) for k in ("ASTRA_BASE_URL", "OPENAI_API_KEY")):
         parser.error("Set ASTRA_BASE_URL and OPENAI_API_KEY for live calls")
-    with (ROOT.parent / "paper/tables/manifest.csv").open(newline="") as f:
+    with (ROOT / "corpus/manifest.csv").open(newline="") as f:
         entries = {r["episode_id"]: r for r in csv.DictReader(f)}
     if args.episode:
         if args.episode not in entries:
-            parser.error("Unknown episode. See paper/tables/manifest.csv.")
+            parser.error("Unknown episode. See ego2robot/corpus/manifest.csv.")
         row = entries[args.episode]
         clip = ROOT / 'corpus' / row['local_path']
     else:

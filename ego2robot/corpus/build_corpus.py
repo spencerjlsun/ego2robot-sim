@@ -277,7 +277,7 @@ def make_clip(src, dst, source, start, stop, video):
 
 
 def write_manifest(rows):
-    path = ROOT / "manifest.csv"
+    path = ROOT / "generated_manifest.csv"
     temp = path.with_suffix(".csv.tmp")
     with temp.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
@@ -370,7 +370,7 @@ def build(sources, offline, with_references=False, episode=None, keep_raw=False)
     elif episode:
         print(f"Wrote {episode} to clips/. Full manifest unchanged.")
     else:
-        print(f"Wrote {len(rows)} clips to manifest.csv", flush=True)
+        print(f"Wrote {len(rows)} clips to generated_manifest.csv", flush=True)
     return bool(errors)
 
 

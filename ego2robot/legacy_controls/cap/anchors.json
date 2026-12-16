@@ -1,0 +1,75 @@
+{
+  "cap_detached_observed": true,
+  "phases": [
+    {
+      "start_frame": 0,
+      "end_frame": 23,
+      "confidence": 0.96
+    },
+    {
+      "start_frame": 24,
+      "end_frame": 35,
+      "confidence": 0.93
+    },
+    {
+      "start_frame": 36,
+      "end_frame": 71,
+      "confidence": 0.94
+    },
+    {
+      "start_frame": 72,
+      "end_frame": 299,
+      "confidence": 0.95
+    },
+    {
+      "start_frame": 300,
+      "end_frame": 311,
+      "confidence": 0.78
+    },
+    {
+      "start_frame": 312,
+      "end_frame": 323,
+      "confidence": 0.99
+    },
+    {
+      "start_frame": 324,
+      "end_frame": 348,
+      "confidence": 0.93
+    },
+    {
+      "start_frame": 349,
+      "end_frame": 359,
+      "confidence": 0
+    }
+  ],
+  "landmarks": [
+    {
+      "frame": 0,
+      "cap_center_uv": [
+        334,
+        444
+      ]
+    },
+    {
+      "frame": 108,
+      "cap_center_uv": [
+        510,
+        528
+      ]
+    },
+    {
+      "frame": 300,
+      "cap_center_uv": [
+        519,
+        517
+      ]
+    },
+    {
+      "frame": 312,
+      "cap_center_uv": [
+        560,
+        482
+      ]
+    }
+  ]
+}

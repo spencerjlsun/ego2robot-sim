@@ -1,0 +1,22 @@
+{
+  "api_ok": 135,
+  "initial_task_success": 58,
+  "final_task_success": 78,
+  "repair_rounds": 128,
+  "uncached_tokens": 3172077,
+  "cached_tokens": 552375,
+  "output_tokens": 7168930,
+  "total_tokens": 10893382,
+  "api_wall_s": 118185.85290000001,
+  "sim_wall_s": 875.3994847191498,
+  "est_cost_usd": 312.354766,
+  "episodes": 135,
+  "initial_success_rate": 0.42962962962962964,
+  "final_success_rate": 0.5777777777777777,
+  "repair_lift": 0.14814814814814814,
+  "prompt_cache_hit_rate": 0.14831040915549457,
+  "episodes_with_cache_hits": 58,
+  "mean_usd_per_episode": 2.313739007407407,
+  "mean_tokens_per_episode": 80691.71851851852,
+  "mean_background_preservation_ratio": 0.5382963168308598
+}

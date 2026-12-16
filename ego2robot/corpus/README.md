@@ -1,6 +1,6 @@
 # Corpus and source attribution
 
-The [published manifest](../../paper/tables/manifest.csv) describes 135 video excerpts from nine datasets. It includes 130 openly licensed clips and five reference clips. Source videos are excluded from this repository. The manifest uses `local:` labels for the three project recordings.
+The [published manifest](manifest.csv) describes 135 video excerpts from nine datasets. It includes 130 openly licensed clips and five reference clips. Source videos are excluded from this repository. The manifest uses `local:` labels for the three project recordings.
 
 ## Metadata check
 
@@ -17,7 +17,7 @@ python ego2robot/corpus/build_corpus.py
 python ego2robot/corpus/verify_corpus.py --open-only
 ```
 
-The builder uses curl over HTTPS, verifies the pinned source hashes, then encodes the selected windows. Newly downloaded raw videos are released after successful extraction. Use `--keep-raw` to retain them, subject to a 2.8 GB raw cache limit. Existing files in `raw_cache/` are preserved. The verifier decodes each output and compares it to the locally generated manifest. To check exact encoded hashes against the paper, add `--published`. Different encoder builds can produce different bytes.
+The builder uses curl over HTTPS, verifies the pinned source hashes, then encodes the selected windows. Newly downloaded raw videos are released after successful extraction. Use `--keep-raw` to retain them, subject to a 2.8 GB raw cache limit. Existing files in `raw_cache/` are preserved. The verifier decodes each output and compares it to the locally generated manifest in `generated_manifest.csv`. To check exact encoded hashes against the paper, add `--published`. Different encoder builds can produce different bytes.
 
 For one open clip use `python ego2robot/corpus/build_corpus.py --episode gridai_04-00720`. A single-episode run keeps the full manifest unchanged.
 
@@ -49,4 +49,4 @@ The source catalog includes AxonData's public POV videos, Grid AI's residential 
 
 Changes to the upstream footage include selection of excerpts, removal of audio, cropping where specified, resizing, and H.264 encoding. The sampling unit is a non-overlapping manipulation window. Several episodes can share an operator, scene, objects, and recording. For any downstream split, keep episodes from the same recording together using `source_url`.
 
-Five v6 evaluation references have explicit exceptions. Three local recordings use the `Academic-Research` designation and two third-person YouCook2 excerpts use `External-YouTube`. Those designations record the reference scope and do not grant an open license. The two YouCook2 entries link to [Crouton Crackerjacks](https://www.youtube.com/watch?v=DHpQOhQhW3A) and [FunFoods](https://www.youtube.com/watch?v=xS78EktJZZA). The fruit-sort reference repeats its last frame for seven frames to reach five seconds. The egg-beating reference includes the preceding egg-cracking action to reach the five-second minimum. [YouCook2 source terms](https://huggingface.co/datasets/TornadoLabs/youcook2)
+Five evaluation references have explicit exceptions. Three local recordings use the `Academic-Research` designation and two third-person YouCook2 excerpts use `External-YouTube`. Those designations record the reference scope and do not grant an open license. The two YouCook2 entries link to [Crouton Crackerjacks](https://www.youtube.com/watch?v=DHpQOhQhW3A) and [FunFoods](https://www.youtube.com/watch?v=xS78EktJZZA). The fruit-sort reference repeats its last frame for seven frames to reach five seconds. The egg-beating reference includes the preceding egg-cracking action to reach the five-second minimum. [YouCook2 source terms](https://huggingface.co/datasets/TornadoLabs/youcook2)

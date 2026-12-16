@@ -1,0 +1,74 @@
+{
+  "roles": {
+    "left": "以佩戴者身体为准，左手扶持瓶身",
+    "right": "右手旋转并移开瓶盖"
+  },
+  "phases": [
+    {
+      "start_frame": 0,
+      "end_frame": 51,
+      "left_action": "未参与；右手先后伸向桌上小瓶",
+      "right_action": "接近并接触小瓶",
+      "bottle_state": "在桌面，随后被拿起",
+      "cap_state": "与瓶口相连，细节不清",
+      "confidence": 0.62
+    },
+    {
+      "start_frame": 52,
+      "end_frame": 104,
+      "left_action": "伸手扶住瓶身",
+      "right_action": "握住瓶口附近",
+      "bottle_state": "拿在手中",
+      "cap_state": "仍在瓶口处，尚未确认旋转",
+      "confidence": 0.7
+    },
+    {
+      "start_frame": 105,
+      "end_frame": 263,
+      "left_action": "稳定瓶身",
+      "right_action": "反复转动瓶盖",
+      "bottle_state": "由左手持稳",
+      "cap_state": "被右手操作，仍靠近瓶口",
+      "confidence": 0.76
+    },
+    {
+      "start_frame": 264,
+      "end_frame": 297,
+      "left_action": "继续拿着瓶身",
+      "right_action": "将小件移向佩戴者右侧，与瓶身分开",
+      "bottle_state": "与小件分离",
+      "cap_state": "可见与瓶身分开",
+      "confidence": 0.72
+    },
+    {
+      "start_frame": 298,
+      "end_frame": 367,
+      "left_action": "放下或扶住瓶身",
+      "right_action": "放置分离的小件",
+      "bottle_state": "瓶身与小件分置桌面",
+      "cap_state": "与瓶身分离；未见明确重新接触",
+      "confidence": 0.66
+    },
+    {
+      "start_frame": 368,
+      "end_frame": 509,
+      "left_action": "在桌面附近继续拿取或触碰物品",
+      "right_action": "在桌面附近继续拿取或触碰物品",
+      "bottle_state": "后段与周围物品的对应关系不清",
+      "cap_state": "未能确认是否再次接触瓶口",
+      "confidence": 0.4
+    }
+  ],
+  "cap_detached_observed": true,
+  "stabilizing_hand": "left",
+  "turning_hand": "right",
+  "contact_start_frame": 52,
+  "first_twist_frame": 105,
+  "detached_frame": 280,
+  "clear_direction": "right",
+  "uncertainties": [
+    "分离的小件是否确为瓶盖，画面较暗且尺寸细节有限。",
+    "约280帧首次出现分离，具体发生时刻可能落在264至297帧之间。",
+    "后段手部操作无法确认是否让瓶盖重新接触瓶口。"
+  ]
+}

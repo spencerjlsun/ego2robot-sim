@@ -1,0 +1,15 @@
+{
+  "total": 2,
+  "passed": 1,
+  "eligible": 1,
+  "manual_review": 1,
+  "wall_s": 18.77872824878432,
+  "frames": 580,
+  "angle_deg": 218.03070953322194,
+  "confidences": [
+    0.72,
+    0.98
+  ],
+  "tokens": 0,
+  "usd": 0
+}

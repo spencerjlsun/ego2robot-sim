@@ -118,12 +118,35 @@ def add_object(root, o, category):
             for y in (.186,.314):
                 geom(b,'box',(-.047,y,.24),(.035,.007,.007))
         else:
-            geom(b,'box',(0,0,0) if slide else (0,0,.14),
-             (.11,o.get("drawer_half_width",.17),.055) if slide else (.012,.17,.14),color,mass=o.get('mass',1.5))
-            x,z = (-.18,.035) if slide else (-.082,.24)
-            geom(b,'capsule',(x,0,z),(.009,.077),BRASS,euler=(np.pi/2,0,0),name=name+'_handle')
-            for y in [-.064,.064]:
-                geom(b,'box',(x+.035,y,z),(.035,.007,.007))
+            dx,dy,dz = o.get('size',(.11,o.get('drawer_half_width',.17),.055))
+            if slide and o.get('hollow'):
+                t = max(.004, min(.006, dz*.28))
+                m_tot = o.get('mass',1.5)
+                geom(b,'box',(0,0,-dz+t),(dx,dy,t),color,mass=m_tot*.4)
+                geom(b,'box',(0,-(dy-t),0),(dx,t,dz),color,mass=m_tot*.15)
+                geom(b,'box',(0,dy-t,0),(dx,t,dz),color,mass=m_tot*.15)
+                geom(b,'box',(-(dx-t),0,0),(t,dy,dz),color,mass=m_tot*.15)
+                geom(b,'box',(dx-t,0,0),(t,dy,dz),color,mass=m_tot*.15)
+            else:
+                geom(b,'box',(0,0,0) if slide else (0,0,.14),
+                 (dx,dy,dz) if slide else (.012,.17,.14),color,mass=o.get('mass',1.5))
+            hcol = o.get('handle_rgba',(.84,.82,.77,1) if slide else BRASS)
+            hx,hy,hz = o.get('handle_offset',(-.18,0.,.035) if slide else (-.082,0.,.24))
+            if slide and o.get('knob'):
+                hl = min(.038, max(.032, .45*dy))
+                geom(b,'capsule',(hx,hy,hz),(.007,hl),hcol,euler=(np.pi/2,0,0),name=name+'_handle')
+                t_wall = max(.004,min(.006,dz*.28)) if o.get('hollow') else 0.
+                arm_span = abs(hx)-(dx-t_wall)
+                sx_s = max(.005, arm_span/2)
+                for sy_h in (-hl*.90, hl*.90):
+                    geom(b,'box',(hx+sx_s,sy_h,hz),(sx_s,.004,.004),hcol)
+            else:
+                hl = min(.065,.45*dy) if slide else .077
+                geom(b,'capsule',(hx,hy,hz),(.008 if slide else .009,hl),hcol,euler=(np.pi/2,0,0),name=name+'_handle')
+                arm_span = abs(hx)-(dx-max(.004,min(.006,dz*.28))) if (slide and o.get('hollow')) else .035
+                sx_s = max(.006, arm_span/2)
+                for sy_h in (-hl*.82 if slide else -.064, hl*.82 if slide else .064):
+                    geom(b,'box',(hx+sx_s,sy_h,hz),(sx_s,.006,.006),hcol)
     elif kind in ('bottle','threaded_cap'):
         geom(b,'cylinder',(0,0,.07),(.039,.07),color,mass=o.get('mass',.34))
         geom(b,'cylinder',(0,0,.147),(.021,.007),color)
@@ -137,11 +160,13 @@ def add_object(root, o, category):
         geom(cap,'box',(.012,0,.016),(.011,.002,.0005),STEEL)
     elif kind in ('tray','bin'):
         x,y,h = o.get('size',(.14,.23,.025 if kind=='tray' else .085))
+        hcol = o.get('handle_rgba', tuple(np.clip(np.array(color[:3])*.88, .18, .88))+(1.,))
         geom(b,'box',(0,0,0),(x,y,.005),color)
         for s in [-1,1]:
             geom(b,'box',(s*(x-.005),0,h),(.005,y,h),color)
             geom(b,'box',(0,s*(y-.005),h),(x-.01,.005,h),color)
-            geom(b,'box',(0,s*(y+.018),2*h),(.055,.018,.007),BRASS)
+            if not o.get('no_handles'):
+                geom(b,'box',(0,s*(y+.018),2*h),(.055,.018,.007),hcol)
     elif kind in ('collar','cup'):
         r,h = o.get('size',(.038,.051))
         if kind=='cup':

@@ -3,10 +3,10 @@ hoyer_pick-00156,tabletop_rigid,panda,1x Direct-Mapped Human,1,0.0,0.0,0.8837192
 hoyer_pick-00156,tabletop_rigid,panda,1x Astra-Corrected,1,0.82,0.1296148139681572,1.0,0.016520869903991,150
 hoyer_pick-00156,tabletop_rigid,panda,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,0.0046002255345884676,150
 hoyer_pick-00156,tabletop_rigid,panda,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.005675239550316577,150
-v6_open_drawer,articulated,iiwa,1x Direct-Mapped Human,1,0.0,0.0,0.0,0.09154444924376075,150
-v6_open_drawer,articulated,iiwa,1x Astra-Corrected,1,1.0,0.0,1.0,0.0031659002172269714,150
-v6_open_drawer,articulated,iiwa,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,0.0009878765085876825,150
-v6_open_drawer,articulated,iiwa,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.001169564284099544,150
+v6_open_drawer,articulated,iiwa,1x Direct-Mapped Human,1,0.06666666666666667,0.047140452079103175,0.00011904761904761905,0.05602084978257576,150
+v6_open_drawer,articulated,iiwa,1x Astra-Corrected,1,1.0,0.0,1.0,0.003280366642050734,150
+v6_open_drawer,articulated,iiwa,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,0.0007330560326576492,150
+v6_open_drawer,articulated,iiwa,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.0008793127687598893,150
 humyn_terminal-00150,precision,precision_panda,1x Direct-Mapped Human,1,0.0,0.0,1.0,0.04060914548592271,150
 humyn_terminal-00150,precision,precision_panda,1x Astra-Corrected,1,0.013333333333333334,0.009428090415820633,1.0,0.014489041050660395,150
 humyn_terminal-00150,precision,precision_panda,10x Astra Code-World Digital Cousins,10,0.9533333333333333,0.06599663291074444,1.0,0.0014026226910784864,150

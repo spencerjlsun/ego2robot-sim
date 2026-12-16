@@ -1,82 +1,129 @@
-"""Paired replay of the max pipeline and fresh medium/high single passes."""
-from run_exp1_scale import (manifest, EPISODES, RESULTS, read, dump,
-                            rebuild_ledger_csv, faults, ThreadPoolExecutor, LEDGER)
-from agent.cohort import COHORT
-import fcntl, time
+"""Six paired policies using frozen responses and a new V8 simulation for every pass.
+
+Run after experiment 1. Use --collect-only and --report-only to schedule the
+60 additional passes concurrently with experiment 1.
+"""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault('VECLIB_MAXIMUM_THREADS', '1')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
 import numpy as np
-from agent.pipeline import prepare, perceive, compile_scene
-from bench import sc, pv, write
-from agent.astra_client import records
+from agent import scene_compiler as sc
+from agent.astra_client import dump
+from agent.reflexive_critic import faults
+from sim import physics_verifier as pv
 
-RUNS = RESULTS/'exp4_runs'
+RESULTS = ROOT / 'results'
+EPISODES = RESULTS / 'exp1_episodes'
+RUNS = RESULTS / 'exp4_runs'
+INPUTS = Path(__file__).with_name('exp4_inputs.json')
+
+def read(path):
+    return json.loads(path.read_text())
+
 def subset():
-    pilot = {t[-1] for t in COHORT}
-    rows = manifest()
-    selected = []
-    for family in sorted({r['task_family'] for r in rows}):
-        fam = [r for r in rows if r['task_family']==family]
-        chosen = [r for r in fam if r['episode_id'] in pilot]
-        for kind in ('lift','hard','easy','repair','any'):
-            for r in fam:
-                if r in chosen:
-                    continue
-                d=read(EPISODES/r['episode_id']/'result.json')
-                if dict(lift=bool(faults(d['initial']) and not faults(d['final'])),
-                        hard=bool(faults(d['final'])),easy=not d['repair_rounds'],
-                        repair=d['repair_rounds'],any=True)[kind]:
-                    chosen.append(r)
-                    break
-        selected.extend(chosen[:3 if family in ('internet_wild','mobile_nav_manip') else 4])
-    assert len(selected)==30
-    return selected
+    with (ROOT / 'corpus' / 'manifest.csv').open(newline='') as f:
+        rows = {r['episode_id']: r for r in csv.DictReader(f)}
+    inputs = read(INPUTS)
+    ids = inputs['episodes']
+    assert len(set(ids)) == len(ids) == 30
+    assert set(inputs['pilot_matched']) <= set(ids)
+    data = [rows[k] for k in ids]
+    assert sorted(Counter(r['task_family'] for r in data).values()) == [3,3,4,4,4,4,4,4]
+    return data
 
-def live(job):
-    r,effort=job
-    folder=RUNS/effort
-    path=folder/r['episode_id']/'result.json'
-    if path.exists():
-        existing=read(path)
-        assert existing['source_sha256']==r['sha256'] and existing['effort']==effort
-        return
-    robot=r['primary_embodiment']
-    meta,out,_=prepare(r,robot,folder)
-    previous=out/'call_ids.json'
-    ids=read(previous) if previous.exists() else []
-    # Recover attempts committed before a crash could flush the episode ID list.
-    ids.extend(c['call_id'] for c in records() if c['episode_id']==r['episode_id']
-               and c['requested_effort']==effort and c['stage']=='perception')
-    try:
-        spec=perceive(meta,out/'strip.jpg',effort,ids)
-    finally:
-        ids=list(dict.fromkeys(ids))
-        dump(previous,ids)
-        rebuild_ledger_csv()
+def ledger_index():
+    data = []
+    for path in (ROOT / 'ledger' / 'costs.csv', INPUTS.with_name('exp4_costs.csv')):
+        with path.open(newline='') as f:
+            data.extend(csv.DictReader(f))
+    index = {}
+    for row in data:
+        key = row['call_id']
+        assert key not in index
+        row = {k: (v or None) for k,v in row.items()}
+        row['parsed'] = row['parsed'] == 'True'
+        for k in ('total_tokens','cached_input_tokens','uncached_input_tokens','output_tokens','http_status'):
+            if row[k] is not None:
+                row[k] = int(row[k])
+        for k in ('elapsed_s','est_cost_usd'):
+            if row[k] is not None:
+                row[k] = float(row[k])
+        index[key] = row
+    return index
+
+def check_calls(calls):
+    # Price check uses the ledger's archived tariff per million tokens.
+    for c in calls:
+        if c['total_tokens'] is not None:
+            u,h,o = [c[k] for k in ('uncached_input_tokens','cached_input_tokens','output_tokens')]
+            assert u+h+o == c['total_tokens']
+            assert math.isclose((8*u+.4*h+40*o)/1e6, c['est_cost_usd'], abs_tol=1e-9)
+        if c['parsed']:
+            assert c['model'] == c['response_model'] == 'gpt-6.3-astra'
+            assert c['http_status'] == 200 and c['total_tokens'] is not None
+
+def replay(item):
+    eid,robot = item['episode_id'],item['embodiment']
+    out = RUNS / item['effort'] / eid
+    spec = item['spec']
+    resolution = item['resolution']
     dump(out/'SelectiveWorldSpec.json',spec)
-    start=time.monotonic()
+    dump(out/'call_ids.json',item['call_ids'])
+    start = time.perf_counter()
     try:
-        scene,commands,m,trace=compile_scene(spec,robot,resolution=meta['resolution'])
+        scene,commands,m,trace = sc.compile_scene(spec,robot,resolution=resolution)
     except (ValueError,RuntimeError) as exc:
-        wall=time.monotonic()-start
-        camera=spec['selective_partition']['camera_fit']
-        cal=sc.calibration(dict(pos=camera['cam_pos_m'],target=camera['cam_target_m'],
-             fovy=camera['fovy_deg'],landmarks=camera['2D_landmarks']),meta['resolution'])
-        m=dict(task_success=False,compile_error=str(exc),reprojection_err_px=pv.reprojection_error(cal))
+        wall = time.perf_counter()-start
+        camera = spec['selective_partition']['camera_fit']
+        cal = sc.calibration(dict(pos=camera['cam_pos_m'],target=camera['cam_target_m'],
+            fovy=camera['fovy_deg'],landmarks=camera['2D_landmarks']),resolution)
+        m = dict(task_success=False,compile_error=str(exc),reprojection_err_px=pv.reprojection_error(cal))
+        for name in ('world_spec.json','commands.json','trace.npz'):
+            (out/name).unlink(missing_ok=True)
     else:
-        wall=time.monotonic()-start
+        wall = time.perf_counter()-start
         dump(out/'world_spec.json',scene.world)
         dump(out/'commands.json',commands)
         np.savez_compressed(out/'trace.npz',time_s=[t for t,_ in trace],qpos=[q for _,q in trace])
-    dump(path,dict(episode_id=r['episode_id'],effort=effort,source_sha256=r['sha256'],
-        embodiment=robot,call_ids=ids,initial=m,final=m,sim_wall_s=wall,simulation_times_s=[wall]))
+    detail = {k:v for k,v in item.items() if k!='spec'}
+    detail.update(initial=m,final=m,sim_wall_s=wall,simulation_times_s=[wall])
+    dump(out/'result.json',detail)
+    print(item['effort'],eid,'compile_error' if 'compile_error' in m else 'physics_pass' if m['task_success'] else 'physics_fail',flush=True)
+    return wall
 
-def collect():
-    jobs=[(r,e) for e in ('medium','high') for r in subset()]
-    live(jobs[0])
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures=[pool.submit(live,job) for job in jobs[1:]]
-        for future in futures:
-            future.result()
-    rebuild_ledger_csv()
+def collect(workers):
+    start = time.perf_counter()
+    inputs = read(INPUTS)['interpretations']
+    manifest = {r['episode_id']:r for r in subset()}
+    assert [(a['effort'],a['episode_id']) for a in inputs] == [(k,e) for k in ('medium','high') for e in manifest]
+    for eid,r in manifest.items():
+        clip = ROOT / 'corpus' / r['local_path']
+        if clip.exists():
+            assert hashlib.sha256(clip.read_bytes()).hexdigest()==r['sha256']
+    for a in inputs:
+        r = manifest[a['episode_id']]
+        assert a['source_sha256']==r['sha256'] and a['embodiment']==r['primary_embodiment']
+        assert a['resolution']==[int(r['width']),int(r['height'])]
+    with ProcessPoolExecutor(workers) as pool:
+        durations = list(pool.map(replay,inputs))
+    run = dict(passes=len(durations),workers=workers,wall_s=time.perf_counter()-start,
+               simulation_worker_s=sum(durations),new_api_calls=0,new_api_tokens=0,new_api_usd=0,
+               inputs_sha256=hashlib.sha256(INPUTS.read_bytes()).hexdigest(),
+               scope='Medium and High V8 replay. Max reuses the current experiment 1 run.')
+    dump(RESULTS/'exp4_runtime.json',run)
 
 VARIANTS=['Single-Pass Medium (cached)','Single-Pass High (cached)',
           'Single-Pass Max (cached, no critic)',
@@ -139,33 +186,61 @@ def aggregate(rows):
     return result
 
 def report():
-    ledger={c['call_id']:c for c in rebuild_ledger_csv()}
-    rows=[episode(r,i,ledger) for i in range(6) for r in subset()]
-    summary=aggregate(rows)
+    from bench import write
+    started = time.perf_counter()
+    run = read(RESULTS/'exp4_runtime.json')
+    assert run['inputs_sha256'] == hashlib.sha256(INPUTS.read_bytes()).hexdigest()
+    ledger = ledger_index()
+    cohort = subset()
+    rows = [episode(r,i,ledger) for i in range(6) for r in cohort]
+    summary = aggregate(rows)
+    assert len(rows)==180 and all(r['sim_wall_s']>0 for r in rows)
     write('exp4_per_episode',rows)
     write('exp4_agent_ablation',summary)
-    live_ids={k for r in rows[:60] for k in r['call_ids'].split(';')}
-    live_calls=[ledger[k] for k in sorted(live_ids)]
-    live_audit=dict(attempts=len(live_ids),parsed=sum(c['parsed'] for c in live_calls),
-        metered_usd=round(sum(c['est_cost_usd'] or 0 for c in live_calls),9),
-        total_tokens=sum(c['total_tokens'] or 0 for c in live_calls),
-        zero_or_unmetered_ids=[c['call_id'] for c in live_calls if not c['total_tokens']])
-    dump(RESULTS/'exp4_summary.json',dict(variants=summary,episodes=[r['episode_id'] for r in subset()],
-        live_audit=live_audit,
+    def audit(sample):
+        calls = [ledger[k] for k in sorted({k for r in sample for k in r['call_ids'].split(';')})]
+        check_calls(calls)
+        return dict(attempts=len(calls),parsed=sum(c['parsed'] for c in calls),
+            metered_usd=round(sum(c['est_cost_usd'] or 0 for c in calls),9),
+            total_tokens=sum(c['total_tokens'] or 0 for c in calls),
+            summed_api_s=round(sum(c['elapsed_s'] or 0 for c in calls),4),
+            zero_or_unmetered_ids=[c['call_id'] for c in calls if not c['total_tokens']])
+    mixed = audit(rows[:60])
+    assert mixed['parsed']==60
+    unique = audit(rows)
+    by_effort = {k:audit(rows[i*30:i*30+30]) for i,k in [(0,'medium'),(1,'high'),(5,'max')]}
+    assert sum(r['attempts'] for r in by_effort.values())==unique['attempts']
+    failures = []
+    for index,variant in enumerate(VARIANTS):
+        batch = rows[index*30:index*30+30]
+        failures.append(dict(variant=variant,strict_n=sum(r['strict_pass'] for r in batch),
+            physics_n=sum(r['physics_success'] for r in batch),
+            initial_compile_failures=sum(bool(r['initial_compile_error']) for r in batch),
+            escalations=sum(r['escalated'] for r in batch),**audit(batch)))
+    dump(RESULTS/'exp4_summary.json',dict(variants=summary,episodes=[r['episode_id'] for r in cohort],
+        live_audit=mixed,unique_historical_audit=unique,historical_by_effort=by_effort,
+        variant_counts=failures,model='gpt-6.3-astra',pilot_matched=read(INPUTS)['pilot_matched'],
         superseded_unconfirmed_max_attempts=sorted({cid for row in rows for cid in row['call_ids'].split(';')
             if ledger[cid]['requested_effort']=='max' and ledger[cid]['parsed'] and ledger[cid]['response_effort'] is None}),
-        pilot_matched=[e for _,_,e in COHORT],model='gpt-6.3-astra',
-        accounting='Metered attempts including retries, elapsed time includes unmetered attempts. '
-        'Max initial uses perception only. Full uses the saved Exp 1 pipeline. Routers add it on strict failure. '
-        'Cache hit is cached/input tokens. Frame costs normalize ledger USD by manifest frames at 1x and 10x reuse. '
-        'Lift is strict percentage point change vs the first pass of that variant. Compile failures count as failures.'))
+        accounting='Historical estimates use metered attempts including retries. Elapsed API times include unmetered attempts. '
+        'The Medium and High attempts in live_audit are additional to experiment 1. '
+        'Max initial uses perception only. Full uses the current experiment 1 replay. Routers add it on strict failure. '
+        'The six policies share requests. The unique historical audit deduplicates call IDs. '
+        'Cache hit is cached/input tokens. Frame costs use source frame counts. The 10x column models ten reuses. '
+        'Lift is strict percentage point change from each initial pass. Compile failures count as failures.'))
+    run.update(report_wall_s=time.perf_counter()-started)
+    run['total_wall_s'] = run['wall_s']+run['report_wall_s']
+    dump(RESULTS/'exp4_runtime.json',run)
+    print(json.dumps(dict(historical=unique,replay=run),indent=2))
 
 if __name__=='__main__':
-    RUNS.mkdir(exist_ok=True)
-    with (RUNS/'.lock').open('w') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        try:
-            collect()
-        finally:
-            rebuild_ledger_csv()
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--collect-only',action='store_true')
+    mode.add_argument('--report-only',action='store_true')
+    parser.add_argument('--workers',type=int,default=2)
+    args = parser.parse_args()
+    if not args.report_only:
+        collect(args.workers)
+    if not args.collect_only:
         report()

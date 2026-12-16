@@ -1,0 +1,75 @@
+{
+  "roles": {
+    "left": "握持并稳定透明塑料瓶瓶身",
+    "right": "捏握、旋拧并移开白色瓶盖"
+  },
+  "phases": [
+    {
+      "start_frame": 0,
+      "end_frame": 19,
+      "left_action": "抓取并移近瓶身",
+      "right_action": "向瓶盖靠近",
+      "bottle_state": "从桌面移至身前",
+      "cap_state": "盖在瓶口",
+      "confidence": 0.96
+    },
+    {
+      "start_frame": 39,
+      "end_frame": 39,
+      "left_action": "握稳瓶身",
+      "right_action": "手指接触并捏住瓶盖",
+      "bottle_state": "斜持",
+      "cap_state": "仍在瓶口",
+      "confidence": 0.95
+    },
+    {
+      "start_frame": 58,
+      "end_frame": 431,
+      "left_action": "持续握持并调整瓶身角度",
+      "right_action": "反复旋拧瓶盖并调整握姿",
+      "bottle_state": "保持在双手之间",
+      "cap_state": "与瓶口重叠，未见明确分离",
+      "confidence": 0.93
+    },
+    {
+      "start_frame": 451,
+      "end_frame": 451,
+      "left_action": "继续持瓶",
+      "right_action": "捏盖向外移动",
+      "bottle_state": "瓶口朝右上方",
+      "cap_state": "疑似开始脱离，间隙不清",
+      "confidence": 0.72
+    },
+    {
+      "start_frame": 470,
+      "end_frame": 549,
+      "left_action": "将瓶移向左侧并竖放",
+      "right_action": "持盖移至瓶口右侧并下移",
+      "bottle_state": "瓶口外露",
+      "cap_state": "明确与瓶口分离",
+      "confidence": 0.98
+    },
+    {
+      "start_frame": 569,
+      "end_frame": 569,
+      "left_action": "松开原瓶",
+      "right_action": "伸向另一瓶顶部",
+      "bottle_state": "原瓶直立于桌面左侧",
+      "cap_state": "未见与原瓶口重接触",
+      "confidence": 0.9
+    }
+  ],
+  "cap_detached_observed": true,
+  "stabilizing_hand": "left",
+  "turning_hand": "right",
+  "contact_start_frame": 39,
+  "first_twist_frame": 58,
+  "detached_frame": 470,
+  "clear_direction": "right",
+  "uncertainties": [
+    "帧号取所示抽样帧，实际动作起点可能位于相邻抽样帧之间。",
+    "451帧手指遮挡瓶口，470帧首次明确可见分离。",
+    "原瓶分离过程有可见结果，未见重接触。",
+    "片尾伸向另一瓶，后续操作被截断。"
+  ]
+}

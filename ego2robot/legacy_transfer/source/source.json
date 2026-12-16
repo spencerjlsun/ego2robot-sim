@@ -1,0 +1,36 @@
+{
+  "ep0001": {
+    "author": "SmartDeer",
+    "source": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample",
+    "revision": "803028bfb69c002053d66a56b961d35197aeb0ea",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "ep0001_left.mp4",
+    "download": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0001_left.mp4",
+    "episode": "ep0001",
+    "fps": 30,
+    "frames": 510,
+    "duration_s": 17.0,
+    "sha256": "e2b6b706a1cf2dbb43ec466cdb2f68fb247a1851c5bc19552da175c1047cf3e0",
+    "analysis_sha256": "7e2a091debb11bb52c8d672e00631c6a0d58eb08106b96bda55c21cb2bd7cc38",
+    "annotation": "ep0001.json",
+    "source_group": "A"
+  },
+  "ep0003": {
+    "author": "SmartDeer",
+    "source": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample",
+    "revision": "803028bfb69c002053d66a56b961d35197aeb0ea",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "ep0003_left.mp4",
+    "download": "https://huggingface.co/datasets/SmartDeer/egocentric-manipulation-sample/resolve/803028bfb69c002053d66a56b961d35197aeb0ea/dataset/train/ep0003_left.mp4",
+    "episode": "ep0003",
+    "fps": 30,
+    "frames": 570,
+    "duration_s": 19.0,
+    "sha256": "09f7a6f553d5b94566119b211375f3b26083ebeac177fea31312faad9f95a4e3",
+    "analysis_sha256": "d5dfb6e18a4662d8da10b2f260e99c8f32924e1c9719d37fe86dfda160e60ca3",
+    "annotation": "ep0003.json",
+    "source_group": "A"
+  }
+}

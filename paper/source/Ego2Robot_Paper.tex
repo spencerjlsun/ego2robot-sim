@@ -1,397 +1,184 @@
-% Ego2Robot v7 Paper. Compile with Tectonic 0.17.0:
-%   tectonic -k --print Ego2Robot_Paper.tex
-% Check reported tables against the release data:
-%   python verify_paper_numbers.py
-\documentclass[10pt,twocolumn,letterpaper]{article}
-\usepackage[letterpaper,left=0.72in,right=0.72in,top=0.72in,bottom=0.80in,columnsep=0.24in]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{fontspec}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.84in,bottom=0.81in,left=.88in,right=.88in,headheight=16pt,headsep=12pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec}
 \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
-\usepackage{unicode-math}
-\setmathfont{texgyretermes-math.otf}
-\usepackage{graphicx,booktabs,multirow,array,tabularx,xcolor,caption,subcaption,enumitem,microtype,stfloats}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,caption,fancyhdr,titlesec}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{titlesec}
-\usepackage[hidelinks]{hyperref}
-
-\definecolor{ink}{HTML}{0F172A}
-\definecolor{navy}{HTML}{1E40AF}
-\definecolor{teal}{HTML}{0F766E}
-\definecolor{burnt}{HTML}{C2410C}
-\definecolor{slate}{HTML}{475569}
-\hypersetup{
-  colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy,
-  pdftitle={Ego2Robot: Selective Code-World Reconstruction and Embodiment-Aware Retargeting from Egocentric and Internet Video},
-  pdfauthor={Jianli Sun}
-}
-
-\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
-\captionsetup[table]{skip=3pt}
-\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
-\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{3pt plus 1pt}
-\setlist{nosep,leftmargin=1.25em}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\renewcommand{\topfraction}{0.94}
-\renewcommand{\dbltopfraction}{0.94}
-\renewcommand{\textfraction}{0.05}
-\renewcommand{\floatpagefraction}{0.86}
-\renewcommand{\dblfloatpagefraction}{0.86}
-
-\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
-\newcommand{\astra}{\texttt{gpt-6.3-astra}}
-\newcommand{\agent}{\textsc{Ego2Robot-Agent}}
-\newcommand{\pp}{\,pp}
-\newcommand{\para}[1]{\vspace{2pt}\noindent\textbf{#1}\hspace{0.45em}}
-\newcommand{\unitdeg}{$^\circ$}
-\newcommand{\tabstyle}{\small\setlength{\tabcolsep}{3.2pt}}
-\renewcommand{\arraystretch}{1.14}
-\setlength{\bibsep}{1.3pt}
-\emergencystretch=1.6em
-\clubpenalty=10000
-\widowpenalty=10000
-
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132C42}\definecolor{teal}{HTML}{067968}\definecolor{steel}{HTML}{496576}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Ego2Robot: Object-Centric Replay of Human Video Across Robot Embodiments},pdfauthor={Jianli Sun}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\small\sffamily\bfseries Ego2Robot}
+\fancyhead[R]{\footnotesize\sffamily\color{steel}Jianli Sun\quad / \quad Institute of Automation, Chinese Academy of Science}
+\fancyfoot[L]{\footnotesize\sffamily\color{steel}Object-Centric Replay of Human Video Across Robot Embodiments}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{16}{18}\selectfont}{\textcolor{teal}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{teal}\fontsize{11.3}{13}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\captionsetup{font=small,labelfont={sf,bf,color=teal},textfont={color=ink},justification=raggedright,singlelinecheck=false,labelsep=period,skip=5pt}
+\newcommand{\fig}[3][1]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1\linewidth]{figures/fig#2.pdf}\captionof{figure}{#3}\end{minipage}\par}
+\newcommand{\head}[1]{\textbf{\textcolor{teal}{#1}}}
+\newcommand{\topic}[1]{\noindent{\fontsize{8.6}{10}\selectfont\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\note}[1]{\par{\small\color{steel}#1\par}}
+\newcommand{\tab}[1]{\par\begingroup\centering\small\renewcommand{\arraystretch}{1.09}#1\par\endgroup}
+\newcommand{\project}{https://spencerjlsun.github.io/ego2robot-sim/}
+\newcommand{\repo}{https://github.com/spencerjlsun/ego2robot-sim}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\newcommand{\USD}[1]{\$#1}\input{facts.tex}
+\raggedbottom\emergencystretch=2em
 \begin{document}
+\color{ink}\thispagestyle{empty}
+\topic{ROBOT LEARNING \quad / \quad TECHNICAL REPORT \qquad 2026}
+{\sffamily\bfseries\fontsize{31}{33}\selectfont Ego\textcolor{teal}{2}Robot\par}
+{\sffamily\bfseries\fontsize{19}{22}\selectfont Object-Centric Replay of Human Video\\Across Robot Embodiments\par}
+\vspace{3pt}
+{\sffamily\bfseries Jianli Sun}\qquad {\small Institute of Automation, Chinese Academy of Science}\\
+{\small\href{\project}{Project and video gallery}\hspace{1.2em}\href{\repo}{Source code}\hspace{1.2em}\href{https://github.com/spencerjlsun/ego2robot-sim/tree/main/paper/tables}{Tables and trial records}}
+\vspace{4pt}
+\fig{1}{\textbf{Eight registered interactions.} Each pair shows the human input and the robot at the same source instant. The camera keeps the original framing, including occlusion by the arm. A second view in the gallery shows the entire robot.}
+\subsection*{Abstract}
+A drawer handle moves on a rail even when the operator turns their head. Ego2Robot uses this kind of constraint to turn human video into robot trajectories. The agent estimates the objects that change state, compiles a compact scene and tests candidate actions in MuJoCo. A separate registration step preserves the surrounding image and links both camera views to each joint state. On \ENClips{} clips from eight task families, bounded repair increases physical task completion from \ESimPre{} to \ESimPost{} and strict acceptance from \EPre{} to \EPost{}. Local retiming raises the number of full trajectories that meet motion constraints from \EInitialN{} to \EFinalN{}. In a fixed-path transfer test, \EArmReach{} of \ENewTransfers{} robot substitutions reach every target, and \EArmPass{} also satisfy all motion constraints. These results identify when a change of robot requires replanning.
+\subsection*{The unit of transfer}
+We represent a demonstration by an ordered set of object states and contact events. This lets a parallel gripper split two simultaneous grasps into a sequence, a pair of arms coordinate around one payload, and a mobile base approach a work surface before reaching. The exported records link source frames, joint angles, tool poses, gripper commands and object transforms through a shared clock.
 
-\twocolumn[{%
-\begin{center}
-{\LARGE\bfseries Ego2Robot: Selective Code-World Reconstruction and\\[2pt] Embodiment-Aware Retargeting from Egocentric and Internet Video\par}
-\vspace{6pt}
-{\large Jianli Sun}\\[2pt]
-{\normalsize\itshape Institute of Automation, Chinese Academy of Science}\\[7pt]
-\includegraphics[width=\textwidth]{figures/fig1_teaser.pdf}
-\captionof{figure}{\textbf{Ego2Robot overview.} Real egocentric and internet video clips across eight task families (left) are distilled into five optical-flow keyframes at zero API cost and interpreted by \astra{} inside \agent{} (center). Rather than reconstructing full rooms or copying human kinematics 1:1, the system builds MuJoCo physics only for active task objects and obstacles while keeping stabilized real background plates, retargeting motions across seven robot embodiment families with bounded verifier--critic repair (right).}
-\label{fig:teaser}
-\vspace{6pt}
-\end{center}}]
+\newpage
+\topic{METHOD \quad / \quad VIDEO TO CONTROL}
+\section{From image evidence to object constraints}
+\fig{2}{\textbf{From a loaded tray to a two-arm replay.} The top row shows the photographic and geometric layers. The lower path evaluates a candidate against a task predicate and sends concrete failures back to the planner.}
+\subsection{Evidence and scene representation}
+Optical flow and image registration select five frames around the start, approach, high-motion intervals and finish. The model \texttt{gpt-6.3-astra} proposes active objects, approximate dimensions, joints, contact events and camera landmarks. The agent separates moving bodies and contact surfaces from the photographic background. It uses primitive contact geometry for physics and a more detailed visual description for the camera view. This division connects robot learning from human video \citep{qin2022dexmv,kareer2024egomimic} with articulated scene reconstruction \citep{mandi2025real2code}.
 
-\section*{Abstract}
-Human egocentric and internet videos expose diverse manipulation contexts at vastly lower collection cost than robot teleoperation, yet converting raw human footage into usable robot training trajectories fails whenever human kinematics, occluding hands, or unmodeled backgrounds break physical execution. We introduce \agent{}, a code-world conversion framework driven by \astra{} that turns uncalibrated human video into physically verified multi-embodiment demonstrations and closed-loop simulation rollouts. Our architecture rests on two principles: \emph{Selective Code-World Reconstruction}, which compiles MuJoCo rigid and articulated dynamics strictly for active objects, fixtures, and collision obstacles while retaining a hand-masked, homography-stabilized photographic plate; and \emph{Embodiment-Aware Non-1:1 Retargeting}, which rewrites human finger hooks, wrist twists, bilateral bracing, and walking reaches into robot-feasible primitives governed by a bounded physics verifier--critic loop. Evaluated across 135 real videos spanning eight task families and seven robot embodiment families (up to 23-DoF dexterous hands and 17-DoF mobile bimanual platforms), critic repair lifts strict multi-check acceptance from 42.96\% to 57.78\% (+14.81\pp) and physical predicate success from 63.70\% to 74.81\%, while preserving 56.90\% of rendered pixels photographically. Matched ablations and master-ledger accounting establish conversion costs of \$2.3137/episode at full \texttt{max} reasoning (\$312.3548 over 135 clips), \$0.212--\$0.306/episode for cached single-pass inference, and projected amortized rates of \$0.061--\$0.929 per 1,000 generated frames at $10\times$ Digital Cousin reuse---lifting closed-loop dual-pin insertion policies from 0.0\% direct transfer to 100.0\% success in held-out MuJoCo rollouts.
+For a task with object state $o_t$, contact mode $c_t$ and goal set $\mathcal{G}$, the compiler turns each event into a desired tool pose. A sliding joint admits $p(s)=p_0+s\hat a$ along its rail. A hinge follows $p(\theta)=h+R_{\hat a}(\theta)(p_0-h)$ about pivot $h$. A carry keeps a grasp frame relative to its payload. The planner uses these constraints to choose waypoints, wrist orientation and jaw commands for the selected robot.
+\subsection{Verification and bounded repair}
+The controller advances a MuJoCo scene \citep{todorov2012mujoco} at each physics step and updates commands at 25 Hz. A task predicate tests the resulting object state, such as drawer travel or bilateral support. A strict gate also tests reach, robot collisions, workspace, rim load, calibrated landmarks and applicable orientation limits. A candidate may replace the incumbent if its failed checks form a subset of the previous failures and its ordered verification score improves. The agent evaluates at most two repair rounds per clip.
+\subsection{Image registration and timing}
+For \ECases{} selected clips, an operator registers key object poses, contact intervals and camera landmarks. The solver searches mount position, approach angle and wrist roll while keeping native links and fingers. A depth buffer composites the robot and moving objects over a repaired plate. The ego and wide cameras use the same articulated state. The renderer samples the human stream through the same monotone time map. Camera composites use prescribed object motion, while the physics branch integrates contact and measures the resulting motion.
 
-\section{Introduction}
-Scaling generalist robot manipulation requires diverse, contact-rich trajectories across varied scenes, objects, and tools, yet collecting physical teleoperation data remains expensive and geographically narrow. In contrast, internet cooking/DIY streams and large-scale egocentric datasets~\citep{grauman2022ego4d,damen2018epic,shaw2022videodex} capture rich human object interactions across homes, kitchens, and industrial bays. Translating such footage directly into robot training data, however, breaks down along four compounding axes:
-\begin{enumerate}[leftmargin=1.3em,itemsep=2pt,topsep=3pt]
-\item \textbf{Camera jitter and low visual fidelity.} Wearable and hand-held cameras undergo large head and torso motion (reaching 24.51\,px RMS interframe displacement in our corpus), confounding robot motion with viewpoint drift.
-\item \textbf{Hand and forearm occlusion.} First-person viewpoints routinely conceal grasp surfaces, support transitions, and contact timing behind the operator's fingers and sleeves precisely when contact initiates.
-\item \textbf{Embodiment and action-space mismatch.} Human kinematics permit single-hand finger wrapping, multi-turn wrist twisting, one-hand fixture bracing, and simultaneous walking while reaching---motions that stall parallel-jaw grippers, violate rigid wrist limits, or shear loads when copied 1:1 onto robots.
-\item \textbf{Fragility of full-scene 3D reconstruction.} Rebuilding photorealistic meshes or radiance fields for an entire room scales poorly across thousands of videos and still fails if millimeter-scale contact at an insertion socket or drawer rail is misestimated.
-\end{enumerate}
+\newpage
+\topic{EXPERIMENTS 1 AND 2 \quad / \quad SCALE AND TRANSFER}
+\section{Which trajectories survive a change of robot?}
+The corpus contains \EFlowFrames{} frames across \ENClips{} clips. We replayed saved model interpretations and repair proposals, verified video hashes and recomputed all keyframes. The peak per-clip camera motion was \EJitter{} px RMS. Across \EProjectedFrames{} rendered simulation states, the mean per-clip fraction of observed source pixels remaining after projection was \EPhoto\%. This measurement excludes filled regions and counts occlusion by every robot link.
+\begin{minipage}[t]{.485\linewidth}\vspace{0pt}
+\captionof{table}{\textbf{Paired acceptance.} Counts before and after repair.}
+\tab{\setlength{\tabcolsep}{3.6pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule & &\multicolumn{2}{c}{Physics}&\multicolumn{2}{c}{Strict}\\
+Family & $n$ & Pre & Post & Pre & Post\\\midrule
+\EByFamily
+\midrule Total & \ENClips & \ESimPre & \ESimPost & \EPre & \EPost\\\bottomrule
+\end{tabular*}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}
+\head{Paired results.} The verifier accepted \EAdopted{} revisions across \ERevisedClips{} clips. Strict acceptance rose from \EInitialRate\% to \EFinalRate\%, a gain of \EDelta{} percentage points. The largest gain came from dexterous handling.
 
-We observe that an interactive reasoning model with strong spatial-code synthesis, such as \astra{}, need not reconstruct an entire environment nor imitate the geometry of human fingers. Instead, the decisive invariants of an egocentric clip are \emph{semantic and mechanical}: which bodies participate in contact, how supports change over time, what joint axes or obstacles constrain motion, and which parts of the scene are visually informative background that can remain unmodeled. Compiling only the active manipulation core into an executable code world while preserving the stabilized photographic environment avoids brittle room-scale asset generation. Simultaneously, decoupling task intent from human joint topology lets each target robot solve the interaction with its own optimal contact strategy---for instance, replacing a human's braced cap twist with continuous 16-DoF Allegro tripod-twist finger gaiting or splitting a walking carry into holonomic base navigation and symmetric dual-arm support.
+\head{Motion test.} We resampled the compiled commands at 20 Hz using native hands. Extending local intervals raised speed compliance from \EWithinPre{} to \EWithinPost{} trajectories. All motion checks passed on \EFinalN{}/\ENClips{}. The solver met the pose tolerances at \ESolvedFrames{} of \ESweepFrames{} frames (\ERateN\%).
+\end{minipage}
+\subsection{Two transfer protocols}
+\fig{3}{\textbf{Changing arms.} Above, four arms share one registered object sequence. Counts under each target exclude same-arm controls. Below, the dynamics study allows robot-specific planning and counts successful physical outcomes.}
+\head{Physical transfer.} Sixteen fixed-station scenes use four target arms and eight tray or mobile scenes use three targets. Of \ETransfers{} trials, \ETransferPass{} reach the physical goal, including \EChangedPass{} of \EChangedN{} substitutions and all \ESameN{} same-model controls. The separate four-arm cap diagnostic succeeds with the Allegro hand.
 
-We instantiate this paradigm in \agent{} (Fig.~\ref{fig:teaser}). Given an unstructured clip, zero-token optical-flow distillation selects five informative keyframes and estimates homography stabilization. Prompt-cached \astra{} synthesizes a typed \code{SelectiveWorldSpec} partitioning active MuJoCo bodies ($\Omega_{\text{active}}$) from the preserved photographic plate ($\Omega_{\text{plate}}$). Embodiment-specific adapters synthesize smooth minimum-jerk primitives verified in MuJoCo at 500--800\,Hz, and a bounded reflexive critic diagnoses failures via structured Physics Diagnostic Cards without ever relaxing safety thresholds or task predicates.
+\head{Fixed-path transfer.} Twenty single-arm sequences retain camera, tool position, object trajectory and clock. The solver can exchange opposing pads by a constant tool-frame rotation. All 20 same-arm controls pass. Of \ENewTransfers{} changes, \EArmReach{} achieve full IK coverage and \EArmPass{} meet every motion limit.
 
-\para{Contributions.} This paper makes three concrete contributions:
-\begin{itemize}[leftmargin=1.25em,itemsep=2pt,topsep=3pt]
-\item \textbf{Selective code-world compiler and background accounting.} We formulate a hybrid pipeline that compiles MuJoCo physics strictly for task-relevant bodies, mounts, and collision obstacles while compositing stabilized hand-masked video plates (preserving 56.90\% of observed pixels on average across 135 clips).
-\item \textbf{Embodiment-aware non-1:1 retargeting and zero-cost scene reuse.} We build adapters across seven robot embodiment families---spanning fixed 6/7-DoF arms, dual arms, 23-DoF Panda+Allegro, mobile single/bimanual Ridgeback platforms, and sub-millimeter precision fixtures---alongside a bounded verifier--critic loop (+14.81\pp{} strict-pass gain) and \$0.00 marginal-API cross-embodiment transfer.
-\item \textbf{Large-scale quantitative evaluation and audited economics.} Across 135 real clips, 88 cross-embodiment transfers, 21 mechanism-correction trials, a 30-episode 6-variant cost/effort ablation (reconciled against a 431-call master ledger totaling \$334.5200), 720 perturbation draws, and 3,000 closed-loop behavior-cloning rollouts, we quantify exact accuracy--cost trade-offs and characterize where Digital Cousin augmentation bridges open-loop precision fragility.
-\end{itemize}
-
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=\textwidth]{figures/fig2_architecture.pdf}
-\caption{\textbf{\agent{} architecture.} Heterogeneous ego and internet videos pass through (1) zero-token optical-flow keyframe distillation and (2) prompt-cached \astra{} inference to produce a typed \code{SelectiveWorldSpec}. Stage (3) enforces \emph{Selective Reconstruction}, separating active 3D MuJoCo bodies ($\Omega_{\text{active}}$) from the stabilized, hand-masked photographic plate ($\Omega_{\text{plate}}$). Stage (4) applies non-1:1 embodiment-aware primitives, and Stage (5) composites depth-tested renders while running multi-check verification with at most two bounded diagnostic repair patches, outputting synchronized trajectories and verified Digital Cousins.}
-\label{fig:architecture}
-\end{figure*}
-
-\section{Related Work}
-\para{Learning manipulation from egocentric and internet video.} Seminal works extract object affordances, visual representations, or hand trajectories from human POV recordings~\citep{grauman2022ego4d,damen2018epic,nair2022r3m,shaw2022videodex,wang2023mimicplay}. DexMV, EgoMimic, and EgoZero map tracked human hands onto robot policies~\citep{qin2022dexmv,kareer2024egomimic,liu2025egozero}, while portable mocap rigs~\citep{wang2024dexcap} capture wrist and finger telemetry directly. Concurrent work scales egocentric pretraining (HumanScale~\citep{ma2026humanscale}), dexterous synthesis (EgoEngine~\citep{liu2026egoengine}), contact-aware retargeting (Ego2X~\citep{lyu2026ego2x}), and scalable synthesis (Ego2Robot~\citep{wang2026ego2robot}; see~\citep{wang2026survey}). Rather than tracking human hands continuously into direct kinematic targets, \agent{} uses \astra{} to convert sparse five-frame evidence into an executable, reusable physical specification that compiles across diverse robot morphologies without re-querying the vision-language model.
-
-\para{Real-to-sim and code world models.} Dense neural scene representations such as NeRF and 3D Gaussian Splatting~\citep{mildenhall2020nerf,kerbl2023gaussian} recover photorealistic appearance but do not directly expose articulated joints or collision-free contact physics. Recent real-to-sim pipelines recover articulated geometry and simulation assets from images or scans (URDFormer~\citep{chen2024urdformer}, Real2Code~\citep{mandi2025real2code}, Rialto~\citep{torne2024rialto}), while Gen2Sim and RoboGen~\citep{katara2024gen2sim,wang2024robogen} synthesize procedural tasks. Code World Models~\citep{dainese2024codeworld} and LLM-for-control systems~\citep{liang2023code,huang2023voxposer,ma2024eureka} show that executable code captures structured transition dynamics. We bridge these threads by having \astra{} emit a typed physical core in MuJoCo~\citep{todorov2012mujoco} strictly for task-critical bodies while keeping unmodeled clutter as a 2D stabilized plate.
-
-\para{Cross-embodiment retargeting and simulation augmentation.} Retargeting and visual-embodiment transfer methods include AnyTeleop~\citep{qin2023anyteleop}, Mirage~\citep{chen2024mirage}, RoVi-Aug~\citep{chen2024rovi}, and Phantom~\citep{lepert2025phantom}. To expand single demonstrations for policy training, MimicGen~\citep{mandlekar2023mimicgen} and ACDC~\citep{dai2024acdc} generate valid variants and Digital Cousins. Our work pairs embodiment-swapping visual composites with fresh closed-loop contact simulation, showing when Digital Cousin scaling overcomes sub-millimeter open-loop sensitivity.
-
-\para{Reflexive self-repair in embodied agents.} Iterative self-correction frameworks such as Reflexion~\citep{shinn2023reflexion} and Self-Refine~\citep{madaan2023selfrefine} revise symbolic plans from verbal feedback. In robotics, plausible prose explanations cannot prevent socket collisions or slip; therefore, our critic is tightly coupled to a host MuJoCo verifier~\citep{todorov2012mujoco} that inspects trace diagnostics under locked physical thresholds and rolls back any non-improving intervention.
-
-\section{Ego2Robot-Agent}
-Given a raw video clip $V$, task family tag, and target robot configuration, \agent{} outputs a compiled MuJoCo world, synchronized 500--800\,Hz actuator trajectories, multi-view composited videos, full contact/joint telemetry, and a structured pass/fail audit log (Fig.~\ref{fig:architecture}). We isolate one cohesive manipulation cycle per clip rather than modeling unrelated background actions.
-
-\subsection{Zero-Token Keyframe Distillation}
-Sending dense raw video frames to a high-reasoning model wastes tokens and compounds head-motion artifacts. Before any API call, we compute dense Farneb\"ack optical flow~\citep{farneback2003two} $u_t(x)$ on downsampled frames and fit interframe camera homographies $H_t$ via RANSAC~\citep{fischler1981ransac} outside a skin-color exclusion mask (falling back to robust median translation when background support is weak). Residual manipulation motion at pixel $x$ is measured as
-\begin{equation}
-r_t(x) = \bigl\| x + u_t(x) - \pi(H_t \tilde{x}) \bigr\|_2 ,
-\end{equation}
-where $\pi(\cdot)$ projects homogeneous coordinates. We smooth the combined spatial-mean residual plus $1.35\times$ the skin-region RMS residual and select two temporally separated peaks (favoring an early grasp-onset peak), bracketed by low-motion boundary frames and an intermediate pre-grasp approach frame. Across our 135-clip corpus, this yields a balanced five-tile chronological strip annotated with zero-based clip indices at zero token cost. Importantly, flow extrema serve only as temporal attention hints because passing hands create peaks without true object contact.
-
-\subsection{Prompt-Cached \texttt{gpt-6.3-astra} Inference}
-To amortize repeated calls at scale, every query begins with an immutable 23.6\,KB developer prompt (\code{system_prompt.txt}) encoding world conventions ($+Z$ up, $+X$ forward, $+Y$ left), robot gripper limits, coordinate rules, and the strict six-field \code{SelectiveWorldSpec} JSON schema, followed by episode metadata and the five-frame strip. This static prefix enables automatic server-side prompt caching alongside a local request-digest store for deterministic replay; only provider-reported cached tokens count toward cost reductions.
-
-\para{Schema refinements from live consultation.} During framework design, we ran a structured design review directly with \astra{} (\code{astra_design_notes.json}), uncovering two failure modes that standard trajectory prompts miss:
-\begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,topsep=2pt]
-\item \emph{Occlusion vs.\ contact ambiguity.} A hovering or occluded hand often triggers motion peaks without load transfer. Each \code{source_track} entry therefore logs per-arm visibility (\code{visible}, \code{partial}, \code{hidden}, \code{unresolved}) alongside discrete supporting frame indices, while every \code{event_graph} segment separates contact status (\code{observed}, \code{inferred}, \code{unresolved}) and explicit before/after support transitions.
-\item \emph{Monocular scale--camera degeneracy.} Jointly rescaling a monocular scene and its camera distance preserves 2D pixel projection while violating real jaw spans ($80$--$85$\,mm) or arm reach. \code{SelectiveWorldSpec} enforces a structured \code{scale_anchor} recording feature provenance (\code{measured} vs.\ \code{prior}), measurement plane, reference frame, and pixel endpoints, plus at least four stationary world-to-image landmarks validated by the host before simulation.
-\end{itemize}
-
-\subsection{Selective Scene Partitioning and Compositing}
-Full-room 3D reconstruction fails precisely when non-essential background geometry introduces spurious collisions or calibration drift. \agent{} instead partitions scene elements into two disjoint roles:
-\begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,topsep=2pt]
-\item \textbf{Active 3D physics core ($\Omega_{\text{active}}$).} Only the manipulated object(s), articulated mechanisms (\code{drawer}, \code{door}, \code{threaded_cap}), touching fixtures (\code{socket}, \code{collar}), supporting tables/bins, and clearance-critical obstacles (such as a wine glass adjacent to a carried tray) compile into positive-mass MJCF bodies stepped at 500\,Hz (800\,Hz for precision insertions).
-\item \textbf{Preserved photographic plate ($\Omega_{\text{plate}}$).} Distant clutter, tabletop mats, walls, and cabinets remain unmodeled in physics and are preserved directly from real pixels. Using tight tile-normalized \code{foreground_boxes} plus skin masks, we strip human arms/hands and replaced bodies, register nearby frames via homography to a reference plate (spanning full clips for fixed mounts or rolling local windows for mobile runs), and recover occluded surface regions via temporal median filtering without rewarding synthetic inpainting.
-\end{itemize}
-After MuJoCo simulation, depth-tested robot links and active 3D objects composite over the stabilized plate with soft contact shadows. Let $O_t$ denote valid observed background pixels at servo step $t$ and $F_t$ denote rendered foreground pixels over image domain $D$; the corpus-level photographic preservation ratio averages per-episode mean retention:
-\begin{equation}
-B = \frac{1}{T}\sum_{t=1}^{T}\frac{|O_t \cap F_t^{\,c}|}{|D|}.
-\end{equation}
-
-\subsection{Embodiment-Aware Non-1:1 Retargeting}
-Human videos provide causal task constraints rather than direct joint targets. Given the semantic plan, our adapter library translates each segment $a \to b$ into smooth minimum-jerk commands~\citep{flash1985coordination}:
-\begin{equation}
-p(s) = a + (b-a)\bigl(10s^3 - 15s^4 + 6s^5\bigr), \quad s \in [0,1],
-\end{equation}
-ensuring zero velocity and acceleration at phase transitions while enforcing morphological rewrites across seven robot families (eight configurations derived from Menagerie~\citep{zakka2022menagerie} and robosuite~\citep{zhu2020robosuite}):
-\begin{itemize}[leftmargin=1.25em,itemsep=1.5pt,topsep=2pt]
-\item \emph{Fixed parallel-jaw arms (\texttt{panda}, \texttt{iiwa}, \texttt{ur5e}).} Finger wraps around wide containers are converted to opposing-face rim grasps respecting $80$\,mm (\texttt{panda}/\texttt{iiwa}) or $85$\,mm (\texttt{ur5e}) jaw apertures; free-hand bracing is replaced by physical fixtures or second-arm stabilization.
-\item \emph{Dual-arm (\texttt{dual\_panda}, 14-DoF).} Trays bind to a shared rigid frame with symmetric $\pm Y$ handle offsets; bottle twisting assigns lateral bracing to one arm while the driver executes \emph{open-jaw wrist resets} (releasing before reversing to avoid unwinding torque).
-\item \emph{Dexterous hand (\texttt{dexterous\_allegro}, 23-DoF).} Cup reorientations oppose thumb and fingers across sidewalls before lift; threaded caps execute a continuous 4-finger tripod-twist gait about a stationary hand center, eliminating wrist reversals.
-\item \emph{Mobile single \& bimanual (\texttt{mobile\_panda}, 10-DoF; \texttt{mobile\_bimanual}, 17-DoF).} Room-scale translation maps to a holonomic Ridgeback base $G_t \in SE(2)$ routed around inflated obstacles, keeping dual tray handles synchronized via $G_t G_0^{-1} h_i$ at constant elevation while preventing arms from over-reaching.
-\item \emph{Precision finishing (\texttt{precision\_panda}, 800\,Hz).} Human shaky approaches are split into normal pre-alignment above the socket/bore followed by axial descent (\code{insert_depth_m} $\ge 7.5$\,mm, lateral pin offset $\le 1$\,mm, rim load $\le 5$\,N) or minimum-jerk normal surface sweeps.
-\end{itemize}
-
-\subsection{Verification and Bounded Reflexive Repair}
-Strict acceptance enforces five simultaneous criteria: (i) MuJoCo task predicate pass (with applicable support continuity $\ge 90\%$ and tray tilt $\le 5^\circ$), (ii) IK feasibility $\ge 0.98$, (iii) zero self-collisions and workspace violations, (iv) precision rim load $\le 5$\,N, and (v) RMS landmark reprojection $\le 40$ source pixels with orientation residuals within $15^\circ$ yaw and $10^\circ$ tilt.
-
-Any failure triggers a structured \textbf{Physics Diagnostic Card} pairing the original 5-tile strip with three rendered views (start, earliest causal failure frame, and terminal frame), sampled pose/contact transitions, and signed landmark projection errors. \astra{} may inspect this card and propose at most one causal intervention per round (up to two rounds) from a host-guarded allowlist (e.g., $\pm 15$\,mm cumulative grasp residual, bounded camera pose calibration when projection is the sole fault, or depth/lift adjustment), or explicitly abstain. The host forbids editing task goals, obstacle sets, physics tolerances, or predicates, replays every edit deterministically, and accepts only strict lexicographic improvements across task outcome, collisions, fault count, IK, load, and reprojection error.
-
-\section{Experiments}
-\subsection{Corpus and Evaluation Protocol}
-We assemble \textbf{Ego2Robot-120}, comprising 135 hash-verified, unique real-world videos totaling 51,589 decoded frames (1,751.8\,s) drawn from nine sources (50 HoyerChou, 21 Grid AI, 20 Galafinger, 19 Humyn stereo, 11 AxonData, 6 Humyn monocular, 3 SmartDeer, 3 prior Ego2Robot references, and 2 YouCook2 clips). Of these, 130 carry open licenses (\texttt{CC-BY-4.0} or \texttt{Apache-2.0}), three are academic references, and two are external YouTube kitchen videos. Clips span eight task families matched to primary robot targets (Table~\ref{tab:corpus}); mobile navigation and mobile bimanual streams exhibit $9.60$--$9.74$\,px mean interframe RMS jitter (peaking at $24.51$\,px), underscoring why stabilization is essential.
-
-\begin{table}[t!]
-\centering\tabstyle
-\caption{\textbf{Ego2Robot-120 video corpus.} Per-clip interframe camera jitter (RMS source pixels) reveals severe viewpoint motion in mobile and internet clips relative to fixed tabletops.}
-\label{tab:corpus}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
-\toprule
-Family & Clips & Frames & Seconds & Mean px & Max px\\
-\midrule
-Tabletop rigid & 24 & 7,764 & 258.8 & 1.75 & 5.56\\
-Articulated & 12 & 3,930 & 131.0 & 5.53 & 16.24\\
-Bimanual & 25 & 10,050 & 335.0 & 2.87 & 12.61\\
-Dexterous & 19 & 6,312 & 210.4 & 2.58 & 4.54\\
-Mobile nav+manip & 12 & 5,753 & 191.8 & 9.60 & 24.51\\
-Mobile bimanual & 12 & 6,148 & 205.0 & 9.74 & 19.70\\
-Precision & 17 & 5,070 & 199.0 & 2.92 & 7.88\\
-Internet / wild & 14 & 6,562 & 220.8 & 4.81 & 20.88\\
-\midrule
-All & 135 & 51,589 & 1,751.8 & 4.28 & 24.51\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Prior to full scaling, a five-episode end-to-end pilot validated the full agent--simulator--renderer stack: 5/5 episodes passed strict verification after critic repair (notably correcting an Allegro hand-closure error to drop cup yaw error from $80.36^\circ$ to $0.40^\circ$), achieving $0.74$--$3.38$\,px final reprojection error at \$6.6171 linked pilot/consultation spend. Throughout experiments, we distinguish \emph{physics success} (task predicate + clearance/workspace satisfaction) from \emph{strict pass} (adding IK, rim-load, orientation, and 40\,px reprojection gates).
-
-\subsection{Exp. 1: Corpus-Scale Conversion and Selective Reconstruction}
-Running \astra{} (\texttt{max} reasoning effort) with up to two critic rounds across all 135 primary clip--embodiment pairs yields the paired before/after metrics in Table~\ref{tab:scale}. Physical predicate success climbs from 86/135 (63.70\%) to 101/135 (74.81\%), while strict all-check acceptance rises from 58/135 (42.96\%) to 78/135 (57.78\%)---a \textbf{+14.81\pp{} repair lift} (11 joint physics+strict recoveries, 9 strict calibration/geometry repairs, and 4 physical recoveries blocked by residual checks, with zero regressions).
-
-\begin{table}[t!]
-\centering\tabstyle\setlength{\tabcolsep}{2.3pt}
-\caption{\textbf{Exp. 1 paired conversion across 135 clips.} Pre/Post counts compare initial perception against bounded critic repair over $R$ rounds; Plate reports mean real pixels preserved (\%).}
-\label{tab:scale}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
-\toprule
-& &\multicolumn{2}{c}{Physics}&\multicolumn{2}{c}{Strict}&&\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Family (Target) & $n$ & Pre & Post & Pre & Post & $R$ & Plate\\
-\midrule
-Tabletop (Panda) & 24 & 18 & 19 & 14 & 16 & 18 & 58.56\\
-Articulated (iiwa14) & 12 & 4 & 5 & 3 & 4 & 16 & 70.59\\
-Bimanual (Dual Panda) & 25 & 21 & 21 & 16 & 17 & 16 & 51.13\\
-Dexterous (Allegro) & 19 & 6 & 13 & 1 & 10 & 25 & 65.07\\
-Mobile nav (Mob. Panda) & 12 & 5 & 5 & 3 & 3 & 16 & 47.95\\
-Mobile dual (Mob. Dual) & 12 & 6 & 7 & 4 & 4 & 14 & 34.79\\
-Precision (Prec. Panda) & 17 & 12 & 17 & 8 & 13 & 15 & 70.68\\
-Internet (UR5e+2F-85) & 14 & 14 & 14 & 9 & 11 & 8 & 51.41\\
-\midrule
-All & 135 & 86 & 101 & 58 & 78 & 128 & 56.90\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\para{Where selective reconstruction and critic repair shine.} Across the 135 final worlds, IK feasibility averages 99.74\%, contact continuity 55.98\%, and RMS reprojection 39.10\,px. Real photographic pixels occupy \textbf{56.90\%} of rendered frames on average---peaking at 70.68\% on \texttt{precision} tasks (where a compact socket/tool assembly leaves rich workshop context intact) and dropping to 34.79\% on \texttt{mobile\_bimanual} (where dual arms and a wide tray fill much of the egocentric viewport). Critic repair is most transformative on high-precision and multi-fingered tasks: \texttt{dexterous} and \texttt{precision} alone generate 14 of the 20 strict recoveries (+47.37\pp{} and +29.41\pp{}, bringing precision physical success to 17/17 = 100.0\%). Over 128 repair rounds, the host accepted 78 interventions (60 camera calibrations, 18 physical plan edits), rejected 22 non-improving proposals, and logged 28 abstentions. Neither mobile family gains a strict pass via critic repair because bounded pose/grasp patches cannot invent corridor clearance for a wide base.
-
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=\textwidth]{figures/fig3_cross_embodiment.pdf}
-\caption{\textbf{Exp. 2 same-scene cross-embodiment transfer (zero additional API calls).} Reusing saved \code{SelectiveWorldSpec} descriptions from Exp. 1 across target embodiments on fixed-station Group A ($n=16$ scenes, 64 transfers), mobile/bimanual Group B ($n=8$, 24 transfers), and an unscored 4-way cap-twisting supplement. Wide 3D insets show physical contact geometry without human occlusion.}
-\label{fig:transfer}
-\end{figure*}
-
-\subsection{Exp. 2: Zero-Cost Cross-Embodiment Transfer}
-To test whether selective code-world representations generalize across hardware without re-querying \astra{}, we take 16 passing single-station worlds (Group A) and 8 passing tray/mobile worlds (Group B) from Exp.~1 and compile them onto alternative embodiments at \textbf{\$0.00 marginal API cost} (88 total target evaluations including source baselines; Table~\ref{tab:transfer}, Fig.~\ref{fig:transfer}).
-
-\begin{table}[t!]
-\centering\tabstyle\setlength{\tabcolsep}{2.4pt}
-\caption{\textbf{Exp. 2 cross-embodiment physical transfer.} All 88 target runs execute at \$0.00 marginal API cost. Rate, IK, and Contact report episode means in percent.}
-\label{tab:transfer}
+\newpage
+\topic{EXPERIMENT 3 \quad / \quad MECHANISM CONTROLS}
+\section{What changes when the planner respects the joint?}
+\fig{4}{\textbf{Contact traces.} The gauge strikes the rim under direct and filtered commands. Releasing the cap between strokes restores some rotation. On the moving tray, the corrected path maintains a nearly level payload.}
+\subsection{A matched comparison}
+We recorded \ETraceN{} primary and \EMoreTrace{} auxiliary physics samples across seven mechanisms. Direct mapping interpolates the estimated hand track. Gaussian filtering reduces short-period motion. The corrected planner constrains the path by the object and the robot. For the cap, the three strategies use a closed reset, an open reset and a continuous Allegro tripod grasp. The cap comparison changes both the contact strategy and the hand.
+\tab{\captionof{table}{\textbf{Object outcomes across 21 trials.} The last column applies the full task predicate to the third strategy. Tray support measures the fraction of the evaluation interval with bilateral support.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-\toprule
-Grp & Target & Pass & Rate & IK & Cont.\\
-\midrule
-A & Panda & 16/16 & 100.00 & 100.00 & 54.92\\
-A & UR5e + 2F-85 & 16/16 & 100.00 & 100.00 & 51.68\\
-A & KUKA iiwa14 & 13/16 & 81.25 & 96.99 & 48.50\\
-A & Panda + Allegro & 8/16 & 50.00 & 100.00 & 25.59\\
-\midrule
-B & Ridgeback + Dual & 8/8 & 100.00 & 100.00 & 83.88\\
-B & Dual Panda & 4/8 & 50.00 & 75.67 & 67.03\\
-B & Ridgeback + Panda & 2/8 & 25.00 & 100.00 & 46.83\\
-\bottomrule
-\end{tabular*}
-\end{table}
+\toprule Mechanism & Measure & Direct / closed & Filtered / open & Planned & Result\\\midrule
+\EMechanismRows\bottomrule\end{tabular*}}
+\head{Alignment.} The corrected plan passes \EMotionsOK{} of seven mechanism tests. It seats the dual-pin gauge with \EPeakRim{} N peak rim load. The mobile tray maintains \ETrayGap{} mm minimum obstacle clearance. Cap rotation reaches \ERegripAngle$^\circ$ with the open reset and \ECapAngle$^\circ$ under the tripod gait. The dual-pin gauge is a test fixture. All camera replays retain the stock hand.
 
-\para{Morphology dictates transfer feasibility.} Parallel-jaw manipulators (Panda and UR5e) achieve 100\% transfer across all 16 Group A tasks, while KUKA iiwa14 drops 3/16 due to elbow-mount joint reach around tight drawers. Crucially, Allegro reaches 100.0\% IK yet succeeds on only 8/16 scenes (all three dexterous cup cases, zero tabletop-rigid rim picks) while accumulating 624.56 self-penetrating contact pairs per run on average---confirming that valid kinematics cannot substitute for morphological grasp compatibility. In Group B, Ridgeback+Dual passes 8/8 (83.88\% sustained bilateral contact), whereas single-arm Mobile Panda fails all 6 tray carries (missing opposite-handle support) and stationary Dual Panda fails 4 mobile transports (insufficient reach without chassis translation). In an unscored 4-way cap-twisting supplement, Panda, iiwa14, and UR5e stall at $152.6^\circ$, $161.1^\circ$, and $149.9^\circ$ under wrist limits, whereas Allegro rotates $346.7^\circ$ with zero wrist resets.
+\head{Hinge transfer.} We mapped a cabinet closing sequence to a bottom-hinged opening task. The corrected path reaches \EHingeAngle$^\circ$, below the 0.8 rad threshold. Direct and filtered paths reach the angular target but cross workspace limits. The three strategies therefore fail for different reasons.
+\subsection{Registration checks on the camera replays}
+We independently read back \ESamples{} arm samples over \EClipFrames{} time steps. Each of the \EStrictPass{} registered sequences meets the motion gates. Peak linear, angular and arm-joint speeds are \EPeakV{} m/s, \EPeakW{} rad/s and \EPeakJ{} rad/s. Maximum TCP position error is \ETCPError{} mm. All four native pads remain within 1 mm of the modeled tray tabs across \ETrayFrames{} closed frames. The image-registered drawer travels \EDrawerTravel{} mm. Table 2 uses a separately parameterized fixture.
 
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=\textwidth]{figures/fig4_physics_traces.pdf}
-\caption{\textbf{Exp. 3 embodiment-aware correction vs.\ 1:1 copying (41,600 trace samples).} \textbf{(a)} At 800\,Hz, Direct 1:1 and Gaussian smoothing impact the dual-pin rim at 424.3--424.4\,N (0\,mm engaged), whereas Astra pre-alignment seats 9.96\,mm at 0.0\,N rim load. \textbf{(b)} Closed-jaw reversal unwinds a threaded cap ($59.1^\circ$ net); open-jaw resets reach $152.4^\circ$; Allegro's tripod gait achieves $346.7^\circ$ without resetting. \textbf{(c)} Whole-body tray decoupling preserves $0.069^\circ$ tilt, 66.6\,mm obstacle gap, and 99.5\% bilateral support while sharply cutting force/tilt errors over naive smoothing.}
-\label{fig:traces}
-\end{figure*}
+\newpage
+\topic{EXPERIMENT 4 \quad / \quad MATCHED INFERENCE AND COMPUTE}
+\section{When does another inference pass help?}
+\fig{5}{\textbf{Accuracy and cost.} Left, each strategy receives the same 30 clips. Right, strict passes across the entire corpus. The darker segment counts clips recovered during repair.}
+We replayed Medium, High and Max responses on the same 30 episodes. An adaptive route escalates to the Max pipeline when the first pass fails the strict gate. The full agent uses Max from the start and can revise the plan twice. Bounded feedback adds \EAblationDelta{} percentage points to single-pass Max on this cohort. The Medium route reaches \ERoutePass{} strict passes for \USD{\ERouteCost} per clip.
+\tab{\captionof{table}{\textbf{Matched inference.} Counts are out of 30. Cache denotes the share of input tokens served from cache. The last column divides cost by ten uses of each source frame and scales to 1,000 frame uses.}
+\setlength{\tabcolsep}{3.25pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule Strategy & Escalated & Physics & Strict & Tokens/clip & Cache \% & USD/clip & 10$\times$ USD \\\midrule
+\EPolicyRows\bottomrule\end{tabular*}}
+\subsection{Metered conversion inputs}
+At the project rates of \$8, \$0.40 and \$40 per million uncached input, cached input and output tokens, the Max records total \ECorpusTokens{} tokens and \USD{\EBaseUSD}, or \USD{\ECostPer} per clip. Medium and High together add \USD{\EExtraUSD}. Deduplication by request ID gives \EAllTokens{} tokens and \USD{\EAllUSD} across \EUsage{} usage records from \EFullAttempts{} attempts. Output accounts for \EGeneratedShare\% of this cost. All five reruns reuse the saved interpretations and incur \$0 in additional inference.
+\vspace{3pt}
 
-\subsection{Exp. 3: Mechanism Correction Beyond 1:1 Retargeting}
-To isolate why high-frequency physics verification outperforms kinematic playback, we test 21 controlled trials across seven mechanisms comparing \emph{Direct 1:1} human interpolation, \emph{Gaussian Smooth} ($\sigma=3$ steps), and \emph{Astra Corrected} primitives (Table~\ref{tab:correction}, Fig.~\ref{fig:traces}).
+\begin{minipage}[t]{.58\linewidth}
+\captionof{table}{\textbf{Measured runtime.} Sum of component wall times.}
+\tab{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlr@{}}
+\toprule & Stage & Seconds\\\midrule \ETimes\bottomrule\end{tabular*}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.375\linewidth}
+\head{Execution window.} The five experiments overlap and span \EMainHours{} hours on one workstation. The timing ledger separates flow, simulation, projection, native rendering and evaluation. A second fit reproduces every policy parameter across all 60 models.
+\end{minipage}
 
-\begin{table*}[t!]
-\centering\tabstyle
-\caption{\textbf{Exp. 3 mechanism-correction benchmarks.} Cap twist compares closed-jaw reset, open-jaw reset, and Allegro tripod twist in place of the trajectory variants. Bold entries pass the MuJoCo task predicate (all three oven proxy transfers fail).}
-\label{tab:correction}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
-\toprule
-Mechanism & Quantities and Units & Direct 1:1 & Gaussian Smooth & Astra Corrected\\
-\midrule
-Insertion & Engaged depth (mm) / peak rim load (N) & 0 / 424.3 & 0 / 424.4 & \textbf{9.96 / 0.0}\\
-Cap twist & Net rotation (deg) / wrist resets / continuous contact (\%) & 59.1 / 4 / 99.2 & 152.4 / 4 / 57.7 & \textbf{346.7 / 0 / 99.0}\\
-Drawer & Joint travel (mm) / peak off-axis load (N) & $-12.5$ / 3,644 & $-11.2$ / 4,712 & \textbf{119.9 / 1.60}\\
-Oven proxy & Hinge opening (deg) / peak off-axis load (N) & 60.1 / 871.3 & 60.1 / 631.2 & 31.9 / 695.2\\
-Board wipe & Surface coverage (\%) / max normal tilt error (deg) & 10.8 / 58.6 & 11.2 / 60.4 & \textbf{100.0 / 2.64}\\
-Bore polish & Facet coverage (\%) / max normal tilt error (deg) & 0.0 / 6.49 & 0.0 / 6.49 & \textbf{54.2 / 0.042}\\
-Mobile tray & Max tray tilt (deg) / min clearance (mm) / bilateral support (\%) & 4.45 / $-4.9$ / 7.0 & 5.23 / $-4.7$ / 6.5 & \textbf{0.069 / 66.6 / 99.5}\\
-\bottomrule
-\end{tabular*}
-\end{table*}
+\newpage
+\topic{EXPERIMENT 5 \quad / \quad PERTURBATIONS AND FEEDBACK}
+\section{How does a trajectory respond to a shifted scene?}
+\fig{6}{\textbf{Three interventions.} From left to right, fixed commands under physical variation, registration with known target offsets, and learned state feedback. Each panel uses its own success criterion.}
+\head{Open loop.} We replayed the original controller on 24 scenes with 30 draws each. Each draw perturbs planar location by up to 10 mm per axis, mass and inertia by a common factor, and finger friction. The physical predicate holds for \EStressPassed{} of \EStressN{} trials. Pin insertion is the most sensitive case at \EStressPins\%.
 
-Smoothness alone never fixes geometric or contact defects: Gaussian smoothing still slams the dual-pin rim at 424.4\,N ($42.87$\,mm off-axis), worsens drawer off-axis binding forces to 4,712\,N, leaves 89.2\% of the whiteboard untouched, and collides with the glass obstacle beside the carried tray ($-4.7$\,mm clearance). Conversely, Astra's discrete pre-alignment seats both pins 9.96\,mm cleanly at 0.0\,N rim load; axis-aligned pulling converts $-12.5$\,mm compression into 119.9\,mm drawer opening at 1.60\,N off-axis load; normal-locked minimum-jerk sweeps cover 100\% of the board and 54.2\% of bore facets; and coordinated $SE(2)$ transport clears obstacles by 66.6\,mm with 99.5\% simultaneous support. On the negative control (\emph{Oven proxy}, reversing a cabinet-closing clip onto a bottom hinge), contact continuity jumps from 1.0\% to 97.2\% but stalls at $31.9^\circ$ (695.2\,N), confirming that retargeting cannot invent a missing hinge direction.
+\head{Known registration shift.} We translated the registered object and tool targets together, keeping mounts, hand posture and timing fixed. For each of 32 sequences, 30 paired offsets were drawn independently from $[-10,10]$ mm on both axes. Fixed joints pass \EFixedCount{} of 960 full-path checks. Resolving IK with the known shift passes \EResolvedCount{}. Median path RMS error falls from \EFixedRM{} to \EResolvedRM{} mm. The paired change is \EDiffXY{} percentage points, with a 95\% episode-bootstrap interval of \ELowXY{} to \EHighXY{} points. This test isolates the solver's response to a supplied geometric correction.
 
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=\textwidth]{figures/fig5_cost_ablation.pdf}
-\caption{\textbf{Exp. 4 inference economics, prompt caching, and per-family repair lift.} \textbf{(a)} Strict pass and physics success vs.\ episode USD across 6 strategies on a 30-clip stratified cohort (Pareto front dashed). \textbf{(b)} Mean uncached/cached/output token shares and amortized USD per 1,000 generated robot frames ($1\times$ vs.\ $10\times$ Cousin reuse). \textbf{(c)} Exp. 1 critic lift across all 8 task families ($n=135$), highlighting +47.4\pp{} dexterous and +29.4\pp{} precision strict gains.}
-\label{fig:cost}
-\end{figure*}
+\subsection{State feedback from repeated demonstrations}
+For each of five tasks, we fit two-layer, 64-unit behavior cloning policies to one direct demonstration, one corrected demonstration, or 10 or 25 randomized variants. A policy observes tool and gripper state, relative object and goal positions, phase and available base pose. It predicts incremental actions at 25 Hz. The four conditions share 50 unseen configurations and three training seeds per task, for 3,000 rollouts.
+\tab{\captionof{table}{\textbf{Closed-loop task success in simulation.} Mean and population standard deviation in percent over three seeds. Drawer and tray trials start at their handles.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Task & Direct & Corrected & 10 variants & 25 variants\\\midrule
+\EBCrows\bottomrule\end{tabular*}}
+The insertion policy reaches \EInsertTen\% with ten variants and \EInsertMany\% with 25. Cup reorientation and mobile transport remain sensitive to contact state and support. These differences motivate task-specific sampling of grasp and release configurations.
 
-\subsection{Exp. 4: Inference Cost, Token Economics, and Ablations}
-To quantify efficiency and prompt-caching trade-offs under \astra{}, we evaluate six inference strategies over a balanced 30-episode cohort (10,442 source frames spanning pilots, repairs, easy initial passes, and hard failures; Table~\ref{tab:cost}, Fig.~\ref{fig:cost}).
+\newpage
+\topic{SUPPLEMENT \quad / \quad EARLIER CONTROL PROTOCOLS}
+\section{Independent reproduction of the earlier experiments}
+The earlier study used dedicated fixtures with different dimensions and clocks. We re-executed those controls in their original units and checked the recorded arm states with the native robot model. Their counts remain separate from the five experiments. The additional stages took \EAddMinutes{} minutes in summed wall time and reused \ELegacyTokens{} metered vision and calibration tokens (\USD{\EPriorUSD}).
+\subsection{Thread release and terminal seating at 960 Hz}
+Two Panda arms share the same 366 poses per arm. Opening the turning gripper during reset changes the final rotation from \EClosed$^\circ$ to \ERegrip$^\circ$. A separate frozen-timing gate checks hand roles, event order and a separation score above 0.90. Of two clips with scores \EOldConf{}, one is routed to review and one runs for \EPriorFrames{} frames, finishing at \EFullAngle$^\circ$.
 
-\begin{table*}[t!]
-\centering\tabstyle\setlength{\tabcolsep}{3.5pt}
-\caption{\textbf{Exp. 4 matched strategy ablation (30-episode cohort).} Physics, Strict, and Cache report percentages; Tokens in thousands; API and Sim durations in seconds per episode; USD gives episode mean; $1\times$ and $10\times$ give USD per 1,000 source-equivalent robot frames.}
-\label{tab:cost}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
-\toprule
-Strategy & Esc. & Phys. & Strict & Cache & Tok.(k) & API(s) & Sim(s) & USD/ep & $1\times$ & $10\times$\\
-\midrule
-Single-Pass Medium (cached) & 0 & 53.3 & 10.0 & 30.0 & 21.0 & 87.7 & 1.35 & 0.306 & 0.880 & 0.088\\
-Single-Pass High (cached) & 0 & 50.0 & 6.7 & 74.8 & 14.5 & 106.4 & 0.81 & 0.212 & 0.609 & 0.061\\
-Single-Pass Max (no critic) & 0 & 63.3 & 33.3 & 17.9 & 75.4 & 941.4 & 1.22 & 2.555 & 7.340 & 0.734\\
-Adaptive Router (Med $\to$ Max) & 27 & 76.7 & 60.0 & 19.5 & 115.1 & 1,082.6 & 3.31 & 3.024 & 8.687 & 0.869\\
-Adaptive Router (High $\to$ Max) & 28 & 80.0 & 60.0 & 26.9 & 117.1 & 1,181.5 & 2.79 & 3.235 & 9.295 & 0.929\\
-All-Max + Critic (Full) & 0 & 76.7 & 56.7 & 14.0 & 107.3 & 1,140.4 & 2.04 & 3.146 & 9.038 & 0.904\\
-\bottomrule
-\end{tabular*}
-\end{table*}
+\tab{\captionof{table}{\textbf{Fixed-feed terminal insertion.} Two 3 mm pins enter 5 mm channels. The three 180-frame paths share vertical feed and jaw timing. The acceptance interval is $8\pm0.5$ mm after release.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Path & Peak jerk (m/s$^3$) & Offset (mm) & Depth (mm) & Rim load (N)\\\midrule
+\ETermRows\bottomrule\end{tabular*}}
+\subsection{Repeated packing, mobility and registration}
+A fixed 40-transfer packing routine completes every transfer in \EOldPass{} of \EOldTrials{} draws with position, mass, inertia and friction changes. Integrating the wheel commands recovers a \ENav{} m route. The mobile manipulator collects three glasses and carries them together for \ECarry{} m.
 
-\para{Caching, escalation, and amortized frame costs.} At provider rates (\$8/M uncached input, \$0.40/M cached input, \$40/M output), cached single-pass \texttt{High} achieves a 74.8\% cache hit rate and drops inference cost to \textbf{\$0.212/episode} (\$0.609 per 1k frames at $1\times$, or \$0.061 at $10\times$ reuse), though single-pass strict acceptance stays low (6.7\%--10.0\%) without deep calibration reasoning. Raising initial effort to \texttt{Max} without critic lifts strict pass to 33.3\% (+23.3--26.7\pp), while adding bounded critic repair achieves \textbf{56.7\%--60.0\% strict pass} and up to \textbf{80.0\% physics success} (\texttt{High $\to$ Max}). On this challenging cohort, routing escalates 27--28/30 cases, making direct \texttt{All-Max + critic} slightly cheaper per episode (\$3.146 vs.\ \$3.235) and faster in simulation (2.04\,s vs.\ 2.79\,s). For any $k$-fold Digital Cousin generation ($c_k = 1000\,C / (k\sum_i F_i)$) without re-querying the VLM, inference amortizes to \textbf{\$0.061--\$0.929 per 1,000 generated frames} at $k=10$ (simulation rendering excluded).
-
-\para{Master ledger reconciliation.} Auditing all 431 deduplicated API attempts across consultation, pilot, Exp.~1, and Exp.~4 records 398 calls with usage fields (388 non-zero billed responses plus 10 incomplete HTTP-200 zero-token responses) and 33 unmetered failed transport/response attempts. Metered calls consume \textbf{12,176,471 tokens} (3,619,513 uncached input, 927,131 cached input, 7,629,827 output), totaling \textbf{\$334.5200} over 120,727.07\,s summed usage-logged API time (117,400.52\,s across the 388 billed calls; 126,598.68\,s across all 431 rows). Exp.~1 alone accounts for 10,893,382 tokens, \$312.3548 (\$2.3137/episode), and only 1.97\,s/episode mean MuJoCo wall time---proving physics verification adds negligible runtime overhead ($<0.25\%$) relative to reasoning latency.
-
-\subsection{Exp. 5: Perturbation Robustness and Downstream Policy Utility}
-Finally, we evaluate whether synthesized trajectories survive physical domain randomization and train effective closed-loop policies (Fig.~\ref{fig:policy}).
-
-\begin{figure*}[t!]
-\centering
-\includegraphics[width=\textwidth]{figures/fig6_policy_robustness.pdf}
-\caption{\textbf{Exp. 5 open-loop stress test and closed-loop imitation utility.} \textbf{(a)} Pass rates and failure taxonomy across 720 open-loop perturbation draws ($\pm 10$\,mm planar pose, $0.8$--$1.2\times$ inertia, $0.65$--$1.4\times$ friction). \textbf{(b)} Held-out closed-loop BC success across 60 policies (5 tasks $\times$ 4 data regimes $\times$ 3 seeds, 50 unseen configurations each = 3,000 MuJoCo rollouts), showing $10\times$/$25\times$ Digital Cousins bridging precision insertion fragility ($0.0\% \to 1.3\% \to 95.3\% \to 100.0\%$).}
-\label{fig:policy}
-\end{figure*}
-
-\para{Open-loop sensitivity.} Replaying fixed commands across 720 perturbed worlds (3 clips $\times$ 30 draws $\times$ 8 embodiments, shifting planar poses up to $\pm 10$\,mm, inertia $0.8$--$1.2\times$, friction $0.65$--$1.4\times$) yields 100.0\% pass on Panda and UR5e, 97.8\% on iiwa14, 94.4\% on Mobile Panda, 90.0\% on Dual Panda, 70.0\% on Mobile Dual, and 45.6\% on Allegro (49 target misses). By contrast, open-loop \texttt{precision\_panda} collapses to \textbf{2.2\%} (88/90 rim impacts) because $\pm 10$\,mm shifts exceed the 1\,mm radial socket clearance by an order of magnitude (Table~\ref{tab:stress}).
-
-\begin{table*}[t!]
-\centering\tabstyle\setlength{\tabcolsep}{3.2pt}
-\caption{\textbf{Exp. 5 open-loop stress test (720 draws) and closed-loop BC utility (3,000 held-out rollouts).} Left: open-loop pass rate under physical perturbation ($n=90$ per embodiment). Right: mean closed-loop BC success (\%) over 3 seeds $\times$ 50 unseen poses using $1\times$ direct human mapping, $1\times$ Astra-corrected trajectory, and $10\times$/$25\times$ verified Digital Cousins.}
-\label{tab:stress}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrl@{\hspace{10pt}}|@{\hspace{10pt}}lrrrr@{}}
-\toprule
-Target & Pass (\%) & Dominant Failure & Task & $1\times$ Dir. & $1\times$ Astra & $10\times$ & $25\times$\\
-\midrule
-Panda & 100.0 & None & Tabletop pick (Panda) & 0.0 & 82.0 & 100.0 & 100.0\\
-KUKA iiwa14 & 97.8 & Target miss (2) & Drawer (iiwa14) & 0.0 & 100.0 & 100.0 & 100.0\\
-UR5e + 2F-85 & 100.0 & None & Dual-pin (Prec. Panda) & 0.0 & 1.3 & 95.3 & 100.0\\
-Dual Panda & 90.0 & Target miss (9) & Cup reorient (Allegro) & 0.0 & 0.0 & 34.7 & 33.3\\
-Panda + Allegro & 45.6 & Target miss (49) & Mobile tray (Mob. Dual) & 0.0 & 10.7 & 13.3 & 31.3\\
-Ridgeback + Panda & 94.4 & Obstacle collision (5) & & & & &\\
-Ridgeback + Dual & 70.0 & Contact slip (13) & & & & &\\
-Precision Panda & 2.2 & Rim impact (88) & & & & &\\
-\bottomrule
-\end{tabular*}
-\end{table*}
-
-\para{Closed-loop Digital Cousins.} When a world passes verification, our pipeline varies object/fixture poses, friction, dimensions, and goals to synthesize $10\times$ and $25\times$ verified Digital Cousins~\citep{dai2024acdc} (requiring IK $\ge 0.98$, zero self-collisions, and task success). We train two-layer 64-unit $\tanh$ MLP behavior-cloning policies over 1,800 Adam steps per seed (privileged state + relative target vectors + phase basis, stepped closed-loop at 25\,Hz across 50 unseen configurations $\times$ 3 seeds = 150 rollouts per cell, totaling 60 policies and 3,000 rollouts; Table~\ref{tab:stress} right). Because direct human trajectories frequently fail verification, $1\times$ Direct yields \textbf{0.0\%} across all five tasks. Single-demo $1\times$ Astra immediately lifts Tabletop Pick to 82.0\% and Drawer to 100.0\%, yet Insertion reaches just 1.3\% because one fixed demonstration cannot teach local socket centering. Scaling to $10\times$ and $25\times$ verified Cousins solves Tabletop (100.0\%) and pushes Precision Insertion to \textbf{95.3\%} and \textbf{100.0\%} (shrinking mean terminal tip error from 14.49\,mm to 1.32\,mm), while lifting Cup Reorientation to 34.7\% and Mobile Tray to 31.3\% (38.8\pp{} seed s.d.\ on mobile dual coordination).
-
-\section{Failure Analysis, Limitations, and Conclusion}
-\subsection{Taxonomy of Exp. 1 Strict Failures}
-Table~\ref{tab:failure} decomposes all 57 Exp.~1 episodes failing strict acceptance: 23 pass physical task execution in MuJoCo yet fail geometric gates (22 \code{reprojection_exceeded}, 1 \code{orientation}), while 34 fail physical predicates directly.
-
-\begin{table}[t!]
-\centering\tabstyle\setlength{\tabcolsep}{2.5pt}
-\caption{\textbf{Logged reasons for all 57 strict failures in Exp. 1.} Episodes passing physics fail only geometric/calibration gates.}
-\label{tab:failure}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-\toprule
-Logged Primary Failure & Ep. & Physics\\
-\midrule
-Reprojection exceeded ($>40$\,px) & 22 & Pass\\
-Orientation ($>15^\circ$/$10^\circ$) & 1 & Pass\\
-\midrule
-Transport target miss & 10 & Fail\\
-Obstacle collision & 10 & Fail\\
-Insufficient joint travel & 6 & Fail\\
-Grasp miss & 5 & Fail\\
-Contact slip & 1 & Fail\\
-Mobile base stop error & 1 & Fail\\
-Kinematic reach limit & 1 & Fail\\
-\midrule
-Total unresolved strict failures & 57 & 23P / 34F\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Reprojection ($>40$\,px across monocular landmark fits) represents the single largest bottleneck: because monocular scale and camera translation trade off along depth rays, landmark noise rejects physically valid rollouts, motivating future multi-view or metric-depth priors. Among physical failures, 6/10 transport misses occur in \texttt{dexterous} hand transfers where fingertip contact briefly shifts center-of-mass orientation; all 6 joint-travel errors stem from ambiguous hinge axes in \texttt{articulated} clips; and all 10 obstacle collisions arise evenly across both mobile groups inside cluttered rooms where safety margins leave narrow corridors.
-
-\subsection{Methodological Scope and Caveats}
-To support rigorous reproducibility, we document four explicit boundaries of our evidence:
-\begin{itemize}[leftmargin=1.25em,itemsep=2pt,topsep=2pt]
-\item \emph{Single-interaction modeling.} \agent{} reconstructs one target transfer per video clip; loaded trays use rigid aggregate proxies and may start engaged when loading precedes the selected segment.
-\item \emph{Missing raw cap/oven episodes.} Our 135-clip open corpus contains no verified raw cap-unscrewing or oven-opening episode passing initial gates; Exp.~2 cap comparisons and Exp.~3 oven controls explicitly evaluate controlled fixture/proxy transfers rather than in-the-wild perception.
-\item \emph{Mesh provenance and rendering.} UR5e and Robotiq 2F-85 employ robosuite meshes~\citep{zhu2020robosuite}; Allegro uses rounded collision proxies adapted from MuJoCo Menagerie~\citep{zakka2022menagerie}. Precision and heavily occluded egocentric composites hide proximal upper-arm links for visual clarity while retaining complete kinematics in simulation and wide views.
-\item \emph{Simulation-only closed-loop policy evaluation.} Exp.~5 policies operate on privileged simulation state rather than rendered RGB composites and await physical robot deployment under real camera latency and compliance.
-\end{itemize}
-
+\begin{minipage}[t]{.47\linewidth}
+\captionof{table}{\textbf{Image landmarks.} Mean error in pixels. The insertion points are held out.}
+\tab{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Case & Points & Initial & Fitted\\\midrule
+\EPriorRegistration\bottomrule\end{tabular*}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\head{Paired cameras.} The \EOldCases{} cases comprise \ESources{} recordings, \ETracks{} trajectories and \EViews{} camera outputs. Camera fitting holds all \EOldSamples{} primary time steps fixed. Forward kinematics for the Panda replays agree with the original tool origins to within 0.101 mm, including the change from a 102.9 mm origin convention to 103.0 mm.
+\end{minipage}
 \subsection{Conclusion}
-Rather than treating egocentric video as noisy kinematic telemetry or attempting brittle full-scene 3D reconstruction, \agent{} leverages \astra{} to isolate what must obey rigid/articulated physics from what can remain photographic context, then bridges human--robot morphology gaps via non-1:1 contact primitives and bounded MuJoCo critic verification. Across 135 diverse clips, this design boosts strict conversion to 57.78\% (+14.81\pp) while keeping 56.90\% real pixels, enables zero-cost cross-embodiment transfer, operates down to \$0.212/episode single-pass (or \$0.061--\$0.929 per 1,000 Digital Cousin frames), and unlocks 100.0\% closed-loop insertion performance where direct 1:1 retargeting fails completely. Extending closed-loop Cousin training with active visual policies and closing the sim-to-real hardware loop on mobile bimanual and 16-DoF dexterous platforms remain compelling next steps.
+Object constraints localize the changes a robot must make. Retiming resolves most speed violations, a new inverse solution absorbs small known shifts, and a task-specific plan can recover contact where smoothing alone fails. The remaining failures concentrate in mechanisms that require changing the grasp or where two arms and a moving base share a load.
 
-\begingroup
-\fontsize{8.1}{9.2}\selectfont
-\raggedright
-\bibliographystyle{plainnat}
+\newpage
+\topic{REPRODUCIBILITY \quad / \quad MEASUREMENTS AND FILES}
+\section{Evaluation protocol and data access}
+\subsection{Evidence and pairing}
+The \href{https://github.com/spencerjlsun/ego2robot-sim/blob/main/paper/tables/manifest.csv}{manifest} maps clips from 45 recordings to its source recording, interval, license, robot and SHA-256 digest. The corpus includes egocentric data from HoyerChou, galafinger, humyn-labs and other contributors, along with internet and research references. A frozen episode specification links the selected frames to an object partition, event graph and calibration. Additional camera registration and object keyframes are recorded separately for the selected examples. Success counts describe paired changes on this corpus. Clips can share recordings and candidates are accepted using the verifier itself.
+
+\subsection{Motion criteria}
+For arm $i$ at step $k$, we compare the desired tool frame $(p_{ik},R_{ik})$ with forward kinematics $(\hat p_{ik},\hat R_{ik})$. A step passes when every arm meets both tolerances,
+\[
+\max_i\|\hat p_{ik}-p_{ik}\|_2\leq 1\,\text{mm},\qquad
+\max_i\|\log(R_{ik}^{\mathsf T}\hat R_{ik})^\vee\|_2\leq0.01\,\text{rad}.
+\]
+The motion audit also checks joint ranges, an operational radius of 0.25--0.80 m from each mount, minimum height of 0.01 m above the support datum, and arm overlap with another arm, itself or the table beyond 1 mm. The study limits translation, rotation and joint speed to 0.60 m/s, 1.50 rad/s and 2.175 rad/s. We evaluate translation and rotation in both the base and world frames. The strict physics gate requires task completion, IK coverage of at least 98\%, zero self-collision and workspace flags, rim load at most 5 N and landmark error at most 40 px. Applicable yaw and tilt limits are $15^\circ$ and $10^\circ$.
+\subsection{Release}
+\head{Motion.} Per-arm rows carry a source timestamp, joint angles, a Cartesian pose in metres, an $[x,y,z,w]$ quaternion and hand commands. An active contact flag identifies a planned interval. Physics traces record measured contact and force separately.
+
+\head{Reproduction.} The \href{\repo}{repository} provides the compiler, registration plans, motion checks, policy code, metered call ledger and rendering scripts. \href{https://github.com/spencerjlsun/ego2robot-sim/tree/main/paper/tables}{Trial tables} retain task-level outcomes, perturbations, test seeds and aggregate statistics. Model assets follow the MuJoCo Menagerie and robosuite distributions \citep{zakka2022menagerie,zhu2020robosuite}. The reuse experiments follow the idea of varying a scene around a demonstration \citep{mandlekar2023mimicgen}.
+\begingroup\footnotesize\setlength{\bibsep}{2pt}
+\renewcommand{\refname}{References}
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 \endgroup
-
 \end{document}

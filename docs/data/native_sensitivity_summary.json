@@ -1,0 +1,60 @@
+{
+  "episodes": 32,
+  "draws_per_episode": 30,
+  "limits": {
+    "position_mm": 1.0,
+    "orientation_rad": 0.01,
+    "linear_m_s": 0.6,
+    "angular_rad_s": 1.5,
+    "arm_joint_rad_s": 2.175,
+    "radius_min_m": 0.25,
+    "radius_max_m": 0.8,
+    "z_min_m": 0.01,
+    "overlap_mm": 1.0
+  },
+  "unit": "World XY registration shift, m. One shared shift per path and pair.",
+  "distribution": "Independent U[-0.01,0.01] per axis. PCG64 seed 62000 + sorted episode index.",
+  "outcome": "All-frame motion feasibility at 20 Hz. Scripted objects. Arm overlap includes self, other arm and table.",
+  "fixed_q": {
+    "draws": 960,
+    "motion_pass": 5,
+    "frames": 119850,
+    "tracked_frames": 1295,
+    "median_path_rms_mm": 8.183754491961729,
+    "failures_per_check": {
+      "tracking": 955,
+      "workspace": 0,
+      "speed": 0,
+      "limits": 0,
+      "geometry": 0
+    }
+  },
+  "retarget_ik": {
+    "draws": 960,
+    "motion_pass": 913,
+    "frames": 119850,
+    "tracked_frames": 119725,
+    "median_path_rms_mm": 0.0332159279063399,
+    "failures_per_check": {
+      "tracking": 21,
+      "workspace": 0,
+      "speed": 29,
+      "limits": 0,
+      "geometry": 0
+    }
+  },
+  "paired_pass_difference": 0.9458333333333333,
+  "episode_bootstrap_95": [
+    0.90625,
+    0.978125
+  ],
+  "bootstrap": "Paired episode resampling, percentile interval, seed 31047, 10,000 samples.",
+  "timings": {
+    "start_utc": "2026-12-16T03:54:44.192055+00:00",
+    "workers": 1,
+    "tokens": 0,
+    "api_usd": 0,
+    "end_utc": "2026-12-16T04:04:18.856479+00:00",
+    "wall_s": 574.672837292077
+  }
+}

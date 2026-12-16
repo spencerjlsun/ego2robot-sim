@@ -1,0 +1,545 @@
+<mujoco model="panda">
+  <compiler angle="radian" meshdir="../../assets/robots/panda/assets" autolimits="true" />
+  <option integrator="implicitfast" timestep="0.0010416666666666667" cone="elliptic" impratio="30" iterations="70" tolerance="1e-10" />
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <general dyntype="none" biastype="affine" ctrlrange="-2.8973 2.8973" forcerange="-87 87" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" />
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3" />
+        <default class="fingertip_pad_collision_1">
+          <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445" />
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05" />
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395" />
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395" />
+        </default>
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material class="panda" name="white" rgba=".93 .95 .98 1" />
+    <material class="panda" name="off_white" rgba="0.901961 0.921569 0.929412 1" />
+    <material class="panda" name="black" rgba=".135 .17 .205 1" />
+    <material class="panda" name="green" rgba="0 1 0 1" />
+    <material class="panda" name="light_blue" rgba="0.039216 0.541176 0.780392 1" />
+    <mesh name="link0_c" file="link0.stl" />
+    <mesh name="link1_c" file="link1.stl" />
+    <mesh name="link2_c" file="link2.stl" />
+    <mesh name="link3_c" file="link3.stl" />
+    <mesh name="link4_c" file="link4.stl" />
+    <mesh name="link5_c0" file="link5_collision_0.obj" />
+    <mesh name="link5_c1" file="link5_collision_1.obj" />
+    <mesh name="link5_c2" file="link5_collision_2.obj" />
+    <mesh name="link6_c" file="link6.stl" />
+    <mesh name="link7_c" file="link7.stl" />
+    <mesh name="hand_c" file="hand.stl" />
+    <mesh file="link0_0.obj" />
+    <mesh file="link0_1.obj" />
+    <mesh file="link0_2.obj" />
+    <mesh file="link0_3.obj" />
+    <mesh file="link0_4.obj" />
+    <mesh file="link0_5.obj" />
+    <mesh file="link0_7.obj" />
+    <mesh file="link0_8.obj" />
+    <mesh file="link0_9.obj" />
+    <mesh file="link0_10.obj" />
+    <mesh file="link0_11.obj" />
+    <mesh file="link1.obj" />
+    <mesh file="link2.obj" />
+    <mesh file="link3_0.obj" />
+    <mesh file="link3_1.obj" />
+    <mesh file="link3_2.obj" />
+    <mesh file="link3_3.obj" />
+    <mesh file="link4_0.obj" />
+    <mesh file="link4_1.obj" />
+    <mesh file="link4_2.obj" />
+    <mesh file="link4_3.obj" />
+    <mesh file="link5_0.obj" />
+    <mesh file="link5_1.obj" />
+    <mesh file="link5_2.obj" />
+    <mesh file="link6_0.obj" />
+    <mesh file="link6_1.obj" />
+    <mesh file="link6_2.obj" />
+    <mesh file="link6_3.obj" />
+    <mesh file="link6_4.obj" />
+    <mesh file="link6_5.obj" />
+    <mesh file="link6_6.obj" />
+    <mesh file="link6_7.obj" />
+    <mesh file="link6_8.obj" />
+    <mesh file="link6_9.obj" />
+    <mesh file="link6_10.obj" />
+    <mesh file="link6_11.obj" />
+    <mesh file="link6_12.obj" />
+    <mesh file="link6_13.obj" />
+    <mesh file="link6_14.obj" />
+    <mesh file="link6_15.obj" />
+    <mesh file="link6_16.obj" />
+    <mesh file="link7_0.obj" />
+    <mesh file="link7_1.obj" />
+    <mesh file="link7_2.obj" />
+    <mesh file="link7_3.obj" />
+    <mesh file="link7_4.obj" />
+    <mesh file="link7_5.obj" />
+    <mesh file="link7_6.obj" />
+    <mesh file="link7_7.obj" />
+    <mesh file="hand_0.obj" />
+    <mesh file="hand_1.obj" />
+    <mesh file="hand_2.obj" />
+    <mesh file="hand_3.obj" />
+    <mesh file="hand_4.obj" />
+    <mesh file="finger_0.obj" />
+    <mesh file="finger_1.obj" />
+  </asset>
+  <worldbody>
+    <body name="link0" childclass="panda">
+      <inertial mass="0.629769" pos="-0.041018 -0.00014 0.049974" fullinertia="0.00315 0.00388 0.004285 8.2904e-7 0.00015 8.2299e-6" />
+      <geom mesh="link0_0" material="off_white" class="visual" />
+      <geom mesh="link0_1" material="black" class="visual" />
+      <geom mesh="link0_2" material="off_white" class="visual" />
+      <geom mesh="link0_3" material="black" class="visual" />
+      <geom mesh="link0_4" material="off_white" class="visual" />
+      <geom mesh="link0_5" material="black" class="visual" />
+      <geom mesh="link0_7" material="white" class="visual" />
+      <geom mesh="link0_8" material="white" class="visual" />
+      <geom mesh="link0_9" material="black" class="visual" />
+      <geom mesh="link0_10" material="off_white" class="visual" />
+      <geom mesh="link0_11" material="white" class="visual" />
+      <geom mesh="link0_c" class="collision" />
+      <body name="link1" pos="0 0 0.333">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762" fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169" />
+        <joint name="joint1" />
+        <geom material="white" mesh="link1" class="visual" />
+        <geom mesh="link1_c" class="collision" />
+        <body name="link2" quat="1 -1 0 0">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495" fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4" />
+          <joint name="joint2" range="-1.7628 1.7628" />
+          <geom material="white" mesh="link2" class="visual" />
+          <geom mesh="link2_c" class="collision" />
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0">
+            <joint name="joint3" />
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2" fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2" />
+            <geom mesh="link3_0" material="white" class="visual" />
+            <geom mesh="link3_1" material="white" class="visual" />
+            <geom mesh="link3_2" material="white" class="visual" />
+            <geom mesh="link3_3" material="black" class="visual" />
+            <geom mesh="link3_c" class="collision" />
+            <body name="link4" pos="0.0825 0 0" quat="1 1 0 0">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2" fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3" />
+              <joint name="joint4" range="-3.0718 -0.0698" />
+              <geom mesh="link4_0" material="white" class="visual" />
+              <geom mesh="link4_1" material="white" class="visual" />
+              <geom mesh="link4_2" material="black" class="visual" />
+              <geom mesh="link4_3" material="white" class="visual" />
+              <geom mesh="link4_c" class="collision" />
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2" fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4" />
+                <joint name="joint5" />
+                <geom mesh="link5_0" material="black" class="visual" />
+                <geom mesh="link5_1" material="white" class="visual" />
+                <geom mesh="link5_2" material="white" class="visual" />
+                <geom mesh="link5_c0" class="collision" />
+                <geom mesh="link5_c1" class="collision" />
+                <geom mesh="link5_c2" class="collision" />
+                <body name="link6" quat="1 1 0 0">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2" fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4" />
+                  <joint name="joint6" range="-0.0175 3.7525" />
+                  <geom mesh="link6_0" material="off_white" class="visual" />
+                  <geom mesh="link6_1" material="white" class="visual" />
+                  <geom mesh="link6_2" material="black" class="visual" />
+                  <geom mesh="link6_3" material="white" class="visual" />
+                  <geom mesh="link6_4" material="white" class="visual" />
+                  <geom mesh="link6_5" material="white" class="visual" />
+                  <geom mesh="link6_6" material="white" class="visual" />
+                  <geom mesh="link6_7" material="light_blue" class="visual" />
+                  <geom mesh="link6_8" material="light_blue" class="visual" />
+                  <geom mesh="link6_9" material="black" class="visual" />
+                  <geom mesh="link6_10" material="black" class="visual" />
+                  <geom mesh="link6_11" material="white" class="visual" />
+                  <geom mesh="link6_12" material="green" class="visual" />
+                  <geom mesh="link6_13" material="white" class="visual" />
+                  <geom mesh="link6_14" material="black" class="visual" />
+                  <geom mesh="link6_15" material="black" class="visual" />
+                  <geom mesh="link6_16" material="white" class="visual" />
+                  <geom mesh="link6_c" class="collision" />
+                  <body name="link7" pos="0.088 0 0" quat="1 1 0 0">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2" fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4" />
+                    <joint name="joint7" />
+                    <geom mesh="link7_0" material="white" class="visual" />
+                    <geom mesh="link7_1" material="black" class="visual" />
+                    <geom mesh="link7_2" material="black" class="visual" />
+                    <geom mesh="link7_3" material="black" class="visual" />
+                    <geom mesh="link7_4" material="black" class="visual" />
+                    <geom mesh="link7_5" material="black" class="visual" />
+                    <geom mesh="link7_6" material="black" class="visual" />
+                    <geom mesh="link7_7" material="white" class="visual" />
+                    <geom mesh="link7_c" class="collision" />
+                    <body name="hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+                      <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+                      <geom mesh="hand_0" material="off_white" class="visual" />
+                      <geom mesh="hand_1" material="black" class="visual" />
+                      <geom mesh="hand_2" material="black" class="visual" />
+                      <geom mesh="hand_3" material="white" class="visual" />
+                      <geom mesh="hand_4" material="off_white" class="visual" />
+                      <geom mesh="hand_c" class="collision" />
+                      <body name="left_finger" pos="0 0 0.0584">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint1" class="finger" />
+                        <geom mesh="finger_0" material="off_white" class="visual" />
+                        <geom mesh="finger_1" material="black" class="visual" />
+                        <geom mesh="finger_0" class="collision" />
+                        <geom name="left_pad" type="box" pos="0 0.003 0.0445" size="0.0085 0.003 0.0085" rgba="0.105882352941 0.141176470588 0.176470588235 1" group="3" condim="4" priority="3" friction="1.25 0.005 0.0001" solref="0.004 1" solimp="0.85 0.95 0.001" />
+                      </body>
+                      <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint2" class="finger" />
+                        <geom mesh="finger_0" material="off_white" class="visual" />
+                        <geom mesh="finger_1" material="black" class="visual" />
+                        <geom mesh="finger_0" class="collision" />
+                        <geom name="right_pad" type="box" pos="0 0.003 0.0445" size="0.0085 0.003 0.0085" rgba="0.105882352941 0.141176470588 0.176470588235 1" group="3" condim="4" priority="3" friction="1.25 0.005 0.0001" solref="0.004 1" solimp="0.85 0.95 0.001" />
+                      </body>
+                      <site name="tcp" pos="0 0 0.1029" size="0.001" rgba="0 0 0 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <light pos="0.9 -0.65 1.8" dir="-0.35 0.35 -1" diffuse="0.5 0.48 0.46" specular="0.32 0.32 0.32" cutoff="46" attenuation="1 0 0" />
+    <light pos="-0.1 1.1 1.4" dir="0.24 -0.42 -1" diffuse="0.245 0.255 0.265" specular="0.12 0.12 0.12" castshadow="false" cutoff="62" attenuation="1 0 0" />
+    <camera name="wide" pos="-0.195 -1.49 1.175" xyaxes="0.948619613078 -0.316418756845 0 0.155058396545 0.464863200908 0.871698972181" fovy="31.0" />
+    <camera name="detail" pos="0.065 0.001 0.36" xyaxes="-0.0337157601686 -0.99943146214 0 0.577524470383 -0.0194827532177 0.816140863109" fovy="23.0" />
+    <camera name="seat" pos="0.418 -0.333 0.152" xyaxes="0.972318842444 -0.233658016401 0 0.0765432830948 0.318518823201 0.94482108628" fovy="18.0" />
+    <geom name="desk" type="box" pos="0.32 0 -0.022" size="0.495 0.6 0.022" rgba="0.196078431373 0.352941176471 0.490196078431 1" solref="0.003 1" />
+    <geom name="edges" type="box" pos="0.32 0 -0.063" size="0.485 0.595 0.02" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="backwall" type="box" pos="1.5 0 0.4" size="0.025 2 1.5" rgba="0.247058823529 0.321568627451 0.380392156863 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="sidewall" type="box" pos="0.1 1.6 0.4" size="2.5 0.025 1.5" rgba="0.243137254902 0.313725490196 0.376470588235 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="room" type="box" pos="0.2 0 -0.8" size="3.5 3.5 0.05" rgba="0.203921568627 0.274509803922 0.301960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="foot-1" type="box" pos="0.34 -0.55 -0.43" size="0.44 0.02 0.36" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stripe-1" type="box" pos="0.32 -0.58 0.0001" size="0.49 0.005 0.0001" rgba="0.627450980392 0.686274509804 0.721568627451 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="foot1" type="box" pos="0.34 0.55 -0.43" size="0.44 0.02 0.36" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stripe1" type="box" pos="0.32 0.58 0.0001" size="0.49 0.005 0.0001" rgba="0.627450980392 0.686274509804 0.721568627451 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="feeder_base" type="box" pos="0.48 0.055 0.008" size="0.0325 0.0315 0.008" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" />
+    <geom name="feeder_rail-1" type="box" pos="0.463 0.055 0.0225" size="0.0055 0.02 0.0065" rgba="0.627450980392 0.686274509804 0.721568627451 1" solref="0.003 1" />
+    <geom name="feeder_mark-1" type="box" pos="0.453 0.055 0.0162" size="0.001 0.022 0.0002" rgba="0.905882352941 0.662745098039 0.290196078431 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="feeder_rail1" type="box" pos="0.497 0.055 0.0225" size="0.0055 0.02 0.0065" rgba="0.627450980392 0.686274509804 0.721568627451 1" solref="0.003 1" />
+    <geom name="feeder_mark1" type="box" pos="0.507 0.055 0.0162" size="0.001 0.022 0.0002" rgba="0.905882352941 0.662745098039 0.290196078431 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rack_base" type="box" pos="0.48 -0.075 0.017" size="0.101 0.0205 0.017" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="guide_y-1" type="box" pos="0.48 -0.0865 0.04" size="0.101 0.009 0.006" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="guide_x-1" type="box" pos="0.42425 -0.075 0.04" size="0.04525 0.0025 0.006" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="cavity-1" type="box" pos="0.472 -0.075 0.03401" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rack_mount-1" type="box" pos="0.402 -0.075 0.006" size="0.021 0.048 0.006" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" />
+    <geom name="screw-1-1" type="cylinder" pos="0.402 -0.111 0.012" size="0.004 0.001" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="slot-1-1" type="box" pos="0.402 -0.111 0.0131" size="0.002 0.0005 5e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="screw-11" type="cylinder" pos="0.402 -0.039 0.012" size="0.004 0.001" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="slot-11" type="box" pos="0.402 -0.039 0.0131" size="0.002 0.0005 5e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="divider-11" type="box" pos="0.46 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="divider-12" type="box" pos="0.42 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="divider-13" type="box" pos="0.38 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="guide_y1" type="box" pos="0.48 -0.0635 0.04" size="0.101 0.009 0.006" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="guide_x1" type="box" pos="0.53575 -0.075 0.04" size="0.04525 0.0025 0.006" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="cavity1" type="box" pos="0.488 -0.075 0.03401" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rack_mount1" type="box" pos="0.558 -0.075 0.006" size="0.021 0.048 0.006" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" />
+    <geom name="screw1-1" type="cylinder" pos="0.558 -0.111 0.012" size="0.004 0.001" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="slot1-1" type="box" pos="0.558 -0.111 0.0131" size="0.002 0.0005 5e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="screw11" type="cylinder" pos="0.558 -0.039 0.012" size="0.004 0.001" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="slot11" type="box" pos="0.558 -0.039 0.0131" size="0.002 0.0005 5e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="divider11" type="box" pos="0.5 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="divider12" type="box" pos="0.54 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="divider13" type="box" pos="0.58 -0.075 0.05" size="0.001 0.02 0.004" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="guide_center" type="box" pos="0.48 -0.075 0.04" size="0.0055 0.0025 0.006" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" />
+    <geom name="already1" type="box" pos="0.52 -0.075 0.059" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" />
+    <geom name="seated1face-1" type="box" pos="0.512 -0.075 0.07215" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1socket-1" type="cylinder" pos="0.512 -0.075 0.0724" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1head-1" type="cylinder" pos="0.512 -0.075 0.0727" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1scoring-1" type="box" pos="0.512 -0.075 0.07295" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1port-1" type="box" pos="0.512 -0.0871 0.059" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1face1" type="box" pos="0.528 -0.075 0.07215" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1socket1" type="cylinder" pos="0.528 -0.075 0.0724" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1head1" type="cylinder" pos="0.528 -0.075 0.0727" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1scoring1" type="box" pos="0.528 -0.075 0.07295" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1port1" type="box" pos="0.528 -0.0871 0.059" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated1split" type="box" pos="0.50395 -0.075 0.059" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="already2" type="box" pos="0.56 -0.075 0.059" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" />
+    <geom name="seated2face-1" type="box" pos="0.552 -0.075 0.07215" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2socket-1" type="cylinder" pos="0.552 -0.075 0.0724" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2head-1" type="cylinder" pos="0.552 -0.075 0.0727" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2scoring-1" type="box" pos="0.552 -0.075 0.07295" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2port-1" type="box" pos="0.552 -0.0871 0.059" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2face1" type="box" pos="0.568 -0.075 0.07215" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2socket1" type="cylinder" pos="0.568 -0.075 0.0724" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2head1" type="cylinder" pos="0.568 -0.075 0.0727" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2scoring1" type="box" pos="0.568 -0.075 0.07295" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2port1" type="box" pos="0.568 -0.0871 0.059" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="seated2split" type="box" pos="0.54395 -0.075 0.059" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="empty-1-1" type="box" pos="0.432 -0.075 0.04601" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="empty-11" type="box" pos="0.448 -0.075 0.04601" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="empty-2-1" type="box" pos="0.392 -0.075 0.04601" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="empty-21" type="box" pos="0.408 -0.075 0.04601" size="0.0025 0.0025 1e-05" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock" type="box" pos="0.686 0.162 0.009" size="0.081 0.112 0.009" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" />
+    <geom name="stock00" type="box" pos="0.641 0.09 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00face-1" type="box" pos="0.633 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00socket-1" type="cylinder" pos="0.633 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00head-1" type="cylinder" pos="0.633 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00scoring-1" type="box" pos="0.633 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00port-1" type="box" pos="0.633 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00face1" type="box" pos="0.649 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00socket1" type="cylinder" pos="0.649 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00head1" type="cylinder" pos="0.649 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00scoring1" type="box" pos="0.649 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00port1" type="box" pos="0.649 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux00split" type="box" pos="0.62495 0.09 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock01" type="box" pos="0.641 0.126 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01face-1" type="box" pos="0.633 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01socket-1" type="cylinder" pos="0.633 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01head-1" type="cylinder" pos="0.633 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01scoring-1" type="box" pos="0.633 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01port-1" type="box" pos="0.633 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01face1" type="box" pos="0.649 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01socket1" type="cylinder" pos="0.649 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01head1" type="cylinder" pos="0.649 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01scoring1" type="box" pos="0.649 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01port1" type="box" pos="0.649 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux01split" type="box" pos="0.62495 0.126 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock02" type="box" pos="0.641 0.162 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02face-1" type="box" pos="0.633 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02socket-1" type="cylinder" pos="0.633 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02head-1" type="cylinder" pos="0.633 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02scoring-1" type="box" pos="0.633 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02port-1" type="box" pos="0.633 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02face1" type="box" pos="0.649 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02socket1" type="cylinder" pos="0.649 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02head1" type="cylinder" pos="0.649 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02scoring1" type="box" pos="0.649 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02port1" type="box" pos="0.649 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux02split" type="box" pos="0.62495 0.162 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock03" type="box" pos="0.641 0.198 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03face-1" type="box" pos="0.633 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03socket-1" type="cylinder" pos="0.633 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03head-1" type="cylinder" pos="0.633 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03scoring-1" type="box" pos="0.633 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03port-1" type="box" pos="0.633 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03face1" type="box" pos="0.649 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03socket1" type="cylinder" pos="0.649 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03head1" type="cylinder" pos="0.649 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03scoring1" type="box" pos="0.649 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03port1" type="box" pos="0.649 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux03split" type="box" pos="0.62495 0.198 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock04" type="box" pos="0.641 0.234 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04face-1" type="box" pos="0.633 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04socket-1" type="cylinder" pos="0.633 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04head-1" type="cylinder" pos="0.633 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04scoring-1" type="box" pos="0.633 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04port-1" type="box" pos="0.633 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04face1" type="box" pos="0.649 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04socket1" type="cylinder" pos="0.649 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04head1" type="cylinder" pos="0.649 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04scoring1" type="box" pos="0.649 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04port1" type="box" pos="0.649 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux04split" type="box" pos="0.62495 0.234 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock10" type="box" pos="0.686 0.09 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10face-1" type="box" pos="0.678 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10socket-1" type="cylinder" pos="0.678 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10head-1" type="cylinder" pos="0.678 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10scoring-1" type="box" pos="0.678 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10port-1" type="box" pos="0.678 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10face1" type="box" pos="0.694 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10socket1" type="cylinder" pos="0.694 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10head1" type="cylinder" pos="0.694 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10scoring1" type="box" pos="0.694 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10port1" type="box" pos="0.694 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux10split" type="box" pos="0.66995 0.09 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock11" type="box" pos="0.686 0.126 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11face-1" type="box" pos="0.678 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11socket-1" type="cylinder" pos="0.678 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11head-1" type="cylinder" pos="0.678 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11scoring-1" type="box" pos="0.678 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11port-1" type="box" pos="0.678 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11face1" type="box" pos="0.694 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11socket1" type="cylinder" pos="0.694 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11head1" type="cylinder" pos="0.694 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11scoring1" type="box" pos="0.694 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11port1" type="box" pos="0.694 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux11split" type="box" pos="0.66995 0.126 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock12" type="box" pos="0.686 0.162 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12face-1" type="box" pos="0.678 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12socket-1" type="cylinder" pos="0.678 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12head-1" type="cylinder" pos="0.678 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12scoring-1" type="box" pos="0.678 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12port-1" type="box" pos="0.678 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12face1" type="box" pos="0.694 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12socket1" type="cylinder" pos="0.694 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12head1" type="cylinder" pos="0.694 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12scoring1" type="box" pos="0.694 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12port1" type="box" pos="0.694 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux12split" type="box" pos="0.66995 0.162 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock13" type="box" pos="0.686 0.198 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13face-1" type="box" pos="0.678 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13socket-1" type="cylinder" pos="0.678 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13head-1" type="cylinder" pos="0.678 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13scoring-1" type="box" pos="0.678 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13port-1" type="box" pos="0.678 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13face1" type="box" pos="0.694 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13socket1" type="cylinder" pos="0.694 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13head1" type="cylinder" pos="0.694 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13scoring1" type="box" pos="0.694 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13port1" type="box" pos="0.694 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux13split" type="box" pos="0.66995 0.198 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock14" type="box" pos="0.686 0.234 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14face-1" type="box" pos="0.678 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14socket-1" type="cylinder" pos="0.678 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14head-1" type="cylinder" pos="0.678 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14scoring-1" type="box" pos="0.678 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14port-1" type="box" pos="0.678 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14face1" type="box" pos="0.694 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14socket1" type="cylinder" pos="0.694 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14head1" type="cylinder" pos="0.694 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14scoring1" type="box" pos="0.694 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14port1" type="box" pos="0.694 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux14split" type="box" pos="0.66995 0.234 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock20" type="box" pos="0.731 0.09 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20face-1" type="box" pos="0.723 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20socket-1" type="cylinder" pos="0.723 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20head-1" type="cylinder" pos="0.723 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20scoring-1" type="box" pos="0.723 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20port-1" type="box" pos="0.723 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20face1" type="box" pos="0.739 0.09 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20socket1" type="cylinder" pos="0.739 0.09 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20head1" type="cylinder" pos="0.739 0.09 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20scoring1" type="box" pos="0.739 0.09 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20port1" type="box" pos="0.739 0.0779 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux20split" type="box" pos="0.71495 0.09 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock21" type="box" pos="0.731 0.126 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21face-1" type="box" pos="0.723 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21socket-1" type="cylinder" pos="0.723 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21head-1" type="cylinder" pos="0.723 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21scoring-1" type="box" pos="0.723 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21port-1" type="box" pos="0.723 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21face1" type="box" pos="0.739 0.126 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21socket1" type="cylinder" pos="0.739 0.126 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21head1" type="cylinder" pos="0.739 0.126 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21scoring1" type="box" pos="0.739 0.126 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21port1" type="box" pos="0.739 0.1139 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux21split" type="box" pos="0.71495 0.126 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock22" type="box" pos="0.731 0.162 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22face-1" type="box" pos="0.723 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22socket-1" type="cylinder" pos="0.723 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22head-1" type="cylinder" pos="0.723 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22scoring-1" type="box" pos="0.723 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22port-1" type="box" pos="0.723 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22face1" type="box" pos="0.739 0.162 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22socket1" type="cylinder" pos="0.739 0.162 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22head1" type="cylinder" pos="0.739 0.162 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22scoring1" type="box" pos="0.739 0.162 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22port1" type="box" pos="0.739 0.1499 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux22split" type="box" pos="0.71495 0.162 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock23" type="box" pos="0.731 0.198 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23face-1" type="box" pos="0.723 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23socket-1" type="cylinder" pos="0.723 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23head-1" type="cylinder" pos="0.723 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23scoring-1" type="box" pos="0.723 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23port-1" type="box" pos="0.723 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23face1" type="box" pos="0.739 0.198 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23socket1" type="cylinder" pos="0.739 0.198 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23head1" type="cylinder" pos="0.739 0.198 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23scoring1" type="box" pos="0.739 0.198 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23port1" type="box" pos="0.739 0.1859 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux23split" type="box" pos="0.71495 0.198 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="stock24" type="box" pos="0.731 0.234 0.031" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24face-1" type="box" pos="0.723 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24socket-1" type="cylinder" pos="0.723 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24head-1" type="cylinder" pos="0.723 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24scoring-1" type="box" pos="0.723 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24port-1" type="box" pos="0.723 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24face1" type="box" pos="0.739 0.234 0.04415" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24socket1" type="cylinder" pos="0.739 0.234 0.0444" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24head1" type="cylinder" pos="0.739 0.234 0.0447" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24scoring1" type="box" pos="0.739 0.234 0.04495" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24port1" type="box" pos="0.739 0.2219 0.031" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="aux24split" type="box" pos="0.71495 0.234 0.031" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="spare0" type="box" pos="0.604 -0.239 0.012" size="0.101 0.0195 0.012" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib00" type="box" pos="0.504 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib01" type="box" pos="0.544 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib02" type="box" pos="0.584 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib03" type="box" pos="0.624 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib04" type="box" pos="0.664 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib05" type="box" pos="0.704 -0.239 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="spare1" type="box" pos="0.604 -0.298 0.012" size="0.101 0.0195 0.012" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib10" type="box" pos="0.504 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib11" type="box" pos="0.544 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib12" type="box" pos="0.584 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib13" type="box" pos="0.624 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib14" type="box" pos="0.664 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib15" type="box" pos="0.704 -0.298 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="spare2" type="box" pos="0.604 -0.357 0.012" size="0.101 0.0195 0.012" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib20" type="box" pos="0.504 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib21" type="box" pos="0.544 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib22" type="box" pos="0.584 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib23" type="box" pos="0.624 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib24" type="box" pos="0.664 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib25" type="box" pos="0.704 -0.357 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="spare3" type="box" pos="0.604 -0.416 0.012" size="0.101 0.0195 0.012" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib30" type="box" pos="0.504 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib31" type="box" pos="0.544 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib32" type="box" pos="0.584 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib33" type="box" pos="0.624 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib34" type="box" pos="0.664 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <geom name="rib35" type="box" pos="0.704 -0.416 0.029" size="0.001 0.0195 0.005" rgba="0.901960784314 0.913725490196 0.882352941176 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    <body name="terminal" pos="0.48 0.055 0.042">
+      <freejoint name="terminal_free" />
+      <geom name="housing" type="box" pos="0 0 0" size="0.016 0.012 0.013" rgba="0.101960784314 0.623529411765 0.392156862745 1" solref="0.003 1" mass="0.024" friction="0.8 0.004 0.001" condim="6" />
+      <geom name="pin-1" type="box" pos="-0.008 0 -0.017" size="0.0015 0.0015 0.004" rgba="0.905882352941 0.662745098039 0.290196078431 1" solref="0.003 1" mass="0.00065" friction="0.55 0.003 0.001" />
+      <site name="pin-1_end" pos="-0.008 0 -0.021" size=".0002" rgba="0 0 0 0" />
+      <geom name="pin1" type="box" pos="0.008 0 -0.017" size="0.0015 0.0015 0.004" rgba="0.905882352941 0.662745098039 0.290196078431 1" solref="0.003 1" mass="0.00065" friction="0.55 0.003 0.001" />
+      <site name="pin1_end" pos="0.008 0 -0.021" size=".0002" rgba="0 0 0 0" />
+      <geom name="activeface-1" type="box" pos="-0.008 0 0.01315" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activesocket-1" type="cylinder" pos="-0.008 0 0.0134" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activehead-1" type="cylinder" pos="-0.008 0 0.0137" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activescoring-1" type="box" pos="-0.008 0 0.01395" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activeport-1" type="box" pos="-0.008 -0.0121 0" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activeface1" type="box" pos="0.008 0 0.01315" size="0.0075 0.011 0.00015" rgba="0.282352941176 0.733333333333 0.501960784314 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activesocket1" type="cylinder" pos="0.008 0 0.0134" size="0.0048 0.0002" rgba="0.113725490196 0.164705882353 0.227450980392 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activehead1" type="cylinder" pos="0.008 0 0.0137" size="0.0037 0.0002" rgba="0.627450980392 0.686274509804 0.721568627451 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activescoring1" type="box" pos="0.008 0 0.01395" size="0.0025 0.0005 0.0001" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" euler="0 0 0.59" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activeport1" type="box" pos="0.008 -0.0121 0" size="0.0035 0.0001 0.0045" rgba="0.113725490196 0.164705882353 0.227450980392 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+      <geom name="activesplit" type="box" pos="-0.01605 0 0" size="5e-05 0.011 0.001" rgba="0.0823529411765 0.450980392157 0.325490196078 1" solref="0.003 1" contype="0" conaffinity="0" group="2" mass="0" />
+    </body>
+  </worldbody>
+  <tendon>
+    <fixed name="split">
+      <joint joint="finger_joint1" coef="0.5" />
+      <joint joint="finger_joint2" coef="0.5" />
+    </fixed>
+  </tendon>
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1" />
+  </equality>
+  <contact>
+    <exclude body1="link0" body2="link1" />
+  </contact>
+  <visual>
+    <global offwidth="960" offheight="960" />
+    <quality shadowsize="2048" offsamples="4" numslices="64" numstacks="32" />
+    <map znear="0.012" zfar="15" shadowscale="1.03" />
+    <headlight ambient="0.39 0.39 0.42" diffuse="0.256 0.256 0.256" specular="0.12 0.12 0.12" />
+  </visual>
+  <statistic center="0.32 -0.04 0.2" extent="1.42" />
+</mujoco>

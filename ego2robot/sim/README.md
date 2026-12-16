@@ -1,4 +1,4 @@
-# v7 MuJoCo suite
+# V8 MuJoCo suite
 
 From the project root, run
 

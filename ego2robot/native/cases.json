@@ -1,0 +1,322 @@
+[
+  {
+    "id": "hoyer_pick-03060",
+    "family": "tabletop_rigid",
+    "robot": "panda",
+    "title": "Bin transfer",
+    "task": "Pick and transfer a small tube and sponge into and out of a tabletop bin",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-35-47-pick-place.mp4"
+  },
+  {
+    "id": "galafinger_04-00450",
+    "family": "tabletop_rigid",
+    "robot": "panda",
+    "title": "Cup stack transfer",
+    "task": "Shift a finished cup stack across the work surface",
+    "source": "galafinger/factory-egocentric-sample",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-004.mp4"
+  },
+  {
+    "id": "humyn_c2f5f31f-01140",
+    "family": "tabletop_rigid",
+    "robot": "panda",
+    "title": "Ceramic dishes",
+    "task": "Reposition and stack decorative ceramic dishes",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/c2f5f31f-e712-49fa-9cfb-04cdbec15402_sbs_720p.mp4"
+  },
+  {
+    "id": "hoyer_pick-00156",
+    "family": "tabletop_rigid",
+    "robot": "panda",
+    "title": "Tabletop sorting",
+    "task": "Pick and transfer a small tube and sponge into and out of a tabletop bin",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-35-47-pick-place.mp4"
+  },
+  {
+    "id": "v6_open_drawer",
+    "family": "articulated",
+    "robot": "iiwa",
+    "title": "Drawer opening",
+    "task": "Pull open a drawer from its handle",
+    "source": "Ego2Robot v6 reference",
+    "license": "Academic-Research",
+    "url": ""
+  },
+  {
+    "id": "humyn_27c96099-01170",
+    "family": "articulated",
+    "robot": "iiwa",
+    "title": "Connector release",
+    "task": "Release the retaining clip on a taillight connector and disconnect it",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/27c96099-7718-437b-8e91-ef6d6e8591aa_sbs_720p.mp4"
+  },
+  {
+    "id": "axon_05-00090",
+    "family": "articulated",
+    "robot": "iiwa",
+    "title": "Pump dispenser",
+    "task": "Actuate a shoe-cleaner dispenser while steadying the shoe",
+    "source": "AxonData/human-movement-pov-dataset-for-robotics",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_005.mp4"
+  },
+  {
+    "id": "humyn_0fb53bfd-01050",
+    "family": "articulated",
+    "robot": "iiwa",
+    "title": "Box closure",
+    "task": "Press hinged box flaps together and tape them shut",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/0fb53bfd-0687-4096-a812-90e1c7e7bb54_sbs_720p.mp4"
+  },
+  {
+    "id": "gridai_04-00720",
+    "family": "internet_wild",
+    "robot": "ur5e",
+    "title": "Stovetop stirring",
+    "task": "Add ingredients at the stove and stir them into the pan",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_cooking.mp4"
+  },
+  {
+    "id": "axon_06-00029",
+    "family": "internet_wild",
+    "robot": "ur5e",
+    "title": "Paper folding",
+    "task": "Align and crease a sheet of paper with both hands",
+    "source": "AxonData/human-movement-pov-dataset-for-robotics",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_006.mp4"
+  },
+  {
+    "id": "v6_whisk_batter",
+    "family": "internet_wild",
+    "robot": "ur5e",
+    "title": "Whisking batter",
+    "task": "Whisk dry and wet ingredients into batter in a glass bowl",
+    "source": "TornadoLabs/youcook2",
+    "license": "External-YouTube",
+    "url": "https://www.youtube.com/watch?v=DHpQOhQhW3A"
+  },
+  {
+    "id": "gridai_02-06750",
+    "family": "internet_wild",
+    "robot": "ur5e",
+    "title": "Doormat scrubbing",
+    "task": "Scrub a damp coir doormat with a handheld brush on a tiled patio",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Cleaning%20Doormat.mp4"
+  },
+  {
+    "id": "hoyer_tray-05640",
+    "family": "bimanual",
+    "robot": "dual_panda",
+    "title": "Loaded tray transfer",
+    "task": "With both hands, transfer a loaded clear tray between the mat and basket",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-57-25-bimanual-place.mp4"
+  },
+  {
+    "id": "galafinger_04-02640",
+    "family": "bimanual",
+    "robot": "dual_panda",
+    "title": "Nesting cups",
+    "task": "Nest loose plastic cups and set the stack on the work surface",
+    "source": "galafinger/factory-egocentric-sample",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-004.mp4"
+  },
+  {
+    "id": "humyn_d1571f17-00330",
+    "family": "bimanual",
+    "robot": "dual_panda",
+    "title": "Garment rack",
+    "task": "Hold and shift shirts and jeans on a crowded garment rack using both hands",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/d1571f17-d65c-4d31-94c7-7205e2ff2a91_sbs_720p.mp4"
+  },
+  {
+    "id": "galafinger_06-00000",
+    "family": "bimanual",
+    "robot": "dual_panda",
+    "title": "Conveyor trays",
+    "task": "Collect and stack plastic trays from a conveyor using both hands",
+    "source": "galafinger/factory-egocentric-sample",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-006.mp4"
+  },
+  {
+    "id": "hoyer_reorient-04860",
+    "family": "dexterous",
+    "robot": "dexterous_allegro",
+    "title": "Cup reorientation",
+    "task": "Grasp and reorient a small clear cup, then place it in a tabletop basket",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4"
+  },
+  {
+    "id": "hoyer_reorient-03780",
+    "family": "dexterous",
+    "robot": "dexterous_allegro",
+    "title": "Cup reorientation II",
+    "task": "Grasp and reorient a small clear cup, then place it in a tabletop basket",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4"
+  },
+  {
+    "id": "hoyer_reorient-01260",
+    "family": "dexterous",
+    "robot": "dexterous_allegro",
+    "title": "Cup reorientation III",
+    "task": "Grasp and reorient a small clear cup, then place it in a tabletop basket",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4"
+  },
+  {
+    "id": "hoyer_reorient-00900",
+    "family": "dexterous",
+    "robot": "dexterous_allegro",
+    "title": "Cup reorientation IV",
+    "task": "Grasp and reorient a small clear cup, then place it in a tabletop basket",
+    "source": "HoyerChou/EgocentricVideos",
+    "license": "Apache-2.0",
+    "url": "https://huggingface.co/datasets/HoyerChou/EgocentricVideos/resolve/81efb2a752042805b26e6e24b0d36cc4a1c226b6/2026-01-05_19-52-29-reorient-place.mp4"
+  },
+  {
+    "id": "humyn_36258d50-01440",
+    "family": "mobile_nav_manip",
+    "robot": "mobile_panda",
+    "title": "Table clearing",
+    "task": "Move between dining tables, collecting glasses and cutlery onto a tray",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/36258d50-a5d6-45c9-853b-2905443cce9d_sbs_720p.mp4"
+  },
+  {
+    "id": "gridai_06-02220",
+    "family": "mobile_nav_manip",
+    "robot": "mobile_panda",
+    "title": "Entryway sweeping",
+    "task": "Sweep across the entry from the vehicle to the interior doorway",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_moping_the_entryway.mp4"
+  },
+  {
+    "id": "humyn_af7435b8-00240",
+    "family": "mobile_nav_manip",
+    "robot": "mobile_panda",
+    "title": "Ice transfer",
+    "task": "Move between the bar worktop and the ice well to scoop and transfer ice",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/af7435b8-8cdb-4e5f-9507-dbfb37b63954_sbs_720p.mp4"
+  },
+  {
+    "id": "galafinger_03-00000",
+    "family": "mobile_nav_manip",
+    "robot": "mobile_panda",
+    "title": "Mold inspection",
+    "task": "Move between the sides of a forming press and reach to inspect the mold edge",
+    "source": "galafinger/factory-egocentric-sample",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-003.mp4"
+  },
+  {
+    "id": "gridai_05-01290",
+    "family": "mobile_bimanual",
+    "robot": "mobile_bimanual",
+    "title": "Bed sheet adjustment",
+    "task": "Move along the bed and reposition the sheet with both hands",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/residential_making_the_bed.mp4"
+  },
+  {
+    "id": "gridai_01-06506",
+    "family": "mobile_bimanual",
+    "robot": "mobile_bimanual",
+    "title": "Chair transport",
+    "task": "Carry an orange chair toward the doorway and turn it",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Arrange%20outdoor%20furniture.mp4"
+  },
+  {
+    "id": "gridai_01-05756",
+    "family": "mobile_bimanual",
+    "robot": "mobile_bimanual",
+    "title": "Chair repositioning",
+    "task": "Lift and move a green chair into a different balcony position",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Arrange%20outdoor%20furniture.mp4"
+  },
+  {
+    "id": "gridai_03-30000",
+    "family": "mobile_bimanual",
+    "robot": "mobile_bimanual",
+    "title": "Frame rotation",
+    "task": "Lift, move and rotate a large white furniture frame with both hands",
+    "source": "aryan56789gridai/grid-egocentric-residential-samples",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/aryan56789gridai/grid-egocentric-residential-samples/resolve/474807d966355908a09f4c66f7b4d6fa6bb3163c/Rearranging%20and%20cleaning%20furniture.mp4"
+  },
+  {
+    "id": "galafinger_00-00630",
+    "family": "precision",
+    "robot": "precision_panda",
+    "title": "Mold bore finishing",
+    "task": "Guide a hand grinder around a mold bore",
+    "source": "galafinger/factory-egocentric-sample",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/galafinger/factory-egocentric-sample/resolve/f242f19cd53d63b6ea8eb161780d7d1887f179e5/videos/observation.images.head_left/chunk-000/file-000.mp4"
+  },
+  {
+    "id": "humyn_terminal-00150",
+    "family": "precision",
+    "robot": "precision_panda",
+    "title": "Terminal insertion",
+    "task": "Seat small green terminal blocks in a white connector strip",
+    "source": "humyn-labs/APAC-Egocentric-Monocular-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Monocular-Labeled/resolve/14bc6d3d7186c6e62a3135cec32862b316fbec1f/head_tracking/488b7362-c457-4407-baa8-07aa552902ba_head_tracking.mp4"
+  },
+  {
+    "id": "humyn_54d4c08f-00000",
+    "family": "precision",
+    "robot": "precision_panda",
+    "title": "Pipe cutting",
+    "task": "Hold a metal pipe steady and guide a rotary cutter along the cut",
+    "source": "humyn-labs/APAC-Egocentric-Stereo-Labeled",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/humyn-labs/APAC-Egocentric-Stereo-Labeled/resolve/8cd331a35adf3b7bc9eab327d6f288464a986e35/preview/54d4c08f-fb22-4f18-8782-27bc8e377f86_sbs_720p.mp4"
+  },
+  {
+    "id": "axon_04-00090",
+    "family": "precision",
+    "robot": "precision_panda",
+    "title": "Fine parts",
+    "task": "Use a small pointed tool to handle tiny parts on a work mat",
+    "source": "AxonData/human-movement-pov-dataset-for-robotics",
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/AxonData/human-movement-pov-dataset-for-robotics/resolve/5476e6d35102957b3c0742d034896a62343197cf/IMG_004.mp4"
+  }
+]

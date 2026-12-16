@@ -1,0 +1,16 @@
+{
+  "author": "Jianli Sun",
+  "institution": "Institute of Automation, Chinese Academy of Science",
+  "original_gate_sha256": "2916a59e3be41d36ba10e40638e1c4cc68cfda946448e3f3ce12287a258df991",
+  "original_gate_utc": "2026-12-14T05:02:38.318011+00:00",
+  "sha256": {
+    "frozen.py": "2916a59e3be41d36ba10e40638e1c4cc68cfda946448e3f3ce12287a258df991",
+    "../legacy_controls/cap_task.py": "17e450751853afb7653a80790370bdc575e73475273c5613d2f501c178e25283",
+    "../legacy_controls/dual_control.py": "1684d8e9679e7eadd3958cc89bf36e46a593d48ae6c157e40f79670fe188fb3a",
+    "../legacy_controls/cap/scene.xml": "df7c774aead4192ec013e88db95b2760ae52742fba9d8de396666042d1431838",
+    "../legacy_controls/cap/anchors.json": "f20338a967404a23539a5bb9f5ae9c8c8f8c7938f8ae1fcb3243b144bb01f15b",
+    "source/source.json": "687a05a906294ca3a4a7b8028c4f58c7f1e719de863166af9d111e272c0ee45e",
+    "source/ep0001.json": "7e2a091debb11bb52c8d672e00631c6a0d58eb08106b96bda55c21cb2bd7cc38",
+    "source/ep0003.json": "d5dfb6e18a4662d8da10b2f260e99c8f32924e1c9719d37fe86dfda160e60ca3"
+  }
+}

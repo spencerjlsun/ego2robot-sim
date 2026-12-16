@@ -1,4 +1,10 @@
 """Native-rate contact measurements, paired resets and a fixed task per comparison."""
+import hashlib
+import os
+from datetime import datetime,timezone
+from time import perf_counter
+for key in ('OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS','OPENBLAS_NUM_THREADS'):
+    os.environ[key]='1'
 from bench import *
 import mujoco as mj
 from concurrent.futures import ProcessPoolExecutor
@@ -41,6 +47,7 @@ def setup(case,variant):
     return s,cmds,q
 
 def run(job):
+    t0=perf_counter()
     case,variant=job
     eid,_,note=CASES[case]
     s,commands,q=setup(case,variant)
@@ -56,17 +63,20 @@ def run(job):
         nonlocal off_axis,tilt,contacts
         b=d.body('payload')
         sample={}
+        contact=bool(touching)
         if case=='insertion':
             tips=np.array([d.site(f'tip{i}').xpos for i in (0,1)])
             sample=dict(insertion_depth_mm=1000*(.03-(tips[:,2]-b.xpos[2]).max()),rim_load_N=load)
         elif case=='cap':
             # Exclude the stationary bottle brace from driver contact.
+            contact=False
             for j,c in enumerate(d.contact):
                 bodies=m.geom_bodyid[c.geom]
                 if cap in bodies and any(m.body(i).name.startswith('arm') for i in bodies):
                     mj.mj_contactForce(m,d,j,force)
                     if force[0]>.001:
                         contacts+=1
+                        contact=True
                         break
             sample=dict(rotation_deg=np.degrees(np.arctan2(d.body('payload_cap').xmat[3],d.body('payload_cap').xmat[0])))
         elif case=='mobile_tray':
@@ -74,7 +84,9 @@ def run(job):
                 tray_tilt_deg=np.degrees(np.arccos(np.clip(b.xmat[8],-1,1))),
                 obstacle_clearance_m=clearance)
         elif case in ('board_wipe','bore_polish'):
-            tilt=max(tilt,np.degrees(np.arccos(np.clip(-d.site(s.sites[0]).xmat[8],-1,1))))
+            angle=np.degrees(np.arccos(np.clip(-d.site(s.sites[0]).xmat[8],-1,1)))
+            sample=dict(normal_tilt_error_deg=angle,rim_load_N=load)
+            tilt=max(tilt,angle)
         elif case in ('drawer','oven_door'):
             # Net robot load orthogonal to instantaneous handle motion.
             tangent=np.array([-1.,0,0])
@@ -87,10 +99,12 @@ def run(job):
                 if b.id in (a,h) and any(m.body(k).name.startswith('arm') for k in (a,h)):
                     mj.mj_contactForce(m,d,j,force)
                     net+=(1 if h==b.id else -1)*(c.frame.reshape(3,3).T@force[:3])
-            off_axis=max(off_axis,np.linalg.norm(net-tangent*(net@tangent)))
+            value=np.linalg.norm(net-tangent*(net@tangent))
+            sample=dict(off_axis_load_N=value,payload_joint=float(d.joint('payload_joint').qpos[0]))
+            off_axis=max(off_axis,value)
         if sample:
             # mj_step contact and Cartesian state correspond to the pre-integration time.
-            trace.append(dict(**common,time_s=len(trace)*dt,**sample))
+            trace.append(dict(**common,time_s=len(trace)*dt,contact=contact,arms_in_contact=len(touching),**sample))
     t=[]
     r=pv.verify(s,commands,initial_q=q,settle=1.,observe=observe,trace=t)
     if case=='cap':
@@ -124,13 +138,33 @@ def run(job):
         row.update(max_tray_tilt_deg=r['max_tilt_deg'],min_obstacle_clearance_m=r['obstacle_clearance_m'],
                    bilateral_support_fraction=r['supported_fraction'],base_stop_error_m=np.linalg.norm(err))
     print(case,variant,r['task_success'],flush=True)
-    return row,trace
+    metadata=dict(**common,wall_s=perf_counter()-t0,steps=r['steps'],commands=len(commands),
+        initial_q_sha256=hashlib.sha256(np.asarray(q,dtype='<f8').tobytes()).hexdigest(),
+        pin_fixture=bool(s.spec.precision),metrics=r)
+    return row,trace,metadata
 
 def jobs():
     return [(c,v) for c in CASES for v in (CAP if c=='cap' else MODES)]
 
 if __name__=='__main__':
-    with ProcessPoolExecutor(3) as pool:
+    start=perf_counter()
+    timings=dict(start_utc=datetime.now(timezone.utc).isoformat(),workers=int(os.environ.get('EXP3_WORKERS',2)),tokens=0,api_usd=0)
+    with ProcessPoolExecutor(timings['workers']) as pool:
         pairs=list(pool.map(run,jobs()))
-    write('exp3_correction',[r for r,_ in pairs])
-    write('exp3_traces',[t for _,seq in pairs for t in seq])
+    dense={'insertion','cap','mobile_tray'}
+    rows=[r for r,_,_ in pairs]
+    primary=[t for r,seq,_ in pairs if r['mechanism'] in dense for t in seq]
+    aux=[t for r,seq,_ in pairs if r['mechanism'] not in dense for t in seq]
+    assert len(primary)+len(aux)==sum(r['steps'] for r in rows)
+    write('exp3_correction',rows)
+    write('exp3_traces',primary)
+    write('exp3_aux_traces',aux)
+    timings.update(end_utc=datetime.now(timezone.utc).isoformat(),wall_s=perf_counter()-start)
+    dump(RESULTS/'exp3_runtime.json',timings)
+    dump(RESULTS/'exp3_summary.json',dict(timings=timings,trials=[m for _,_,m in pairs],
+        rows=rows,trace_samples=len(primary),aux_samples=len(aux),
+        measurement='MuJoCo physics steps before integration. Contact threshold 1 mN. Cap contact is driver-only.',
+        protocols='Matched initial state and command horizon within each mechanism and embodiment. '
+        'Tripod cap switches to Allegro. Insertion and bore use a controlled dual-pin fixture. '
+        'The bottom hinge is a transfer from the cabinet clip.'))
+    print(timings,flush=True)

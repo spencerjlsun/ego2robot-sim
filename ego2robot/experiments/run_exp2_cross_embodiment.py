@@ -1,8 +1,21 @@
-"""Hold the compiled source geometry, target and camera fixed across adapters."""
-from bench import *
-from agent import rendering as render
-import cv2, time
+"""Controlled fixture transfers on the original 24 matched source scenes.
+
+The precision block uses the benchmark's detachable insertion gauge.
+The companion run_exp2_native_transfer.py measures native hands separately.
+"""
+import argparse
+import os
+import time
 from concurrent.futures import ProcessPoolExecutor
+os.environ.setdefault("VECLIB_MAXIMUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+import cv2
+import numpy as np
+from bench import RESULTS, ROOT, ROWS, compose_scene, dump, pv, source, write
+from agent import rendering as render
+from agent import scene_compiler as sc
+
+cv2.setNumThreads(1)
 
 A='panda iiwa ur5e dexterous_allegro'.split()
 B='dual_panda mobile_panda mobile_bimanual'.split()
@@ -30,7 +43,7 @@ def adapt(eid,robot):
     note=[]
     if family=='precision_insert' and robot!='precision_panda':
         w['adapter_pins']=True
-        note.append('Rigid dual-pin TCP adapter')
+        note.append('Controlled insertion fixture with dual-pin gauge')
     if family=='drawer' and robot!='iiwa':
         w.pop('base_mounts',None)
     if family=='tray_transport' and target.mobile:
@@ -100,32 +113,29 @@ def still(eid,s,trace,steps):
     t,q=trace[i]
     mobile=s.spec.mobile and ROWS[eid]['primary_embodiment'].startswith('mobile')
     idx=render.frame_indices(trace,spec)[i] if mobile else meta['distilled_frame_indices'][0]
-    plate,_=render.plate_for(clip,idx,meta,spec['selective_partition']['foreground_boxes'],mobile=mobile)
+    part=spec['selective_partition']
+    plate,_=render.plate_for(clip,idx,meta,part['foreground_boxes'],mobile=mobile)
     width,height=render.dimensions(meta)
+    cam0,ori0=s.model.cam_pos.copy(),s.model.cam_quat.copy()
     if mobile:
-        render.mobile_view(s,q,s.model.cam_pos.copy())
+        render.mobile_view(s,q,cam0)
     big=render.SelectiveRenderer(s,2*width,2*height,aa=2)
-    ego=render.ego_view(big,q)
-    cutaway=[]
-    if s.spec.precision or s.world.get('adapter_pins'):
-        cutaway=[f'arm0_link{i}' for i in range(7)]
-    if eid=='v6_open_drawer' and s.embodiment_id=='ur5e':
-        cutaway=['arm0_upper_arm_link','arm0_forearm_link','arm0_shoulder_link']
-    if cutaway:
-        from copy import copy
-        ego=copy(big)
-        ego.items=[item for item in big.items if s.model.body(s.model.geom_bodyid[item[0]]).name not in cutaway]
+    # Retain all visible meshes in both views, including natural occlusions.
     d=s.data(q)
-    for view,rnd in [('ego',ego),('wide',big)]:
-        image=rnd.render(d,view,plate)
-        assert cv2.imwrite(str(PNG/f'{eid}__{s.embodiment_id}__{view}.png'),image[:,:,::-1])
-    return dict(time_s=t,ego_hidden_links=cutaway,index=i,source_plate=int(idx),robot=s.embodiment_id,episode_id=eid)
+    try:
+        for view in ('ego','wide'):
+            image=big.render(d,view,plate)
+            assert cv2.imwrite(str(PNG/f'{eid}__{s.embodiment_id}__{view}.png'),image[:,:,::-1])
+    finally:
+        s.model.cam_pos[:]=cam0
+        s.model.cam_quat[:]=ori0
+    return dict(time_s=t,ego_hidden_links=[],index=i,source_plate=int(idx),robot=s.embodiment_id,episode_id=eid)
 
 def run(job):
     g,eid,robot=job
     r=source(eid,'result')
-    if g!='supplement':
-        assert r['final']['task_success']
+    if g=='supplement':
+        assert source(eid,'world_spec')['task_family']=='cap'
     started=time.monotonic()
     s,c,q,note=adapt(eid,robot)
     trace=[]
@@ -133,11 +143,18 @@ def run(job):
     elapsed=time.monotonic()-started
     row=dict(episode_id=eid,task_family=r['task_family'],group=g,target_embodiment=robot,
         compiled_ok=True,**{k:m[k] for k in FIELDS},sim_wall_s=elapsed,
-        adaptation_strategies=';'.join(r['adaptation_strategies']),note=note)
+        adaptation_strategies=';'.join(r['adaptation_strategies']),note=note,
+        source_embodiment=ROWS[eid]['primary_embodiment'],
+        source_physics_success=r['final']['task_success'],
+        fixture='dual_pin' if s.world.get('adapter_pins') else 'standard',
+        primitive=s.world['task_family'])
     if m['obstacle_clearance_m'] is None:
         row['obstacle_clearance_m']=float('inf')
     if g=='supplement':
-        row.update(note='Unscored. No cap passed Exp 1. Fixed bottle fixture.',rotation_deg=m['rotation_deg'])
+        row.update(note='Separate cap diagnostic with a fixed bottle fixture.',rotation_deg=m['rotation_deg'])
+    trace_dir=RESULTS/'exp2_runs'/eid/robot
+    dump(trace_dir/'verification.json',m)
+    np.savez_compressed(trace_dir/'trace.npz',time_s=[t for t,_ in trace],qpos=[q for _,q in trace])
     frame=still(eid,s,trace,len(c)) if robot in STILLS.get(eid,[]) else None
     print(eid,robot,m['task_success'],flush=True)
     return row,frame
@@ -155,18 +172,41 @@ def aggregate(rows):
                         mean_clearance_m=np.mean(clearance) if clearance else None))
     return out
 
-def supplement():
-    # No cap source satisfies the main cohort gate. Keep these trials separate.
-    assert not any(source(e,'result')['final']['task_success'] for e in ROWS
-                   if source(e,'world_spec')['task_family']=='cap')
-    write('exp2_cap_supplement',[run(('supplement','smartdeer_01-00000',r))[0] for r in A])
+def main(workers):
+    start=time.perf_counter()
+    PNG.mkdir(exist_ok=True)
+    main_jobs=jobs()
+    assert len(set(main_jobs))==len(main_jobs)==88
+    assert len(set(e for _,e,_ in main_jobs))==24
+    supp=[('supplement','smartdeer_01-00000',r) for r in A]
+    reference=('reference','humyn_terminal-00150','precision_panda')
+    with ProcessPoolExecutor(workers) as pool:
+        pairs=list(pool.map(run,main_jobs+supp+[reference]))
+    rows=[r for r,_ in pairs[:88]]
+    caps=[r for r,_ in pairs[88:-1]]
+    write('exp2_cross_embodiment',rows)
+    write('exp2_cap_supplement',caps)
+    stills=[f for _,f in pairs if f]
+    assert len(stills)==sum(map(len,STILLS.values()))
+    def counts(sample):
+        return dict(n=len(sample),compiled=sum(int(r['compiled_ok']) for r in sample),
+                    passed=sum(int(r['task_success']) for r in sample),
+                    frames_ik_mean=float(np.mean([r['ik_success_rate'] for r in sample])))
+    counts_by_fixture={k:counts([r for r in rows if r['fixture']==k]) for k in ('standard','dual_pin')}
+    source_failures=sorted({r['episode_id'] for r in rows if not r['source_physics_success']})
+    dump(RESULTS/'exp2_summary.json',dict(groups=aggregate(rows),stills=stills,overall=counts(rows),
+        fixture_blocks=counts_by_fixture,cap_diagnostic=counts(caps),source_failures=source_failures,
+        notes='The source cohort is fixed before replay. Group A has 16 scenes and four arms. '
+              'Group B has eight scenes and three station configurations. The controlled insertion block '
+              'uses a two-pin gauge. Cap trials and the reference image are separate. '
+              'Infinite clearance denotes a scene without obstacles. Both views retain all robot links.'))
+    runtime=dict(wall_s=time.perf_counter()-start,workers=workers,scored=88,cap=4,reference=1,
+        simulation_worker_s=sum(r['sim_wall_s'] for r,f in pairs),
+        images=2*len(stills),new_api_calls=0,new_api_tokens=0,new_api_usd=0)
+    dump(RESULTS/'exp2_runtime.json',runtime)
+    print(counts(rows),counts_by_fixture,counts(caps),runtime,flush=True)
 
 if __name__=='__main__':
-    supplement()
-    PNG.mkdir(exist_ok=True)
-    with ProcessPoolExecutor(3) as pool:
-        pairs=list(pool.map(run,jobs()+[('reference','humyn_terminal-00150','precision_panda')]))
-    rows=[r for r,_ in pairs[:-1]]
-    write('exp2_cross_embodiment',rows)
-    dump(RESULTS/'exp2_summary.json',dict(groups=aggregate(rows),stills=[f for _,f in pairs if f],
-        notes='Strategy labels from source spec. Adapter details in note. Infinite clearance denotes no obstacles.'))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workers',type=int,default=2)
+    main(parser.parse_args().workers)

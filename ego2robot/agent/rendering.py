@@ -51,24 +51,7 @@ def audit(folder,count,width,height):
 
 
 def ego_view(renderer,initial_q=None):
-    # The overhead precision view can be inside the forearm. Cut away the
-    # proximal visual meshes, retaining the wrist, hand, pins and complete wide view.
-    scene = renderer.scene
-    if not scene.spec.precision:
-        if scene.embodiment_id!='iiwa' or initial_q is None:
-            return renderer
-        # A near-field iiwa link can fill the entire portrait image.
-        # Detect on the initial pose, then use one consistent cutaway for
-        # both plate accounting and all exported frames of this scene.
-        probe = SelectiveRenderer(scene,160,160*renderer.height//renderer.width,aa=1)
-        if probe.render(scene.data(initial_q),'ego',mask_only=True).mean()<.99:
-            return renderer
-    view = copy(renderer)
-    proximal = {f'arm0_link{i}' for i in range(7)}
-    view.items = [item for item in renderer.items
-                  if scene.model.body(scene.model.geom_bodyid[item[0]]).name not in proximal]
-    return view
-
+    return renderer  # Native visibility, including occlusions.
 
 def mobile_view(scene,q,camera0):
     # The reference tile may precede the carried segment. Place the virtual

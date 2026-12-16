@@ -1,24 +1,25 @@
-"""Exp 1. One sequential warm-up, six live workers, atomically committed episodes."""
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
-import csv
-import fcntl
-import hashlib
-import json
-import math
+"""Recompile archived Max interpretations and candidate repairs, then audit every projection."""
+import os
+os.environ.update(VECLIB_MAXIMUM_THREADS='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+from concurrent.futures import ProcessPoolExecutor
+import csv,hashlib,math,json,sys,time,gzip
 from pathlib import Path
-import sys
 from uuid import uuid4
-
-import cv2
-import numpy as np
-
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from agent.astra_client import ROOT, LEDGER, MODEL, dump, rebuild_ledger_csv
-from agent.pipeline import process_episode
-from agent.reflexive_critic import faults
-from agent.scene_compiler import REGISTRY
-
+import numpy as np,cv2
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from agent.astra_client import dump,MODEL
+from agent.reflexive_critic import faults,rank,REPROJECTION_PX
+from agent.scene_compiler import compile_scene,REGISTRY
+from agent.rendering import preservation
+cv2.setNumThreads(1)
+def costs():
+    out={}
+    for c in csv.DictReader((ROOT/'ledger/costs.csv').open()):
+        for k in ('http_status','uncached_input_tokens','cached_input_tokens','output_tokens','total_tokens','elapsed_s','est_cost_usd','parsed'):
+            c[k]=json.loads(c[k].lower()) if c[k] else None
+        out[c['call_id']]=c
+    return out
 RESULTS = ROOT/'results'
 EPISODES = RESULTS/'exp1_episodes'
 FIELDS = ('episode_id source_dataset license task_family embodiment api_ok initial_task_success '
@@ -80,7 +81,8 @@ def row_for(r, result):
         or result['source_sha256']!=r['sha256'] or result['embodiment']!=robot
         or result['baseline_mode']!='astra_corrected' or not 0<=result['repair_rounds']<=2):
         raise ValueError('incompatible episode')
-    calls = [read(LEDGER/'raw_calls'/(cid+'.json')) for cid in result['call_ids']]
+    ledger = costs()
+    calls = [ledger[cid] for cid in result['call_ids']]
     current = set(result.get('current_call_ids',result['call_ids']))
     parsed = [c for c in calls if c['parsed'] and c['call_id'] in current]
     expected = {'perception',*(f'critic_{i+1}' for i in range(result['repair_rounds']))}
@@ -113,40 +115,6 @@ def row_for(r, result):
     return row
 
 
-def completed(r):
-    folder = EPISODES/r['episode_id']
-    try:
-        result = read(folder/'result.json')
-        row = row_for(r,result)
-        history = read(folder/'history.json')
-        if (len(history)!=result['repair_rounds']+1 or result['initial']!=history[0]['metrics'] or
-                result['final']!=[a for a in history if a['accepted']][-1]['metrics']):
-            return None
-        samples = read(folder/'plate_pixels.json')
-        with np.load(folder/'trace.npz') as t:
-            if len(t['qpos'])!=len(samples['observed']) or not np.isfinite(t['qpos']).all():
-                return None
-        for name in ('world_spec','commands','initial_spec','SelectiveWorldSpec','motion'):
-            if not read(folder/(name+'.json')):
-                return None
-        return row
-    except (OSError,ValueError,TypeError,KeyError,IndexError):
-        return None
-
-
-def execute(r):
-    eid = r['episode_id']
-    if hashlib.sha256((ROOT/'corpus'/r['local_path']).read_bytes()).hexdigest()!=r['sha256']:
-        raise ValueError('clip checksum mismatch')
-    row = completed(r)
-    if row is None:
-        result = process_episode(r,effort='max',enable_critic=True,max_repairs=2,
-                                 benchmark=True,out_dir=EPISODES)
-        row = row_for(r,result)
-    print('Verified',eid,row['final_task_success'],row['failure_mode'],flush=True)
-    return row
-
-
 def totals(rows):
     n = len(rows)
     fields = 'api_ok initial_task_success final_task_success repair_rounds uncached_tokens cached_tokens output_tokens total_tokens api_wall_s sim_wall_s est_cost_usd'
@@ -172,82 +140,148 @@ def consolidate(rows):
     ids = [cid for result in results for cid in result['call_ids']]
     if len(set(ids))!=len(ids):
         raise ValueError('duplicate call linkage')
-    attempts = [read(LEDGER/'raw_calls'/(cid+'.json')) for cid in ids]
-    selected = [a for a in attempts if a['parsed'] and a['response_effort']=='max'
-                and a['response_model']==MODEL and a['total_tokens'] is not None]
-    summary = dict(model=MODEL,effort='max',overall=totals(rows),
-        accounting=dict(attempts=len(ids),metered_attempts=sum(c['total_tokens'] is not None for c in attempts),
-            unmetered_call_ids=[c['call_id'] for c in attempts if c['total_tokens'] is None],
-            verified_responses=len(selected),verified_responses_with_cache_hits=sum(
-                c['cached_input_tokens']>0 for c in selected),
-            verified_response_cached_tokens=sum(c['cached_input_tokens'] for c in selected),
-            cost_scope='All linked metered attempts, including retries. Unreported charges are unknown.'),
-        physics_predicate_only={stage:sum(v[stage]['task_success'] for v in results)
-                                for stage in ('initial','final')},
-        failure_modes=dict(Counter(r['failure_mode'] for r in rows if r['failure_mode'])),
-        no_obstacle_episodes=sum(r['obstacle_clearance_m']==math.inf for r in rows),
-        success_rule='MuJoCo predicate and all critic checks, including reprojection <=40 px.',
-        obstacle_clearance_m='Positive infinity for empty obstacle set. Raw JSON retains null.',
-        prompt_cache_hit_rate='Cached input tokens divided by all input tokens.',
-        background_preservation_ratio='Mean visible observed plate fraction over every trace frame, excluding inpainting.',
-        api_wall_s='Sum of recorded request durations including retries, excluding backoff.',
-        sim_wall_s='Wall time compiling and simulating initial and proposed rollouts.')
-    for key in ('task_family','embodiment','source_dataset'):
-        summary['by_'+key] = {v:totals([r for r in rows if r[key]==v]) for v in sorted({r[key] for r in rows})}
-    dump(RESULTS/'exp1_summary.json',summary)
-    print(summary['overall'],flush=True)
+    dump(RESULTS/'exp1_summary.json',totals(rows))
 
+def replay_episode(item):
+    r,raw=item
+    eid=r['episode_id']
+    assert eid==raw['id']
+    folder=EPISODES/eid
+    folder.mkdir(parents=True,exist_ok=True)
+    for name in ['initial_spec','proposal_1','proposal_2']:
+        if name in raw: dump(folder/(name+'.json'),raw[name])
+    dump(folder/'motion.json',raw['meta'])
+    old_res=raw
+    old_hist=[{'baseline_id':raw['baseline']}]+[dict(patch={'abstain':('proposal_'+str(i)) not in raw}) for i in range(1,raw['rounds']+1)]
+    robot = r["primary_embodiment"]
+    folder = EPISODES / eid
+    clip = ROOT / "corpus" / r["local_path"]
+    if hashlib.sha256(clip.read_bytes()).hexdigest() != r["sha256"]:
+        raise ValueError(f"checksum mismatch: {eid}")
+
+    meta = read(folder / "motion.json")
+    meta.update(
+        episode_id=eid,
+        task_family=r["task_family"],
+        task_label=r["task_label"],
+        target_embodiment=robot,
+    )
+
+
+    initial_spec = read(folder / "initial_spec.json")
+    timings = []
+
+    t0 = time.monotonic()
+    spec = initial_spec
+    run = compile_scene(spec, robot, "astra_corrected", meta["resolution"])
+    timings.append(time.monotonic() - t0)
+
+    new_hist = [
+        dict(
+            round=0,
+            baseline_id=old_hist[0]["baseline_id"],
+            metrics=run[2],
+            issues=faults(run[2], REPROJECTION_PX),
+            accepted=True,
+        )
+    ]
+
+    for idx_r in range(1, len(old_hist)):
+        prev_entry = old_hist[idx_r]
+        patch = prev_entry["patch"]
+        entry = dict(round=idx_r, patch=patch, accepted=False)
+        if patch.get("abstain") is True or not (folder / f"proposal_{idx_r}.json").exists():
+            entry["rejected"] = prev_entry.get("rejected", "abstained")
+            new_hist.append(entry)
+            continue
+        proposal = read(folder / f"proposal_{idx_r}.json")
+        started = time.monotonic()
+        try:
+            candidate = compile_scene(proposal, robot, "astra_corrected", meta["resolution"])
+        except (ValueError, RuntimeError) as exc:
+            entry["rejected"] = str(exc)
+        else:
+            entry.update(metrics=candidate[2], issues=faults(candidate[2], REPROJECTION_PX))
+            prev_issues = set(new_hist[[a for a in new_hist if a["accepted"]][-1]["round"]]["issues"])
+            new_faults = set(entry["issues"]) - prev_issues
+            if new_faults:
+                entry["rejected"] = "new failed checks: " + ", ".join(sorted(new_faults))
+            elif rank(candidate[2], REPROJECTION_PX) < rank(run[2], REPROJECTION_PX):
+                spec, run = proposal, candidate
+                entry["accepted"] = True
+            else:
+                entry["rejected"] = "no verifier improvement"
+        finally:
+            timings.append(time.monotonic() - started)
+        new_hist.append(entry)
+
+    scene, commands, metrics, trace = run
+    dump(folder / "history.json", new_hist)
+    dump(folder / "SelectiveWorldSpec.json", spec)
+    dump(folder / "world_spec.json", scene.world)
+    dump(folder / "commands.json", commands)
+    np.savez_compressed(folder / "trace.npz", time_s=[t for t, _ in trace], qpos=[q for _, q in trace])
+
+    initial_m = new_hist[0]["metrics"]
+    result = dict(
+        episode_id=eid,
+        task_family=meta["task_family"],
+        embodiment=robot,
+        effort="max",
+        baseline_mode="astra_corrected",
+        critic_enabled=True,
+        call_ids=old_res["call_ids"],
+        current_call_ids=old_res.get("current_call_ids", old_res["call_ids"]),
+        initial=initial_m,
+        final=metrics,
+        repair_rounds=len(new_hist) - 1,
+        task_success_lift=int(metrics["task_success"]) - int(initial_m["task_success"]),
+        remaining_issues=faults(metrics, REPROJECTION_PX),
+        predicate=scene.world["task_family"],
+        limitations=spec["limitations"],
+        omitted_objects=scene.world["unmodeled_objects"],
+        render_verified=old_res.get("render_verified", False),
+        sim_wall_s=sum(timings),
+        simulation_times_s=timings,
+        background_preservation_ratio=None,
+        source_sha256=r["sha256"],
+        adaptation_strategies=[a["adaptation_strategy"] for a in spec["embodiment_adaptations"]],
+    )
+    dump(folder / "result.json", result)
+
+    return eid
+
+def project(r):
+    from sim.embodiments import compose_scene
+    folder=EPISODES/r['episode_id']
+    result=read(folder/'result.json')
+    spec=read(folder/'SelectiveWorldSpec.json')
+    scene=compose_scene(result['embodiment'],read(folder/'world_spec.json'))
+    with np.load(folder/'trace.npz') as t:
+        trace=list(zip(t['time_s'],t['qpos']))
+    counts,pixels=preservation(scene,trace,ROOT/'corpus'/r['local_path'],spec,read(folder/'motion.json'))
+    result['background_preservation_ratio']=sum(counts)/(len(counts)*pixels)
+    result['projected_frames']=len(counts)
+    dump(folder/'plate_pixels.json',dict(observed=counts,pixels_per_frame=pixels))
+    dump(folder/'result.json',result)
+    return row_for(r,result)
 
 def main():
-    cv2.setNumThreads(1)
-    rows = manifest()
-    # Prime a cold batch with the first pending episode. Already committed
-    # results can be validated without any API requests.
-    done = {}
-    pending = []
-    for r in rows:
-        value = completed(r)
-        if value:
-            done[r['episode_id']] = value
-        else:
-            pending.append(r)
-    failures = {}
-    def progress():
-        dump(RESULTS/'exp1_progress.json',dict(completed=list(done),errors=failures))
-    progress()
-    if pending:
-        first = pending.pop(0)
-        done[first['episode_id']] = execute(first)
-        progress()
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        jobs = {}
-        while pending or jobs:
-            while pending and len(jobs)<6 and not (RESULTS/'.pause').exists():
-                row = pending.pop(0)
-                jobs[pool.submit(execute,row)] = row['episode_id']
-            if not jobs:
-                raise SystemExit('Paused after draining active requests')
-            for job in wait(jobs,return_when=FIRST_COMPLETED).done:
-                eid = jobs.pop(job)
-                try:
-                    done[eid] = job.result()
-                except Exception as exc:
-                    failures[eid] = type(exc).__name__
-                    print('Incomplete',eid,type(exc).__name__,flush=True)
-                progress()
-    rebuild_ledger_csv()
-    if failures:
-        raise SystemExit('Incomplete episodes. Resume after correcting errors.')
-    ordered = [done[r['episode_id']] for r in rows]
-    consolidate(ordered)
-    from showcase import showcase
-    showcase(ordered)
-    from verify_exp1 import verify_all
-    verify_all()
-
-
-if __name__=='__main__':
-    EPISODES.mkdir(parents=True,exist_ok=True)
-    with (RESULTS/'.exp1.lock').open('a') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        main()
+    rows=manifest()
+    start=time.monotonic()
+    timing=RESULTS/'exp1_timing.json'
+    with ProcessPoolExecutor(int(os.environ.get('WORKERS','3'))) as pool:
+        if '--project' not in sys.argv:
+            with gzip.open(ROOT/'inputs/candidates.jsonl.gz','rt') as f:
+                for i,eid in enumerate(pool.map(replay_episode, zip(rows,map(json.loads,f)))):
+                    print('Simulation',i+1,eid,round(time.monotonic()-start,3),flush=True)
+            dump(timing,dict(compile_s=time.monotonic()-start))
+        if '--physics' in sys.argv:return
+        t=time.monotonic()
+        records=[]
+        for i,row in enumerate(pool.map(project,rows)):
+            print('Projection',i+1,row['episode_id'],round(time.monotonic()-t,3),flush=True)
+            records.append(row)
+        consolidate(records)
+        dump(timing,dict(**{k:v for k,v in read(timing).items() if k=='compile_s'},projection_s=time.monotonic()-t))
+if __name__=='__main__':main()

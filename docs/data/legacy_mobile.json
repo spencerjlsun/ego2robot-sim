@@ -1,0 +1,130 @@
+{
+  "cases": 15,
+  "views": 39,
+  "tracks": 25,
+  "recordings": 14,
+  "samples": 9185,
+  "landmarks": [
+    {
+      "case": "packing",
+      "role": "fit",
+      "n": 3,
+      "initial_px": 34.407410206651655,
+      "registered_px": 6.470511892661821
+    },
+    {
+      "case": "fruit",
+      "role": "fit",
+      "n": 1,
+      "initial_px": 28.688406473696002,
+      "registered_px": 0.22536414976654798
+    },
+    {
+      "case": "erase",
+      "role": "fit",
+      "n": 1,
+      "initial_px": 91.9698831792234,
+      "registered_px": 0.06862215385717536
+    },
+    {
+      "case": "close",
+      "role": "fit",
+      "n": 1,
+      "initial_px": 4.026301777065368,
+      "registered_px": 0.7299842464053364
+    },
+    {
+      "case": "insert",
+      "role": "held out",
+      "n": 8,
+      "initial_px": 27.313272829321658,
+      "registered_px": 13.073081499420528
+    }
+  ],
+  "inputs": {
+    "Motion.zip": "bfaeca6eb0c1ccacbcea64372304bd46a215a07d3257e765acb31d5848f700dd",
+    "Ego2Robot-LaTeX.zip": "795bb5339b172d1dd34a2b47f3e0704e30ad373d3973dd61467243464cfaf0d8"
+  },
+  "tokens": 0,
+  "usd": 0,
+  "mujoco": "3.17.0",
+  "archive_camera_calls": 15,
+  "archive_camera_tokens": 124147,
+  "archive_camera_usd": 1.9791024,
+  "audit_wall_s": 0.7484224168583751,
+  "navigation": {
+    "frames": 667,
+    "hz": 15.0,
+    "step_hz": 300.0,
+    "steps": 13320,
+    "path_m": 6.910303672533065,
+    "wheel_integral_m": 6.910337976435255,
+    "wall_s": 0.08242512494325638,
+    "max_speed_m_s": 0.19539566444739562,
+    "max_yaw_rate_rad_s": 0.7632481205697879,
+    "success": true,
+    "min_box_clearance_m": 0.05951261328191518,
+    "min_cloud_clearance_m": 0.059020236075499805,
+    "peak_xy_error_m": 4.6474736777039745e-14,
+    "peak_yaw_error_rad": 7.638334409421077e-14,
+    "peak_trace_error": 4.1744385725905886e-14,
+    "published_trace_reproduced": true
+  },
+  "native": {
+    "cases": 14,
+    "arms": 18,
+    "arm_samples": 9906,
+    "passed": 9906,
+    "max_mm": 0.10000089370079943,
+    "max_rad": 8.774885492346302e-10,
+    "wall_s": 0.8774320420343429,
+    "comparison": "Panda FK per arm and joint limits. Mobile pickup uses the full Ridgeback + Panda model in world coordinates. Dual-arm rows use each local Panda mount independently."
+  },
+  "pickup": {
+    "frames": 716,
+    "hz": 15.0,
+    "steps": 45761,
+    "step_hz": 960.0,
+    "wall_s": 12.255166499875486,
+    "loaded_m": 0.8523525753871316,
+    "path_m": 3.5961670231750418,
+    "cups": 3,
+    "order": [
+      "glass1",
+      "glass2",
+      "glass3"
+    ],
+    "model_sha256": "52a5938c002d3cf6512900d2be64a5d17b96c2a71fbd440853769758a72f311b",
+    "placement_frames": [
+      176,
+      450,
+      606
+    ],
+    "departure_frame": 656,
+    "peak_tilt_deg": 0.4333694961460972,
+    "lift_m": [
+      0.16465307743126112,
+      0.16442389147837388,
+      0.16463573918086594
+    ],
+    "tray_xy_error_m": [
+      0.0011874633039998972,
+      0.0014762048437807801,
+      0.0004514418705887929
+    ],
+    "wheel_xy_error_m": 7.162891546094579e-07,
+    "wheel_yaw_error_rad": 5.940195918485713e-09,
+    "peak_tcp_error_m": 5.9943697632009e-10,
+    "min_pad_N": 5.432839835757605,
+    "missed_hold_steps": 0,
+    "max_speed_m_s": 0.40076821609072566,
+    "peak_trace_error": 5.551115123125783e-17,
+    "published_trace_reproduced": true
+  },
+  "movies": {
+    "views": 39,
+    "decoded": 26395,
+    "wall_s": 18.366386333014816
+  },
+  "wall_s": 32.38518874999136
+}

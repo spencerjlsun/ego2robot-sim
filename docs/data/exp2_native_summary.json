@@ -1,0 +1,92 @@
+{
+  "all_pairs": {
+    "n": 80,
+    "passed": 47,
+    "perfect_ik": 61,
+    "frames": 11204,
+    "ik_ok": 10266,
+    "ik_rate": 0.9162799000357016,
+    "mean_episode_ik": 0.8964939916267696
+  },
+  "references": {
+    "n": 20,
+    "passed": 20,
+    "perfect_ik": 20,
+    "frames": 2801,
+    "ik_ok": 2801,
+    "ik_rate": 1.0,
+    "mean_episode_ik": 1.0
+  },
+  "transfers": {
+    "n": 60,
+    "passed": 27,
+    "perfect_ik": 41,
+    "frames": 8403,
+    "ik_ok": 7465,
+    "ik_rate": 0.888373200047602,
+    "mean_episode_ik": 0.8619919888356928
+  },
+  "targets": {
+    "panda": {
+      "n": 12,
+      "passed": 6,
+      "perfect_ik": 11,
+      "frames": 1503,
+      "ik_ok": 1478,
+      "ik_rate": 0.9833666001330672,
+      "mean_episode_ik": 0.9698067632850241
+    },
+    "iiwa": {
+      "n": 16,
+      "passed": 4,
+      "perfect_ik": 4,
+      "frames": 2240,
+      "ik_ok": 1637,
+      "ik_rate": 0.7308035714285714,
+      "mean_episode_ik": 0.6830979840887113
+    },
+    "ur5e": {
+      "n": 16,
+      "passed": 9,
+      "perfect_ik": 16,
+      "frames": 2388,
+      "ik_ok": 2388,
+      "ik_rate": 1.0,
+      "mean_episode_ik": 1.0
+    },
+    "dexterous_allegro": {
+      "n": 16,
+      "passed": 8,
+      "perfect_ik": 10,
+      "frames": 2272,
+      "ik_ok": 1962,
+      "ik_rate": 0.863556338028169,
+      "mean_episode_ik": 0.8220169015813688
+    }
+  },
+  "cohort": [
+    "hoyer_pick-03060",
+    "galafinger_04-00450",
+    "humyn_c2f5f31f-01140",
+    "hoyer_pick-00156",
+    "v6_open_drawer",
+    "humyn_27c96099-01170",
+    "axon_05-00090",
+    "humyn_0fb53bfd-01050",
+    "gridai_04-00720",
+    "axon_06-00029",
+    "v6_whisk_batter",
+    "gridai_02-06750",
+    "hoyer_reorient-04860",
+    "hoyer_reorient-03780",
+    "hoyer_reorient-01260",
+    "hoyer_reorient-00900",
+    "galafinger_00-00630",
+    "humyn_terminal-00150",
+    "humyn_54d4c08f-00000",
+    "axon_04-00090"
+  ],
+  "source": "V8 stationary single-arm scene plans and native TCP tracks",
+  "invariants": "TCP positions, task objects, camera, base, timestamps and reference geometry remain fixed. Parallel jaws may swap contact pads using one constant half-turn around the approach axis. Native Allegro uses its finger synergy. The precision reference uses standard Panda jaws.",
+  "criterion": "Every frame must reach 1 mm and 0.01 rad. Joint limits, radius 0.25 to 0.80 m and z >= 0.01 m apply. FK speed bounds are 0.60 m/s, 1.50 rad/s and 2.175 rad/s per arm joint. Reject robot self or table penetration over 1 mm. This measures kinematic compatibility. The 88 controlled trials separately measure object-state outcomes."
+}

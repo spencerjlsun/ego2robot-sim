@@ -1,6 +1,6 @@
 embodiment,episodes,draws,pass_rate_pct,mean_contact_continuity,failure_modes
 panda,3,90,100.0,0.5789638242894057,{}
-iiwa,3,90,97.77777777777777,0.6602435296391782,"{""transport_target_miss"": 2}"
+iiwa,3,90,97.77777777777777,0.677912217820537,"{""transport_target_miss"": 2}"
 ur5e,3,90,100.0,0.5750426948340138,{}
 dual_panda,3,90,90.0,0.999390579935678,"{""transport_target_miss"": 9}"
 dexterous_allegro,3,90,45.55555555555556,0.5843000733291431,"{""transport_target_miss"": 49}"

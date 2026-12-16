@@ -1,293 +1,112 @@
-"""Programmatic audit verifying every table row and key metric in Ego2Robot_Paper.tex
-against the local tables and the compact per-episode metrics extract.
-"""
-import csv
-import json
-import re
-import statistics
-import sys
-from collections import Counter, defaultdict
+"""Read-only study audit from exported observations. No simulator or network needed."""
 from pathlib import Path
-
-PAPER_DIR = Path(__file__).resolve().parent
-TABLES = PAPER_DIR.parent / 'tables'
-CHECKS = PAPER_DIR.parent / 'checks'
-if not __debug__:
-    raise RuntimeError("Run this check without Python optimization (-O)")
-TEX_PATH = PAPER_DIR / "Ego2Robot_Paper.tex"
-
-
-def read_csv(path):
-    with open(path, newline="") as f:
-        return list(csv.DictReader(f))
-
-
-def read_json(path):
-    return json.loads(Path(path).read_text())
-
-
-def parse_table_rows(tex, label):
-    pattern = rf"\\label\{{{re.escape(label)}\}}.*?\\begin\{{tabular\*\}}.*?\\midrule(.*?)\\bottomrule"
-    m = re.search(pattern, tex, re.S)
-    assert m, f"Table {label} not found"
-    body = re.sub(r"\\midrule|\\cmidrule[^\n]*", "", m.group(1))
-    rows = []
-    for raw in body.split(r"\\"):
-        line = raw.strip()
-        if not line or line.startswith("%"):
-            continue
-        cells = [
-            re.sub(r"\\textbf\{([^}]*)\}|\\texttt\{([^}]*)\}|\$", lambda g: (g.group(1) or g.group(2) or ""), c).strip()
-            for c in line.split("&")
-        ]
-        rows.append(cells)
-    return rows
-
-
-def clean_num(s):
-    s = s.replace(",", "").replace("\\,", "").replace("−", "-").strip()
-    return float(s)
-
-
-def check_tex_text(tex):
-    for bad in ["??", "[?]", "TODO", "TBD", "FIXME"]:
-        assert bad not in tex, f"Placeholder {bad!r} found in LaTeX"
-
-
-def main():
-    tex = TEX_PATH.read_text()
-    check_tex_text(tex)
-
-    # 1. Corpus Table 1
-    manifest = read_csv(TABLES / "manifest.csv")
-    corpus = dict(task_family_counts=Counter(r["task_family"] for r in manifest),
-                  total_episodes=len(manifest),
-                  decoded_frames=sum(int(r["frames"]) for r in manifest),
-                  duration_s=sum(float(r["duration_s"]) for r in manifest))
-    metrics = {r["episode_id"]: r for r in read_csv(CHECKS / "episode_metrics.csv")}
-    exp1_rows = read_csv(TABLES / "exp1_full_135.csv")
-    fam_order = [
-        ("Tabletop rigid", "tabletop_rigid"),
-        ("Articulated", "articulated"),
-        ("Bimanual", "bimanual"),
-        ("Dexterous", "dexterous"),
-        ("Mobile nav+manip", "mobile_nav_manip"),
-        ("Mobile bimanual", "mobile_bimanual"),
-        ("Precision", "precision"),
-        ("Internet / wild", "internet_wild"),
-    ]
-    t1 = parse_table_rows(tex, "tab:corpus")
-    assert len(t1) == 9
-    assert len(metrics) == len(exp1_rows) == len(manifest) == 135
-    assert set(metrics) == {r["episode_id"] for r in exp1_rows} == {r["episode_id"] for r in manifest}
-    jitters = defaultdict(list)
-    for r in exp1_rows:
-        mj = metrics[r["episode_id"]]
-        jitters[r["task_family"]].append(float(mj["jitter_px_rms"]))
-    by_fam_m = defaultdict(list)
-    for r in manifest:
-        by_fam_m[r["task_family"]].append(r)
-
-    for (label_name, fam), cells in zip(fam_order, t1[:8]):
-        assert cells[0] == label_name, cells
-        assert int(clean_num(cells[1])) == corpus["task_family_counts"][fam]
-        assert int(clean_num(cells[2])) == sum(int(x["frames"]) for x in by_fam_m[fam])
-        assert abs(clean_num(cells[3]) - sum(float(x["duration_s"]) for x in by_fam_m[fam])) < 0.15
-        assert abs(clean_num(cells[4]) - statistics.mean(jitters[fam])) < 0.02
-        assert abs(clean_num(cells[5]) - max(jitters[fam])) < 0.02
-
-    all_j = [v for vals in jitters.values() for v in vals]
-    assert int(clean_num(t1[8][1])) == corpus["total_episodes"] == 135
-    assert int(clean_num(t1[8][2])) == corpus["decoded_frames"] == 51589
-    assert abs(clean_num(t1[8][3]) - corpus["duration_s"]) < 0.15
-    assert abs(clean_num(t1[8][4]) - statistics.mean(all_j)) < 0.02
-    assert abs(clean_num(t1[8][5]) - max(all_j)) < 0.02
-
-    # 2. Exp 1 Table 2
-    exp1_sum = read_json(TABLES / "exp1_summary.json")
-    t2 = parse_table_rows(tex, "tab:scale")
-    assert len(t2) == 9
-    ep_phys = defaultdict(lambda: [0, 0])
-    for r in exp1_rows:
-        d = metrics[r["episode_id"]]
-        ep_phys[r["task_family"]][0] += int(d["initial_physics"])
-        ep_phys[r["task_family"]][1] += int(d["final_physics"])
-    for (_, fam), cells in zip(fam_order, t2[:8]):
-        bf = exp1_sum["by_task_family"][fam]
-        assert int(clean_num(cells[1])) == bf["episodes"]
-        assert int(clean_num(cells[2])) == ep_phys[fam][0]
-        assert int(clean_num(cells[3])) == ep_phys[fam][1]
-        assert int(clean_num(cells[4])) == bf["initial_task_success"]
-        assert int(clean_num(cells[5])) == bf["final_task_success"]
-        assert int(clean_num(cells[6])) == bf["repair_rounds"]
-        assert abs(clean_num(cells[7]) - 100 * bf["mean_background_preservation_ratio"]) < 0.02
-    ov = exp1_sum["overall"]
-    assert int(clean_num(t2[8][2])) == exp1_sum["physics_predicate_only"]["initial"] == 86
-    assert int(clean_num(t2[8][3])) == exp1_sum["physics_predicate_only"]["final"] == 101
-    assert int(clean_num(t2[8][4])) == ov["initial_task_success"] == 58
-    assert int(clean_num(t2[8][5])) == ov["final_task_success"] == 78
-    assert int(clean_num(t2[8][6])) == ov["repair_rounds"] == 128
-    assert abs(clean_num(t2[8][7]) - 100 * ov["mean_background_preservation_ratio"]) < 0.02
-
-    # 3. Exp 2 Table 3
-    transfers = read_csv(TABLES / "exp2_cross_embodiment.csv")
-    assert len(transfers) == 88
-    targets = defaultdict(list)
-    for r in transfers:
-        targets[r["target_embodiment"]].append(r)
-    exp2_sum = {}
-    for emb, trials in targets.items():
-        means = {key: statistics.mean(float(t[key]) for t in trials)
-                 for key in ("ik_success_rate", "continuous_contact_rate")}
-        means["task_success"] = statistics.mean(t["task_success"] == "True" for t in trials)
-        exp2_sum[emb] = dict(n=len(trials), means=means)
-    t3 = parse_table_rows(tex, "tab:transfer")
-    map_t3 = [
-        "panda", "ur5e", "iiwa", "dexterous_allegro",
-        "mobile_bimanual", "dual_panda", "mobile_panda",
-    ]
-    for emb, cells in zip(map_t3, t3):
-        g = exp2_sum[emb]
-        n = g["n"]
-        passed = round(g["means"]["task_success"] * n)
-        assert cells[2] == f"{passed}/{n}", cells
-        assert abs(clean_num(cells[3]) - 100 * g["means"]["task_success"]) < 0.02
-        assert abs(clean_num(cells[4]) - 100 * g["means"]["ik_success_rate"]) < 0.02
-        assert abs(clean_num(cells[5]) - 100 * g["means"]["continuous_contact_rate"]) < 0.02
-
-    # 4. Exp 3 Table 4
-    c3 = {(r["mechanism"], r["variant"]): r for r in read_csv(TABLES / "exp3_correction.csv")}
-    t4 = parse_table_rows(tex, "tab:correction")
-    assert len(t4) == 7
-    def parts(cell):
-        return [clean_num(p) for p in cell.split("/")]
-    # Insertion
-    for idx, var in enumerate(["direct_1to1", "gaussian_smooth", "astra_corrected"]):
-        vals = parts(t4[0][2 + idx])
-        assert abs(vals[0] - float(c3["insertion", var]["engaged_depth_mm"])) < 0.02
-        assert abs(vals[1] - float(c3["insertion", var]["peak_rim_load_N"])) < 0.15
-    # Cap
-    for idx, var in enumerate(["closed_reset", "open_reset", "tripod_twist"]):
-        vals = parts(t4[1][2 + idx])
-        assert abs(vals[0] - float(c3["cap", var]["rotation_deg"])) < 0.15
-        assert int(vals[1]) == int(c3["cap", var]["wrist_reset_count"])
-        assert abs(vals[2] - float(c3["cap", var]["continuous_contact_pct"])) < 0.15
-    # Drawer
-    for idx, var in enumerate(["direct_1to1", "gaussian_smooth", "astra_corrected"]):
-        vals = parts(t4[2][2 + idx])
-        assert abs(vals[0] - 1000 * float(c3["drawer", var]["opening_m"])) < 0.15
-        assert abs(vals[1] - float(c3["drawer", var]["peak_off_axis_load_N"])) < 1.5
-    # Oven
-    for idx, var in enumerate(["direct_1to1", "gaussian_smooth", "astra_corrected"]):
-        vals = parts(t4[3][2 + idx])
-        assert abs(vals[0] - float(c3["oven_door", var]["opening_deg"])) < 0.15
-        assert abs(vals[1] - float(c3["oven_door", var]["peak_off_axis_load_N"])) < 0.15
-    # Wipe & Polish
-    for row_i, mech in [(4, "board_wipe"), (5, "bore_polish")]:
-        for idx, var in enumerate(["direct_1to1", "gaussian_smooth", "astra_corrected"]):
-            vals = parts(t4[row_i][2 + idx])
-            assert abs(vals[0] - 100 * float(c3[mech, var]["surface_coverage_fraction"])) < 0.15
-            assert abs(vals[1] - float(c3[mech, var]["max_normal_tilt_error_deg"])) < 0.15
-    # Mobile tray
-    for idx, var in enumerate(["direct_1to1", "gaussian_smooth", "astra_corrected"]):
-        vals = parts(t4[6][2 + idx])
-        assert abs(vals[0] - float(c3["mobile_tray", var]["max_tray_tilt_deg"])) < 0.02
-        assert abs(vals[1] - 1000 * float(c3["mobile_tray", var]["min_obstacle_clearance_m"])) < 0.15
-        assert abs(vals[2] - 100 * float(c3["mobile_tray", var]["bilateral_support_fraction"])) < 0.15
-
-    # 5. Exp 4 Table 5
-    exp4 = read_csv(TABLES / "exp4_agent_ablation.csv")
-    t5 = parse_table_rows(tex, "tab:cost")
-    assert len(t5) == len(exp4) == 6
-    for r, cells in zip(exp4, t5):
-        assert int(clean_num(cells[1])) == int(r["escalations"])
-        assert abs(clean_num(cells[2]) - 100 * float(r["physics_success_rate"])) < 0.15
-        assert abs(clean_num(cells[3]) - 100 * float(r["strict_pass_rate"])) < 0.15
-        assert abs(clean_num(cells[4]) - 100 * float(r["cache_hit_rate"])) < 0.15
-        assert abs(clean_num(cells[5]) - float(r["mean_total_tokens"]) / 1000.0) < 0.15
-        assert abs(clean_num(cells[6]) - float(r["mean_api_wall_s"])) < 0.15
-        assert abs(clean_num(cells[7]) - float(r["mean_sim_wall_s"])) < 0.02
-        assert abs(clean_num(cells[8]) - float(r["mean_usd_per_episode"])) < 0.002
-        assert abs(clean_num(cells[9]) - float(r["usd_per_1k_frames_1x"])) < 0.002
-        assert abs(clean_num(cells[10]) - float(r["usd_per_1k_frames_10x"])) < 0.002
-
-    # 6. Exp 5 Table 6 & Master Ledger / Failure checks in prose
-    exp5 = dict(robustness=read_csv(TABLES / "exp5_robustness.csv"),
-                policy=read_csv(TABLES / "exp5_policy.csv"))
-    assert sum(int(r["draws"]) for r in exp5["robustness"]) == 720
-    assert sum(int(r["rollouts"]) for r in exp5["policy"]) == 3000
-    t6 = parse_table_rows(tex, "tab:stress")
-    for i, r in enumerate(exp5["robustness"]):
-        assert abs(clean_num(t6[i][1]) - float(r["pass_rate_pct"])) < 0.15
-    regimes = [
-        "1x Direct-Mapped Human",
-        "1x Astra-Corrected",
-        "10x Astra Code-World Digital Cousins",
-        "25x Astra Code-World Digital Cousins",
-    ]
-    pol_map = {(r["task_family"], r["regime"]): r for r in exp5["policy"]}
-    for i, fam in enumerate(["tabletop_rigid", "articulated", "precision", "dexterous", "mobile_bimanual"]):
-        for j, reg in enumerate(regimes):
-            assert abs(clean_num(t6[i][4 + j]) - 100 * float(pol_map[fam, reg]["mean_success_rate"])) < 0.15
-
-    # 7. Failure Table 8
-    t8 = parse_table_rows(tex, "tab:failure")
-    fm = exp1_sum["failure_modes"]
-    assert int(clean_num(t8[0][1])) == fm["reprojection_exceeded"] == 22
-    assert int(clean_num(t8[1][1])) == fm["orientation"] == 1
-    assert int(clean_num(t8[2][1])) == fm["transport_target_miss"] == 10
-    assert int(clean_num(t8[3][1])) == fm["obstacle_collision"] == 10
-    assert int(clean_num(t8[4][1])) == fm["insufficient_joint_travel"] == 6
-    assert int(clean_num(t8[5][1])) == fm["grasp_miss"] == 5
-    assert int(clean_num(t8[6][1])) == fm["contact_slip"] == 1
-    assert int(clean_num(t8[7][1])) == fm["base_stop"] == 1
-    assert int(clean_num(t8[8][1])) == fm["kinematic_reach"] == 1
-    assert int(clean_num(t8[9][1])) == sum(fm.values()) == 57
-
-    # 8. Key prose & ledger exact string checks
-    ledger = read_csv(TABLES / "costs_v7.csv")
-    usage_logged = [r for r in ledger if bool(r["est_cost_usd"])]
-    billed = [r for r in ledger if float(r["est_cost_usd"] or 0) > 0]
-    assert len(ledger) == 431 and len(usage_logged) == 398 and len(billed) == 388, (
-        len(ledger), len(usage_logged), len(billed)
-    )
-    tot_tok = sum(int(float(r["total_tokens"] or 0)) for r in ledger)
-    unc_tok = sum(int(float(r["uncached_input_tokens"] or 0)) for r in ledger)
-    cac_tok = sum(int(float(r["cached_input_tokens"] or 0)) for r in ledger)
-    out_tok = sum(int(float(r["output_tokens"] or 0)) for r in ledger)
-    tot_usd = sum(float(r["est_cost_usd"] or 0) for r in ledger)
-    logged_s = sum(float(r["elapsed_s"] or 0) for r in usage_logged)
-    billed_s = sum(float(r["elapsed_s"] or 0) for r in billed)
-    assert tot_tok == 12176471
-    assert unc_tok == 3619513
-    assert cac_tok == 927131
-    assert out_tok == 7629827
-    assert abs(tot_usd - 334.5200) < 1e-3
-    assert abs(logged_s - 120727.07) < 0.05
-    assert abs(billed_s - 117400.52) < 0.05
-
-    for literal in [
-        "12,176,471 tokens",
-        "3,619,513 uncached input",
-        "927,131 cached input",
-        "7,629,827 output",
-        "\\$334.5200",
-        "120,727.07\\,s",
-        "10,893,382 tokens",
-        "\\$312.3548",
-        "\\$2.3137/episode",
-        "42.96\\%",
-        "57.78\\%",
-        "+14.81",
-        "63.70\\%",
-        "74.81\\%",
-        "56.90\\%",
-        "346.7^\\circ",
-    ]:
-        assert literal in tex, f"Missing audited literal in prose: {literal}"
-
-    print("PASS: All 7 tables, 57 failed episodes, 431-call ledger, and prose numbers verified cleanly.")
-
-
-if __name__ == "__main__":
-    main()
+import csv, json, hashlib, math, runpy, tempfile, shutil,statistics
+from collections import Counter
+P=Path(__file__).resolve().parent
+T=P.parent/'tables'
+def read(name):return json.loads((T/(name+'.json')).read_text())
+def rows(name,n=None):
+ with (T/(name+'.csv')).open()as f:raw=list(csv.DictReader(f))
+ if n is not None:assert len(raw)==n,(name,len(raw),n)
+ return raw
+def close(a,b):
+ assert math.isclose(float(a),float(b),rel_tol=1e-7,abs_tol=1.e-8),(a,b)
+def flag(v):return str(v).lower()in ('true','1','1.0')
+def total(r,k):return sum(float(x[k] or 0)for x in r)
+def count(r,k):return sum(flag(x[k]) for x in r)
+def audit():
+ s=read('study')
+ cohort=rows('manifest',135)
+ assert len({x['episode_id']for x in cohort})==135
+ assert all(not x['source_url'].startswith(('file:', '/')) for x in cohort)
+ pa=rows('paired',135);main=rows('exp1_full_135',135)
+ assert [x['episode_id']for x in main]==[x['episode_id'] for x in pa]==[x['episode_id']for x in cohort]
+ for endpoint in ('strict','physics'):
+  for when in ('pre','post'):
+   k=endpoint+'_'+when
+   assert s[k]==count(pa,k)
+  assert all(int(d[endpoint+'_pre'])<=int(d[endpoint+'_post'])for d in pa)
+ assert s['strict_post']==count(main,'final_task_success')
+ assert s['strict_pre']==count(main,'initial_task_success')
+ close(100*total(main,'background_preservation_ratio')/len(main),s['photo_percent'])
+ assert count(rows('motion',135),'match')==135
+ for i in ('frames','ik_ok','passed','initial_pass','speed_ok','before_speed_ok'):
+  fresh=rows('native_scale',135)
+  assert s['native_scale'][i]==(total(fresh,i) if i in ('frames','ik_ok') else count(fresh,i))
+ g=rows('validation',32)
+ assert total(g,'frames')==s['motion_frames'] and sum(int(x['frames'])*int(x['arms'])for x in g)==s['arm_samples']
+ assert count(g,'motion_check')==s['motion_pass']
+ assert all(x['match']for x in read('reproducibility')) and len(read('reproducibility'))==32
+ for key,k in [('speed','max_linear_m_s'),('angular','max_angular_rad_s'),('joint','max_arm_joint_rad_s'),('ik_mm','ik_error_mm')]:close(max(float(x[k])for x in g),s[key])
+ cross=rows('exp2_cross_embodiment',88);cap=rows('exp2_cap_supplement',4)
+ assert count(cross,'task_success')==s['exp2_totals']['passed']
+ assert count(cap,'task_success')==s['exp2_cap']['passed']
+ source={r['episode_id']:r['primary_embodiment']for r in cohort}
+ changed=[x for x in cross if x['target_embodiment']!=source[x['episode_id']]]
+ assert len(changed)==s['changed_n'] and count(changed,'task_success')==s['changed_pass']
+ pairs=rows('exp2_native_transfer',80)
+ for ref,k in [(True,'references'),(False,'transfers')]:
+  subset=[x for x in pairs if flag(x['reference'])==ref]
+  t=s['exp2_native'][k]
+  assert len(subset)==t['n']and count(subset,'motion_check')==t['passed']
+  assert total(subset,'ik_ok')==t['ik_ok'] and total(subset,'frames')==t['frames']
+ mechs=rows('exp3_correction',21)
+ assert len({x['mechanism'] for x in mechs})==7
+ assert len(rows('exp3_traces'))==s['trace_samples']
+ assert len(rows('exp3_aux_traces'))==s['aux_trace_samples']
+ for a,b in zip(mechs,s['exp3']):
+  assert a['variant']==b['variant'] and flag(a['task_success'])==b['task_success']
+  for k,v in b.items():
+   if type(v) in (float,int):close(a[k],v)
+ cfg=rows('exp4_agent_ablation',6);ep=rows('exp4_per_episode',180)
+ for a,b in zip(cfg,s['exp4']):
+  r=[x for x in ep if x['variant']==a['variant']]
+  assert len({x['episode_id']for x in r})==len(r)==30
+  for k,j in [('physics_success','physics_success_rate'),('strict_pass','strict_pass_rate'),('usd','mean_usd_per_episode'),('total_tokens','mean_total_tokens')]:
+   close(total(r,k)/30,b[j]);close(a[j],b[j])
+ ledger=rows('costs',408);assert len(set(d['call_id']for d in ledger))==len(ledger)
+ for prefix,z in [('',[x for x in ledger if x['requested_effort']=='max']),('total_',ledger)]:
+  tok=total(z,'total_tokens');usd=total(z,'est_cost_usd')
+  close(tok,s[prefix+'tokens']);close(usd,s[prefix+'usd'])
+  close((total(z,'uncached_input_tokens')*8+total(z,'cached_input_tokens')*.4+total(z,'output_tokens')*40)/1e6,usd)
+  assert sum(bool(c['total_tokens'])for c in z)==s[prefix+'metered']
+ close(total(main,'est_cost_usd'),s['usd'])
+ stress=rows('stress_trials',720);assert count(stress,'task_success')==s['stress_passed']
+ for r in s['exp5_robustness']:
+  z=[x for x in stress if source[x['episode_id']]==r['embodiment']]
+  assert len(z)==90;close(count(z,'task_success')/len(z)*100,r['pass_rate_pct'])
+ trials=rows('policy_trials',3000)
+ assert len({(x['episode_id'],x['regime'],x['seed'],x['test_seed'])for x in trials})==3000
+ for j,x in enumerate(s['exp5_policy']):
+  group=[a for a in trials if a['episode_id']==x['episode_id']and int(a['regime'])==j%4]
+  assert len(group)==x['rollouts']==150
+  per=[count([v for v in group if v['seed']==key],'task_success')/50 for key in sorted({v['seed']for v in group})]
+  assert len(per)==3
+  close(statistics.mean(per),x['mean_success_rate']);close(statistics.pstdev(per),x['std_across_seeds'])
+ shifts=rows('native_sensitivity_runs',1920)
+ for key,kind in zip(dict.fromkeys(a['method']for a in shifts),['fixed_q','retarget_ik']):
+  z=[x for x in shifts if x['method']==key]
+  assert len(z)==960 and count(z,'motion_pass')==s['native_sensitivity'][kind]['motion_pass']
+ calls=rows('earlier_calls')
+ close(total(calls,'estimated_usd'),s['legacy']['usage']['usd'])
+ assert total(calls,'total_tokens')==s['legacy']['usage']['tokens']
+ assert count(rows('legacy_transfer',2),'simulation_passed')==s['legacy']['transfer']['passed']
+ assert len(rows('legacy_mobile_views'))==s['legacy']['mobile']['views']
+ timing=rows('times')
+ for i in range(1,6):close(total([x for x in timing if x['experiment']==str(i)],'wall_s'),s['t'+str(i)])
+ close(total([x for x in timing if x['experiment']=='supplement'],'wall_s'),s['legacy_stage_s'])
+ assert not total(timing,'extra_api_tokens') and not total(timing,'extra_api_usd')
+ with tempfile.TemporaryDirectory()as td:
+  d=Path(td);(d/'tables').symlink_to(T,target_is_directory=True);(d/'source').mkdir()
+  path=d/'source/facts.py';shutil.copy(P/'facts.py',path);runpy.run_path(str(path))
+  assert (path.with_suffix('.tex')).read_bytes()==(P/'facts.tex').read_bytes()
+ docs=T.parents[1]/'docs'
+ if docs.is_dir():
+  body=(docs/'study-data.js').read_text().strip()
+  assert json.loads(body.splitlines()[0].removeprefix('window.STUDY=').rstrip(';'))==s
+  for p in T.iterdir():
+   q=docs/'data'/p.name
+   if q.is_file():assert q.read_bytes()==p.read_bytes(),p.name
+  assert (docs/'Ego2Robot_Paper.pdf').read_bytes()==(P/'Ego2Robot_Paper.pdf').read_bytes()
+ print('PASS   135 paired episodes, 32 native sequences, 88+4 dynamics and 80 native pairs, 21 mechanism trials, 180 matched strategy evaluations, 720 perturbations, 3000 closed-loop tests, 960 registration pairs, ledgers, paper and site.')
+if __name__=='__main__':audit()

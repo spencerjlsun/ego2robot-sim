@@ -62,7 +62,10 @@ def stabilize(frames,masks=None,*,reject_drift=False):
                     H = fit
                     registered = True
         aligned = cv2.warpPerspective(frame,H,(w,h),borderMode=cv2.BORDER_REPLICATE)
+        in_fov = cv2.warpPerspective(np.ones((h,w),np.uint8),H,(w,h),
+                                     flags=cv2.INTER_NEAREST,borderValue=0)
         bad = cv2.warpPerspective(mask,H,(w,h),flags=cv2.INTER_NEAREST,borderValue=1)
+        bad = np.maximum(bad,(in_fov==0).astype(np.uint8))
         if reject_drift and i:
             common = (bad==0)&(invalid[0]==0)
             # Never borrow from a new viewpoint on a failed registration.
@@ -194,7 +197,7 @@ class SelectiveRenderer:
         plane = 0. if self.scene.spec.mobile else self.scene.world['table_z']
         for i,color,arrays in self.items:
             group = int(m.geom_group[i])
-            self.draw(w,h,f,depth.ctypes.data,rgb.ctypes.data,mask.ctypes.data,shadow.ctypes.data,
+            self.draw(w,h,f,depth.ctypes.data,None if mask_only else rgb.ctypes.data,mask.ctypes.data,shadow.ctypes.data,
                       color.ctypes.data,group,len(arrays[1]),*(a.ctypes.data for a in arrays),
                       d.geom_xmat[i].ctypes.data,d.geom_xpos[i].ctypes.data,view.ctypes.data,eye.ctypes.data,plane)
         if mask_only:

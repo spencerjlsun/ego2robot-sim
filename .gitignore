@@ -12,7 +12,8 @@ venv/
 .DS_Store
 MUJOCO_LOG.TXT
 /ego2robot/api_cache/
-/ego2robot/ledger/
+/ego2robot/ledger/*
+!/ego2robot/ledger/costs.csv
 /ego2robot/pilot_outputs/
 /ego2robot/showcase_renders/
 /ego2robot/results/
@@ -22,7 +23,7 @@ MUJOCO_LOG.TXT
 /ego2robot/corpus/build_state.json
 /ego2robot/corpus/corpus_summary.json
 /ego2robot/corpus/corpus_preview_grid.jpg
-/ego2robot/corpus/manifest.csv
+/ego2robot/corpus/generated_manifest.csv
 /ego2robot/sim/qa/
 /paper/source/*.aux
 /paper/source/*.bbl
@@ -31,3 +32,13 @@ MUJOCO_LOG.TXT
 /paper/source/*.toc
 /paper/source/*.synctex.gz
 /paper/source/figures/generated/
+/ego2robot/native/plans/station/*.png
+/ego2robot/native/qa/
+/ego2robot/legacy_transfer/source/*.mp4
+/ego2robot/native/tmp*/
+/ego2robot/sim/tmp*/
+/ego2robot/sim/*.so
+/ego2robot/sim/*.dylib
+/ego2robot/corpus/*.lock
+/ego2robot/corpus/.build.lock
+/ego2robot/corpus/.cache/
