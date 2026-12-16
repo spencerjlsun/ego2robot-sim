@@ -1,5 +1,6 @@
 """Independent V8 stock Panda forward-kinematics checks and trial-level verification."""
 import argparse
+from hashlib import sha256
 import csv
 from datetime import datetime, timezone
 import json
@@ -107,6 +108,12 @@ def audit_packing():
                 packing_transfer_total=1200)
 
 def aggregate(audit):
+    generation=read(OUT/'legacy_controls_generation.json')
+    for key in ('inputs','products'):
+        for name,value in generation[key].items():
+            assert sha256((ROOT/name).read_bytes()).hexdigest()==value,name
+    assert sha256((ROOT.parent/'assets/robots/panda/panda.xml').read_bytes()).hexdigest()==generation['panda_xml']
+    assert generation['frames']==2782 and generation['moves']==40
     fixtures=read(OUT/'legacy_controls_fixtures.json')
     packing=read(OUT/'legacy_controls_packing.json')
     cap={r['mode']:r for r in table('cap',4)}
@@ -131,6 +138,7 @@ def aggregate(audit):
                 packing_passed=packing['all_steps_pass'],packing_n=packing['perturbations'],
                 wall_s=sim_time,
                 scope='Union of fixture and packing simulation intervals. Independent verification recorded separately.',
+                generation_wall_s=generation['wall_s'],generated_products=len(generation['products']),
                 fixtures_wall_s=fixtures['wall_s'],packing_wall_s=packing['wall_s'],audit_wall_s=audit['wall_s'],
                 concurrent_s=overlap,api_usd=0,tokens=0,physics_hz=960,
                 start_utc=min(fixtures['start_utc'],packing['start_utc']),

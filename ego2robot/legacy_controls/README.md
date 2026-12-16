@@ -10,7 +10,7 @@ python ego2robot/legacy_controls/run_packing.py
 python ego2robot/legacy_controls/audit.py
 ```
 
-The first two scripts can run concurrently. Set `PACKING_WORKERS` to change packing parallelism. The audit recomputes V8 forward kinematics and writes `results/legacy_controls.json` after both simulations finish. The summary measures elapsed simulation time by the union of active intervals and lists verification time separately. All three scripts are offline.
+The first command reconstructs three XML scenes from the current stock Panda MJCF and solves the packing path from the 20 annotated packing events. It requires only the original task annotations, the controller source, and the registered meshes. Scene XML, packing motion and operation tables are generated files. The generation record fingerprints all inputs and products. The fixture and packing runners may then execute concurrently. Set `PACKING_WORKERS` to change packing parallelism. The audit recomputes V8 forward kinematics and writes `results/legacy_controls.json` after both simulations finish. The summary measures elapsed simulation time by the union of active intervals and lists verification time separately. All four scripts are offline.
 
 ## Cap
 

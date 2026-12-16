@@ -1,32 +1,34 @@
 from pathlib import Path
-import os,sys
+import json,sys,os,csv
 P=Path(__file__).resolve().parent
-sys.path.append(str(P.parent))
-os.environ['VECLIB_MAXIMUM_THREADS']='1'
-os.environ['OMP_NUM_THREADS']='1'
-import cv2 as cv,json,numpy as np
-from importlib import import_module
-cv.setNumThreads(1)
 ROOT=P.parent;OUT=ROOT/'results/native'
+sys.path.append(str(ROOT))
+for k in ('VECLIB_MAXIMUM_THREADS','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS'):os.environ[k]='1'
+import cv2 as cv,numpy as np
+cv.setNumThreads(1)
 def read(p):return json.loads(p.read_text())
-def write(p,obj):p.write_text(json.dumps(obj,default=lambda o:o.tolist() if hasattr(o,'tolist') else str(o),ensure_ascii=False,allow_nan=False,indent=2))
-CASES={d['id']:d for d in read(P/'cases.json')}
+def write(p,obj):
+ from core.agent.astra_client import dump
+ dump(p,obj)
+def catalog():
+ with (ROOT/'corpus/manifest.csv').open()as f:
+  return [dict(id=r['episode_id'],robot=r['primary_embodiment'],task=r['task_label'],source=r['source_dataset'],license=r['license'],url=r['source_url'],family=r['task_family'])for r in csv.DictReader(f)]
+CASES={d['id']:d for d in catalog()}
 def load(eid):
- d=CASES[eid];key=d['family']
- if key not in {r['family']for r in CASES.values()} or eid not in CASES:raise ValueError('No registered case')
- mod='station'if key in ('articulated','precision') else 'context' if key in ('mobile_nav_manip','internet_wild') else 'dual' if key in ('bimanual','mobile_bimanual') else 'table'
- mod=import_module('plans.'+mod)
- base=ROOT/'results/exp1_episodes'/eid; clip=ROOT/'corpus/clips'/(eid+'.mp4')
- specfile=base/'SelectiveWorldSpec.json'
- spec=read(specfile)
- meta=read(base/'motion.json')
- v=cv.VideoCapture(str(clip));meta.update(width=int(v.get(3)),height=int(v.get(4)),frames=int(v.get(7)),fps=float(v.get(5)));v.release()
- g=mod.build(eid,spec,meta);g.update(eid=eid)
- native='plans.native_'+mod.__name__.split('.')[-1]
- g=import_module(native).tune(g,meta)
- g['native_module']=native
- # Enforce the original embodiment manifest. Uncalibrated clips require a new plan.
- if g['robot']!=d['robot']:raise ValueError(f"Model mismatch for {eid}: expected {d['robot']}")
- if not (0<=g['start']<g['end']<meta['frames']) or not g['parts']:raise ValueError('Invalid scene registration '+eid)
- g.pop('adapter',None);g.pop('links',None)
- return g,meta,mod,clip
+ from plans import registered as mod
+ d=CASES[eid];base=ROOT/'results/exp1_episodes'/eid;clip=ROOT/'corpus/clips'/(eid+'.mp4')
+ spec=read(base/'SelectiveWorldSpec.json');m=read(base/'motion.json');raw=read(ROOT/'results/inference/max'/(eid+'.json'))
+ assert spec['signature']==raw['signature'] and raw['observation']==spec['observation'] and raw['source_sha256']==m['source_sha256']
+ m.update(width=m['resolution'][0],height=m['resolution'][1],frames=m['total_frames'])
+ g=mod.build(eid,raw,m)
+ review=ROOT/'results/inference/review'/(eid+'.json')
+ if review.exists():
+  from plans.appearance import configure
+  audit=read(review)
+  from plans.screw import plan as wind
+  from plans import rim
+  from plans.appearance import rescale
+  g=rescale(rim.adjust(wind(configure(mod.merge_review(g,audit),raw,audit),raw),raw,audit))
+ assert g['robot']==d['robot'] and g['parts'] and g['start']==0 and g['end']==m['frames']-1
+ return g,m,mod,clip
+if __name__=='__main__':write(P/'cases.json',catalog())

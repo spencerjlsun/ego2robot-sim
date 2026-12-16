@@ -8,13 +8,13 @@ D=Path(__file__).resolve().parent
 V=D.parent;T=V/'results'
 S=T/'native/episodes';C=V/'corpus/clips'
 
-study=json.loads((T/'headline.json').read_text())
+study=json.loads(Path(os.environ.get('EGO2ROBOT_STUDY',T/'study.json')).read_text())
 def rows(n):return list(csv.DictReader((T/(n+'.csv')).open()))
 W,H,F=1920,1080,25
 ink='#071320';fg='#F4F5EF';mint='#70EFD1';apricot='#FFB682';muted='#AAC1CB';rule='#334A59';blue='#8CB9FF'
 cv.setNumThreads(1)
 cache=functools.lru_cache
-cases='hoyer_pick-03060 v6_open_drawer gridai_04-00720 hoyer_tray-05640 hoyer_reorient-04860 humyn_36258d50-01440 gridai_05-01290 galafinger_00-00630 humyn_terminal-00150 hoyer_pick-00156'.split()
+cases='hoyer_pick-00510 v6_open_drawer gridai_04-00720 hoyer_tray-05640 hoyer_reorient-04860 humyn_36258d50-01440 gridai_05-01290 galafinger_00-00630 humyn_terminal-00150 hoyer_pick-00156'.split()
 site='https://spencerjlsun.github.io/ego2robot-sim/'
 repo='https://github.com/spencerjlsun/ego2robot-sim'
 auth='Jianli Sun';inst='Institute of Automation, Chinese Academy of Science'
@@ -138,7 +138,7 @@ def intro(z):
    (5,.05,.64,'VIEWPOINT','The camera','moves.','The room shifts in the image as the operator turns.'),
    (8,.11,.66,'OCCLUSION','Fingers can','hide contact.','The instant a part seats can disappear behind a hand.'),
    (4,.14,.45,'EMBODIMENT','Grippers have','different limits.','A human wrist turn can exceed a robot’s joint range.'),
-   (2,.25,.61,'SCENE GEOMETRY','What needs','physics?','The tool makes contact. The tiled wall can stay in the image.')][i]
+   (2,.25,.61,'SCENE GEOMETRY','What needs','physics?','The tool moves. The surrounding kitchen can stay in the image.')][i]
   p=scale(clip(k,'in',start+(stop-start)*u),W,H,.52,.51,1.035+.055*u)
   shade(p,'left');shade(p,'down')
   text(p,84,96,'0'+str(i+1)+'   /   '+topic,30,apricot,'a')
@@ -168,7 +168,7 @@ def method(t):
  p=field().copy()
  i=int((t-25)//6);d=t-25-i*6;u=d/6
  stepbar(p,t)
- title=['Optical flow selects five frames.','Which objects interact?','Simulate contact. Keep the room.','One scene, different arms.','A physics check can trigger a repair.'][i]
+ title=['Twelve views capture the action.','Which objects interact?','Simulate contact. Keep the room.','One scene, different arms.','A physics check can trigger a repair.'][i]
  rise(p,d,77,205,title,77,fg,'b')
  if i==0:
   for j,k in enumerate([7,65,81,265,292]):
@@ -177,8 +177,8 @@ def method(t):
     q=scale(clip(9,'in',k/323),338,342,.5,.53,1.06+.018*u)
     if v<1:q=tint(q,val=1-v)
     p.paste(q,(x,y));text(p,x,724,'FRAME  '+str(k).zfill(3),28,mint,'a','l',v)
-  rise(p,d,80,843,'Camera motion is estimated before the first API call.',41,fg,'r',.4)
-  rise(p,d,1840,843,'0 API tokens',42,mint,'b',1.3,'r')
+  rise(p,d,80,843,'Flow reveals object motion after camera drift is removed.',41,fg,'r',.4)
+  rise(p,d,1840,843,'12 frames / clip',42,mint,'b',1.3,'r')
  elif i==1:
   a=scale(clip(9,'in',.05+.835*u),874,492)
   p.paste(a,(80,300));scan(p,80,300,874,492,f(d,0,1.9))
@@ -187,7 +187,7 @@ def method(t):
    y=429+j*139
    rise(p,d,1025,y,k,29,muted,'m',.26+.61*j)
    rise(p,d,1025,y+58,x,45,fg,'m',.36+.61*j,mx=820)
-  text(p,80,848,'The model writes a scene description for the simulator.',36,muted,'r')
+  text(p,80,848,'A second reading checks six other frames and recovers secondary objects.',36,muted,'r')
  elif i==2:
   q=scale(clip(9,'wide',u),864,486,.46,.5,1.25);p.paste(q,(80,299))
   a=scale(clip(9,'robot_reconstructed',u),864,486)
@@ -206,7 +206,7 @@ def method(t):
   rise(p,d,80,857,'Hold the tool path fixed. Change the arm.',39,fg,'m',.12)
   rise(p,d,1839,857,'20 scenes   /   4 arms   /   80 motion checks',34,mint,'m',.4,'r')
  else:
-  rise(p,d,80,318,'The critic can revise the plan twice. The acceptance criteria stay fixed.',40,muted,'r',.1)
+  rise(p,d,80,318,'A local search tests up to two revisions against the same physical goal.',40,muted,'r',.1)
   for j,(pct,a,n,c) in enumerate([(round(study[k]*100/study['n'],2),label,str(study[k])+' / '+str(study['n']),color) for k,label,color in [('strict_pre','Before repair',apricot),('strict_post','After repair',mint)]]):
    y=468+154*j;v=out(d,.3+1.1*j,1.2);x=455;ww=900
    text(p,80,y,a,44,fg,'m')
@@ -237,13 +237,13 @@ def movie(a,b):
  src.close()
  print('Done',b-a,round(time.time()-start,1),flush=True)
 highlights=[
- ('Pack and unpack a bin','Franka Panda','A single arm sequences the sponge and tube transfers.'),
+ ('Pack and unpack a bin','Franka Panda','The agent schedules two objects around the release of one gripper.'),
  ('Pull along the rail','KUKA iiwa14','The drawer joint constrains the path.'),
- ('Stir a pan','UR5e + 2F-85','A turner follows the inner rim and folds the vegetables inward.'),
+ ('Stir a pan','UR5e + 2F-85','The registered utensil follows the cooking action against the original kitchen.'),
  ('Share the load','Dual Panda','Both arms support one rigid tray.'),
- ('Reorient a cup','Panda + Allegro','The hand rotates the cup while maintaining a cylindrical grasp.'),
- ('Reach from a mobile base','Ridgeback + Panda','The base docks beside a tray before the arm lifts a spoon.'),
- ('Adjust a sheet','Ridgeback + Dual Panda','The two hands meet the hem at separate points and move together.'),
+ ('Reorient a cup','Panda + Allegro','The Allegro hand follows the orientation of the container.'),
+ ('Reach from a mobile base','Ridgeback + Panda','The platform moves into reach of a glass beside the serving tray.'),
+ ('Adjust a sheet','Ridgeback + Dual Panda','Two arms follow separate contact paths as the base moves.'),
  ('Finish a mold bore','Panda','The tool follows short strokes along the inner lip.')]
 def gallery(t):
  i=int((t-55)//4);d=t-55-i*4;u=d/4
@@ -253,7 +253,7 @@ def gallery(t):
  rise(p,d,79,199,name,71,fg,'b',mx=1070)
  rise(p,d,1840,202,robot,53,mint,'m',.08,'r',640)
  x0,x1=80,676
- t0,t1=[(.10,.87),(.01,.96),(.18,.77),(.04,.96),(.05,.79),(.17,.57),(.06,.91),(.08,.41)][i]
+ t0,t1=[(.10,.87),(.01,.96),(.18,.77),(.04,.71),(.05,.79),(.17,.57),(.06,.91),(.08,.41)][i]
  clock=t0+u*(t1-t0)
  human,ego=pair(i,clock)
  wide=clip(i,'wide',clock)
@@ -287,13 +287,13 @@ def test(t):
  i=int((t-87)//6);d=t-87-i*6;u=d/6
  p=field().copy()
  if i==0:
-  mast(p,t,'Motion quality','NATIVE HANDS    /    20 Hz')
+  mast(p,t,'Timing experiment','CONTROLLED TRAJECTORIES    /    20 Hz')
   rise(p,d,77,200,'Timing changes what the arm can execute.',74)
   a=study['native_scale'];n=a['n']
   comparebar(p,d,368,'Within speed limits',a['before_speed_ok'],a['speed_ok'],n)
   comparebar(p,d-.5,660,'All motion checks',a['initial_pass'],a['passed'],n)
   p.paste(scale(clip(5,'wide',u),857,550),(980,331))
-  rise(p,d,80,965,'Local time stretching preserves waypoint order and respects native joint limits.',38,fg,'r',.2)
+  rise(p,d,80,965,'We stretch fast intervals in the 135 controlled programs and keep command order fixed.',38,fg,'r',.2)
  elif i==1:
   mast(p,t,'Transfer','60 CHANGES OF ARM    /    20 CONTROLS')
   rise(p,d,77,200,'How much motion transfers unchanged?',72)
@@ -305,9 +305,9 @@ def test(t):
   a=study['exp2_native']['transfers']
   rise(p,d,80,857,f"{a['perfect_ik']} / {a['n']}   full IK coverage",52,apricot,'b',.35)
   rise(p,d,960,857,f"{a['passed']} / {a['n']}   all motion checks",52,mint,'b',.72)
-  text(p,80,976,'The scene, TCP positions and 20 Hz clock stay fixed across arms.',37,muted,'r')
+  text(p,80,976,'The scene, tool-center positions and 20 Hz clock stay fixed across arms.',37,muted,'r')
  else:
-  mast(p,t,'Mechanisms','CONTROLLED FIXTURES    /    FIG. 04')
+  mast(p,t,'Mechanisms','CONTROLLED FIXTURES    /    FIG. 05')
   rise(p,d,77,195,'A rail constrains the path. A bore constrains alignment.',61)
   a=rows('exp3_correction')
   for j,(key,column,unit,factor,title) in enumerate([('drawer','opening_m','mm',1000,'Drawer travel'),('insertion','engaged_depth_mm','mm',1,'Pin engagement'),('board_wipe','surface_coverage_fraction','%',100,'Board coverage')]):
@@ -326,20 +326,20 @@ def test(t):
 def results(t):
  p=field().copy()
  if t<114:
-  mast(p,t,'API costs','INFERENCE     /     FIG. 05')
+  mast(p,t,'API costs','INFERENCE     /     FIG. 06')
   d=t-105
   rise(p,d,77,201,'What does one conversion cost?',76)
   label(p,80,355,'FULL CORPUS   /   135 CLIPS')
   rise(p,d,72,503,'$%.2f'%(study['usd']/study['n']),163,mint,'b',.18)
   rise(p,d,80,650,'per episode on average',44,fg,'r',.32)
-  text(p,80,761,'Max reasoning with critic repair',34,muted,'r')
+  text(p,80,761,'Max registration + visual review',34,muted,'r')
   text(p,80,817,'%.2f%% strict acceptance'%(study['strict_post']*100/study['n']),34,muted,'r')
   line(p,725,319,725,877)
   label(p,820,355,'MATCHED COMPARISON   /   30 CLIPS')
   text(p,820,442,'Inference strategy',32,muted)
   text(p,1525,442,'USD / ep.',32,muted,'m','r')
   text(p,1836,442,'Strict pass',32,muted,'m','r')
-  for j,(k,r) in enumerate([(1,'Cached high, single pass'),(0,'Cached medium, single pass'),(2,'Max, single pass'),(5,'Max with critic')]):
+  for j,(k,r) in enumerate([(0,'Medium, single pass'),(1,'High, single pass'),(5,'Max + local repair'),(3,'Medium → Max')]):
    y=536+j*91
    v=out(d,.6+j*.42,.65)
    a=rows('exp4_agent_ablation')[k]
@@ -348,20 +348,20 @@ def results(t):
    text(p,820,y,r,37,col,'m','l',v)
    text(p,1525,y,'$%.3f'%float(a['mean_usd_per_episode']),40,col,'a','r',v)
    text(p,1836,y,'%.1f%%'%(100*float(a['strict_pass_rate'])),40,col,'a','r',v)
-  rise(p,d,80,966,'The matched study uses historical, metered model outputs. Local replay adds $0 in API fees.',39,fg,'m',2.2)
+  rise(p,d,80,966,'The matched routes compare planning costs. The full conversion also includes visual review.',39,fg,'m',2.2)
  elif t<119:
   d=t-114;u=d/5
-  mast(p,t,'API costs','PROJECTION     /     FIG. 05')
-  rise(p,d,80,200,'Reuse a scene ten times.',78)
-  for j in range(10):
-   x=80+j*177;v=out(d,.08*j,.74);y=round(327+(1-v)*25)
-   q=scale(clip(3,'wide',.1+.08*j),165,180,.52,.55,1.10)
-   if v<1:q=tint(q,val=1-v)
-   p.paste(q,(x,y));line(p,x,y+181,x+165*v,y+181,mint,5)
-  costs=[float(a['usd_per_1k_frames_10x'])for a in rows('exp4_agent_ablation')]
-  rise(p,d,75,650,'$%.3f–$%.3f'%(min(costs),max(costs)),113,mint,'b',.21)
-  rise(p,d,80,783,'projected API cost per 1,000 frame uses',52,fg,'r',.32)
-  text(p,80,958,'Six inference strategies, each amortized over ten uses of every source frame.',35,muted,'r')
+  mast(p,t,'Image agreement','SIX ADDITIONAL VIEWS   /   PER CLIP')
+  rise(p,d,80,200,'Where does the object go?',80)
+  h=study['holdout']
+  for j,(lab,k,col)in enumerate([('Keep the first position','baseline_median_pct',apricot),('Follow the object','median_pct',mint)]):
+   x=80+j*905
+   rise(p,d,x,390,lab,41,fg,'m',.2+.3*j)
+   rise(p,d,x,556,f"{h[k]:.2f}%",125,col,'b',.5+.3*j)
+   line(p,x,700,x+760,700,rule,26)
+   line(p,x,700,x+760*h[k]/max(h['median_pct'],h['baseline_median_pct'])*out(d,.5+.3*j),700,col,26)
+  rise(p,d,80,839,'Median position difference as a fraction of the frame diagonal',44,fg,'m',1.15)
+  rise(p,d,80,935,f"{h['comparable']} comparable views   /   Independent readings by the same model",37,muted,'r',1.6)
  elif t<125:
   d=t-119
   mast(p,t,'Robustness','OPEN LOOP    /    720 TRIALS')
@@ -376,20 +376,20 @@ def results(t):
   rise(p,d,80,961,'Offsets up to 10 mm per axis   /   Varying inertia and friction   /   90 trials per configuration',36,fg,'r',.23)
  elif t<135:
   d=t-125;u=d/10
-  mast(p,t,'Closed-loop behavior cloning','MuJoCo     /     FIG. 06')
-  rise(p,d,76,191,'Can a policy learn to center the pins?',74)
+  mast(p,t,'Closed-loop behavior cloning','MuJoCo     /     FIG. 07')
+  rise(p,d,76,191,'How many demonstrations help?',74)
   text(p,80,295,'60 policies across five tasks   /   3,000 held-out simulation rollouts using privileged state',37,muted,'r')
-  label(p,80,415,'DUAL-PIN INSERTION   /   POLICY SUCCESS')
+  label(p,80,415,'FIVE TASKS   /   MEAN COMPLETION')
   line(p,1300,399,1300,877)
   by=lambda key:[float(r['mean_success_rate'])*100 for r in rows('exp5_policy') if r['embodiment']==key]
-  for j,(a,b) in enumerate(zip(['Direct mapping','One corrected demo','10 variants','25 variants'],by('precision_panda'))):
+  for j,(a,b) in enumerate(zip(['Direct mapping','One corrected demo','10 variants','25 variants'],np.mean([by(k)for k in ('panda','iiwa','precision_panda','dexterous_allegro','mobile_bimanual')],axis=0))):
    x=522;y=521+102*j
    v=out(d,.18+.62*j,1.07);w=520;c=apricot if j==0 else fg if j==1 else mint
    text(p,80,y,a,38,fg,'m')
    line(p,x,y,x+w,y,rule,27)
    if b:line(p,x,y,x+w*v*b/100,y,c,27)
    text(p,1233,y,f'{b:.1f}%',46,c,'b','r',v)
-  label(p,1360,417,'OTHER TASKS  /  25×')
+  label(p,1360,417,'TASK DETAIL  /  25×')
   for j,(a,b)in enumerate([('Cup reorientation','%.1f%%'%by('dexterous_allegro')[-1]),('Mobile tray','%.1f%%'%by('mobile_bimanual')[-1])]):
    rise(p,d,1360,513+188*j,a,35,fg,'m',2+j*.35)
    rise(p,d,1360,600+188*j,b,70,apricot,'b',2.1+j*.35)

@@ -87,8 +87,13 @@ class Renderer:
   def draw(pos,R,color,ar,tag):
    p0=v(pos);r0=v(R)
    self.r.draw(*args,color.ctypes.data,tag,len(ar[1]),*(l.ctypes.data for l in ar),r0.ctypes.data,p0.ctypes.data,*pp)
-  if not ego:
-   for p0,r0,c,a in self.back:draw(p0,r0,c,a,0)
+  if not ego and self.back:
+   # The wide camera and table remain static. Reuse the exact first RGB/depth pass.
+   if not hasattr(self,'table_z'):
+    for p0,r0,c,a in self.back:draw(p0,r0,c,a,0)
+    self.table_z=depth.copy();self.table_rgb=rgb.copy()
+   else:
+    rgb[:]=self.table_rgb;depth[:]=self.table_z
   late=[]
   for entry,pos,R,parts in self.geo:
    if ego and entry and not entry.get('ego',True):continue

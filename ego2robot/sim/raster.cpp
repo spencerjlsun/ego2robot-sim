@@ -1,5 +1,6 @@
 // CPU z-buffer for machines without an offscreen GL context. Coordinates are in metres.
 #include <cmath>
+#include <vector>
 #include <algorithm>
 #include <cstdint>
 using namespace std;
@@ -34,10 +35,11 @@ struct Buffer {
         Vec p=a.p, u=b.p-p,v=c.p-p;
         double det=u.x*v.y-u.y*v.x;
         if(abs(det)<1e-9)return;
-        int l=max(0,(int)floor(min({p.x,b.p.x,c.p.x})));
-        int r=min(w-1,(int)ceil(max({p.x,b.p.x,c.p.x})));
-        int t=max(0,(int)floor(min({p.y,b.p.y,c.p.y})));
-        int bot=min(h-1,(int)ceil(max({p.y,b.p.y,c.p.y})));
+        int l=max(0,(int)ceil(min({p.x,b.p.x,c.p.x})-.5));
+        int r=min(w-1,(int)floor(max({p.x,b.p.x,c.p.x})-.5));
+        int t=max(0,(int)ceil(min({p.y,b.p.y,c.p.y})-.5));
+        int bot=min(h-1,(int)floor(max({p.y,b.p.y,c.p.y})-.5));
+        if(l>r || t>bot)return;
         for(int y=t;y<=bot;y++)for(int x=l;x<=r;x++){
             double dx=x+.5-p.x,dy=y+.5-p.y;
             double s=(dx*v.y-dy*v.x)/det,k=(dy*u.x-dx*u.y)/det;
@@ -90,18 +92,35 @@ extern "C" void draw(int w,int h,double f,float* depth,uint8_t* rgb,uint8_t* mas
         return;
     }
     const Vec key=Vec{.35,-.42,1}.unit(),fill=Vec{-.65,.65,.3}.unit();
+    // Memoize the last normal at each vertex. Keep the split normals at creases.
+    struct Sample { Vertex a,s; int normal; unsigned generation; };
+    static thread_local vector<Sample> memory;
+    static thread_local unsigned gen=0;
+    ++gen;
+    const int count=1+*max_element(faces,faces+nf*3);
+    if ((int)memory.size()<count) memory.resize(count+128);
     for(int i=0;i<nf;i++){
         Vertex a[3],s[3];
         for(int j=0;j<3;j++){
-            auto v=vertices+3*faces[3*i+j], n=normals+3*ni[3*i+j];
-            Vec p=R->mul({v[0],v[1],v[2]})+*pos;
-            Vec N=R->mul({n[0],n[1],n[2]}).unit();
-            double spec=max(0.,N.dot((key+(*eye-p).unit()).unit())); for(int m=0;m<5;m++)spec*=spec;
-            double light=.56+.45*max(0.,N.dot(key))+.23*max(0.,N.dot(fill))+.20*spec;
-            a[j]={view->mul(p-*eye),light};
-            s[j]={view->mul(p-key*((p.z-floor)/key.z)-*eye),1};
+            const int k=faces[3*i+j], l=ni[3*i+j];
+            Sample &e=memory[k];
+            if(e.generation!=gen || e.normal!=l){
+                auto v=vertices+3*k, n=normals+3*l;
+                Vec p=R->mul({v[0],v[1],v[2]})+*pos;
+                Vec N=R->mul({n[0],n[1],n[2]}).unit();
+                double spec=max(0.,N.dot((key+(*eye-p).unit()).unit()));for(int m=0;m<5;m++)spec*=spec;
+                double light=.56+.45*max(0.,N.dot(key))+.23*max(0.,N.dot(fill))+.20*spec;
+                e.a={view->mul(p-*eye),light};
+                e.s={view->mul(p-key*((p.z-floor)/key.z)-*eye),1};
+                e.normal=l;e.generation=gen;
+            }
+            a[j]=e.a;s[j]=e.s;
         }
-        out.clip(a,false);
-        if(group)out.clip(s,true);
+        if(a[0].p.z>=.015 && a[1].p.z>=.015 && a[2].p.z>=.015)out.triangle(a[0],a[1],a[2],false);
+        else out.clip(a,false);
+        if(group){
+            if(s[0].p.z>=.015 && s[1].p.z>=.015 && s[2].p.z>=.015)out.triangle(s[0],s[1],s[2],true);
+            else out.clip(s,true);
+        }
     }
 }

@@ -1,4 +1,4 @@
-"""Paired rigid-registration perturbations of the 32 native V8 replays.
+"""Paired rigid-registration perturbations of the primary and extended native V8 replays.
 
 The independent unit is a source episode. A draw offsets the entire recorded
 object path and its TCP targets in world XY. Both methods keep the original
@@ -6,7 +6,7 @@ base and finger states, clock and tool orientations. The outcome is feasibility
 of all frames, with no simulator feedback or object dynamics.
 """
 import argparse
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor,wait,FIRST_COMPLETED
 import csv
 from datetime import datetime, timezone
 import hashlib
@@ -14,7 +14,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from time import perf_counter
+from time import perf_counter,sleep,time
 
 for key in ('OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS','OPENBLAS_NUM_THREADS'):
     os.environ[key]='1'
@@ -110,6 +110,7 @@ def metrics(s,q,nominal,goal,rotation,mounts,origin,heading,object_anchor):
 
 def run(job):
     path,index=job
+    begin=time()
     t0=perf_counter()
     meta,a,digest=load(path)
     robot=meta['robot']
@@ -132,7 +133,6 @@ def run(job):
     # Reapply each original object-relative approach offset after translation.
     offset=targets-anchor[:,None]
     nominal=metrics(s,q,original,targets,rot,mounts,origin,heading,anchor)
-    assert nominal['motion_pass'],(path,nominal)
     rng=np.random.default_rng(SEED+index)
     rows=[]
     nonarm=np.setdiff1d(np.arange(s.model.nq),s.indices(sum(s.arms,[])))
@@ -152,7 +152,8 @@ def run(job):
         revised=metrics(s,out,fk(s,out),goals,rot,mounts,origin,heading,shifted)
         rows.append(dict(**base_row,method='retarget_ik',**revised))
     ep=dict(episode_id=path.name,robot=robot,frames=len(q),draws=DRAWS,
-            input_sha256=digest,wall_s=perf_counter()-t0,
+            input_sha256=digest,wall_s=perf_counter()-t0,start_unix_s=begin,end_unix_s=time(),
+            nominal_motion_pass=nominal['motion_pass'],nominal_failures=nominal['failures'],
             nominal_max_mm=nominal['max_error_mm'])
     for method in ('fixed_q','retarget_ik'):
         subset=[r for r in rows if r['method']==method]
@@ -170,39 +171,106 @@ def summarize(rows):
                 failures_per_check={k:sum(k in r['failures'].split('|') for r in rows)
                     for k in ('tracking','workspace','speed','limits','geometry')})
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--episodes',type=Path,default=ROOT/'results/native/episodes')
-    parser.add_argument('--results',type=Path,default=ROOT/'results')
-    parser.add_argument('--workers',type=int,default=2)
-    args=parser.parse_args()
-    paths=sorted(p for p in args.episodes.iterdir() if (p/'replay.npz').exists())
-    assert len(paths)==32
-    start=perf_counter()
-    runtime=dict(start_utc=datetime.now(timezone.utc).isoformat(),workers=args.workers,tokens=0,api_usd=0)
-    with ProcessPoolExecutor(args.workers) as pool:
-        data=list(pool.map(run,[(path,i) for i,path in enumerate(paths)]))
-    eps=[r for r,_ in data]
-    rows=[r for _,seq in data for r in seq]
-    assert len(rows)==32*DRAWS*2
-    args.results.mkdir(exist_ok=True,parents=True)
-    dump_csv(args.results/'native_sensitivity.csv',eps)
-    dump_csv(args.results/'native_sensitivity_runs.csv',rows)
+def cohorts():
+    ids=Path(__file__).with_name('native_primary_ids.txt').read_text().split()
+    with (ROOT/'corpus/manifest.csv').open() as f:
+        all_eids={r['episode_id'] for r in csv.DictReader(f)}
+    assert len(ids)==len(set(ids))==32 and len(all_eids)==135 and set(ids)<=all_eids
+    # Keep the same controlled draws on shared episodes, irrespective of render order.
+    return ids,ids+sorted(all_eids-set(ids))
+
+def active_time(eps,workers):
+    intervals=sorted((v['start_unix_s'],v['end_unix_s']) for v in eps)
+    active=0.
+    end=0.
+    for a,b in intervals:
+        active+=max(0.,b-max(end,a))
+        end=max(end,b)
+    convert=lambda timestamp:datetime.fromtimestamp(timestamp,timezone.utc).isoformat()
+    return dict(start_utc=convert(intervals[0][0]),end_utc=convert(end),wall_s=active,
+                worker_s=sum(v['wall_s'] for v in eps),span_s=end-intervals[0][0],workers=workers,
+                api_usd=0,tokens=0,
+                scope='Union of active simulation intervals, excluding idle waits for the next replay.')
+
+def emit(args,label,ids,data):
+    eps=[data[eid][0] for eid in ids]
+    rows=[r for eid in ids for r in data[eid][1]]
+    assert len(rows)==len(ids)*DRAWS*2
+    dump_csv(args.results/(label+'.csv'),eps)
+    dump_csv(args.results/(label+'_runs.csv'),rows)
     result=dict(episodes=len(eps),draws_per_episode=DRAWS,limits=LIMITS,
+        nominal_motion_pass=sum(e['nominal_motion_pass'] for e in eps),
         unit='World XY registration shift, m. One shared shift per path and pair.',
-        distribution='Independent U[-0.01,0.01] per axis. PCG64 seed 62000 + sorted episode index.',
+        distribution='Independent U[-0.01,0.01] per axis. PCG64 seed 62000 + row index. Primary IDs first, then remaining IDs in alphabetical order.',
         outcome='All-frame motion feasibility at 20 Hz. Scripted objects. Arm overlap includes self, other arm and table.',
         fixed_q=summarize(rows[::2]),retarget_ik=summarize(rows[1::2]))
     delta=np.array([(r['retarget_ik_pass']-r['fixed_q_pass'])/DRAWS for r in eps])
     rng=np.random.default_rng(31047)
     bootstrap=rng.choice(delta,(10000,len(eps)),replace=True).mean(1)
-    result.update(paired_pass_difference=float(delta.mean()),episode_bootstrap_95=np.quantile(bootstrap,[.025,.975]).tolist(),
+    result.update(paired_pass_difference=float(delta.mean()),
+                  episode_bootstrap_95=np.quantile(bootstrap,[.025,.975]).tolist(),
                   bootstrap='Paired episode resampling, percentile interval, seed 31047, 10,000 samples.')
-    runtime.update(end_utc=datetime.now(timezone.utc).isoformat(),wall_s=perf_counter()-start)
+    runtime=active_time(eps,args.workers)
     result['timings']=runtime
-    for name,obj in [('native_sensitivity_summary',result),('native_sensitivity_runtime',runtime)]:
-        (args.results/(name+'.json')).write_text(json.dumps(obj,indent=2)+'\n')
-    print(result)
+    for name,obj in [(label+'_summary',result),(label+'_runtime',runtime)]:
+        dest=args.results/(name+'.json')
+        tmp=dest.with_suffix('.tmp')
+        tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n')
+        tmp.replace(dest)
+    print('summary',label,result,flush=True)
 
+def version(path):
+    marker=path/'validation.json'
+    files=[path/'task_analysis.json',path/'replay.npz',marker]
+    if not marker.is_file() or not all(p.is_file() for p in files):return None
+    return tuple((p.stat().st_mtime_ns,p.stat().st_size) for p in files)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--episodes',type=Path,default=ROOT/'results/native/episodes')
+    parser.add_argument('--results',type=Path,default=ROOT/'results')
+    parser.add_argument('--workers',type=int,default=2)
+    parser.add_argument('--cohort',choices=['primary','all'],default='primary')
+    parser.add_argument('--watch',action='store_true',help='Process scenes when validation.json becomes available.')
+    args=parser.parse_args()
+    primary,extended=cohorts()
+    ids=primary if args.cohort=='primary' else extended
+    args.results.mkdir(exist_ok=True,parents=True)
+    data={}
+    versions={}
+    outstanding={}
+    emitted=False
+    with ProcessPoolExecutor(args.workers) as pool:
+        while True:
+            for eid in ids:
+                if eid in data and version(args.episodes/eid)!=versions[eid]:
+                    del data[eid]
+                    if eid in primary:emitted=False
+            if not emitted and all(k in data for k in primary):
+                emit(args,'native_sensitivity',primary,data)
+                emitted=True
+            if all(k in data for k in ids):
+                if args.cohort=='all':
+                    emit(args,'native_sensitivity_all',extended,data)
+                break
+            for i,eid in enumerate(ids):
+                if len(outstanding)>=args.workers:break
+                if eid in data or eid in outstanding.values():continue
+                path=args.episodes/eid
+                stamp=version(path)
+                if not stamp:
+                    if not args.watch:raise FileNotFoundError(path/'validation.json')
+                    continue
+                versions[eid]=stamp
+                outstanding[pool.submit(run,(path,i))]=eid
+            if not outstanding:
+                sleep(5)
+                continue
+            done,_=wait(outstanding,return_when=FIRST_COMPLETED)
+            for future in done:
+                eid=outstanding.pop(future)
+                if versions[eid]==version(args.episodes/eid):
+                    data[eid]=future.result()
+                    print('completed',len(data),'of',len(ids),flush=True)
 if __name__=='__main__':
     main()

@@ -1,4 +1,4 @@
-"""Kinematic transfer of the complete stationary, single-arm V8 subset.
+"""Kinematic transfer on the matched 20 stationary, single-arm registrations.
 
 This experiment preserves the target TCP track, scene, camera, object trajectory,
 source-frame indices and timing. Parallel jaws can exchange their two opposing
@@ -8,6 +8,7 @@ fresh IK and FK with the original robot meshes and joint limits.
 import argparse
 import csv
 from concurrent.futures import ProcessPoolExecutor
+from datetime import datetime,timezone
 import hashlib
 import json
 from pathlib import Path
@@ -29,8 +30,9 @@ TARGETS = ['panda','iiwa','ur5e','dexterous_allegro']
 RESULTS = ROOT / 'results'
 STILLS = RESULTS / 'exp2_native_stills'
 TRACES = RESULTS / 'exp2_native_runs'
-COHORT = [k for k,d in CASES.items() if REGISTRY[d['robot']].arms==1 and not REGISTRY[d['robot']].mobile]
-assert len(COHORT)==20
+COHORT = read(ROOT/'inputs'/'exp2_native_ids.json')
+assert len(COHORT)==len(set(COHORT))==20
+assert all(REGISTRY[CASES[k]['robot']].arms==1 and not REGISTRY[CASES[k]['robot']].mobile for k in COHORT)
 
 def setup(src, eid, robot):
     path = src/eid
@@ -39,6 +41,8 @@ def setup(src, eid, robot):
     log = read(path/'motion_correction_log.json')
     mount = log['mount_candidates'][log['choice']]
     assert meta['native_only'] and meta['robot']==g['robot']==CASES[eid]['robot']
+    raw = read(RESULTS/'inference'/'max'/(eid+'.json'))
+    assert raw['signature']==g['source_signature'] and raw['source_sha256']==meta['sha256']
     assert 'adapter' not in g and 'links' not in g
     with np.load(path/'replay.npz',allow_pickle=False) as archive:
         arrays = {k:archive[k] for k in archive.files}
@@ -104,9 +108,8 @@ def evaluate(s,f,axes):
     return penalty,row,traces
 
 def still(src,eid,s,f,coordinates,i):
-    from importlib import import_module
+    from plans import registered as mod
     from preview import clean,frame
-    mod = import_module(f.g['native_module'].replace('native_',''))
     plate = cv2.imread(str(src/eid/'plate.png'))
     idx = int(round(f.X[i]))
     if f.g.get('dynamic'):
@@ -127,10 +130,7 @@ def still(src,eid,s,f,coordinates,i):
         assert cv2.imwrite(str(STILLS/name),cv2.resize(image,(w,h),interpolation=cv2.INTER_AREA))
 
 def preview_index(eid,f):
-    # An iiwa link fully occludes the fixed camera during the whisk contact.
-    # Use the same early retreat instant on all four arms for that still only.
-    if eid=='v6_whisk_batter':
-        return 145
+    # Compare every robot at the same source-relative instant, retaining occlusions.
     active = np.flatnonzero(f.closures[:,0]>.86)
     return int(active[len(active)//2]) if len(active) else len(f.X)//2
 
@@ -175,6 +175,8 @@ def summary(rows):
 
 def run(src,workers):
     start = time.perf_counter()
+    begin = datetime.now(timezone.utc).isoformat()
+    hashes = source_hashes(src,COHORT)
     for p in [TRACES,STILLS]:
         p.mkdir(parents=True,exist_ok=True)
     with ProcessPoolExecutor(workers) as pool:
@@ -182,14 +184,18 @@ def run(src,workers):
     novel = [r for r in rows if not r['reference']]
     controls = [r for r in rows if r['reference']]
     assert len(novel)==60 and len(controls)==20
+    current=source_hashes(src,COHORT)
+    changed=[k for k in hashes if hashes[k]!=current[k]]
+    assert not changed, 'Changed native transfer inputs '+str(changed)
+    assert all(hashes[r['episode_id']+'/replay.npz']==r['replay_sha256'] for r in rows)
     with (RESULTS/'exp2_native_transfer.csv').open('w',newline='') as output:
         table = csv.DictWriter(output,list(rows[0]))
         table.writeheader()
         table.writerows(rows)
-    write(INDEX,source_hashes(src,COHORT))
+    write(INDEX,hashes)
     report = dict(all_pairs=summary(rows),references=summary(controls),transfers=summary(novel),
         targets={k:summary([r for r in novel if r['target_embodiment']==k]) for k in TARGETS},
-        cohort=COHORT,source='V8 stationary single-arm scene plans and native TCP tracks',
+        cohort=COHORT,source='Twenty matched stationary single-arm scene plans and TCP tracks from the current run',
         invariants='TCP positions, task objects, camera, base, timestamps and reference geometry remain fixed. '
         'Parallel jaws may swap contact pads using one constant half-turn around the approach axis. '
         'Native Allegro uses its finger synergy. The precision reference uses standard Panda jaws.',
@@ -199,6 +205,7 @@ def run(src,workers):
         'The 88 controlled trials separately measure object-state outcomes.')
     write(RESULTS/'exp2_native_summary.json',report)
     runtime = dict(wall_s=time.perf_counter()-start,workers=workers,pairs=len(rows),
+        start_utc=begin,end_utc=datetime.now(timezone.utc).isoformat(),
         solver_worker_s=sum(r['solver_wall_s'] for r in rows),images=2*len(rows),
         new_api_calls=0,new_api_tokens=0,new_api_usd=0)
     write(RESULTS/'exp2_native_runtime.json',runtime)
@@ -207,6 +214,5 @@ def run(src,workers):
 if __name__=='__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--workers',type=int,default=2)
-    cli.add_argument('--episodes',type=Path,default=RESULTS/'native/episodes')
     opt = cli.parse_args()
-    run(opt.episodes.resolve(),opt.workers)
+    run(RESULTS/'native/episodes',opt.workers)

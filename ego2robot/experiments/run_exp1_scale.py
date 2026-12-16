@@ -1,4 +1,4 @@
-"""Recompile archived Max interpretations and candidate repairs, then audit every projection."""
+"""Fresh V8 episode compilation and verifier-driven local repair."""
 import os
 os.environ.update(VECLIB_MAXIMUM_THREADS='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
 from concurrent.futures import ProcessPoolExecutor
@@ -82,10 +82,11 @@ def row_for(r, result):
         or result['baseline_mode']!='astra_corrected' or not 0<=result['repair_rounds']<=2):
         raise ValueError('incompatible episode')
     ledger = costs()
-    calls = [ledger[cid] for cid in result['call_ids']]
-    current = set(result.get('current_call_ids',result['call_ids']))
+    calls = [c for c in ledger.values() if c['episode_id']==eid and c['stage'] in ('registration','review')]
+    rc = read(RESULTS/'inference/review'/(eid+'.json'))
+    current = set(result.get('current_call_ids',result['call_ids'])) | set(rc['call_ids'])
     parsed = [c for c in calls if c['parsed'] and c['call_id'] in current]
-    expected = {'perception',*(f'critic_{i+1}' for i in range(result['repair_rounds']))}
+    expected = {'registration','review'}
     if not expected.issubset({c['stage'] for c in parsed}) or any(
             c['episode_id']!=eid or c['embodiment']!=robot or c['requested_effort']!='max'
             or c['model']!=MODEL or (c['parsed'] and c['call_id'] in current and (c['response_model']!=MODEL or
@@ -142,146 +143,116 @@ def consolidate(rows):
         raise ValueError('duplicate call linkage')
     dump(RESULTS/'exp1_summary.json',totals(rows))
 
-def replay_episode(item):
-    r,raw=item
+from copy import deepcopy
+from agent.registration import make_spec
+from agent import scene_compiler as sc
+from scipy.optimize import least_squares
+def infer(r,effort):
     eid=r['episode_id']
-    assert eid==raw['id']
-    folder=EPISODES/eid
-    folder.mkdir(parents=True,exist_ok=True)
-    for name in ['initial_spec','proposal_1','proposal_2']:
-        if name in raw: dump(folder/(name+'.json'),raw[name])
-    dump(folder/'motion.json',raw['meta'])
-    old_res=raw
-    old_hist=[{'baseline_id':raw['baseline']}]+[dict(patch={'abstain':('proposal_'+str(i)) not in raw}) for i in range(1,raw['rounds']+1)]
-    robot = r["primary_embodiment"]
-    folder = EPISODES / eid
-    clip = ROOT / "corpus" / r["local_path"]
-    if hashlib.sha256(clip.read_bytes()).hexdigest() != r["sha256"]:
-        raise ValueError(f"checksum mismatch: {eid}")
-
-    meta = read(folder / "motion.json")
-    meta.update(
-        episode_id=eid,
-        task_family=r["task_family"],
-        task_label=r["task_label"],
-        target_embodiment=robot,
-    )
-
-
-    initial_spec = read(folder / "initial_spec.json")
-    timings = []
-
-    t0 = time.monotonic()
-    spec = initial_spec
-    run = compile_scene(spec, robot, "astra_corrected", meta["resolution"])
-    timings.append(time.monotonic() - t0)
-
-    new_hist = [
-        dict(
-            round=0,
-            baseline_id=old_hist[0]["baseline_id"],
-            metrics=run[2],
-            issues=faults(run[2], REPROJECTION_PX),
-            accepted=True,
-        )
-    ]
-
-    for idx_r in range(1, len(old_hist)):
-        prev_entry = old_hist[idx_r]
-        patch = prev_entry["patch"]
-        entry = dict(round=idx_r, patch=patch, accepted=False)
-        if patch.get("abstain") is True or not (folder / f"proposal_{idx_r}.json").exists():
-            entry["rejected"] = prev_entry.get("rejected", "abstained")
-            new_hist.append(entry)
-            continue
-        proposal = read(folder / f"proposal_{idx_r}.json")
-        started = time.monotonic()
-        try:
-            candidate = compile_scene(proposal, robot, "astra_corrected", meta["resolution"])
-        except (ValueError, RuntimeError) as exc:
-            entry["rejected"] = str(exc)
-        else:
-            entry.update(metrics=candidate[2], issues=faults(candidate[2], REPROJECTION_PX))
-            prev_issues = set(new_hist[[a for a in new_hist if a["accepted"]][-1]["round"]]["issues"])
-            new_faults = set(entry["issues"]) - prev_issues
-            if new_faults:
-                entry["rejected"] = "new failed checks: " + ", ".join(sorted(new_faults))
-            elif rank(candidate[2], REPROJECTION_PX) < rank(run[2], REPROJECTION_PX):
-                spec, run = proposal, candidate
-                entry["accepted"] = True
-            else:
-                entry["rejected"] = "no verifier improvement"
-        finally:
-            timings.append(time.monotonic() - started)
-        new_hist.append(entry)
-
-    scene, commands, metrics, trace = run
-    dump(folder / "history.json", new_hist)
-    dump(folder / "SelectiveWorldSpec.json", spec)
-    dump(folder / "world_spec.json", scene.world)
-    dump(folder / "commands.json", commands)
-    np.savez_compressed(folder / "trace.npz", time_s=[t for t, _ in trace], qpos=[q for _, q in trace])
-
-    initial_m = new_hist[0]["metrics"]
-    result = dict(
-        episode_id=eid,
-        task_family=meta["task_family"],
-        embodiment=robot,
-        effort="max",
-        baseline_mode="astra_corrected",
-        critic_enabled=True,
-        call_ids=old_res["call_ids"],
-        current_call_ids=old_res.get("current_call_ids", old_res["call_ids"]),
-        initial=initial_m,
-        final=metrics,
-        repair_rounds=len(new_hist) - 1,
-        task_success_lift=int(metrics["task_success"]) - int(initial_m["task_success"]),
-        remaining_issues=faults(metrics, REPROJECTION_PX),
-        predicate=scene.world["task_family"],
-        limitations=spec["limitations"],
-        omitted_objects=scene.world["unmodeled_objects"],
-        render_verified=old_res.get("render_verified", False),
-        sim_wall_s=sum(timings),
-        simulation_times_s=timings,
-        background_preservation_ratio=None,
-        source_sha256=r["sha256"],
-        adaptation_strategies=[a["adaptation_strategy"] for a in spec["embodiment_adaptations"]],
-    )
-    dump(folder / "result.json", result)
-
-    return eid
-
-def project(r):
-    from sim.embodiments import compose_scene
-    folder=EPISODES/r['episode_id']
-    result=read(folder/'result.json')
-    spec=read(folder/'SelectiveWorldSpec.json')
-    scene=compose_scene(result['embodiment'],read(folder/'world_spec.json'))
-    with np.load(folder/'trace.npz') as t:
-        trace=list(zip(t['time_s'],t['qpos']))
-    counts,pixels=preservation(scene,trace,ROOT/'corpus'/r['local_path'],spec,read(folder/'motion.json'))
-    result['background_preservation_ratio']=sum(counts)/(len(counts)*pixels)
-    result['projected_frames']=len(counts)
-    dump(folder/'plate_pixels.json',dict(observed=counts,pixels_per_frame=pixels))
-    dump(folder/'result.json',result)
-    return row_for(r,result)
-
-def main():
-    rows=manifest()
-    start=time.monotonic()
-    timing=RESULTS/'exp1_timing.json'
-    with ProcessPoolExecutor(int(os.environ.get('WORKERS','3'))) as pool:
-        if '--project' not in sys.argv:
-            with gzip.open(ROOT/'inputs/candidates.jsonl.gz','rt') as f:
-                for i,eid in enumerate(pool.map(replay_episode, zip(rows,map(json.loads,f)))):
-                    print('Simulation',i+1,eid,round(time.monotonic()-start,3),flush=True)
-            dump(timing,dict(compile_s=time.monotonic()-start))
-        if '--physics' in sys.argv:return
+    raw=read(RESULTS/'inference'/effort/(eid+'.json'))
+    meta=read(ROOT/'inputs/frames'/eid/'motion.json')
+    assert raw['source_sha256']==r['sha256']==meta['source_sha256'] and raw['image_sha256']==meta['image_sha256']
+    assert raw['effort']==effort and raw['episode_id']==eid
+    assert hashlib.sha256((ROOT/'corpus'/r['local_path']).read_bytes()).hexdigest()==r['sha256']
+    call=read(ROOT/'ledger/raw_calls'/(raw['call_ids'][-1]+'.json'))
+    assert call['response_effort']==effort and call['parsed'] and call['total_tokens'] and call['response_model']==MODEL
+    meta.update(episode_id=eid,task_family=r['task_family'],task_label=r['task_label'],target_embodiment=r['primary_embodiment'])
+    return raw,meta,make_spec(r,raw,meta)
+def camera_refit(spec,res):
+    cam=spec['selective_partition']['camera_fit']
+    initial=np.r_[cam['cam_pos_m'],cam['cam_target_m'],cam['fovy_deg']]
+    def error(x):
+        c=sc.calibration(dict(pos=x[:3],target=x[3:6],fovy=x[6],landmarks=cam['2D_landmarks']),res)
+        pts=np.column_stack([c['landmarks'],np.ones(len(c['landmarks']))])@c['world_to_camera'].T@np.array(c['K']).T
+        return np.r_[(pts[:,:2]/np.maximum(pts[:,2:],.02)-c['pixels']).ravel(),(x-initial)*[80,80,80,80,80,80,1.5]]
+    radius=np.array([.2,.13,.2,.13,.13,.13,min(initial[6]*.48,12.)])
+    x=least_squares(error,initial,bounds=(initial-radius,initial+radius),max_nfev=32).x
+    cam.update(cam_pos_m=x[:3],cam_target_m=x[3:6],fovy_deg=x[6])
+def repair(spec,run,res,i):
+    cand=deepcopy(spec);p=cand['plan'];s,cmd,m,trace=run;family=s.world['task_family']
+    issues=faults(m)
+    if 'reprojection_err_px'in issues:camera_refit(cand,res)
+    if m['task_success'] and set(issues)=={'reprojection_err_px'}:return cand
+    p['speed_scale']=.83 if i==1 else .65
+    if family=='pick_place':
+        p['closure']=1. if i==1 else .86
+        p['lift_m']=.145 if i==1 else .185
+        if i==2:p['grasp_offset_m']=[-.004,0,.004]
+    elif family=='cap':
+        p['cycles']=5+i
+        if i==2:p['grasp_offset_m']=[0,0,-.004]
+    elif family in ('precision_insert','collar'):p['insert_depth_m']=.01 if i==1 else .008
+    elif family in ('tray_transport','mobile_bimanual'):
+        p['lift_m']=.132
+        if i==2:p['grasp_offset_m']=[0,0,-.004]
+    elif family=='drawer':p['grasp_offset_m']=[.004*(-1)**i,0,.003]
+    return cand
+def process(r):
+    eid=r['episode_id'];folder=EPISODES/eid;folder.mkdir(parents=True,exist_ok=True)
+    raw,meta,spec=infer(r,'max');robot=r['primary_embodiment'];res=meta['resolution']
+    dump(folder/'motion.json',meta);dump(folder/'initial_spec.json',spec)
+    timings=[];hist=[]
+    for i in range(3):
         t=time.monotonic()
-        records=[]
-        for i,row in enumerate(pool.map(project,rows)):
-            print('Projection',i+1,row['episode_id'],round(time.monotonic()-t,3),flush=True)
-            records.append(row)
-        consolidate(records)
-        dump(timing,dict(**{k:v for k,v in read(timing).items() if k=='compile_s'},projection_s=time.monotonic()-t))
-if __name__=='__main__':main()
+        if i and not faults(run[2]):break
+        candidate=repair(spec,run,res,i) if i else spec
+        if i:dump(folder/f'proposal_{i}.json',candidate)
+        entry=dict(round=i,accepted=False)
+        if i:entry['patch']=dict(plan=candidate['plan'],camera_fit=candidate['selective_partition']['camera_fit'])
+        else:entry['baseline_id']=raw['signature']
+        try:
+            trial=compile_scene(candidate,robot,resolution=res)
+            issues=faults(trial[2]);entry.update(metrics=trial[2],issues=issues)
+            if not i or (set(issues)<=set(faults(run[2])) and rank(trial[2],REPROJECTION_PX)<rank(run[2],REPROJECTION_PX)):
+                spec,run=candidate,trial;entry['accepted']=True
+            else:entry['rejected']='no Pareto improvement'
+        except (ValueError,RuntimeError) as e:
+            if not i:raise
+            entry['rejected']=str(e)
+        timings.append(time.monotonic()-t);hist.append(entry)
+    scene,commands,metrics,trace=run
+    for name,val in [('history',hist),('SelectiveWorldSpec',spec),('world_spec',scene.world),('commands',commands)]:dump(folder/(name+'.json'),val)
+    np.savez_compressed(folder/'trace.npz',time_s=[t for t,_ in trace],qpos=[q for _,q in trace])
+    result=dict(episode_id=eid,task_family=r['task_family'],embodiment=robot,effort='max',baseline_mode='astra_corrected',critic_enabled=True,critic='trace_constrained_local_search',call_ids=raw['call_ids'],current_call_ids=raw['call_ids'],initial=hist[0]['metrics'],final=metrics,repair_rounds=len(hist)-1,task_success_lift=int(metrics['task_success'])-int(hist[0]['metrics']['task_success']),remaining_issues=faults(metrics),predicate=scene.world['task_family'],limitations=spec['limitations'],omitted_objects=scene.world['unmodeled_objects'],render_verified=False,sim_wall_s=sum(timings),simulation_times_s=timings,background_preservation_ratio=None,source_sha256=r['sha256'],signature=raw['signature'],adaptation_strategies=[k['adaptation_strategy']for k in spec['embodiment_adaptations']])
+    dump(folder/'result.json',result)
+    print(eid,result['predicate'],metrics['task_success'],result['remaining_issues'],round(sum(timings),2),flush=True)
+    return eid
+def matched():
+    ids=read(ROOT/'inputs/matched.json')['exp4'];rows={r['episode_id']:r for r in manifest()};pairs=[]
+    for e in ['medium','high']:
+        for eid in ids:
+            r=rows[eid];a,m,s=infer(r,e)
+            pairs.append(dict(episode_id=eid,effort=e,embodiment=r['primary_embodiment'],resolution=m['resolution'],source_sha256=r['sha256'],call_ids=a['call_ids'],spec=s))
+    dump(ROOT/'inputs/exp4_inputs.json',dict(episodes=ids,interpretations=pairs))
+def finish():
+    rows=manifest();paired=[];full=[]
+    for r in rows:
+        eid=r['episode_id'];folder=EPISODES/eid;res=read(folder/'result.json')
+        v=read(RESULTS/'native/episodes'/eid/'validation.json')
+        res.update(background_preservation_ratio=v['unmasked_plate_fraction'],render_verified=True,projected_frames=v['frames'])
+        dump(folder/'result.json',res)
+        row=row_for(r,res);full.append(row)
+        paired.append(dict(episode_id=eid,family=r['task_family'],physics_pre=int(res['initial']['task_success']),physics_post=int(res['final']['task_success']),strict_pre=int(row['initial_task_success']),strict_post=int(row['final_task_success'])))
+    with (RESULTS/'paired.csv').open('w',newline='')as f:
+        writer=csv.DictWriter(f,list(paired[0]));writer.writeheader();writer.writerows(paired)
+    consolidate(full)
+if __name__=='__main__':
+    import argparse,traceback
+    p=argparse.ArgumentParser();p.add_argument('ids',nargs='*');p.add_argument('--workers',type=int,default=2);p.add_argument('--watch',action='store_true');p.add_argument('--matched',action='store_true');p.add_argument('--finish',action='store_true')
+    args=p.parse_args()
+    if args.matched:matched()
+    elif args.finish:finish()
+    else:
+        t=time.time();allrows=manifest()
+        waiting={r['episode_id']:r for r in allrows if r['episode_id']in args.ids or (not args.ids and not (EPISODES/r['episode_id']/'result.json').exists())}
+        with ProcessPoolExecutor(args.workers)as pool:
+            while waiting:
+                batch=[eid for eid in waiting if (RESULTS/'inference/max'/(eid+'.json')).exists()]
+                if batch:
+                    jobs={eid:pool.submit(process,waiting.pop(eid))for eid in batch}
+                    for eid,job in jobs.items():
+                        try:job.result()
+                        except Exception:print('ERROR',eid,flush=True);traceback.print_exc()
+                elif not args.watch:break
+                else:time.sleep(3)
+        dump(RESULTS/('timing-'+str(int(t))+'.json'),dict(start=t,wall_s=time.time()-t))

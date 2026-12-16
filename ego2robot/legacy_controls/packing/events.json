@@ -1,0 +1,466 @@
+{
+  "first": 155,
+  "last": 2015,
+  "movements": [
+    {
+      "cycle": 1,
+      "direction": "in",
+      "to_frame": 255,
+      "tube": {
+        "on": 201,
+        "off": 232,
+        "end_uv": [
+          597,
+          321
+        ],
+        "end_deg": 28.4
+      },
+      "sponge": {
+        "on": 201,
+        "off": 235,
+        "end_uv": [
+          684,
+          309
+        ],
+        "end_deg": 3.7
+      }
+    },
+    {
+      "cycle": 1,
+      "direction": "out",
+      "to_frame": 350,
+      "tube": {
+        "on": 275,
+        "off": 316,
+        "end_uv": [
+          456,
+          408
+        ],
+        "end_deg": 2.0
+      },
+      "sponge": {
+        "on": 275,
+        "off": 318,
+        "end_uv": [
+          840,
+          386
+        ],
+        "end_deg": -11.0
+      }
+    },
+    {
+      "cycle": 2,
+      "direction": "in",
+      "to_frame": 443,
+      "tube": {
+        "on": 383,
+        "off": 419,
+        "end_uv": [
+          610,
+          318
+        ],
+        "end_deg": 16.5
+      },
+      "sponge": {
+        "on": 383,
+        "off": 418,
+        "end_uv": [
+          671,
+          307
+        ],
+        "end_deg": 4.7
+      }
+    },
+    {
+      "cycle": 2,
+      "direction": "out",
+      "to_frame": 549,
+      "tube": {
+        "on": 467,
+        "off": 527,
+        "end_uv": [
+          455,
+          463
+        ],
+        "end_deg": 0.8
+      },
+      "sponge": {
+        "on": 467,
+        "off": 528,
+        "end_uv": [
+          843,
+          450
+        ],
+        "end_deg": -11.3
+      }
+    },
+    {
+      "cycle": 3,
+      "direction": "in",
+      "to_frame": 637,
+      "tube": {
+        "on": 579,
+        "off": 612,
+        "end_uv": [
+          594,
+          309
+        ],
+        "end_deg": 15.1
+      },
+      "sponge": {
+        "on": 578,
+        "off": 611,
+        "end_uv": [
+          681,
+          302
+        ],
+        "end_deg": 0.3
+      }
+    },
+    {
+      "cycle": 3,
+      "direction": "out",
+      "to_frame": 727,
+      "tube": {
+        "on": 658,
+        "off": 702,
+        "end_uv": [
+          457,
+          423
+        ],
+        "end_deg": 63.7
+      },
+      "sponge": {
+        "on": 658,
+        "off": 701,
+        "end_uv": [
+          837,
+          404
+        ],
+        "end_deg": -38.7
+      }
+    },
+    {
+      "cycle": 4,
+      "direction": "in",
+      "to_frame": 807,
+      "tube": {
+        "on": 753,
+        "off": 791,
+        "end_uv": [
+          609,
+          311
+        ],
+        "end_deg": 27.3
+      },
+      "sponge": {
+        "on": 753,
+        "off": 790,
+        "end_uv": [
+          676,
+          296
+        ],
+        "end_deg": 1.6
+      }
+    },
+    {
+      "cycle": 4,
+      "direction": "out",
+      "to_frame": 901,
+      "tube": {
+        "on": 828,
+        "off": 891,
+        "end_uv": [
+          469,
+          427
+        ],
+        "end_deg": -74.9
+      },
+      "sponge": {
+        "on": 828,
+        "off": 892,
+        "end_uv": [
+          833,
+          431
+        ],
+        "end_deg": -58.7
+      }
+    },
+    {
+      "cycle": 5,
+      "direction": "in",
+      "to_frame": 990,
+      "tube": {
+        "on": 938,
+        "off": 972,
+        "end_uv": [
+          605,
+          311
+        ],
+        "end_deg": 37.1
+      },
+      "sponge": {
+        "on": 937,
+        "off": 971,
+        "end_uv": [
+          681,
+          292
+        ],
+        "end_deg": 1.4
+      }
+    },
+    {
+      "cycle": 5,
+      "direction": "out",
+      "to_frame": 1078,
+      "tube": {
+        "on": 1011,
+        "off": 1051,
+        "end_uv": [
+          463,
+          431
+        ],
+        "end_deg": 22.6
+      },
+      "sponge": {
+        "on": 1012,
+        "off": 1051,
+        "end_uv": [
+          845,
+          430
+        ],
+        "end_deg": -27.7
+      }
+    },
+    {
+      "cycle": 6,
+      "direction": "in",
+      "to_frame": 1158,
+      "tube": {
+        "on": 1100,
+        "off": 1134,
+        "end_uv": [
+          589,
+          291
+        ],
+        "end_deg": 28.5
+      },
+      "sponge": {
+        "on": 1092,
+        "off": 1133,
+        "end_uv": [
+          663,
+          283
+        ],
+        "end_deg": -13.2
+      }
+    },
+    {
+      "cycle": 6,
+      "direction": "out",
+      "to_frame": 1240,
+      "tube": {
+        "on": 1179,
+        "off": 1219,
+        "end_uv": [
+          465,
+          431
+        ],
+        "end_deg": 17.6
+      },
+      "sponge": {
+        "on": 1179,
+        "off": 1219,
+        "end_uv": [
+          823,
+          430
+        ],
+        "end_deg": -29.2
+      }
+    },
+    {
+      "cycle": 7,
+      "direction": "in",
+      "to_frame": 1321,
+      "tube": {
+        "on": 1260,
+        "off": 1297,
+        "end_uv": [
+          577,
+          286
+        ],
+        "end_deg": 33.0
+      },
+      "sponge": {
+        "on": 1260,
+        "off": 1292,
+        "end_uv": [
+          654,
+          271
+        ],
+        "end_deg": -20.6
+      }
+    },
+    {
+      "cycle": 7,
+      "direction": "out",
+      "to_frame": 1412,
+      "tube": {
+        "on": 1342,
+        "off": 1388,
+        "end_uv": [
+          475,
+          482
+        ],
+        "end_deg": 29.7
+      },
+      "sponge": {
+        "on": 1343,
+        "off": 1388,
+        "end_uv": [
+          823,
+          452
+        ],
+        "end_deg": -29.1
+      }
+    },
+    {
+      "cycle": 8,
+      "direction": "in",
+      "to_frame": 1500,
+      "tube": {
+        "on": 1438,
+        "off": 1477,
+        "end_uv": [
+          588,
+          295
+        ],
+        "end_deg": 13.7
+      },
+      "sponge": {
+        "on": 1436,
+        "off": 1474,
+        "end_uv": [
+          654,
+          269
+        ],
+        "end_deg": -19.2
+      }
+    },
+    {
+      "cycle": 8,
+      "direction": "out",
+      "to_frame": 1621,
+      "tube": {
+        "on": 1517,
+        "off": 1608,
+        "end_uv": [
+          479,
+          402
+        ],
+        "end_deg": 16.4
+      },
+      "sponge": {
+        "on": 1517,
+        "off": 1552,
+        "end_uv": [
+          828,
+          400
+        ],
+        "end_deg": -28.5
+      }
+    },
+    {
+      "cycle": 9,
+      "direction": "in",
+      "to_frame": 1717,
+      "tube": {
+        "on": 1652,
+        "off": 1692,
+        "end_uv": [
+          617,
+          307
+        ],
+        "end_deg": 21.1
+      },
+      "sponge": {
+        "on": 1652,
+        "off": 1692,
+        "end_uv": [
+          681,
+          299
+        ],
+        "end_deg": -81.5
+      }
+    },
+    {
+      "cycle": 9,
+      "direction": "out",
+      "to_frame": 1802,
+      "tube": {
+        "on": 1728,
+        "off": 1787,
+        "end_uv": [
+          554,
+          458
+        ],
+        "end_deg": 31.1
+      },
+      "sponge": {
+        "on": 1729,
+        "off": 1788,
+        "end_uv": [
+          773,
+          470
+        ],
+        "end_deg": -46.1
+      }
+    },
+    {
+      "cycle": 10,
+      "direction": "in",
+      "to_frame": 1891,
+      "tube": {
+        "on": 1831,
+        "off": 1868,
+        "end_uv": [
+          621,
+          303
+        ],
+        "end_deg": 21.5
+      },
+      "sponge": {
+        "on": 1830,
+        "off": 1867,
+        "end_uv": [
+          686,
+          290
+        ],
+        "end_deg": -3.4
+      }
+    },
+    {
+      "cycle": 10,
+      "direction": "out",
+      "to_frame": 2008,
+      "tube": {
+        "on": 1908,
+        "off": 1965,
+        "end_uv": [
+          802,
+          430
+        ],
+        "end_deg": -26.5
+      },
+      "sponge": {
+        "on": 1909,
+        "off": 1964,
+        "end_uv": [
+          475,
+          458
+        ],
+        "end_deg": 4.2
+      }
+    }
+  ]
+}

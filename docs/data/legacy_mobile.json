@@ -51,7 +51,7 @@
   "archive_camera_calls": 15,
   "archive_camera_tokens": 124147,
   "archive_camera_usd": 1.9791024,
-  "audit_wall_s": 0.7484224168583751,
+  "audit_wall_s": 0.12143549998290837,
   "navigation": {
     "frames": 667,
     "hz": 15.0,
@@ -59,7 +59,7 @@
     "steps": 13320,
     "path_m": 6.910303672533065,
     "wheel_integral_m": 6.910337976435255,
-    "wall_s": 0.08242512494325638,
+    "wall_s": 0.022585958940908313,
     "max_speed_m_s": 0.19539566444739562,
     "max_yaw_rate_rad_s": 0.7632481205697879,
     "success": true,
@@ -77,7 +77,7 @@
     "passed": 9906,
     "max_mm": 0.10000089370079943,
     "max_rad": 8.774885492346302e-10,
-    "wall_s": 0.8774320420343429,
+    "wall_s": 0.3581182910129428,
     "comparison": "Panda FK per arm and joint limits. Mobile pickup uses the full Ridgeback + Panda model in world coordinates. Dual-arm rows use each local Panda mount independently."
   },
   "pickup": {
@@ -85,7 +85,7 @@
     "hz": 15.0,
     "steps": 45761,
     "step_hz": 960.0,
-    "wall_s": 12.255166499875486,
+    "wall_s": 2.396421042038128,
     "loaded_m": 0.8523525753871316,
     "path_m": 3.5961670231750418,
     "cups": 3,
@@ -124,7 +124,7 @@
   "movies": {
     "views": 39,
     "decoded": 26395,
-    "wall_s": 18.366386333014816
+    "wall_s": 6.888434375170618
   },
-  "wall_s": 32.38518874999136
+  "wall_s": 9.829789832932875
 }

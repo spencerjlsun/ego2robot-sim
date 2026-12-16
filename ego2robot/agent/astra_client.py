@@ -85,7 +85,7 @@ def _write_csv():
         writer = csv.DictWriter(f, FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    tmp.replace(LEDGER / 'live_costs.csv')
+    tmp.replace(LEDGER / 'costs.csv')
     return rows
 
 

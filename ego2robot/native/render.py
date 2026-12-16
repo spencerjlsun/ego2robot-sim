@@ -1,7 +1,7 @@
 """Deterministic, offline render and motion export. Uses only the selected source windows."""
 from env8 import *
 from preview import clean,frame
-from agent.timeline import plan,RATE
+from agent.timeline import safe_plan,RATE
 from agent.draw import Renderer
 from scipy.spatial.transform import Rotation
 from concurrent.futures import ProcessPoolExecutor
@@ -45,7 +45,7 @@ def dump(out,g,m,s,f,q,e,d,trials,j,clip):
  np.savez_compressed(out/'replay.npz',time_s=np.arange(len(q))/RATE,qpos=q,source_frame=x,object_xyz=po,object_rotation=ro,tcp_target=f.native,fk_xyz=np0,fk_rotation=na0,tcp_rotation=f.axes,nominal_width=f.jaws,base=f.base,arm_speed=speeds,ik_error=e)
  baseline=read(ROOT/'results/exp1_episodes'/g['eid']/'SelectiveWorldSpec.json')
  bs=baseline['selective_partition']['active_3d_objects']
- report=dict(episode=g['eid'],title=g['title'],subject=g['subject'],action=g['action'],annotations=g['notes'],source={k:CASES[g['eid']][k] for k in ['source','family','license','url']},source_fps=m['fps'],sha256=hashlib.sha256(clip.read_bytes()).hexdigest(),source_frames=m['frames'],source_interval=[g['start'],g['end']],plate_frame=g['ref'],fps=RATE,layout='one row per arm per output frame',units='m, rad, s, xyzw',model='Articulated MuJoCo robot following planned kinematics. Object motion and contact states are authored from source evidence.',base='X forward, Y left, Z up. Common cell frame before chassis motion. Arm radii use mount centers.',camera='pinhole +X screen right, +Y down, +Z forward, K in original pixels',K=f.K,eye=f.eye,world_to_camera_rotation=f.V,mounts=s.world['base_mounts'],robot=f.r,arm_joints=s.arms,qpos_names=[s.model.joint(i).name for i in range(s.model.njnt)],eef_sites=s.sites,hand_joints=s.fingers,native_only=True,contact_events=events,stages=stages,plan_reference='scene_plan.json')
+ report=dict(inference_signature=g['source_signature'],review_ids=g['review_ids'],component_count=len(g['parts']),estimated_dimensions_m=g['physical_dims_m'],mechanism=g['source_mode'],episode=g['eid'],title=g['title'],subject=g['subject'],action=g['action'],annotations=g['notes'],source={k:CASES[g['eid']][k] for k in ['source','family','license','url']},source_fps=m['fps'],sha256=hashlib.sha256(clip.read_bytes()).hexdigest(),source_frames=m['frames'],source_interval=[g['start'],g['end']],plate_frame=g['ref'],fps=RATE,layout='one row per arm per output frame',units='m, rad, s, xyzw',model='Articulated MuJoCo robot following planned kinematics. Object motion and contact states are inferred from source evidence.',base='X forward, Y left, Z up. Common cell frame before chassis motion. Arm radii use mount centers.',camera='pinhole +X screen right, +Y down, +Z forward, K in original pixels',K=f.K,eye=f.eye,world_to_camera_rotation=f.V,mounts=s.world['base_mounts'],robot=f.r,arm_joints=s.arms,qpos_names=[s.model.joint(i).name for i in range(s.model.njnt)],eef_sites=s.sites,hand_joints=s.fingers,native_only=True,contact_events=events,stages=stages,plan_reference='scene_plan.json')
  write(out/'task_analysis.json',report)
  write(out/'scene_plan.json',f.g)
  info=trials[j]
@@ -58,13 +58,13 @@ def subtitle(a,text,x,y,sz=.54,color=(243,242,239)):
  cv.putText(a,text,(x,y),cv.FONT_HERSHEY_SIMPLEX,sz,color,1,cv.LINE_AA)
 def render(k):
  start=time.time();g,m,mod,clip=load(k)
- s,f,q,e,d,trials,j=plan(g,m);metrics=d[0]
+ s,f,q,e,d,trials,j=safe_plan(g,m);g=f.g;metrics=d[0];assert g.get('review_ids')
  out=OUT/'episodes'/k;out.mkdir(exist_ok=True,parents=True)
  labels=dump(out,g,m,s,f,q,e,d,trials,j,clip)
  W=m['width'];H=m['height'];wide_size=(960,540)
  # Retain the original camera aspect, also for portrait input.
  cam=Renderer(s,f,mod,W,H);wide=cam if (W,H)==wide_size else Renderer(s,f,mod,*wide_size)
- v=cv.VideoCapture(str(clip));ref=frame(v,g['ref']);plate,pm=clean(mod,g,ref,g['ref']);v.set(1,g['start']);cursor=g['start']-1
+ v=cv.VideoCapture(str(clip));ref=frame(v,g['ref']);plate,pm=mod.temporal_plate(g,clip,m,ref);v.set(1,g['start']);cursor=g['start']-1
  cv.imwrite(str(out/'reference.jpg'),ref);cv.imwrite(str(out/'plate.png'),plate);cv.imwrite(str(out/'repair_mask.png'),pm)
  writers=[Encoder(out/(n+'.mp4'),w,h)for n,w,h in [('human',W,H),('robot_reconstructed',W,H),('wide',*wide_size),('comparison_orig_vs_robot',W*2,H+52)]]
  diag=[];t=time.time();stills=[];poster=int(len(q)*.48)
@@ -95,7 +95,7 @@ def render(k):
   for wr in writers:wr.close()
  cv.imwrite(str(out/'checkpoints.jpg'),np.vstack(stills),[1,91])
  csvdump(out/'visibility.csv',diag)
- metrics.update(mode='object-keyed kinematic replay',source_unique_frames=len(set(x['source_frame']for x in diag)),video_seconds=len(q)/RATE,solver_export_s=t-start,render_encode_s=time.time()-t,wall_s=time.time()-start,extra_conversion_api_tokens=0,extra_conversion_api_usd=0)
+ metrics.update(start_unix=start,mode='object-keyed kinematic replay',source_unique_frames=len(set(x['source_frame']for x in diag)),video_seconds=len(q)/RATE,solver_export_s=t-start,render_encode_s=time.time()-t,wall_s=time.time()-start,extra_conversion_api_tokens=0,extra_conversion_api_usd=0)
  for a in list(diag[0])[2:]:metrics[a]=float(np.mean([h[a]for h in diag]))
  metrics['robot_p95_fraction']=float(np.percentile([a['robot_fraction']for a in diag],95))
  metrics['max_frame_skip']=int(max(np.diff([x['source_frame']for x in diag])))

@@ -1,9 +1,9 @@
-embodiment,episodes,draws,pass_rate_pct,mean_contact_continuity,failure_modes
-panda,3,90,100.0,0.5789638242894057,{}
-iiwa,3,90,97.77777777777777,0.677912217820537,"{""transport_target_miss"": 2}"
-ur5e,3,90,100.0,0.5750426948340138,{}
-dual_panda,3,90,90.0,0.999390579935678,"{""transport_target_miss"": 9}"
-dexterous_allegro,3,90,45.55555555555556,0.5843000733291431,"{""transport_target_miss"": 49}"
-mobile_panda,3,90,94.44444444444444,0.2499155449986804,"{""obstacle_collision"": 5}"
-mobile_bimanual,3,90,70.0,0.8258607368459489,"{""contact_slip"": 13, ""obstacle_collision"": 4, ""transport_target_miss"": 10}"
-precision_panda,3,90,2.2222222222222223,0.3037077294685991,"{""rim_impact"": 88}"
+embodiment,episodes,draws,pass_rate_pct,nominal_pass_count,motion_valid_rate_pct,mean_contact_continuity,failure_modes
+panda,3,90,100.0,3,100.0,0.5814800175669741,{}
+iiwa,3,90,68.88888888888889,3,36.666666666666664,0.6837054311228224,"{""kinematic_reach"": 8, ""self_collision"": 7, ""transport_target_miss"": 13}"
+ur5e,3,90,62.22222222222222,2,62.22222222222222,0.3760013175230566,"{""transport_target_miss"": 34}"
+dual_panda,3,90,70.0,3,70.0,0.9474736188702669,"{""contact_slip"": 8, ""self_collision"": 2, ""transport_target_miss"": 17}"
+dexterous_allegro,3,90,37.77777777777778,3,37.77777777777778,0.613201581027668,"{""transport_target_miss"": 56}"
+mobile_panda,3,90,61.111111111111114,2,61.111111111111114,0.7254940947398199,"{""self_collision"": 1, ""transport_target_miss"": 34}"
+mobile_bimanual,3,90,44.44444444444444,2,44.44444444444444,0.8459514687100894,"{""contact_slip"": 15, ""transport_target_miss"": 35}"
+precision_panda,3,90,2.2222222222222223,3,2.2222222222222223,0.32257570070070063,"{""rim_impact"": 88}"

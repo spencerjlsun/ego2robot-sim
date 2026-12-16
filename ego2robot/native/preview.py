@@ -29,7 +29,7 @@ def preview(eid,idx=None):
   row=np.hstack([cv.resize(im,(W,H))for im in [raw,ego,wide]])
   cv.putText(row,str(n),(8,25),0,.7,(0,255,255),2)
   shots.append(row)
- v.release();(P/'qa').mkdir(exist_ok=True);out=P/'qa'/(eid+'-compare.jpg');cv.imwrite(str(out),np.vstack(shots));print(out.name,round(time.time()-start,2))
+ v.release();out=P/'qa'/(eid+'-compare.jpg');cv.imwrite(str(out),np.vstack(shots));print(out.name,round(time.time()-start,2))
 if __name__=='__main__':
  for k in sys.argv[1:]:
   fields=k.split(':');preview(fields[0],list(map(int,fields[1:])) or None)

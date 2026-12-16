@@ -16,4 +16,6 @@
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
 <symbol id="chain" viewBox="0 0 24 24"><path d="M10 14 14 10M12 16l-3 3a4 4 0 0 1-6-6l4-4a4 4 0 0 1 5-1M12 8l3-3a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-5 1"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 </defs></svg>

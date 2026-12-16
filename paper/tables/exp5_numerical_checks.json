@@ -1,11 +1,11 @@
 {
   "models": 60,
   "numpy": "2.2.6",
-  "start_utc": "2026-12-16T04:04:33.235757+00:00",
-  "end_utc": "2026-12-16T04:07:50.471000+00:00",
+  "start_utc": "2026-12-16T05:05:56.624890+00:00",
+  "end_utc": "2026-12-16T05:07:38.009050+00:00",
   "api_usd": 0,
   "tokens": 0,
-  "wall_s": 197.23814912489615,
+  "wall_s": 101.3856684169732,
   "identical_models": 60,
   "comparison": "All saved tensors must match exactly. Independent unoptimized einsum checks cover all matrix products on updates 1, 900 and 1800, plus 20 policy evaluations per model.",
   "updates": 108000,
@@ -15,8 +15,8 @@
   "independent_checks": 5040,
   "reported_blas_flags": 2599920,
   "nonfinite_tensors": 0,
-  "max_abs_gradient": 1.783309277806134,
-  "max_abs_product": 16.537061418271737,
-  "max_abs_weight": 2.827451302650378,
-  "max_reference_discrepancy": 5.329070518200751e-15
+  "max_abs_gradient": 2.187020483944434,
+  "max_abs_product": 20.84101663357832,
+  "max_abs_weight": 2.7782343969231897,
+  "max_reference_discrepancy": 4.440892098500626e-15
 }

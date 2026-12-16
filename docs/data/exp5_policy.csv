@@ -1,21 +1,21 @@
-episode_id,task_family,embodiment,regime,training_episodes_count,mean_success_rate,std_across_seeds,ik_feasibility,mean_final_error,rollouts
-hoyer_pick-00156,tabletop_rigid,panda,1x Direct-Mapped Human,1,0.0,0.0,0.8837192982456139,0.20789997275877645,150
-hoyer_pick-00156,tabletop_rigid,panda,1x Astra-Corrected,1,0.82,0.1296148139681572,1.0,0.016520869903991,150
-hoyer_pick-00156,tabletop_rigid,panda,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,0.0046002255345884676,150
-hoyer_pick-00156,tabletop_rigid,panda,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.005675239550316577,150
-v6_open_drawer,articulated,iiwa,1x Direct-Mapped Human,1,0.06666666666666667,0.047140452079103175,0.00011904761904761905,0.05602084978257576,150
-v6_open_drawer,articulated,iiwa,1x Astra-Corrected,1,1.0,0.0,1.0,0.003280366642050734,150
-v6_open_drawer,articulated,iiwa,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,0.0007330560326576492,150
-v6_open_drawer,articulated,iiwa,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.0008793127687598893,150
-humyn_terminal-00150,precision,precision_panda,1x Direct-Mapped Human,1,0.0,0.0,1.0,0.04060914548592271,150
-humyn_terminal-00150,precision,precision_panda,1x Astra-Corrected,1,0.013333333333333334,0.009428090415820633,1.0,0.014489041050660395,150
-humyn_terminal-00150,precision,precision_panda,10x Astra Code-World Digital Cousins,10,0.9533333333333333,0.06599663291074444,1.0,0.0014026226910784864,150
-humyn_terminal-00150,precision,precision_panda,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,0.0013169040582389322,150
-hoyer_reorient-01620,dexterous,dexterous_allegro,1x Direct-Mapped Human,1,0.0,0.0,0.9967719298245614,0.2066666523574989,150
-hoyer_reorient-01620,dexterous,dexterous_allegro,1x Astra-Corrected,1,0.0,0.0,1.0,0.23704879392972458,150
-hoyer_reorient-01620,dexterous,dexterous_allegro,10x Astra Code-World Digital Cousins,10,0.3466666666666667,0.1635712552851373,1.0,0.046339738731292754,150
-hoyer_reorient-01620,dexterous,dexterous_allegro,25x Astra Code-World Digital Cousins,25,0.3333333333333333,0.009428090415820642,1.0,0.03997401991817626,150
-humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,1x Direct-Mapped Human,1,0.0,0.0,0.9554133333333334,0.6415937313698521,150
-humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,1x Astra-Corrected,1,0.10666666666666667,0.11115554667022044,0.9940266666666666,0.15594533518979156,150
-humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,10x Astra Code-World Digital Cousins,10,0.13333333333333333,0.1885618083164127,1.0,0.052923046528127224,150
-humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,25x Astra Code-World Digital Cousins,25,0.3133333333333333,0.38792897402603077,0.9992533333333333,0.04641539603652143,150
+episode_id,task_family,embodiment,regime,training_episodes_count,mean_success_rate,std_across_seeds,motion_valid_rate,ik_feasibility,mean_final_error,rollouts
+hoyer_pick-00156,tabletop_rigid,panda,1x Direct-Mapped Human,1,0.0,0.0,0.0,0.9996783625730994,0.17839357990328505,150
+hoyer_pick-00156,tabletop_rigid,panda,1x Astra-Corrected,1,0.9266666666666666,0.041096093353126494,0.9266666666666666,1.0,0.014771560968182076,150
+hoyer_pick-00156,tabletop_rigid,panda,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,1.0,0.0037637803155085832,150
+hoyer_pick-00156,tabletop_rigid,panda,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,1.0,0.0050908531009479455,150
+v6_open_drawer,articulated,iiwa,1x Direct-Mapped Human,1,0.7600000000000001,0.02828427124746193,0.0,0.0036000000000000003,0.012447096309933207,150
+v6_open_drawer,articulated,iiwa,1x Astra-Corrected,1,1.0,0.0,1.0,1.0,0.0033346926221560404,150
+v6_open_drawer,articulated,iiwa,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,1.0,0.0007235692039506503,150
+v6_open_drawer,articulated,iiwa,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,1.0,0.0008760495628164718,150
+humyn_terminal-00150,precision,precision_panda,1x Direct-Mapped Human,1,0.0,0.0,0.0,1.0,0.031041304076686912,150
+humyn_terminal-00150,precision,precision_panda,1x Astra-Corrected,1,0.006666666666666667,0.009428090415820633,0.006666666666666667,1.0,0.014009395457403118,150
+humyn_terminal-00150,precision,precision_panda,10x Astra Code-World Digital Cousins,10,1.0,0.0,1.0,1.0,0.0013799142784040944,150
+humyn_terminal-00150,precision,precision_panda,25x Astra Code-World Digital Cousins,25,1.0,0.0,1.0,1.0,0.0013399651456196648,150
+hoyer_reorient-01620,dexterous,dexterous_allegro,1x Direct-Mapped Human,1,0.0,0.0,0.0,0.9507602339181286,0.2286075209868456,150
+hoyer_reorient-01620,dexterous,dexterous_allegro,1x Astra-Corrected,1,0.0,0.0,0.0,0.9999707602339182,0.2227986397810407,150
+hoyer_reorient-01620,dexterous,dexterous_allegro,10x Astra Code-World Digital Cousins,10,0.18666666666666668,0.07363574011458175,0.18666666666666668,1.0,0.04721761787664402,150
+hoyer_reorient-01620,dexterous,dexterous_allegro,25x Astra Code-World Digital Cousins,25,0.18666666666666668,0.024944382578492942,0.18666666666666668,1.0,0.041380583062588544,150
+humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,1x Direct-Mapped Human,1,0.0,0.0,0.0,0.655357142857143,1.9551678673945139,150
+humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,1x Astra-Corrected,1,0.04,0.0565685424949238,0.04,0.8036904761904762,0.5204346812223911,150
+humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,10x Astra Code-World Digital Cousins,10,0.13999999999999999,0.12328828005937953,0.14,0.9966071428571428,0.11748244941274294,150
+humyn_36258d50-01260,mobile_bimanual,mobile_bimanual,25x Astra Code-World Digital Cousins,25,0.05333333333333334,0.0339934634239519,0.05333333333333334,0.9983928571428571,0.0781939338797192,150

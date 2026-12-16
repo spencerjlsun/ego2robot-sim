@@ -1,34 +1,45 @@
-"""FK checks of pad openings and the nominal grasp feature, in SI units."""
-from env8 import *
-from agent.timeline import plan
-IDs=[k for k,d in CASES.items() if d['family'] in ('internet_wild','mobile_nav_manip')]
+"""Native opposing pad opening and measured error relative to the registered grasp feature."""
+from contact_readback import CASES,OUT,read,write,np,delivered,is_tool,native_pad_boxes,interp
 
-def check(n):
-    g,m,mod,clip=load(IDs[n]);s,f,q,e,d,tr,j=plan(g,m)
-    assert np.allclose(q,np.load(OUT/'episodes'/IDs[n]/'replay.npz')['qpos'])
-    p,Q=f.object()
-    local=[.108,-.169,0] if n==1 else g.get('offset',[0,0,0])
-    nominal=p+Q@local
-    active=(f.grip>.94) if g['mode']!='tool' else np.ones(len(f.X),bool)
-    errors=[];gaps=[];forces=[]
+def reference(x):
+    """Registered grasp point before motion correction, expressed in world coordinates."""
+    f,obj=x.f,x.objects
+    active=(obj['arm_contact_request'][:,0]>.94) if x.g['mode']!='tool' else np.ones(len(x.q),bool)
+    target=obj['world_xyz'][:,0]+x.primary_R@np.asarray(x.g.get('grip_local',[0,0,0]))
+    if 'secondary_contact' in x.g:
+        idx=next(j+1 for j,a in enumerate(x.g['fixtures']) if a.get('secondary'))
+        blend=np.clip(interp(x.g['secondary_contact'],f.X,.65)[:,1],0.,1.)
+        target=target*(1-blend[:,None])+obj['world_xyz'][:,idx]*blend[:,None]
+    return target,active
+
+def check(x):
+    s,f=x.s,x.f
+    target,active=reference(x)
+    pads=native_pad_boxes(s.model,0)
+    if len(pads)!=2:raise ValueError((x.id,'opposing contact geometry',pads))
+    gaps=[]
+    errors=[]
     for i in np.flatnonzero(active):
-        dat=s.data(q[i]);site=dat.site(s.sites[0]);R=site.xmat.reshape(3,3)
-        target=f.world(i,nominal[i])
-        local_error=R.T@(target-site.xpos)
+        d=s.data(x.q[i])
+        site=d.site(s.sites[0])
+        R=site.xmat.reshape(3,3)
         widths=[]
-        for gid in range(s.model.ngeom):
-            geom=s.model.geom(gid)
-            name=s.model.body(int(geom.bodyid[0])).name
-            if geom.type[0]!=6 or not (name.endswith('_pad') or name.endswith('_finger')):continue
-            center=R.T@(dat.geom_xpos[gid]-site.xpos)
-            extent=np.abs(R.T@dat.geom_xmat[gid].reshape(3,3))@geom.size
-            widths.append(abs(center[1])-extent[1])
-        gap=2*min(widths)
-        gaps.append(gap-f.jaws[i,0]);errors.append(local_error)
-    errors=np.array(errors)
-    return dict(eid=IDs[n],frames=int(len(q)),hold_frames=int(active.sum()),max_native_opening_error_mm=float(np.max(np.abs(gaps))*1000),max_grip_center_error_mm=float(np.max(np.linalg.norm(errors,axis=1))*1000),max_lateral_error_mm=float(np.max(abs(errors[:,1]))*1000),
-        ik_rate=d[0]['ik_rate'],robot_and_table_contacts=d[0]['arm_contact_frames'],max_joint_speed_rad_s=d[0]['max_joint_rad_s'])
+        for ids in pads.values():
+            inner=[]
+            for gid in ids:
+                center=R.T@(d.geom_xpos[gid]-site.xpos)
+                extent=np.abs(R.T@d.geom_xmat[gid].reshape(3,3))@s.model.geom_size[gid]
+                inner.append(abs(center[1])-extent[1])
+            widths.append(min(inner))
+        gaps.append(sum(widths)-f.jaws[i,0])
+        errors.append(R.T@(target[i]-site.xpos))
+    e=np.asarray(errors).reshape(-1,3)
+    peak=lambda a:float(np.max(np.abs(a))*1000) if len(a) else None
+    return dict(eid=x.id,robot=x.g['robot'],frames=len(x.q),hold_frames=int(active.sum()),
+        max_native_opening_error_mm=peak(gaps),max_grip_center_error_mm=peak(np.linalg.norm(e,axis=1)),
+        max_lateral_error_mm=peak(e[:,1]),ik_rate=x.val['ik_rate'],
+        robot_and_table_contacts=x.val['arm_contact_frames'],max_joint_speed_rad_s=x.val['max_joint_rad_s'],
+        input_sha256=x.input_sha256)
 if __name__=='__main__':
-    data=[check(i) for i in range(8)]
-    for row in data:print(row)
-    write(OUT/'tool_contacts.json',data)
+    ids=[k for k in CASES if is_tool(k,read(OUT/'episodes'/k/'scene_plan.json'))]
+    write(OUT/'tool_contacts.json',[check(delivered(k)) for k in ids])

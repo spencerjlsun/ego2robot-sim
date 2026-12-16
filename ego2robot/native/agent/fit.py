@@ -31,7 +31,7 @@ class SceneFit:
   ar=meta['height']/meta['width'];self.ar=ar
   self.span=g['span']*span_factor
   self.tilt=np.deg2rad(g['tilt']);self.f=g.get('lens',1.68); self.focus=self.f*self.span
-  self.center=np.array([dx,dy,self.floor+g.get('focus_z',np.median(np.array(g['keys'])[:,3]))]);self.eye=self.center+np.array([-np.cos(self.tilt),0,np.sin(self.tilt)])*self.focus
+  self.center=np.array([dx,dy,self.floor+g.get('focus_z',np.median(np.array(g['keys'])[:,3]))]);self.azimuth=g.get('azimuth',0.);self.eye=self.center+rot(self.azimuth)@np.array([-np.cos(self.tilt),0,np.sin(self.tilt)])*self.focus
   self.cam=dict(pos=self.eye,target=self.center,fovy=np.rad2deg(2*np.arctan(.5*ar/self.f)),landmarks=[])
   cal=calibration(self.cam,(meta['width'],meta['height']))
   self.V=cal['world_to_camera'][:,:3]
@@ -42,7 +42,7 @@ class SceneFit:
   self.angle=self.a[:,3];self.grip=np.clip(self.a[:,4],0,1)
   self.sizes=path(g,X,'size_keys',g['size'])
   self.grasp=self.lift(self.a[:,:3]);self.goal=self.grasp.copy()
-  self.orient=rot(self.angle)@B
+  self.orient=rot(self.angle+self.azimuth)@B
   self.goal+=self.orient@np.array(g.get('offset',[0.,0.,0.]))
   if 'grip_local' in g:
    p0,r0=self.object()
@@ -52,8 +52,9 @@ class SceneFit:
    # Moving the chassis before acquisition must not move the slider in the world.
    a=g['rail'];start,end=a['first'],a['last']
    kdata=interp(g['keys'],[start,end],0)
-   begin,finish=self.lift(kdata[:,:3]);basis=rot(kdata[0,3])@B
+   begin,finish=self.lift(kdata[:,:3]);basis=rot(kdata[0,3]+self.azimuth)@B
    axis=basis@a['axis'];length=(finish-begin)@axis
+   length=length if abs(length)>.0005 else .0005
    dist=np.clip((self.grasp-begin)@axis/length,0,1)
    dist[X<=start]=0;dist[X>=end]=1
    self.slider_world=begin+dist[:,None]*length*axis
@@ -70,11 +71,31 @@ class SceneFit:
     self.goals=np.stack([self.lift(interp(ks,X,1)[:,:3])for ks in g['goals_keys']],1)
   self.yaws=self.angle+g.get('grip_yaw',0.)
   if 'grip_yaw_keys' in g:self.yaws=interp(g['grip_yaw_keys'],X,1.15)[:,0]
+  self.yaws+=self.azimuth
   self.jaws=np.tile(self.sizes[:,None],(1,s.arms))
   if 'sizes' in g:self.jaws[:]=np.asarray(g['sizes'])
   self.closures=np.tile(self.grip[:,None],(1,s.arms))
   if 'grip_keys' in g:self.closures=np.stack([interp(ks,X,1)[:,0] for ks in g['grip_keys']],1)
+  if 'secondary_contact' in g:
+   sec=next(o for o in g['fixtures'] if o.get('secondary'))
+   position,_=self.object(sec)
+   cue,blend=interp(g['secondary_contact'],X,.65).T
+   blend=np.clip(blend,0,1);cue=np.clip(cue,0,1)
+   self.goals[:,0]=self.goals[:,0]*(1.-blend[:,None])+position*blend[:,None]
+   self.grip=self.closures[:,0]=self.grip*(1.-blend)+cue*blend
+   self.jaws[:,0]=self.jaws[:,0]*(1.-blend)+g['secondary_gap_m']*blend
   if g['mode']!='tool':self.jaws+=(np.minimum(.08,self.jaws+.037)-self.jaws)*(1-self.closures)
+  if 'clearance' in g:
+   # Give both native wrists a clear approach. Separation is enforced in the task plane.
+   h=self.goals[:,:,2]-self.floor
+   self.goals[:,:,2]=self.floor+np.clip(h+(1-np.clip(self.closures,0,1))*g['approach_m'],g['clearance'],.355)
+   if self.spec.arms==2:
+    ctr=self.goals[:,:,1].mean(1)
+    half=np.clip((self.goals[:,0,1]-self.goals[:,1,1])*.5,g.get('half_hand_clearance',.087),.30)
+    self.goals[:,:,1]=ctr[:,None]+half[:,None]*[1,-1]
+  if 'rim_plan' in g:
+   from plans import rim
+   rim.apply(self)
   self.native=self.goals
   self.fingers=[]
   for i,v in enumerate(self.jaws):
@@ -94,6 +115,10 @@ class SceneFit:
   return xy/[1,self.ar]+.5
  def object(self,entry=None):
   g=self.g;X=self.X
+  if entry and entry.get('registered_container'):
+   a=interp(g['object_keys'],np.minimum(X,entry['until']),1.15)
+   p=self.lift(a[:,:3]);p[:,2]-=entry['seat_height']
+   return p,rot(np.zeros(len(X))+self.azimuth)@B
   if entry is None and hasattr(self,'slider_world'):
    back=self.brot.transpose(0,2,1)
    return (back@(self.slider_world-self.shift)[:,:,None])[:,:,0],back@self.slider_rotation
@@ -104,7 +129,7 @@ class SceneFit:
     if len(on):a[:on[0]]=a[on[0]];a[on[-1]+1:]=a[on[-1]]
   elif 'keys' in entry:a=interp(entry['keys'],X,1.15)
   else:a=np.tile(entry['at'],(len(X),1))
-  mat=rot(a[:,3])@B
+  mat=rot(a[:,3]+self.azimuth)@B
   tilt=(entry or g).get('tilt_keys')
   if tilt is not None:mat=mat@Rotation.from_euler('xyz',interp(tilt,X,1),degrees=True).as_matrix()
   return self.lift(a[:,:3]),mat

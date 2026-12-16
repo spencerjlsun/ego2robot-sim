@@ -35,7 +35,7 @@ def audit(row):
   if r=='ur5e':
    a=np.clip(np.arccos(np.clip((interp(jaw)[:,0]-.0114)/np.hypot(.074,.088),-1,1))-np.arctan2(.088,.074),0,.8)
    fingers=np.stack([a,-a,a,-a]*2,axis=1)
-  if r=='dexterous_allegro':fingers=interp(np.array([a['fingers']for a in cmd]))
+  if r=='dexterous_allegro':fingers=interp(np.array([a.get('fingers',[0.]*16)for a in cmd]))
   q=[];err=[];prev=None
   for i in range(len(X)):
    z=solve_ik(s,target[i],axis[i],previous=prev,base=B[i],fingers=fingers[i],max_iter=45,tol=.00035,angle_tol=.003)

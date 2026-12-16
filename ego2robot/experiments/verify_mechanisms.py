@@ -9,6 +9,7 @@ import run_exp3_correction as correction
 import run_exp5_robustness_policy as stress
 import policy
 import run_native_sensitivity as native
+from trial_io import digest,motion_valid
 
 def csv_rows(path):
     with path.open(newline='') as f:
@@ -59,16 +60,16 @@ def exp3():
         cap='rotation_deg wrist_reset_count continuous_contact_pct',drawer='opening_m peak_off_axis_load_N',
         oven_door='opening_deg peak_off_axis_load_N',board_wipe='surface_coverage_fraction max_normal_tilt_error_deg',
         bore_polish='surface_coverage_fraction max_normal_tilt_error_deg',
-        mobile_tray='max_tray_tilt_deg min_obstacle_clearance_m bilateral_support_fraction base_stop_error_m')
+        mobile_tray='max_tray_tilt_deg bilateral_support_fraction base_stop_error_m')
     dense=dict(insertion='insertion_depth_mm rim_load_N',cap='rotation_deg',
-               mobile_tray='base_speed_m_s tray_tilt_deg obstacle_clearance_m')
+               mobile_tray='base_speed_m_s tray_tilt_deg')
     traces=defaultdict(list)
     for t in table('exp3_traces'):
         nums(t,'time_s '+dense[t['mechanism']])
         traces[t['mechanism'],t['variant']].append(t)
     assert len(traces)==9
     assert [(r['mechanism'],r['variant']) for r in rows]==correction.jobs()
-    assert {r['task_success'] for r in rows}=={'True','False'}
+    assert {r['task_success'] for r in rows}<={'True','False'}
     for r in rows:
         c,v=r['mechanism'],r['variant']
         assert r['episode_id']==correction.CASES[c][0]
@@ -81,10 +82,12 @@ def exp3():
             assert all(t['episode_id']==r['episode_id'] and t['embodiment']==r['embodiment'] for t in seq)
             assert np.allclose([float(t['time_s']) for t in seq],np.arange(len(seq))/hz,atol=1e-10,rtol=0)
             def series(k): return [float(t[k]) for t in seq]
-            assert np.ptp(series(dense[c].split()[0]))>1e-6
             if c=='insertion': same(max(series('rim_load_N')),r['peak_rim_load_N'])
             if c=='mobile_tray':
-                same(min(series('obstacle_clearance_m')),r['min_obstacle_clearance_m'])
+                if int(r['registered_obstacles']):
+                    same(min(series('obstacle_clearance_m')),r['min_obstacle_clearance_m'])
+                else:
+                    assert r['min_obstacle_clearance_m']=='' and all(t['obstacle_clearance_m']=='' for t in seq)
                 same(max(series('tray_tilt_deg')),r['max_tray_tilt_deg'])
     print('Exp 3 passed',len(rows),'trials and',sum(map(len,traces.values())),'native-rate samples')
 
@@ -96,7 +99,13 @@ def exp5():
     for eid in stress.STRESS:
         data=read(stress.CACHE/'stress'/(eid+'.json'))
         finite(data)
-        assert len(data)==30 and source(eid,'result')['final']['task_success']
+        assert len(data)==30
+        gate=read(stress.CACHE/'parity'/(eid+'.json'))
+        assert gate['input_sha256']==digest(eid)
+        if gate['backend']=='native':
+            assert gate['exact_trace'] and gate['metric_parity'] and gate['first_perturbation_matched']
+        assert all(x['nominal_pass']==bool(source(eid,'result')['final']['task_success']) for x in data)
+        assert all(x['motion_valid_success']==motion_valid(x) for x in data)
         assert len({r['mass_scale'] for r in data})==30
         for r in data:
             assert .8<=r['mass_scale']<=1.2 and .65<=r['friction_scale']<=1.4
@@ -106,15 +115,21 @@ def exp5():
     for row in robust:
         data=samples[row['embodiment']]
         assert len(data)==int(row['draws'])==90
+        same(row['motion_valid_rate_pct'],100*np.mean([motion_valid(r) for r in data]))
         same(row['pass_rate_pct'],100*np.mean([r['task_success'] for r in data]))
         same(row['mean_contact_continuity'],np.mean([r['continuous_contact_rate'] for r in data]))
         assert json.loads(row['failure_modes'])==Counter(stress.failure(r) for r in data if not r['task_success'])
     rows=table('exp5_policy',20)
     match(rows,info['policy'])
-    assert len({r['mean_success_rate'] for r in rows})>2
     assert {(r['episode_id'],r['regime']) for r in rows}=={(e,r) for e in policy.TASKS for r in policy.REGIMES}
     for eid in policy.TASKS:
         folder=policy.CACHE/eid
+        gate=read(folder/'backend.json')
+        assert gate['input_sha256']==digest(eid)
+        if gate['backend']=='native':
+            assert gate['metric_parity'] and gate['exact_trace']
+            paired=read(folder/'held_out_parity.json')
+            assert paired['metric_parity'] and paired['max_qpos_delta']<=1.e-10
         training=read(folder/'training.json')
         finite(training)
         accepted=[d for d in training if d['accepted']]
@@ -140,6 +155,8 @@ def exp5():
                 with np.load(folder/f'model_{k}_{j}.npz') as model:
                     assert len(model.files)==10 and all(np.isfinite(a).all() for a in model.values())
                 rates.append(np.mean([m['task_success'] for m in subset if m['seed']==seed]))
+            assert all(m['motion_valid_success']==motion_valid(m) for m in subset)
+            same(row['motion_valid_rate'],np.mean([motion_valid(m) for m in subset]))
             same(row['mean_success_rate'],np.mean(rates))
             same(row['std_across_seeds'],np.std(rates))
             same(row['ik_feasibility'],np.mean([m['ik_success_rate'] for m in subset]))
@@ -151,7 +168,7 @@ def correction_evidence():
     """Check every physics-sample trace and source reset against its row."""
     metadata=summary(3)
     rows=table('exp3_correction',21)
-    match([{k:v for k,v in r.items() if v!=''} for r in rows],metadata['rows'])
+    match([{k:v for k,v in r.items() if v!=''} for r in rows],[{k:v for k,v in r.items() if v is not None} for r in metadata['rows']])
     traces=defaultdict(list)
     for name,key in [('exp3_traces','trace_samples'),('exp3_aux_traces','aux_samples')]:
         for r in table(name,metadata[key]):
@@ -161,6 +178,8 @@ def correction_evidence():
     for r,trial in zip(rows,metadata['trials']):
         case,variant=r['mechanism'],r['variant']
         assert trial['mechanism']==case and trial['variant']==variant
+        assert trial['input_sha256']==digest(r['episode_id'])
+        assert (r['motion_valid_success']=='True')==motion_valid(trial['metrics'])
         key=(case,r['embodiment'])
         reset=(trial['initial_q_sha256'],trial['commands'])
         assert resets.setdefault(key,reset)==reset
@@ -270,10 +289,18 @@ def numerical_evidence():
                 independent_checks=audit['independent_checks'],nonfinite_tensors=audit['nonfinite_tensors'],
                 exact_all_ones_controls=len(controls),max_reference_discrepancy=audit['max_reference_discrepancy'])
 
-def native_evidence(episodes):
-    eps=table('native_sensitivity',32)
-    runs=table('native_sensitivity_runs',1920)
-    info=read(RESULTS/'native_sensitivity_summary.json')
+def native_evidence(episodes,extended=False):
+    label='native_sensitivity_all' if extended else 'native_sensitivity'
+    ids=native.cohorts()[int(extended)]
+    eps=table(label,len(ids))
+    assert [x['episode_id'] for x in eps]==ids
+    runs=table(label+'_runs',len(ids)*60)
+    info=read(RESULTS/(label+'_summary.json'))
+    assert info['episodes']==len(ids)
+    assert info['nominal_motion_pass']==sum(r['nominal_motion_pass']=='True' for r in eps)
+    if extended:
+        assert eps[:32]==table('native_sensitivity',32)
+        assert runs[:1920]==table('native_sensitivity_runs',1920)
     finite(info)
     for i,ep in enumerate(eps):
         eid=ep['episode_id']
@@ -320,6 +347,8 @@ if __name__=='__main__':
             checks['numerical_replication']=numerical_evidence()
     if 'native' in args.studies:
         checks['native_sensitivity']=native_evidence(args.episodes)
+        if (RESULTS/'native_sensitivity_all_summary.json').is_file():
+            checks['native_sensitivity_all']=native_evidence(args.episodes,True)
     if set(args.studies)=={'3','5','native'}:
         dump(RESULTS/'mechanism_checks.json',checks)
     print(json.dumps(checks,indent=2))

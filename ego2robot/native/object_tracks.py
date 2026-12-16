@@ -7,7 +7,7 @@ from importlib import import_module
 def objects(k):
  root=OUT/'episodes'/k;motion=np.load(root/'replay.npz')
  t=read(root/'task_analysis.json');g=read(root/'scene_plan.json')
- module=import_module(g['native_module'].replace('native_',''))
+ module=import_module('plans.registered')
  tr=read(root/'motion_correction_log.json');choice=tr['mount_candidates'][tr['choice']]
  h,w=cv.imread(str(root/'reference.jpg')).shape[:2]
  f=SceneFit(g,dict(height=h,width=w,fps=t['source_fps']),motion['source_frame'],choice['reach'],choice['lateral'],choice['scale'])

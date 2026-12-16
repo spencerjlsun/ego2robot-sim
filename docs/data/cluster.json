@@ -1,0 +1,33 @@
+{
+  "recordings": 45,
+  "draws": 10000,
+  "seed": 20261216,
+  "initial_interval": [
+    57.40700483091787,
+    79.6875
+  ],
+  "strict_interval": [
+    64.34765756656554,
+    82.83582089552239
+  ],
+  "physical_interval": [
+    72.54901960784314,
+    89.13043478260869
+  ],
+  "motion_interval": [
+    100.0,
+    100.0
+  ],
+  "lift_interval": [
+    0.9343631014191717,
+    9.709382249334139
+  ],
+  "joint_pass": 100,
+  "joint_interval": [
+    64.34765756656554,
+    82.83582089552239
+  ],
+  "recording_gain": 5,
+  "recording_loss": 0,
+  "sign_test_p": 0.0625
+}

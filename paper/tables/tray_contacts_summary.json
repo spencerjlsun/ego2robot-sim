@@ -1,0 +1,10 @@
+{
+  "episodes": 19,
+  "units": "mm",
+  "method": "Signed nearest distance of each native pad set to all rendered tray components in world coordinates. Dual closure requests at least 0.995.",
+  "fully_closed_frames": 3110,
+  "all_four_within_1mm": 3110,
+  "min_distance": 0.09641096038566634,
+  "max_distance": 0.4526907627560725,
+  "median": 0.2199998580330861
+}

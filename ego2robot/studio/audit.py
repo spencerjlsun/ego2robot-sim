@@ -8,7 +8,7 @@ if __name__=='__main__':
   (D/'input_hashes.json').write_text(json.dumps(source_map(),indent=2))
  else:
   assert source_map()==json.loads((D/'input_hashes.json').read_text())
-  for p in [D/'Ego2Robot.mp4',V.parent/'docs/film.mp4']:
+  for p in [D/'Ego2Robot.mp4',V/'release/docs/film.mp4']:
    v=cv.VideoCapture(str(p));n=0
    assert int(v.get(5))==25
    while True:

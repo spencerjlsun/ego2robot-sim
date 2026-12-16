@@ -1,33 +1,33 @@
-# Ego2Robot project page
+# Project website
 
-The static site uses local JavaScript data files so it also runs directly from disk. A web server with byte-range support gives reliable video seeking. A viewer can opt into a YouTube player for the external cooking example.
+The static page pairs each source excerpt with a robot replay on one shared clock. It loads motion telemetry and videos only for the selected episode. Search and filtering run locally. The two external cooking references use a direct YouTube link and an optional player loaded on request.
 
-## Rebuild
+## Build from one run
 
-Use Python 3.10 or later with Pillow, OpenCV and imageio-ffmpeg. Run these commands from this directory and adjust the paths to match your checkout.
+Use Python 3.10+, Pillow, OpenCV and imageio-ffmpeg. Set ROOT to the project folder containing the current corpus manifest and experiment results. Use a separate destination for each release.
 
 ```sh
 ROOT=..
-DOCS="$ROOT/../docs"
+DOCS="$ROOT/release/docs"
 python encode.py --episodes "$ROOT/results/native/episodes" --manifest "$ROOT/corpus/manifest.csv" --docs "$DOCS" --check
 python transfer.py --results "$ROOT/results" --docs "$DOCS"
+python study.py --root "$ROOT" --docs "$DOCS"
+python supplements.py --root "$ROOT" --docs "$DOCS"
 python build.py --docs "$DOCS"
 ```
 
-The first two commands are optional when the media, trajectories and case metadata are already present in the published docs folder. The first transcodes muted H.264 tracks without changing their dimensions or frame counts. It writes one JSON and CSV trajectory per episode, the inline position samples, poster frames and source credits. The external whisking case exports only the robot views. Its source camera stays on YouTube. The second command packages the native transfer CSV and the synchronized ego and wide stills for each target. The header decoration is an isometric projection of two recorded tool paths.
+For concurrent rendering, run `python follow.py --root "$ROOT" --docs "$DOCS"` while the renderer is active. It waits for each episode’s validation record, then checks its source identity and packages the three camera tracks. A final encoder pass reuses current transcodes. The transfer step applies to the cross-robot experiment with paired still images.
 
-The final command embeds the supplied study summary and bibliography, installs the site assets and creates a link preview. It expects the paper, film, citation, figures, public study tables and media credits under the documentation root. See the required files in `build.py`. Rebuild after changing the study data or citation. Use `--preview` for player development while supplementary files are still being produced. Keep the historical `v6/` directory alongside the current site to retain old deep links.
+The aggregation step reads the current run’s paired outcomes, native verification table, trial results, held-out measurements and conversion accounting. It writes identical `study.json` files to the results and public data folders. It removes private source paths from the public manifest. Earlier protocols are exported separately from the main cohort. The published website only needs the final build step when media and public data are already present.
 
-## Check the release
+The final encoder pass with `--check` decodes the entire release and writes `data/media-checks.csv`. SHA-256 columns identify the original source, validation record, two motion exports and available site videos. Pass `--refresh` followed by episode IDs to rebuild selected clips after new renders. Use `--force` for a complete media rebuild.
 
-Install `playwright-core` and set `CHROME_BIN` to the local Chromium or Chrome executable. Then run
+Both video commands accept `--videotoolbox` for optional Apple H.264 acceleration and use libx264 by default. Encoded bytes vary by encoder and device. The checksums identify the published files.
 
-```sh
-node qa.cjs "$DOCS/index.html"
-```
+Supply the seven paper figures as `assets/fig1.webp` through `assets/fig7.webp`, the bibliography as `citation.bib`, the paper as `Ego2Robot_Paper.pdf`, the project film as `film.mp4` and the film attribution table as `data/film-credits.csv` under DOCS. The final build can take `--featured` followed by current episode IDs to choose the opening cases. For local development, `--preview` allows pending paper or film outputs.
 
-The test checks every camera pair, frame stepping, media downloads, all native transfer images, responsive widths, deep links, experiment tabs, figure dialogs and film playback. Pass `--preview` to skip paper and film tests. Tests work with a served site URL in place of the file path.
+## Check playback
 
-## Attribution
+Install `playwright-core` and point `CHROME_BIN` at the local Chrome executable. Run `node qa.cjs "$DOCS/index.html"` or pass the served project URL. The test checks initial requests, episode search, synchronized frame stepping, both cameras, trajectory links, target-robot changes, the experimental tabs, enlarged figures, film playback and responsive layouts. Use `--sample` for a reduced player test or `--preview` to skip the publication checks.
 
-Retain the gallery and film credits, source license links and font licenses when distributing this site. Source imagery, adapted simulation footage and robot assets retain their respective attribution requirements.
+Keep source and film credits, license links, font notices and model provenance with distributions. The page uses no conversion API during playback.

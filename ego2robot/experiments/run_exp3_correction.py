@@ -6,6 +6,7 @@ from time import perf_counter
 for key in ('OMP_NUM_THREADS','VECLIB_MAXIMUM_THREADS','OPENBLAS_NUM_THREADS'):
     os.environ[key]='1'
 from bench import *
+from trial_io import digest,motion_valid
 import mujoco as mj
 from concurrent.futures import ProcessPoolExecutor
 
@@ -16,7 +17,7 @@ CASES={
  'oven_door':('humyn_36258d50-01080','iiwa','Cabinet closing clip transferred to bottom hinge opening proxy; no oven clip in corpus'),
  'board_wipe':('v6_erase_board','panda','Board selected as contact surface; jaw contact footprint'),
  'bore_polish':('galafinger_00-00630','precision_panda','Coverage is the fraction of bore facets contacted'),
- 'mobile_tray':('humyn_36258d50-01260','mobile_bimanual','Real serving tray. Source glass retained as box obstacle')}
+ 'mobile_tray':('humyn_36258d50-01260','mobile_bimanual','Serving tray with only the explicitly registered obstacles.')}
 MODES=['direct_1to1','gaussian_smooth','astra_corrected']
 CAP=['closed_reset','open_reset','tripod_twist']
 
@@ -28,12 +29,11 @@ def setup(case,variant):
         obj.update(shape_primitive='oven_door',joint_axis=[0,-1,0],
                    joint_travel_m_or_deg=abs(obj['joint_travel_m_or_deg']))
     if case=='board_wipe':
-        spec['plan']['subject']='board'
+        surface=next(o for o in spec['selective_partition']['active_3d_objects']
+                     if o['shape_primitive']=='wiping_board')
+        spec['plan']['subject']=surface['name']
     if variant=='tripod_twist':
         robot='dexterous_allegro'
-    if case=='mobile_tray':
-        glass=next(o for o in spec['selective_partition']['active_3d_objects'] if o['name']=='glass')
-        glass['role']='obstacle'
     w=sc.make_world(spec,robot)
     s=compose_scene(robot,w)
     cmds=sc.motion_plan(s,spec['plan'])
@@ -82,7 +82,7 @@ def run(job):
         elif case=='mobile_tray':
             sample=dict(base_speed_m_s=np.linalg.norm(d.qvel[ids[:2]]),
                 tray_tilt_deg=np.degrees(np.arccos(np.clip(b.xmat[8],-1,1))),
-                obstacle_clearance_m=clearance)
+                obstacle_clearance_m=clearance if np.isfinite(clearance) else None)
         elif case in ('board_wipe','bore_polish'):
             angle=np.degrees(np.arccos(np.clip(-d.site(s.sites[0]).xmat[8],-1,1)))
             sample=dict(normal_tilt_error_deg=angle,rim_load_N=load)
@@ -135,12 +135,14 @@ def run(job):
                    max_normal_tilt_error_deg=tilt)
     elif case=='mobile_tray':
         err=t[-1][1][ids[:2]]-s.world['base_goal'][:2]
-        row.update(max_tray_tilt_deg=r['max_tilt_deg'],min_obstacle_clearance_m=r['obstacle_clearance_m'],
+        row.update(registered_obstacles=len(s.world['obstacles']),
+                   max_tray_tilt_deg=r['max_tilt_deg'],min_obstacle_clearance_m=r['obstacle_clearance_m'],
                    bilateral_support_fraction=r['supported_fraction'],base_stop_error_m=np.linalg.norm(err))
+    row['motion_valid_success']=motion_valid(r)
     print(case,variant,r['task_success'],flush=True)
     metadata=dict(**common,wall_s=perf_counter()-t0,steps=r['steps'],commands=len(commands),
         initial_q_sha256=hashlib.sha256(np.asarray(q,dtype='<f8').tobytes()).hexdigest(),
-        pin_fixture=bool(s.spec.precision),metrics=r)
+        pin_fixture=bool(s.spec.precision),input_sha256=digest(eid),metrics=r)
     return row,trace,metadata
 
 def jobs():

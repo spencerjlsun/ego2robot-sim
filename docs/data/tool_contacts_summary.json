@@ -1,0 +1,2287 @@
+{
+  "episodes": 39,
+  "frames": 11742,
+  "units": "mm",
+  "clock_hz": 20,
+  "selection": "Single-arm mobile or internet episodes, plus other tool-mode episodes with opposing fingers.",
+  "modes": {
+    "tool": 26,
+    "carry": 13
+  },
+  "metric": "Euclidean distance from FK TCP to the registered object-relative grasp point in world coordinates. Secondary transfers use the recorded handoff weight between landmarks.",
+  "protocol_rule": "All tool-mode frames and frames with closure request above 0.94 for other modes.",
+  "held_rule": "Closure request strictly above 0.94 for every mode. This is the requested state.",
+  "quantiles": "Linear empirical quantiles. Pooled frames weight each frame equally. Episode medians and maxima weight each nonempty episode equally.",
+  "protocol": {
+    "eligible_episodes": 39,
+    "episodes_without_samples": 0,
+    "pooled_frames": {
+      "n": 10750,
+      "minimum": 0.000405034235826845,
+      "median": 3.3705745623156496,
+      "p95": 60.16934257367134,
+      "p99": 68.00121154391356,
+      "maximum": 123.51833473241369,
+      "within_1mm": 5140,
+      "over_10mm": 4304
+    },
+    "episode_medians": {
+      "n": 39,
+      "minimum": 0.004074325018167684,
+      "median": 0.9771339485217223,
+      "p95": 35.12240994218093,
+      "p99": 54.55575978037218,
+      "maximum": 61.20071948155591,
+      "within_1mm": 20,
+      "over_10mm": 13
+    },
+    "episode_maxima": {
+      "n": 39,
+      "minimum": 0.1970490092659238,
+      "median": 15.572765168473294,
+      "p95": 69.4747373066091,
+      "p99": 107.93709193996361,
+      "maximum": 123.51833473241369,
+      "within_1mm": 7,
+      "over_10mm": 23
+    },
+    "largest_error_episode": "axon_07-00030"
+  },
+  "held": {
+    "eligible_episodes": 38,
+    "episodes_without_samples": 1,
+    "pooled_frames": {
+      "n": 9273,
+      "minimum": 0.000405034235826845,
+      "median": 0.17152874708763508,
+      "p95": 30.444597709507192,
+      "p99": 60.04476970506119,
+      "maximum": 123.51833473241369,
+      "within_1mm": 5140,
+      "over_10mm": 3013
+    },
+    "episode_medians": {
+      "n": 38,
+      "minimum": 0.004074325018167684,
+      "median": 0.07756288380308754,
+      "p95": 29.113995013584248,
+      "p99": 31.92580828958887,
+      "maximum": 33.204626029363645,
+      "within_1mm": 20,
+      "over_10mm": 11
+    },
+    "episode_maxima": {
+      "n": 38,
+      "minimum": 0.1970490092659238,
+      "median": 13.513392461561029,
+      "p95": 63.5573395808292,
+      "p99": 108.3471246450283,
+      "maximum": 123.51833473241369,
+      "within_1mm": 7,
+      "over_10mm": 20
+    },
+    "largest_error_episode": "axon_07-00030"
+  },
+  "tool_unheld": {
+    "eligible_episodes": 10,
+    "episodes_without_samples": 29,
+    "pooled_frames": {
+      "n": 1477,
+      "minimum": 4.044509283994483,
+      "median": 34.1677906662222,
+      "p95": 68.00053293611417,
+      "p99": 68.00267824026419,
+      "maximum": 68.02581209334716,
+      "within_1mm": 0,
+      "over_10mm": 1291
+    },
+    "episode_medians": {
+      "n": 10,
+      "minimum": 5.383438687887542,
+      "median": 24.105844610059453,
+      "p95": 67.95789579891787,
+      "p99": 67.98921141535612,
+      "maximum": 67.99704031946568,
+      "within_1mm": 0,
+      "over_10mm": 7
+    },
+    "episode_maxima": {
+      "n": 10,
+      "minimum": 6.752146669742727,
+      "median": 25.584315415433856,
+      "p95": 68.0168031074217,
+      "p99": 68.02401029616206,
+      "maximum": 68.02581209334716,
+      "within_1mm": 0,
+      "over_10mm": 7
+    },
+    "largest_error_episode": "gridai_01-00150"
+  },
+  "fk_to_command": {
+    "eligible_episodes": 39,
+    "episodes_without_samples": 0,
+    "pooled_frames": {
+      "n": 10750,
+      "minimum": 0.0002557736920638268,
+      "median": 0.014074514742675872,
+      "p95": 0.27589787416075895,
+      "p99": 0.34550301051029203,
+      "maximum": 0.3497606697914358,
+      "within_1mm": 10750,
+      "over_10mm": 0
+    },
+    "episode_medians": {
+      "n": 39,
+      "minimum": 0.002834511078160391,
+      "median": 0.013417874469839022,
+      "p95": 0.05897273347240867,
+      "p99": 0.23864694750273047,
+      "maximum": 0.34550301051029203,
+      "within_1mm": 39,
+      "over_10mm": 0
+    },
+    "episode_maxima": {
+      "n": 39,
+      "minimum": 0.18633416462879107,
+      "median": 0.3417219408247509,
+      "p95": 0.34966427337305916,
+      "p99": 0.3497599307134645,
+      "maximum": 0.3497606697914358,
+      "within_1mm": 39,
+      "over_10mm": 0
+    },
+    "largest_error_episode": "gridai_02-06750"
+  },
+  "command_to_annotation": {
+    "eligible_episodes": 39,
+    "episodes_without_samples": 0,
+    "pooled_frames": {
+      "n": 10750,
+      "minimum": 0.0,
+      "median": 3.399999999999986,
+      "p95": 60.152782844634956,
+      "p99": 68.00000000000006,
+      "maximum": 123.51290843665875,
+      "within_1mm": 5140,
+      "over_10mm": 4304
+    },
+    "episode_medians": {
+      "n": 39,
+      "minimum": 0.0,
+      "median": 0.9794891951142581,
+      "p95": 34.970885694500396,
+      "p99": 54.55336563910142,
+      "maximum": 61.20000000000003,
+      "within_1mm": 20,
+      "over_10mm": 13
+    },
+    "episode_maxima": {
+      "n": 39,
+      "minimum": 0.0,
+      "median": 15.383333333333194,
+      "p95": 69.45141358843902,
+      "p99": 107.93337486679633,
+      "maximum": 123.51290843665875,
+      "within_1mm": 7,
+      "over_10mm": 23
+    },
+    "largest_error_episode": "axon_07-00030"
+  },
+  "maximum_pad_opening_error_mm": 8.465450562766819e-13,
+  "cases": [
+    {
+      "eid": "galafinger_00-00000",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Pneumatic hand grinder",
+      "frames": 240,
+      "input_sha256": "257727766b5dc8ccc4afb1d4139dc078429844dbfea4ed9d1e83775d75d1f06b",
+      "protocol": {
+        "n": 240,
+        "minimum": 7.7750490171920585,
+        "median": 7.778375984854481,
+        "p95": 7.9361250394266145,
+        "p99": 8.02543398531167,
+        "maximum": 8.04666235317183,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 240,
+        "minimum": 7.7750490171920585,
+        "median": 7.778375984854481,
+        "p95": 7.9361250394266145,
+        "p99": 8.02543398531167,
+        "maximum": 8.04666235317183,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 240,
+        "minimum": 0.0010831255068629892,
+        "median": 0.005832537103289119,
+        "p95": 0.25936987902425207,
+        "p99": 0.3192339031261305,
+        "maximum": 0.33351117207235637,
+        "within_1mm": 240,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 240,
+        "minimum": 7.7768383015932825,
+        "median": 7.776838301593293,
+        "p95": 7.776838301593297,
+        "p99": 7.7768383015933,
+        "maximum": 7.7768383015933,
+        "within_1mm": 0,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "galafinger_00-00360",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Blue hand grinder",
+      "frames": 180,
+      "input_sha256": "b1df147da70d24ed625eb25db15f39111606a0c2be5b5a2ff4bbbac17210f3de",
+      "protocol": {
+        "n": 180,
+        "minimum": 3.354062881457774,
+        "median": 3.390675365423894,
+        "p95": 6.811254582758353,
+        "p99": 6.873855429109163,
+        "maximum": 6.91540174964856,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 157,
+        "minimum": 3.354062881457774,
+        "median": 3.389074892940986,
+        "p95": 3.5353127986239157,
+        "p99": 3.7547258097054184,
+        "maximum": 4.119136817236043,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 23,
+        "minimum": 4.308281549522507,
+        "median": 6.810904498470318,
+        "p95": 6.890703971159948,
+        "p99": 6.91050543827254,
+        "maximum": 6.91540174964856,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "fk_to_command": {
+        "n": 180,
+        "minimum": 0.001145512202073029,
+        "median": 0.031146575354008808,
+        "p95": 0.2559824272567763,
+        "p99": 0.33039314905545136,
+        "maximum": 0.3464488798006549,
+        "within_1mm": 180,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 180,
+        "minimum": 3.3999999999999724,
+        "median": 3.4000000000000004,
+        "p95": 6.799999999999972,
+        "p99": 6.800000000000001,
+        "maximum": 6.800000000000001,
+        "within_1mm": 0,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "galafinger_00-00630",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "corded hand grinder",
+      "frames": 200,
+      "input_sha256": "079c240880fbf83db44cf51821632048c702f066eae173f8d62c5739fbd613e9",
+      "protocol": {
+        "n": 200,
+        "minimum": 3.3898670580132158,
+        "median": 3.404225481035997,
+        "p95": 5.074221618862307,
+        "p99": 6.441342607800155,
+        "maximum": 6.752146669742727,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 182,
+        "minimum": 3.3898670580132158,
+        "median": 3.4030195431237136,
+        "p95": 3.607382096393636,
+        "p99": 3.976136346705604,
+        "maximum": 3.9850165536159015,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 18,
+        "minimum": 4.20457781989608,
+        "median": 5.383438687887542,
+        "p95": 6.751311563887154,
+        "p99": 6.751979648571612,
+        "maximum": 6.752146669742727,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "fk_to_command": {
+        "n": 200,
+        "minimum": 0.0010893210877287109,
+        "median": 0.014159035455585871,
+        "p95": 0.26047963768749455,
+        "p99": 0.2854190823994275,
+        "maximum": 0.33626122157221655,
+        "within_1mm": 200,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 200,
+        "minimum": 3.4000000000000004,
+        "median": 3.4000000000000004,
+        "p95": 5.061501589249113,
+        "p99": 6.434372686453243,
+        "maximum": 6.721605038912115,
+        "within_1mm": 0,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "galafinger_00-00930",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "pneumatic die grinder",
+      "frames": 220,
+      "input_sha256": "9ffe0f2033fd0f2f38338b5f80e3b2bb1232716c0c26d61728d8683d42473e07",
+      "protocol": {
+        "n": 220,
+        "minimum": 0.0028577642144272516,
+        "median": 3.018027063458425,
+        "p95": 8.606568595964376,
+        "p99": 9.117933841336054,
+        "maximum": 9.148869279272636,
+        "within_1mm": 83,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 220,
+        "minimum": 0.0028577642144272516,
+        "median": 3.018027063458425,
+        "p95": 8.606568595964376,
+        "p99": 9.117933841336054,
+        "maximum": 9.148869279272636,
+        "within_1mm": 83,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 220,
+        "minimum": 0.0016567723720909034,
+        "median": 0.012317578279648606,
+        "p95": 0.26773718578752187,
+        "p99": 0.31751111478789884,
+        "maximum": 0.3454087580553403,
+        "within_1mm": 220,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 220,
+        "minimum": 0.0,
+        "median": 3.0084767014569564,
+        "p95": 8.610426031587767,
+        "p99": 9.115528636304122,
+        "maximum": 9.152781095613364,
+        "within_1mm": 83,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "galafinger_00-01260",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "hand grinder",
+      "frames": 240,
+      "input_sha256": "0362ff85f9e6779e6620461edffe1c13951991b732c93965f146e935603fcfae",
+      "protocol": {
+        "n": 240,
+        "minimum": 28.99744370523496,
+        "median": 29.002047921662026,
+        "p95": 29.02721114389775,
+        "p99": 29.103029501160155,
+        "maximum": 29.118380365278078,
+        "within_1mm": 0,
+        "over_10mm": 240
+      },
+      "held": {
+        "n": 240,
+        "minimum": 28.99744370523496,
+        "median": 29.002047921662026,
+        "p95": 29.02721114389775,
+        "p99": 29.103029501160155,
+        "maximum": 29.118380365278078,
+        "within_1mm": 0,
+        "over_10mm": 240
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 240,
+        "minimum": 0.000437511597247424,
+        "median": 0.013959444483518924,
+        "p95": 0.22568201302854582,
+        "p99": 0.3382689405036628,
+        "maximum": 0.3446523940518897,
+        "within_1mm": 240,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 240,
+        "minimum": 28.999999999999886,
+        "median": 28.999999999999996,
+        "p95": 29.000000000000004,
+        "p99": 29.00000000000011,
+        "maximum": 29.00000000000011,
+        "within_1mm": 0,
+        "over_10mm": 240
+      }
+    },
+    {
+      "eid": "galafinger_00-01620",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "blue handheld grinder",
+      "frames": 220,
+      "input_sha256": "ba82adbcb774f1e41c635a1e85ba7049ffb4cc7239a338db4e4efd5bb96070fa",
+      "protocol": {
+        "n": 220,
+        "minimum": 16.84972271668963,
+        "median": 19.258422458295833,
+        "p95": 22.599399877391207,
+        "p99": 22.86047553200683,
+        "maximum": 22.89738296192464,
+        "within_1mm": 0,
+        "over_10mm": 220
+      },
+      "held": {
+        "n": 220,
+        "minimum": 16.84972271668963,
+        "median": 19.258422458295833,
+        "p95": 22.599399877391207,
+        "p99": 22.86047553200683,
+        "maximum": 22.89738296192464,
+        "within_1mm": 0,
+        "over_10mm": 220
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 220,
+        "minimum": 0.0007690769931223028,
+        "median": 0.0037714583336066693,
+        "p95": 0.16285621259957755,
+        "p99": 0.28610971783120615,
+        "maximum": 0.3235950812546302,
+        "within_1mm": 220,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 220,
+        "minimum": 16.850130106981574,
+        "median": 19.257882932795415,
+        "p95": 22.598599460573265,
+        "p99": 22.859699615239645,
+        "maximum": 22.89636476095968,
+        "within_1mm": 0,
+        "over_10mm": 220
+      }
+    },
+    {
+      "eid": "humyn_36258d50-00510",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "single silver utensil",
+      "frames": 200,
+      "input_sha256": "60b23fa12741dde0936241d98ef244eff968f827a4f39c1ad9195480903e3daa",
+      "protocol": {
+        "n": 32,
+        "minimum": 0.0022068342520131777,
+        "median": 0.04709859305516621,
+        "p95": 6.697365330632131,
+        "p99": 11.495108874880797,
+        "maximum": 13.02186579264985,
+        "within_1mm": 28,
+        "over_10mm": 1
+      },
+      "held": {
+        "n": 32,
+        "minimum": 0.0022068342520131777,
+        "median": 0.04709859305516621,
+        "p95": 6.697365330632131,
+        "p99": 11.495108874880797,
+        "maximum": 13.02186579264985,
+        "within_1mm": 28,
+        "over_10mm": 1
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 32,
+        "minimum": 0.000574654122267716,
+        "median": 0.04709859305516374,
+        "p95": 0.27629349752576704,
+        "p99": 0.32129531496783326,
+        "maximum": 0.3398341914588958,
+        "within_1mm": 32,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 32,
+        "minimum": 0.0,
+        "median": 1.1188630228279524e-13,
+        "p95": 6.617379144382638,
+        "p99": 11.429537424010888,
+        "maximum": 12.93352206907561,
+        "within_1mm": 28,
+        "over_10mm": 1
+      }
+    },
+    {
+      "eid": "humyn_36258d50-01440",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "Red-filled drinking tumbler",
+      "frames": 256,
+      "input_sha256": "c0eb624c20a732724e0b22a7fc26382e3afa4ba2a0659b101fb331d447e26515",
+      "protocol": {
+        "n": 37,
+        "minimum": 0.0016745226992569838,
+        "median": 0.0713386489866368,
+        "p95": 0.7249199531770467,
+        "p99": 2.1914774486209265,
+        "maximum": 2.434052950502698,
+        "within_1mm": 35,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 37,
+        "minimum": 0.0016745226992569838,
+        "median": 0.0713386489866368,
+        "p95": 0.7249199531770467,
+        "p99": 2.1914774486209265,
+        "maximum": 2.434052950502698,
+        "within_1mm": 35,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 37,
+        "minimum": 0.0016793627198348,
+        "median": 0.058380498891462795,
+        "p95": 0.26589961787804905,
+        "p99": 0.3013797799414195,
+        "maximum": 0.30752963219195345,
+        "within_1mm": 37,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 37,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.7277850632877392,
+        "p99": 2.18903128591784,
+        "maximum": 2.4326862239433256,
+        "within_1mm": 35,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "v6_whisk_batter",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "Balloon whisk",
+      "frames": 158,
+      "input_sha256": "93d6dd13981cf34c9f5bd2fa9b59d5ef62d88e198b8659dbdefcb58c68cf41a5",
+      "protocol": {
+        "n": 158,
+        "minimum": 0.023493163402006852,
+        "median": 29.756392146767386,
+        "p95": 31.154377473784255,
+        "p99": 52.45747328745065,
+        "maximum": 63.81484212824615,
+        "within_1mm": 9,
+        "over_10mm": 142
+      },
+      "held": {
+        "n": 149,
+        "minimum": 0.023493163402006852,
+        "median": 29.748361867810175,
+        "p95": 31.15395439010269,
+        "p99": 31.154461855725845,
+        "maximum": 31.154498385914906,
+        "within_1mm": 9,
+        "over_10mm": 134
+      },
+      "tool_unheld": {
+        "n": 9,
+        "minimum": 6.004762691571276,
+        "median": 31.223165739287765,
+        "p95": 61.232832692101965,
+        "p99": 63.29844024101731,
+        "maximum": 63.81484212824615,
+        "within_1mm": 0,
+        "over_10mm": 8
+      },
+      "fk_to_command": {
+        "n": 158,
+        "minimum": 0.0006379143864999537,
+        "median": 0.010961279023505938,
+        "p95": 0.05374134013902637,
+        "p99": 0.22072744938176225,
+        "maximum": 0.2929089062621965,
+        "within_1mm": 158,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 158,
+        "minimum": 2.7755575615628914e-14,
+        "median": 29.744120519946616,
+        "p95": 31.15135298850408,
+        "p99": 52.45797741358344,
+        "maximum": 63.83778087132572,
+        "within_1mm": 9,
+        "over_10mm": 142
+      }
+    },
+    {
+      "eid": "v6_beat_eggs",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "hand whisk",
+      "frames": 137,
+      "input_sha256": "d72619f98433e8a8887429923c7e7d334781c5699dc0a7f2f23dcf704ecf09a8",
+      "protocol": {
+        "n": 137,
+        "minimum": 0.0018182003886808944,
+        "median": 0.008215540893316315,
+        "p95": 0.08684593543904454,
+        "p99": 0.12198420787380375,
+        "maximum": 0.1970490092659238,
+        "within_1mm": 137,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 137,
+        "minimum": 0.0018182003886808944,
+        "median": 0.008215540893316315,
+        "p95": 0.08684593543904454,
+        "p99": 0.12198420787380375,
+        "maximum": 0.1970490092659238,
+        "within_1mm": 137,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 137,
+        "minimum": 0.0018182003886808944,
+        "median": 0.008215540893316315,
+        "p95": 0.08684593543904454,
+        "p99": 0.12198420787380375,
+        "maximum": 0.1970490092659238,
+        "within_1mm": 137,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 137,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 2.7755575615628914e-14,
+        "p99": 5.6604548831430694e-14,
+        "maximum": 6.206335383118183e-14,
+        "within_1mm": 137,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "axon_02-00030",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "clear drinking tumbler",
+      "frames": 260,
+      "input_sha256": "ee6559fc818aa5d43791fdfe336ceecf6415997dbedfc18245bbb56d0d8b54f9",
+      "protocol": {
+        "n": 257,
+        "minimum": 0.0006372644587959938,
+        "median": 0.020871681431617623,
+        "p95": 0.18018406420925323,
+        "p99": 1.2629574790053464,
+        "maximum": 3.694215436545818,
+        "within_1mm": 254,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 257,
+        "minimum": 0.0006372644587959938,
+        "median": 0.020871681431617623,
+        "p95": 0.18018406420925323,
+        "p99": 1.2629574790053464,
+        "maximum": 3.694215436545818,
+        "within_1mm": 254,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 257,
+        "minimum": 0.000637264458793614,
+        "median": 0.02057398920529129,
+        "p95": 0.1707634888761956,
+        "p99": 0.2842386416477957,
+        "maximum": 0.33586594470622877,
+        "within_1mm": 257,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 257,
+        "minimum": 0.0,
+        "median": 3.469446951953614e-15,
+        "p95": 5.721958498152797e-14,
+        "p99": 1.4254370238646512,
+        "maximum": 3.6948015044039604,
+        "within_1mm": 253,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "axon_03-00030",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "clear tapered water glass",
+      "frames": 360,
+      "input_sha256": "4ad054352d1d123b3f38f329efb37e4b8063b8cc81dd82c8fe4dff2a763728f7",
+      "protocol": {
+        "n": 360,
+        "minimum": 0.000405034235826845,
+        "median": 0.004074325018167684,
+        "p95": 0.015806727053774984,
+        "p99": 0.3062131138057063,
+        "maximum": 0.3470850104796431,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 360,
+        "minimum": 0.000405034235826845,
+        "median": 0.004074325018167684,
+        "p95": 0.015806727053774984,
+        "p99": 0.3062131138057063,
+        "maximum": 0.3470850104796431,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 360,
+        "minimum": 0.000405034235826845,
+        "median": 0.004074325018167684,
+        "p95": 0.015806727053774984,
+        "p99": 0.3062131138057063,
+        "maximum": 0.3470850104796431,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 360,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 2.7755575615628914e-14,
+        "p99": 1.1102230246251565e-13,
+        "maximum": 1.1102230246251565e-13,
+        "within_1mm": 360,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "axon_04-00090",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Gray-barrel, red-ended pointed marker",
+      "frames": 360,
+      "input_sha256": "4c1d3e926bbc4bb7025ace4798e171c549ae24baf940be1aa6ae165db105daca",
+      "protocol": {
+        "n": 360,
+        "minimum": 0.01116901363796375,
+        "median": 14.000284171714046,
+        "p95": 14.001066407806535,
+        "p99": 14.003178244569508,
+        "maximum": 14.004919130472208,
+        "within_1mm": 12,
+        "over_10mm": 285
+      },
+      "held": {
+        "n": 360,
+        "minimum": 0.01116901363796375,
+        "median": 14.000284171714046,
+        "p95": 14.001066407806535,
+        "p99": 14.003178244569508,
+        "maximum": 14.004919130472208,
+        "within_1mm": 12,
+        "over_10mm": 285
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 360,
+        "minimum": 0.0005523677874725665,
+        "median": 0.05619688005069854,
+        "p95": 0.270104811224765,
+        "p99": 0.33785683452095133,
+        "maximum": 0.3497587248494061,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 360,
+        "minimum": 0.0,
+        "median": 13.999999999999984,
+        "p95": 13.999999999999984,
+        "p99": 13.999999999999984,
+        "maximum": 14.000000000000096,
+        "within_1mm": 12,
+        "over_10mm": 285
+      }
+    },
+    {
+      "eid": "axon_04-04591",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "Gray marker pen",
+      "frames": 360,
+      "input_sha256": "8128d909cfc630d196f5eb67fbff8027335cbc07d20c137adb55e1e61718ad43",
+      "protocol": {
+        "n": 360,
+        "minimum": 0.0008002398088348867,
+        "median": 0.04093558932328416,
+        "p95": 39.46496821828902,
+        "p99": 41.91011680456833,
+        "maximum": 41.986609850401926,
+        "within_1mm": 230,
+        "over_10mm": 81
+      },
+      "held": {
+        "n": 360,
+        "minimum": 0.0008002398088348867,
+        "median": 0.04093558932328416,
+        "p95": 39.46496821828902,
+        "p99": 41.91011680456833,
+        "maximum": 41.986609850401926,
+        "within_1mm": 230,
+        "over_10mm": 81
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 360,
+        "minimum": 0.0008002398088348867,
+        "median": 0.009558323446173848,
+        "p95": 0.19244150110366645,
+        "p99": 0.3204549660307492,
+        "maximum": 0.34965377876457615,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 360,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 39.46340431314935,
+        "p99": 41.914576389892616,
+        "maximum": 41.99801398705955,
+        "within_1mm": 230,
+        "over_10mm": 81
+      }
+    },
+    {
+      "eid": "axon_05-00090",
+      "robot": "iiwa",
+      "mode": "tool",
+      "family": "articulated",
+      "subject": "White foaming-cleaner pump bottle",
+      "frames": 320,
+      "input_sha256": "5697a86606c9a6b643ff02c11331617791bd89f0edf3b3ac78791c113ff8f6f1",
+      "protocol": {
+        "n": 320,
+        "minimum": 0.0004089263797248701,
+        "median": 0.042944554033929244,
+        "p95": 6.81933845513218,
+        "p99": 8.561390284187407,
+        "maximum": 9.981306405085551,
+        "within_1mm": 274,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 278,
+        "minimum": 0.0004089263797248701,
+        "median": 0.030972144770046627,
+        "p95": 0.19692265272541593,
+        "p99": 1.1716023958251114,
+        "maximum": 3.43995442603928,
+        "within_1mm": 274,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 42,
+        "minimum": 4.338177000210096,
+        "median": 6.80008467125192,
+        "p95": 9.135648346999483,
+        "p99": 9.838919687458965,
+        "maximum": 9.981306405085551,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "fk_to_command": {
+        "n": 320,
+        "minimum": 0.0004089263797248701,
+        "median": 0.02724720535251321,
+        "p95": 0.19785501754311266,
+        "p99": 0.32239307621554997,
+        "maximum": 0.3492688812416846,
+        "within_1mm": 320,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 320,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 6.800000000000001,
+        "p99": 8.56211899247661,
+        "maximum": 9.981388975037586,
+        "within_1mm": 275,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "axon_05-01169",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "Blue cleaning cloth",
+      "frames": 360,
+      "input_sha256": "b947ffe79f9c45f97e68fa03cf8f6a316ac5bdff5a1fa367703a27f7b15dfe7a",
+      "protocol": {
+        "n": 360,
+        "minimum": 7.006919294685331,
+        "median": 34.1677906662222,
+        "p95": 34.1677906662222,
+        "p99": 34.1677906662222,
+        "maximum": 34.167846265372496,
+        "within_1mm": 0,
+        "over_10mm": 350
+      },
+      "held": {
+        "n": 99,
+        "minimum": 7.299555689630387,
+        "median": 16.99446577679364,
+        "p95": 17.014473332304938,
+        "p99": 17.01961821695274,
+        "maximum": 17.019726494185104,
+        "within_1mm": 0,
+        "over_10mm": 94
+      },
+      "tool_unheld": {
+        "n": 261,
+        "minimum": 7.006919294685331,
+        "median": 34.1677906662222,
+        "p95": 34.1677906662222,
+        "p99": 34.1677906662222,
+        "maximum": 34.167846265372496,
+        "within_1mm": 0,
+        "over_10mm": 256
+      },
+      "fk_to_command": {
+        "n": 360,
+        "minimum": 0.0005426334407613547,
+        "median": 0.34550301051029203,
+        "p95": 0.34550301051029203,
+        "p99": 0.34550301051029203,
+        "maximum": 0.34575221497317427,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 360,
+        "minimum": 6.99867591439602,
+        "median": 34.0,
+        "p95": 34.0,
+        "p99": 34.0,
+        "maximum": 34.0,
+        "within_1mm": 0,
+        "over_10mm": 350
+      }
+    },
+    {
+      "eid": "axon_06-00029",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "paper sheet",
+      "frames": 341,
+      "input_sha256": "debc3458a84289c720c312df6b6886bb769a38a4b35202c71b45510aa1a78c82",
+      "protocol": {
+        "n": 158,
+        "minimum": 0.019137012799588647,
+        "median": 33.204626029363645,
+        "p95": 38.66517425637488,
+        "p99": 41.71246427458686,
+        "maximum": 43.470883041651064,
+        "within_1mm": 5,
+        "over_10mm": 151
+      },
+      "held": {
+        "n": 158,
+        "minimum": 0.019137012799588647,
+        "median": 33.204626029363645,
+        "p95": 38.66517425637488,
+        "p99": 41.71246427458686,
+        "maximum": 43.470883041651064,
+        "within_1mm": 5,
+        "over_10mm": 151
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 158,
+        "minimum": 0.0008746355268724905,
+        "median": 0.013186936950799555,
+        "p95": 0.12317965642765479,
+        "p99": 0.27799204222550394,
+        "maximum": 0.3286102327117171,
+        "within_1mm": 158,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 158,
+        "minimum": 0.0,
+        "median": 33.21462777398443,
+        "p95": 38.659643918179725,
+        "p99": 41.713129878694566,
+        "maximum": 43.4709079331131,
+        "within_1mm": 5,
+        "over_10mm": 151
+      }
+    },
+    {
+      "eid": "axon_06-01909",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "White paper sheet",
+      "frames": 360,
+      "input_sha256": "51721c2bc98269867f9df2224fff50476fd7f76be1df63fe631eb53c90c33de0",
+      "protocol": {
+        "n": 360,
+        "minimum": 0.0005718358819827577,
+        "median": 0.00942427453543401,
+        "p95": 0.10802796991783807,
+        "p99": 0.30459435423257775,
+        "maximum": 0.3478629771647789,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 360,
+        "minimum": 0.0005718358819827577,
+        "median": 0.00942427453543401,
+        "p95": 0.10802796991783807,
+        "p99": 0.30459435423257775,
+        "maximum": 0.3478629771647789,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 360,
+        "minimum": 0.0005718358819827577,
+        "median": 0.00942427453543401,
+        "p95": 0.10802796991783807,
+        "p99": 0.30459435423257775,
+        "maximum": 0.3478629771647789,
+        "within_1mm": 360,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 360,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "maximum": 0.0,
+        "within_1mm": 360,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "axon_07-00030",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "light sage short-sleeved T-shirt",
+      "frames": 312,
+      "input_sha256": "52222882865bb0925c82f48e65cee06338294173fa95463dd8235af3e09dafea",
+      "protocol": {
+        "n": 299,
+        "minimum": 0.000617246781487949,
+        "median": 0.07272825024249707,
+        "p95": 119.53139603340409,
+        "p99": 122.9375273053484,
+        "maximum": 123.51833473241369,
+        "within_1mm": 191,
+        "over_10mm": 100
+      },
+      "held": {
+        "n": 299,
+        "minimum": 0.000617246781487949,
+        "median": 0.07272825024249707,
+        "p95": 119.53139603340409,
+        "p99": 122.9375273053484,
+        "maximum": 123.51833473241369,
+        "within_1mm": 191,
+        "over_10mm": 100
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 299,
+        "minimum": 0.0006172467815504178,
+        "median": 0.03604135634894611,
+        "p95": 0.20405949975803334,
+        "p99": 0.31216342520769486,
+        "maximum": 0.335028038747833,
+        "within_1mm": 299,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 299,
+        "minimum": 0.0,
+        "median": 6.206335383118183e-14,
+        "p95": 119.50749112127619,
+        "p99": 122.93685258528677,
+        "maximum": 123.51290843665875,
+        "within_1mm": 191,
+        "over_10mm": 100
+      }
+    },
+    {
+      "eid": "axon_07-00540",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "blue garment",
+      "frames": 320,
+      "input_sha256": "1a9709cda9c1966c793f5375a0bd51de4e8f03b2a7baaad40b92b539ac3e0309",
+      "protocol": {
+        "n": 306,
+        "minimum": 0.0007074570141031372,
+        "median": 0.01366808389286872,
+        "p95": 0.3133036778793714,
+        "p99": 23.42668876769256,
+        "maximum": 33.17350936486414,
+        "within_1mm": 292,
+        "over_10mm": 10
+      },
+      "held": {
+        "n": 306,
+        "minimum": 0.0007074570141031372,
+        "median": 0.01366808389286872,
+        "p95": 0.3133036778793714,
+        "p99": 23.42668876769256,
+        "maximum": 33.17350936486414,
+        "within_1mm": 292,
+        "over_10mm": 10
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 306,
+        "minimum": 0.0007074570141031372,
+        "median": 0.01366808389286872,
+        "p95": 0.15906650423275415,
+        "p99": 0.3022379308657217,
+        "maximum": 0.31662746867932323,
+        "within_1mm": 306,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 306,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "p99": 23.424046883638745,
+        "maximum": 33.17517457965331,
+        "within_1mm": 292,
+        "over_10mm": 10
+      }
+    },
+    {
+      "eid": "galafinger_01-00600",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Blue pneumatic die grinder",
+      "frames": 281,
+      "input_sha256": "68e3a3042bdebb5ac6ff53d70ccecc77e09f4975ffc3d511c7b58b3943494399",
+      "protocol": {
+        "n": 281,
+        "minimum": 0.0008860490219374566,
+        "median": 0.023058875229564745,
+        "p95": 0.17818139581202147,
+        "p99": 0.28126669851156144,
+        "maximum": 0.3351404647962588,
+        "within_1mm": 281,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 281,
+        "minimum": 0.0008860490219374566,
+        "median": 0.023058875229564745,
+        "p95": 0.17818139581202147,
+        "p99": 0.28126669851156144,
+        "maximum": 0.3351404647962588,
+        "within_1mm": 281,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 281,
+        "minimum": 0.0008860490219374566,
+        "median": 0.023058875229564745,
+        "p95": 0.1781813958120213,
+        "p99": 0.28126669851156144,
+        "maximum": 0.3351404647962582,
+        "within_1mm": 281,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 281,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 1.3877787807814457e-14,
+        "p99": 3.4617131258738413e-14,
+        "maximum": 1.1107649934270854e-13,
+        "within_1mm": 281,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "galafinger_02-01110",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Blue-handled polishing probe",
+      "frames": 260,
+      "input_sha256": "1ea922fa24f8e31c4d4b072b90672bfe01b6c9085fb2f29e646925491fa0c7c4",
+      "protocol": {
+        "n": 260,
+        "minimum": 28.999617535021784,
+        "median": 29.000134723567157,
+        "p95": 29.002141396378786,
+        "p99": 29.03878914361669,
+        "maximum": 29.048678432116613,
+        "within_1mm": 0,
+        "over_10mm": 260
+      },
+      "held": {
+        "n": 260,
+        "minimum": 28.999617535021784,
+        "median": 29.000134723567157,
+        "p95": 29.002141396378786,
+        "p99": 29.03878914361669,
+        "maximum": 29.048678432116613,
+        "within_1mm": 0,
+        "over_10mm": 260
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 260,
+        "minimum": 0.0006553589644360397,
+        "median": 0.006298657271593712,
+        "p95": 0.2400694833088522,
+        "p99": 0.3317677847119343,
+        "maximum": 0.34640949473258786,
+        "within_1mm": 260,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 260,
+        "minimum": 28.999999999999996,
+        "median": 28.999999999999996,
+        "p95": 28.999999999999996,
+        "p99": 28.999999999999996,
+        "maximum": 28.999999999999996,
+        "within_1mm": 0,
+        "over_10mm": 260
+      }
+    },
+    {
+      "eid": "humyn_27e074e2-01230",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "blue patterned storage box",
+      "frames": 321,
+      "input_sha256": "c43ac51e146adae27cbc5989c86d43267611a655d1187949361084889b551557",
+      "protocol": {
+        "n": 177,
+        "minimum": 0.0016002843921923957,
+        "median": 0.056474643199538606,
+        "p95": 3.1590023688088533,
+        "p99": 3.8426956757082107,
+        "maximum": 4.067960590756438,
+        "within_1mm": 146,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 177,
+        "minimum": 0.0016002843921923957,
+        "median": 0.056474643199538606,
+        "p95": 3.1590023688088533,
+        "p99": 3.8426956757082107,
+        "maximum": 4.067960590756438,
+        "within_1mm": 146,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 177,
+        "minimum": 0.0014394642970065035,
+        "median": 0.012304176162867154,
+        "p95": 0.1377598178096485,
+        "p99": 0.15555472774404766,
+        "maximum": 0.18633416462879107,
+        "within_1mm": 177,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 177,
+        "minimum": 0.0,
+        "median": 3.1381811593789166e-05,
+        "p95": 3.1600385355534875,
+        "p99": 3.835106285347676,
+        "maximum": 4.069497489444185,
+        "within_1mm": 146,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "humyn_49bcaace-00600",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Green-striped pencil soldering iron",
+      "frames": 300,
+      "input_sha256": "e0140fb81ee1d27b840b25cf3157cf7573ce6aee98d9d0979b296bb12b4aaee9",
+      "protocol": {
+        "n": 300,
+        "minimum": 0.000973674176601693,
+        "median": 0.015342470431826457,
+        "p95": 0.31552634607107166,
+        "p99": 0.34587906035591537,
+        "maximum": 0.3495048956488286,
+        "within_1mm": 300,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 300,
+        "minimum": 0.000973674176601693,
+        "median": 0.015342470431826457,
+        "p95": 0.31552634607107166,
+        "p99": 0.34587906035591537,
+        "maximum": 0.3495048956488286,
+        "within_1mm": 300,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 300,
+        "minimum": 0.000973674176601693,
+        "median": 0.015342470431825805,
+        "p95": 0.31552634607107427,
+        "p99": 0.34587906035591537,
+        "maximum": 0.3495048956488286,
+        "within_1mm": 300,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 300,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 1.3877787807814457e-14,
+        "p99": 5.551115123125783e-14,
+        "maximum": 5.551115123125783e-14,
+        "within_1mm": 300,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "humyn_54d4c08f-00000",
+      "robot": "precision_panda",
+      "mode": "tool",
+      "family": "precision",
+      "subject": "Corded angle grinder with cutting wheel",
+      "frames": 299,
+      "input_sha256": "73e7b8cfc5d810bd160aeebaf4c9c1f2d3a08cf93af72729e022a804f87c6488",
+      "protocol": {
+        "n": 299,
+        "minimum": 0.0008320594779213843,
+        "median": 0.013417874469839022,
+        "p95": 0.30204326944103976,
+        "p99": 0.3374433935391431,
+        "maximum": 0.347943597180432,
+        "within_1mm": 299,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 299,
+        "minimum": 0.0008320594779213843,
+        "median": 0.013417874469839022,
+        "p95": 0.30204326944103976,
+        "p99": 0.3374433935391431,
+        "maximum": 0.347943597180432,
+        "within_1mm": 299,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 299,
+        "minimum": 0.0008320594779543315,
+        "median": 0.013417874469839022,
+        "p95": 0.30204326944103976,
+        "p99": 0.337443393539164,
+        "maximum": 0.347943597180432,
+        "within_1mm": 299,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 299,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 5.551115123125783e-14,
+        "p99": 5.5545319906263197e-14,
+        "maximum": 1.1188630228279524e-13,
+        "within_1mm": 299,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "humyn_6f3599c1-00930",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "kitchen knife",
+      "frames": 340,
+      "input_sha256": "c23d501f9f59f4f94f159988a7edad5cd9efb408176daf125a30fcb9dfbd0e1c",
+      "protocol": {
+        "n": 340,
+        "minimum": 0.0017968032667596535,
+        "median": 43.71398342580936,
+        "p95": 68.00053293611417,
+        "p99": 68.00053293611417,
+        "maximum": 68.00053293611417,
+        "within_1mm": 30,
+        "over_10mm": 287
+      },
+      "held": {
+        "n": 109,
+        "minimum": 0.0017968032667596535,
+        "median": 21.90889392383869,
+        "p95": 42.296953489207134,
+        "p99": 43.62641372570183,
+        "maximum": 43.73804549397254,
+        "within_1mm": 30,
+        "over_10mm": 65
+      },
+      "tool_unheld": {
+        "n": 231,
+        "minimum": 4.314405039232606,
+        "median": 67.9100524960261,
+        "p95": 68.00053293611417,
+        "p99": 68.00053293611417,
+        "maximum": 68.00053293611417,
+        "within_1mm": 0,
+        "over_10mm": 222
+      },
+      "fk_to_command": {
+        "n": 340,
+        "minimum": 0.0008786405806836521,
+        "median": 0.00745121319182172,
+        "p95": 0.20111895193361684,
+        "p99": 0.3167348719588428,
+        "maximum": 0.3464283210122456,
+        "within_1mm": 340,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 340,
+        "minimum": 0.0,
+        "median": 43.70885694500382,
+        "p95": 68.0,
+        "p99": 68.0,
+        "maximum": 68.0,
+        "within_1mm": 30,
+        "over_10mm": 287
+      }
+    },
+    {
+      "eid": "humyn_af7435b8-00240",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "stainless steel ice scoop",
+      "frames": 233,
+      "input_sha256": "b20ba147392e8c2133888bc46b4b79e5eb35dc8dde32d2d85898151571062715",
+      "protocol": {
+        "n": 233,
+        "minimum": 0.0011537736289547347,
+        "median": 0.08239751736367802,
+        "p95": 8.100569824072926,
+        "p99": 22.566850167124002,
+        "maximum": 24.21130352112912,
+        "within_1mm": 218,
+        "over_10mm": 11
+      },
+      "held": {
+        "n": 233,
+        "minimum": 0.0011537736289547347,
+        "median": 0.08239751736367802,
+        "p95": 8.100569824072926,
+        "p99": 22.566850167124002,
+        "maximum": 24.21130352112912,
+        "within_1mm": 218,
+        "over_10mm": 11
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 233,
+        "minimum": 0.0011537736289547347,
+        "median": 0.06430284470092142,
+        "p95": 0.2824775875012799,
+        "p99": 0.33458907641569396,
+        "maximum": 0.34413507804758803,
+        "within_1mm": 233,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 233,
+        "minimum": 0.0,
+        "median": 5.551115123125783e-14,
+        "p95": 8.041535452426437,
+        "p99": 22.46481084932567,
+        "maximum": 24.14326932502664,
+        "within_1mm": 218,
+        "over_10mm": 11
+      }
+    },
+    {
+      "eid": "gridai_01-00150",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "Patterned cleaning cloth",
+      "frames": 341,
+      "input_sha256": "67c53fe32e44ceb8252751252c08295b85b800aaf0661f0db937a2fb38071593",
+      "protocol": {
+        "n": 341,
+        "minimum": 0.0004996468513215386,
+        "median": 0.9771339485217223,
+        "p95": 68.0010094411581,
+        "p99": 68.00123447084748,
+        "maximum": 68.02581209334716,
+        "within_1mm": 171,
+        "over_10mm": 113
+      },
+      "held": {
+        "n": 188,
+        "minimum": 0.0004996468513215386,
+        "median": 0.007954100915778556,
+        "p95": 2.1178930874442323,
+        "p99": 3.466512375786129,
+        "maximum": 3.7596679052737807,
+        "within_1mm": 171,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 153,
+        "minimum": 4.0932161010091725,
+        "median": 67.99704031946568,
+        "p95": 68.0012007213301,
+        "p99": 68.00124093780468,
+        "maximum": 68.02581209334716,
+        "within_1mm": 0,
+        "over_10mm": 113
+      },
+      "fk_to_command": {
+        "n": 341,
+        "minimum": 0.0004996468513215386,
+        "median": 0.00901360141282632,
+        "p95": 0.211823182390767,
+        "p99": 0.3294454946134952,
+        "maximum": 0.34590519034813194,
+        "within_1mm": 341,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 341,
+        "minimum": 0.0,
+        "median": 0.9794891951142581,
+        "p95": 68.00000000000006,
+        "p99": 68.00000000000006,
+        "maximum": 68.00000000000006,
+        "within_1mm": 171,
+        "over_10mm": 113
+      }
+    },
+    {
+      "eid": "gridai_01-03718",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "lime-green molded plastic armchair",
+      "frames": 347,
+      "input_sha256": "52ee7aeee18b24dd40dccff11723203e447f2380953a664a63e0489c9b67530d",
+      "protocol": {
+        "n": 282,
+        "minimum": 0.0009411169791682599,
+        "median": 5.374717132223433,
+        "p95": 60.039972402117556,
+        "p99": 60.06192504202469,
+        "maximum": 60.211858761099144,
+        "within_1mm": 130,
+        "over_10mm": 123
+      },
+      "held": {
+        "n": 282,
+        "minimum": 0.0009411169791682599,
+        "median": 5.374717132223433,
+        "p95": 60.039972402117556,
+        "p99": 60.06192504202469,
+        "maximum": 60.211858761099144,
+        "within_1mm": 130,
+        "over_10mm": 123
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 282,
+        "minimum": 0.0009411169791806637,
+        "median": 0.011022170893939642,
+        "p95": 0.2341248922564244,
+        "p99": 0.3059987422643155,
+        "maximum": 0.3360062824312888,
+        "within_1mm": 282,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 282,
+        "minimum": 0.0,
+        "median": 5.366678000087832,
+        "p95": 60.00000000000006,
+        "p99": 60.00000000000006,
+        "maximum": 60.00000000000006,
+        "within_1mm": 130,
+        "over_10mm": 123
+      }
+    },
+    {
+      "eid": "gridai_04-00720",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "wooden cooking spatula",
+      "frames": 365,
+      "input_sha256": "03e87d3132c0478ce93324d2aad99b01ddf0e1f3f8c6fedf136dfd1d074f4241",
+      "protocol": {
+        "n": 365,
+        "minimum": 3.304326849274473,
+        "median": 10.199196179538333,
+        "p95": 12.599799553550048,
+        "p99": 13.405115218990627,
+        "maximum": 13.576903346509935,
+        "within_1mm": 0,
+        "over_10mm": 280
+      },
+      "held": {
+        "n": 37,
+        "minimum": 3.304326849274473,
+        "median": 3.3964869093666272,
+        "p95": 3.877546459393526,
+        "p99": 3.9611926234608674,
+        "maximum": 3.9825410736664253,
+        "within_1mm": 0,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 328,
+        "minimum": 4.044509283994483,
+        "median": 10.199575981554517,
+        "p95": 12.724344892375171,
+        "p99": 13.42907492445216,
+        "maximum": 13.576903346509935,
+        "within_1mm": 0,
+        "over_10mm": 280
+      },
+      "fk_to_command": {
+        "n": 365,
+        "minimum": 0.0004684366276868814,
+        "median": 0.00522942418847373,
+        "p95": 0.20638658816545516,
+        "p99": 0.30575097193362066,
+        "maximum": 0.34534773650768874,
+        "within_1mm": 365,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 365,
+        "minimum": 3.400000000000014,
+        "median": 10.200000000000001,
+        "p95": 12.600437472423883,
+        "p99": 13.512088047194693,
+        "maximum": 13.5738535046315,
+        "within_1mm": 0,
+        "over_10mm": 280
+      }
+    },
+    {
+      "eid": "gridai_05-00660",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "closed silver laptop",
+      "frames": 340,
+      "input_sha256": "fd37ad748ea87ffb745423f3c0e31ea2a417e9dbc7a8d7e65c515c7877aba559",
+      "protocol": {
+        "n": 306,
+        "minimum": 0.0010372899847317784,
+        "median": 0.032047126127735706,
+        "p95": 5.280270150926696,
+        "p99": 26.99410547976524,
+        "maximum": 28.939451551489107,
+        "within_1mm": 283,
+        "over_10mm": 13
+      },
+      "held": {
+        "n": 306,
+        "minimum": 0.0010372899847317784,
+        "median": 0.032047126127735706,
+        "p95": 5.280270150926696,
+        "p99": 26.99410547976524,
+        "maximum": 28.939451551489107,
+        "within_1mm": 283,
+        "over_10mm": 13
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 306,
+        "minimum": 0.0010372899847317784,
+        "median": 0.028214751665804637,
+        "p95": 0.23338024193503407,
+        "p99": 0.3211345334350228,
+        "maximum": 0.33147634222220457,
+        "within_1mm": 306,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 306,
+        "minimum": 0.0,
+        "median": 0.0,
+        "p95": 5.271771106311663,
+        "p99": 26.99238091329021,
+        "maximum": 28.940407986991268,
+        "within_1mm": 283,
+        "over_10mm": 13
+      }
+    },
+    {
+      "eid": "gridai_06-00180",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "Red hand brush with long handle",
+      "frames": 362,
+      "input_sha256": "25210f4c57ee132f828bd3beb86e1de289af01249d0d97811f5ec3b72506bf66",
+      "protocol": {
+        "n": 362,
+        "minimum": 15.758149505487339,
+        "median": 15.760651300931904,
+        "p95": 15.768017764980982,
+        "p99": 15.7814791834215,
+        "maximum": 15.79442147597353,
+        "within_1mm": 0,
+        "over_10mm": 362
+      },
+      "held": {
+        "n": 362,
+        "minimum": 15.758149505487339,
+        "median": 15.760651300931904,
+        "p95": 15.768017764980982,
+        "p99": 15.7814791834215,
+        "maximum": 15.79442147597353,
+        "within_1mm": 0,
+        "over_10mm": 362
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 362,
+        "minimum": 0.0008349943325417536,
+        "median": 0.011749939595819651,
+        "p95": 0.12638580359583557,
+        "p99": 0.29441983438009656,
+        "maximum": 0.3417219408247509,
+        "within_1mm": 362,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 362,
+        "minimum": 15.758876707107738,
+        "median": 15.758876707107738,
+        "p95": 15.758876707107849,
+        "p99": 15.758876707107849,
+        "maximum": 15.758876707107849,
+        "within_1mm": 0,
+        "over_10mm": 362
+      }
+    },
+    {
+      "eid": "gridai_06-01050",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "red handheld floor-sweeping tool",
+      "frames": 382,
+      "input_sha256": "8a0951a18261d4e27eae382ec05279954fd82ab50252df9ce89ea23b966053d9",
+      "protocol": {
+        "n": 382,
+        "minimum": 0.0007912390844361725,
+        "median": 0.018293349909566502,
+        "p95": 0.1752670319404396,
+        "p99": 0.18669142243922776,
+        "maximum": 0.32839518781949273,
+        "within_1mm": 382,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 382,
+        "minimum": 0.0007912390844361725,
+        "median": 0.018293349909566502,
+        "p95": 0.1752670319404396,
+        "p99": 0.18669142243922776,
+        "maximum": 0.32839518781949273,
+        "within_1mm": 382,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 382,
+        "minimum": 0.0007912390844533028,
+        "median": 0.018293349909575936,
+        "p95": 0.17526703194033372,
+        "p99": 0.18669142243923148,
+        "maximum": 0.3283951878195012,
+        "within_1mm": 382,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 382,
+        "minimum": 0.0,
+        "median": 2.7755575615628914e-14,
+        "p95": 1.1443916996305594e-13,
+        "p99": 1.2412670766236365e-13,
+        "maximum": 2.288783399261119e-13,
+        "within_1mm": 382,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "gridai_06-02220",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "Red corded floor-sweeping tool",
+      "frames": 405,
+      "input_sha256": "d311830caa3fb34e86b06a8a017cde285622ee4b0ec3ee6c158ac190de59f963",
+      "protocol": {
+        "n": 405,
+        "minimum": 15.210700031075483,
+        "median": 15.392766353420548,
+        "p95": 15.491734962270458,
+        "p99": 15.557915751591093,
+        "maximum": 15.572765168473294,
+        "within_1mm": 0,
+        "over_10mm": 405
+      },
+      "held": {
+        "n": 405,
+        "minimum": 15.210700031075483,
+        "median": 15.392766353420548,
+        "p95": 15.491734962270458,
+        "p99": 15.557915751591093,
+        "maximum": 15.572765168473294,
+        "within_1mm": 0,
+        "over_10mm": 405
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 405,
+        "minimum": 0.0009872759645598317,
+        "median": 0.05733682363168084,
+        "p95": 0.18267495279538365,
+        "p99": 0.22571562915423377,
+        "maximum": 0.2742864308144381,
+        "within_1mm": 405,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 405,
+        "minimum": 15.383333333333194,
+        "median": 15.383333333333194,
+        "p95": 15.383333333333194,
+        "p99": 15.383333333333194,
+        "maximum": 15.383333333333194,
+        "within_1mm": 0,
+        "over_10mm": 405
+      }
+    },
+    {
+      "eid": "gridai_07-00240",
+      "robot": "ur5e",
+      "mode": "carry",
+      "family": "internet_wild",
+      "subject": "Brown checked pillowcase",
+      "frames": 368,
+      "input_sha256": "401d610ed454e7a59b7cedcfb7f5a2c9d0b81e25a38c2785b90ef8713086e607",
+      "protocol": {
+        "n": 368,
+        "minimum": 0.0006138243966119374,
+        "median": 0.060155071906866406,
+        "p95": 40.65418080467557,
+        "p99": 80.2333247230485,
+        "maximum": 82.5150642259664,
+        "within_1mm": 276,
+        "over_10mm": 26
+      },
+      "held": {
+        "n": 368,
+        "minimum": 0.0006138243966119374,
+        "median": 0.060155071906866406,
+        "p95": 40.65418080467557,
+        "p99": 80.2333247230485,
+        "maximum": 82.5150642259664,
+        "within_1mm": 276,
+        "over_10mm": 26
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 368,
+        "minimum": 0.0005512862534355413,
+        "median": 0.010288016276960639,
+        "p95": 0.15887571252012583,
+        "p99": 0.3104420456317893,
+        "maximum": 0.34238820705357303,
+        "within_1mm": 368,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 368,
+        "minimum": 0.0,
+        "median": 4.163336342344337e-14,
+        "p95": 40.64048180054674,
+        "p99": 80.22806342720054,
+        "maximum": 82.51413588438949,
+        "within_1mm": 276,
+        "over_10mm": 26
+      }
+    },
+    {
+      "eid": "galafinger_03-00000",
+      "robot": "mobile_panda",
+      "mode": "tool",
+      "family": "mobile_nav_manip",
+      "subject": "forming-press mold edge",
+      "frames": 340,
+      "input_sha256": "97c9fe001532b932c9677b90ccedeab58363034213ba80084501ab73cc95020f",
+      "protocol": {
+        "n": 340,
+        "minimum": 54.412638022254704,
+        "median": 61.20071948155591,
+        "p95": 68.00209402388697,
+        "p99": 68.0051051055147,
+        "maximum": 68.00579212462392,
+        "within_1mm": 0,
+        "over_10mm": 340
+      },
+      "held": {
+        "n": 0
+      },
+      "tool_unheld": {
+        "n": 340,
+        "minimum": 54.412638022254704,
+        "median": 61.20071948155591,
+        "p95": 68.00209402388697,
+        "p99": 68.0051051055147,
+        "maximum": 68.00579212462392,
+        "within_1mm": 0,
+        "over_10mm": 340
+      },
+      "fk_to_command": {
+        "n": 340,
+        "minimum": 0.00048448654017012994,
+        "median": 0.010632740854922305,
+        "p95": 0.13074947885505037,
+        "p99": 0.27078692378127994,
+        "maximum": 0.3275323706373259,
+        "within_1mm": 340,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 340,
+        "minimum": 54.40924630021349,
+        "median": 61.20000000000003,
+        "p95": 68.00000000000006,
+        "p99": 68.00000000000006,
+        "maximum": 68.00000000000006,
+        "within_1mm": 0,
+        "over_10mm": 340
+      }
+    },
+    {
+      "eid": "humyn_0fb53bfd-01050",
+      "robot": "iiwa",
+      "mode": "tool",
+      "family": "articulated",
+      "subject": "handheld packing-tape dispenser",
+      "frames": 180,
+      "input_sha256": "f3335634ff0cdd512c7f15f78be8406a7f804bb652052c732302fc06a9c19f29",
+      "protocol": {
+        "n": 180,
+        "minimum": 0.0006427159425092879,
+        "median": 4.840309971088405,
+        "p95": 19.392738228303617,
+        "p99": 19.393196956456574,
+        "maximum": 19.393222331242605,
+        "within_1mm": 84,
+        "over_10mm": 64
+      },
+      "held": {
+        "n": 180,
+        "minimum": 0.0006427159425092879,
+        "median": 4.840309971088405,
+        "p95": 19.392738228303617,
+        "p99": 19.393196956456574,
+        "maximum": 19.393222331242605,
+        "within_1mm": 84,
+        "over_10mm": 64
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 180,
+        "minimum": 0.0005220722294335498,
+        "median": 0.014851331366010875,
+        "p95": 0.28247647940639686,
+        "p99": 0.31522266986501063,
+        "maximum": 0.31815011155386086,
+        "within_1mm": 180,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 180,
+        "minimum": 0.0,
+        "median": 4.840011973891189,
+        "p95": 19.39109716220003,
+        "p99": 19.391097162200033,
+        "maximum": 19.391097162200033,
+        "within_1mm": 84,
+        "over_10mm": 64
+      }
+    },
+    {
+      "eid": "gridai_03-07290",
+      "robot": "mobile_panda",
+      "mode": "carry",
+      "family": "mobile_nav_manip",
+      "subject": "small turquoise plastic seat",
+      "frames": 434,
+      "input_sha256": "9bfb21c2bb6cb540ab16d42dcadac3d233c760d03ba18290a768f0d1035bd4a9",
+      "protocol": {
+        "n": 285,
+        "minimum": 0.001441429519142536,
+        "median": 0.0637723113773881,
+        "p95": 1.0393262555291958,
+        "p99": 2.91735441558626,
+        "maximum": 3.2505741359264952,
+        "within_1mm": 270,
+        "over_10mm": 0
+      },
+      "held": {
+        "n": 285,
+        "minimum": 0.001441429519142536,
+        "median": 0.0637723113773881,
+        "p95": 1.0393262555291958,
+        "p99": 2.91735441558626,
+        "maximum": 3.2505741359264952,
+        "within_1mm": 270,
+        "over_10mm": 0
+      },
+      "tool_unheld": {
+        "n": 0
+      },
+      "fk_to_command": {
+        "n": 285,
+        "minimum": 0.0013257434359268646,
+        "median": 0.04350337288757272,
+        "p95": 0.2661949934163574,
+        "p99": 0.2936955281872429,
+        "maximum": 0.34685833636799246,
+        "within_1mm": 285,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 285,
+        "minimum": 0.0,
+        "median": 1.2412670766236365e-13,
+        "p95": 1.0568077927193955,
+        "p99": 2.9142293581099,
+        "maximum": 3.2570167573354736,
+        "within_1mm": 270,
+        "over_10mm": 0
+      }
+    },
+    {
+      "eid": "gridai_02-06750",
+      "robot": "ur5e",
+      "mode": "tool",
+      "family": "internet_wild",
+      "subject": "Red handheld scrub brush",
+      "frames": 440,
+      "input_sha256": "2a9f69c6b5f6441f8eff3fa20ffa0f8221ebf938c008b0cef7f4427b55bbe124",
+      "protocol": {
+        "n": 440,
+        "minimum": 16.886648425997688,
+        "median": 16.99973822541209,
+        "p95": 17.000286665350934,
+        "p99": 17.00314443877472,
+        "maximum": 17.003518668040442,
+        "within_1mm": 0,
+        "over_10mm": 440
+      },
+      "held": {
+        "n": 368,
+        "minimum": 16.94506357926255,
+        "median": 16.99979249805196,
+        "p95": 17.000290086500446,
+        "p99": 17.003149195820136,
+        "maximum": 17.003518668040442,
+        "within_1mm": 0,
+        "over_10mm": 368
+      },
+      "tool_unheld": {
+        "n": 72,
+        "minimum": 16.886648425997688,
+        "median": 16.98852348083114,
+        "p95": 16.99998367790178,
+        "p99": 17.000760252167634,
+        "maximum": 17.000784565495213,
+        "within_1mm": 0,
+        "over_10mm": 72
+      },
+      "fk_to_command": {
+        "n": 440,
+        "minimum": 0.0002557736920638268,
+        "median": 0.002834511078160391,
+        "p95": 0.20076936201908638,
+        "p99": 0.3295233044298938,
+        "maximum": 0.3497606697914358,
+        "within_1mm": 440,
+        "over_10mm": 0
+      },
+      "command_to_annotation": {
+        "n": 440,
+        "minimum": 16.99999999999976,
+        "median": 16.99999999999998,
+        "p95": 16.99999999999998,
+        "p99": 16.99999999999998,
+        "maximum": 16.99999999999998,
+        "within_1mm": 0,
+        "over_10mm": 440
+      }
+    }
+  ],
+  "audit_wall_s": 4.372007500147447,
+  "api_usd": 0,
+  "tokens": 0
+}

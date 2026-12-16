@@ -1,0 +1,47 @@
+[
+  {
+    "episode": "hoyer_pick-00510",
+    "index": 102,
+    "view": "human"
+  },
+  {
+    "episode": "hoyer_pick-00510",
+    "index": 102,
+    "view": "robot_reconstructed"
+  },
+  {
+    "episode": "hoyer_pick-00510",
+    "index": 102,
+    "view": "wide"
+  },
+  {
+    "episode": "v6_open_drawer",
+    "index": 34,
+    "view": "human"
+  },
+  {
+    "episode": "v6_open_drawer",
+    "index": 34,
+    "view": "robot_reconstructed"
+  },
+  {
+    "episode": "v6_open_drawer",
+    "index": 34,
+    "view": "wide"
+  },
+  {
+    "episode": "hoyer_tray-01740",
+    "index": 186,
+    "view": "human"
+  },
+  {
+    "episode": "hoyer_tray-01740",
+    "index": 186,
+    "view": "robot_reconstructed"
+  },
+  {
+    "episode": "hoyer_tray-01740",
+    "index": 186,
+    "view": "wide"
+  }
+]

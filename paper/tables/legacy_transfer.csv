@@ -1,3 +1,3 @@
 episode,gate,reasons,eligible,detached_confidence,gate_snapshot_s,attempted,simulation_passed,robot_frames,single_turn_frames,simulation_seconds,local_wall_s,cold_local_process_wall_s,independent_readback_wall_s,detached,angle_deg,right_clearance_mm,height_clearance_mm,faults,IK_rate,failure_modes,run_and_export_s
-ep0001,manual_review_no_replay,['detachment_phase_confidence_not_above_0.90'],False,0.72,0.0080980418715626,False,,,,,0.008100999984890223,0.08695570798590779,0.06644504191353917,,,,,,,,
-ep0003,simulate_once,[],True,0.98,0.006794957909733057,True,True,580,185,14.974470250075683,17.19197704200633,17.47447241586633,1.1508550830185413,True,218.03070953322194,116.91527934322802,66.7272899871326,0,1.0,,15.646399250021204
+ep0001,manual_review_no_replay,['detachment_phase_confidence_not_above_0.90'],False,0.72,0.004408250097185373,False,,,,,0.004409875022247434,0.06579520902596414,0.06226733303628862,,,,,,,,
+ep0003,simulate_once,[],True,0.98,0.0035770831163972616,True,True,580,185,9.28124774992466,11.130807250039652,11.321360166883096,0.9069983749650419,True,218.03070953322194,116.91527934322802,66.7272899871326,0,1.0,,9.791706250049174

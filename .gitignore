@@ -42,3 +42,8 @@ MUJOCO_LOG.TXT
 /ego2robot/corpus/*.lock
 /ego2robot/corpus/.build.lock
 /ego2robot/corpus/.cache/
+
+/ego2robot/inputs/frames/
+/ego2robot/release/
+/ego2robot/studio/*.mp4
+/ego2robot/studio/*.wav

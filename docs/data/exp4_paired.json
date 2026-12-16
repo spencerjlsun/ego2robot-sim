@@ -1,0 +1,1787 @@
+{
+  "episodes": 30,
+  "sources": 17,
+  "source_digests": {
+    "humyn_27c96099": "f5fd87ece762c5555b99eca6c4d59a218b2834d5b54a2478433904bc029ddf85",
+    "smartdeer_01": "e2b6b706a1cf2dbb43ec466cdb2f68fb247a1851c5bc19552da175c1047cf3e0",
+    "v6_open_drawer": "d9e2a60050d2f04c1062e2bf31f7c0196caa55a6c14f3112d84bb64bb5bfa97f",
+    "smartdeer_02": "ac0cbc3c6a9d8024b26f47dc9c2e7a73c640021a5c83d16f27e0b6c79a8213d8",
+    "hoyer_tray": "6a7ebcf8bc8622d53d33f41951872773b9e97d94e9f4e3c1895297559a524dfb",
+    "galafinger_04": "fd8d12344e0e8fde0b543747972ec4323e32c91dc8ff03bd304b40d6aa5a01c5",
+    "hoyer_reorient": "4bb47e5c6eb8354af0cf874b3504ba98125eeb2a854da2bd489dfe4636cdf187",
+    "axon_05": "48864153b8e830923ab32fd633019f66a96d0f386b224d927d411ceff2518d55",
+    "v6_beat_eggs": "0ee04bd6954a0e5c2408188abdfbbd10180e1b9616de9a1fdb7c190dbf6dc984",
+    "v6_whisk_batter": "24f0fafa89f93d0f925b5a50e91b653580e1fcab713b3d44af565851d60f440d",
+    "humyn_36258d50": "3a32f3541d2ae9dc34a8764a8b0cb08795268d014013e1380ebf671dee3151e3",
+    "humyn_1fb0fd8f": "0ced336afc97d1228eba84fb675458d880a5c72a1e007352312155a34ba14fc3",
+    "gridai_01": "cc83d84e660cb4511348fbb398dac609ab685d4ac0e0e019a48548127940dcee",
+    "humyn_27e074e2": "beea7000ab4fd07b6d53f56b0d17dec4b054fc20133ef521526824a40ebd7ef6",
+    "humyn_terminal": "3bb5359fc7b6d27a82910d456b06041a4bf0de00f19e4a9e859da9149c10638e",
+    "galafinger_00": "498fdf7bfb78d8aad206569c98aaf0336e2e11cdaffbc0b71199c7d6b89bcffa",
+    "hoyer_pick": "de67c700c02aae28fa6de1f7fc1265125e72031bc5da692ce81fdcc0239cdd50"
+  },
+  "variants": {
+    "medium": "Single-Pass Medium",
+    "high": "Single-Pass High",
+    "max": "Single-Pass Max (no critic)",
+    "medium_router": "Adaptive Router (Medium to Max + local repair)",
+    "high_router": "Adaptive Router (High to Max + local repair)",
+    "full": "Ego2Robot-Agent Full (Max + local repair)"
+  },
+  "rows_sha256": "fbbab23d0320dfb53c6435bdb206fea7f2bc5e632d32299c950d139e45502c5e",
+  "method": "First named policy minus second. Exact two-sided McNemar on paired clips. For source sign flips, sum clip differences by original video SHA-256, swap both policy labels jointly within each recording, and enumerate the absolute total at least as extreme as observed. Zero sums cancel, so their signs are omitted. Both tests give unadjusted exploratory p values.",
+  "medium_vs_high": {
+    "physics_success": {
+      "n": 30,
+      "wins": 1,
+      "losses": 3,
+      "ties": 26,
+      "first_passed": 26,
+      "second_passed": 28,
+      "difference_pp": -6.666666666666667,
+      "mcnemar_p": 0.625,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 3,
+      "source_ties": 13,
+      "source_signflip_p": 0.625,
+      "extreme_signs": 10,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": -1,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_36258d50-00510",
+          "source": "humyn_36258d50",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 1,
+      "losses": 1,
+      "ties": 28,
+      "first_passed": 26,
+      "second_passed": 26,
+      "difference_pp": 0.0,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 1,
+      "source_ties": 15,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 4,
+      "distinct_nonzero_signs": 4,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "medium_vs_max": {
+    "physics_success": {
+      "n": 30,
+      "wins": 5,
+      "losses": 3,
+      "ties": 22,
+      "first_passed": 26,
+      "second_passed": 24,
+      "difference_pp": 6.666666666666667,
+      "mcnemar_p": 0.7265625,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 3,
+      "source_ties": 9,
+      "source_signflip_p": 0.7265625,
+      "extreme_signs": 186,
+      "distinct_nonzero_signs": 256,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": -1,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_36258d50-00510",
+          "source": "humyn_36258d50",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 5,
+      "losses": 2,
+      "ties": 23,
+      "first_passed": 26,
+      "second_passed": 23,
+      "difference_pp": 10.0,
+      "mcnemar_p": 0.453125,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 2,
+      "source_ties": 10,
+      "source_signflip_p": 0.453125,
+      "extreme_signs": 58,
+      "distinct_nonzero_signs": 128,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "medium_vs_medium_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 4,
+      "ties": 26,
+      "first_passed": 26,
+      "second_passed": 30,
+      "difference_pp": -13.333333333333334,
+      "mcnemar_p": 0.125,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 4,
+      "source_ties": 13,
+      "source_signflip_p": 0.125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": -1,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_36258d50-00510",
+          "source": "humyn_36258d50",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 2,
+      "ties": 28,
+      "first_passed": 26,
+      "second_passed": 28,
+      "difference_pp": -6.666666666666667,
+      "mcnemar_p": 0.5,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 2,
+      "source_ties": 15,
+      "source_signflip_p": 0.5,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 4,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "medium_vs_high_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 1,
+      "losses": 4,
+      "ties": 25,
+      "first_passed": 26,
+      "second_passed": 29,
+      "difference_pp": -10.0,
+      "mcnemar_p": 0.375,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 4,
+      "source_ties": 12,
+      "source_signflip_p": 0.375,
+      "extreme_signs": 12,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": -1,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_36258d50-00510",
+          "source": "humyn_36258d50",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 1,
+      "losses": 2,
+      "ties": 27,
+      "first_passed": 26,
+      "second_passed": 27,
+      "difference_pp": -3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 2,
+      "source_ties": 14,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 8,
+      "distinct_nonzero_signs": 8,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "medium_vs_full": {
+    "physics_success": {
+      "n": 30,
+      "wins": 5,
+      "losses": 4,
+      "ties": 21,
+      "first_passed": 26,
+      "second_passed": 25,
+      "difference_pp": 3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 4,
+      "source_ties": 8,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 512,
+      "distinct_nonzero_signs": 512,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": -1,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_36258d50-00510",
+          "source": "humyn_36258d50",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 5,
+      "losses": 2,
+      "ties": 23,
+      "first_passed": 26,
+      "second_passed": 23,
+      "difference_pp": 10.0,
+      "mcnemar_p": 0.453125,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 2,
+      "source_ties": 10,
+      "source_signflip_p": 0.453125,
+      "extreme_signs": 58,
+      "distinct_nonzero_signs": 128,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": -1,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "hoyer_tray-00960",
+          "source": "hoyer_tray",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "high_vs_max": {
+    "physics_success": {
+      "n": 30,
+      "wins": 4,
+      "losses": 0,
+      "ties": 26,
+      "first_passed": 28,
+      "second_passed": 24,
+      "difference_pp": 13.333333333333334,
+      "mcnemar_p": 0.125,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 0,
+      "source_ties": 13,
+      "source_signflip_p": 0.125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 4,
+      "losses": 1,
+      "ties": 25,
+      "first_passed": 26,
+      "second_passed": 23,
+      "difference_pp": 10.0,
+      "mcnemar_p": 0.375,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 1,
+      "source_ties": 12,
+      "source_signflip_p": 0.375,
+      "extreme_signs": 12,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "high_vs_medium_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 2,
+      "ties": 28,
+      "first_passed": 28,
+      "second_passed": 30,
+      "difference_pp": -6.666666666666667,
+      "mcnemar_p": 0.5,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 2,
+      "source_ties": 15,
+      "source_signflip_p": 0.5,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 4,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": -1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 2,
+      "ties": 28,
+      "first_passed": 26,
+      "second_passed": 28,
+      "difference_pp": -6.666666666666667,
+      "mcnemar_p": 0.5,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 2,
+      "source_ties": 15,
+      "source_signflip_p": 0.5,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 4,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": -1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "high_vs_high_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 1,
+      "ties": 29,
+      "first_passed": 28,
+      "second_passed": 29,
+      "difference_pp": -3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 1,
+      "source_ties": 16,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 2,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 1,
+      "ties": 29,
+      "first_passed": 26,
+      "second_passed": 27,
+      "difference_pp": -3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 1,
+      "source_ties": 16,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 2,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "high_vs_full": {
+    "physics_success": {
+      "n": 30,
+      "wins": 4,
+      "losses": 1,
+      "ties": 25,
+      "first_passed": 28,
+      "second_passed": 25,
+      "difference_pp": 10.0,
+      "mcnemar_p": 0.375,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 1,
+      "source_ties": 12,
+      "source_signflip_p": 0.375,
+      "extreme_signs": 12,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 4,
+      "losses": 1,
+      "ties": 25,
+      "first_passed": 26,
+      "second_passed": 23,
+      "difference_pp": 10.0,
+      "mcnemar_p": 0.375,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 1,
+      "source_ties": 12,
+      "source_signflip_p": 0.375,
+      "extreme_signs": 12,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": -1,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "smartdeer_02-00000",
+          "source": "smartdeer_02",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "max_vs_medium_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 6,
+      "ties": 24,
+      "first_passed": 24,
+      "second_passed": 30,
+      "difference_pp": -20.0,
+      "mcnemar_p": 0.03125,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 6,
+      "source_ties": 11,
+      "source_signflip_p": 0.03125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 64,
+      "source_deltas": {
+        "axon_05": -1,
+        "galafinger_00": 0,
+        "galafinger_04": -1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": -1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": -1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": -1
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 5,
+      "ties": 25,
+      "first_passed": 23,
+      "second_passed": 28,
+      "difference_pp": -16.666666666666668,
+      "mcnemar_p": 0.0625,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 5,
+      "source_ties": 12,
+      "source_signflip_p": 0.0625,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": -1,
+        "galafinger_00": 0,
+        "galafinger_04": -1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": -1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": -1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": -1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": -1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "max_vs_high_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 5,
+      "ties": 25,
+      "first_passed": 24,
+      "second_passed": 29,
+      "difference_pp": -16.666666666666668,
+      "mcnemar_p": 0.0625,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 5,
+      "source_ties": 12,
+      "source_signflip_p": 0.0625,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": -1,
+        "galafinger_00": 0,
+        "galafinger_04": -1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": -1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": -1
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        },
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 4,
+      "ties": 26,
+      "first_passed": 23,
+      "second_passed": 27,
+      "difference_pp": -13.333333333333334,
+      "mcnemar_p": 0.125,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 4,
+      "source_ties": 13,
+      "source_signflip_p": 0.125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": -1,
+        "galafinger_00": 0,
+        "galafinger_04": -1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": -1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": -1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": -1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": -1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": -1
+        }
+      ]
+    }
+  },
+  "max_vs_full": {
+    "physics_success": {
+      "n": 30,
+      "wins": 0,
+      "losses": 1,
+      "ties": 29,
+      "first_passed": 24,
+      "second_passed": 25,
+      "difference_pp": -3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 1,
+      "source_ties": 16,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 2,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": -1,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27c96099-01170",
+          "source": "humyn_27c96099",
+          "delta": -1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 0,
+      "losses": 0,
+      "ties": 30,
+      "first_passed": 23,
+      "second_passed": 23,
+      "difference_pp": 0.0,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 0,
+      "source_losses": 0,
+      "source_ties": 17,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 1,
+      "distinct_nonzero_signs": 1,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": []
+    }
+  },
+  "medium_router_vs_high_router": {
+    "physics_success": {
+      "n": 30,
+      "wins": 1,
+      "losses": 0,
+      "ties": 29,
+      "first_passed": 30,
+      "second_passed": 29,
+      "difference_pp": 3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 0,
+      "source_ties": 16,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 2,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 1,
+      "losses": 0,
+      "ties": 29,
+      "first_passed": 28,
+      "second_passed": 27,
+      "difference_pp": 3.3333333333333335,
+      "mcnemar_p": 1.0,
+      "sources": 17,
+      "source_wins": 1,
+      "source_losses": 0,
+      "source_ties": 16,
+      "source_signflip_p": 1.0,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 2,
+      "source_deltas": {
+        "axon_05": 0,
+        "galafinger_00": 0,
+        "galafinger_04": 0,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 0,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 0
+      },
+      "discordant": [
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "medium_router_vs_full": {
+    "physics_success": {
+      "n": 30,
+      "wins": 5,
+      "losses": 0,
+      "ties": 25,
+      "first_passed": 30,
+      "second_passed": 25,
+      "difference_pp": 16.666666666666668,
+      "mcnemar_p": 0.0625,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 0,
+      "source_ties": 12,
+      "source_signflip_p": 0.0625,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 5,
+      "losses": 0,
+      "ties": 25,
+      "first_passed": 28,
+      "second_passed": 23,
+      "difference_pp": 16.666666666666668,
+      "mcnemar_p": 0.0625,
+      "sources": 17,
+      "source_wins": 5,
+      "source_losses": 0,
+      "source_ties": 12,
+      "source_signflip_p": 0.0625,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 32,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 1,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        },
+        {
+          "episode_id": "humyn_27e074e2-01230",
+          "source": "humyn_27e074e2",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "high_router_vs_full": {
+    "physics_success": {
+      "n": 30,
+      "wins": 4,
+      "losses": 0,
+      "ties": 26,
+      "first_passed": 29,
+      "second_passed": 25,
+      "difference_pp": 13.333333333333334,
+      "mcnemar_p": 0.125,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 0,
+      "source_ties": 13,
+      "source_signflip_p": 0.125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    },
+    "strict_pass": {
+      "n": 30,
+      "wins": 4,
+      "losses": 0,
+      "ties": 26,
+      "first_passed": 27,
+      "second_passed": 23,
+      "difference_pp": 13.333333333333334,
+      "mcnemar_p": 0.125,
+      "sources": 17,
+      "source_wins": 4,
+      "source_losses": 0,
+      "source_ties": 13,
+      "source_signflip_p": 0.125,
+      "extreme_signs": 2,
+      "distinct_nonzero_signs": 16,
+      "source_deltas": {
+        "axon_05": 1,
+        "galafinger_00": 0,
+        "galafinger_04": 1,
+        "gridai_01": 0,
+        "hoyer_pick": 0,
+        "hoyer_reorient": 0,
+        "hoyer_tray": 0,
+        "humyn_1fb0fd8f": 0,
+        "humyn_27c96099": 0,
+        "humyn_27e074e2": 0,
+        "humyn_36258d50": 0,
+        "humyn_terminal": 0,
+        "smartdeer_01": 0,
+        "smartdeer_02": 0,
+        "v6_beat_eggs": 1,
+        "v6_open_drawer": 0,
+        "v6_whisk_batter": 1
+      },
+      "discordant": [
+        {
+          "episode_id": "galafinger_04-00720",
+          "source": "galafinger_04",
+          "delta": 1
+        },
+        {
+          "episode_id": "axon_05-01169",
+          "source": "axon_05",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_beat_eggs",
+          "source": "v6_beat_eggs",
+          "delta": 1
+        },
+        {
+          "episode_id": "v6_whisk_batter",
+          "source": "v6_whisk_batter",
+          "delta": 1
+        }
+      ]
+    }
+  }
+}

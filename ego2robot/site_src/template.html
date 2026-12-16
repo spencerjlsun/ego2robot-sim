@@ -14,7 +14,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://spencerjlsun.github.io/ego2robot-sim/">
 <link rel="canonical" href="https://spencerjlsun.github.io/ego2robot-sim/">
 <script>
-if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + location.search + location.hash);
+document.documentElement.classList.add('js');
 </script>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="site.css">
@@ -25,7 +25,7 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 {{ICONS}}
 <header><div class="container bar">
 <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">Ego2Robot</a>
-<nav id="links"><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#transfer">Transfer</a><a href="#results">Experiments</a><a href="#costs">Costs</a><a href="#cite">Citation</a></nav>
+<nav id="links"><a href="#gallery">Demos</a><button data-library>Library</button><a href="#method">Method</a><a href="#transfer">Transfer</a><a href="#results">Experiments</a><a href="#costs">Costs</a><a href="#cite">Citation</a></nav>
 <a href="{{REPO}}" class="github" target="_blank" rel="noopener">{github} GitHub {up}</a>
 <button id="menuBtn" aria-controls="links" aria-expanded="false" aria-label="Navigation">{menu}</button>
 </div></header>
@@ -34,7 +34,7 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 <div class="field" aria-hidden="true">{{PATHS}}</div>
 <div class="container">
 <h1>Ego<em>2</em>Robot</h1>
-<p class="sub">Object-Centric Replay of Human Video Across Robot Embodiments</p>
+<p class="sub">{{SUBTITLE}}</p>
 <p class="author"><b>Jianli Sun</b><span>Institute of Automation, Chinese Academy of Science</span></p>
 <div class="actions">
 <button class="primary" data-film>{play} Watch film</button>
@@ -52,7 +52,7 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 <div class="navigators"><button id="prevCase" title="Previous clip" aria-label="Previous clip">{prev}</button><span id="idx"></span><button id="nextCase" title="Next clip" aria-label="Next clip">{next}</button></div>
 <div class="dropdown"><span id="clipTitle"></span>{v}<select id="pick" aria-label="Choose an interaction"></select></div>
 </div>
-<div class="camera" role="group" aria-label="Robot camera"><button data-view="ego" aria-pressed="true">Ego view</button><button data-view="wide" aria-pressed="false">Wide view</button></div>
+<div class="viewTools"><button class="browse" data-library title="Browse every episode">{grid} <span>Library</span></button><div class="camera" role="group" aria-label="Robot camera"><button data-view="ego" aria-pressed="true">Ego view</button><button data-view="wide" aria-pressed="false">Wide view</button></div></div>
 </div>
 <div class="screens">
 <div class="panel source"><video muted playsinline preload="none" id="human" aria-label="Human demonstration"></video><div id="external" hidden></div><span>Human</span></div>
@@ -72,10 +72,10 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 </div>
 <div class="explanation">
 <div><small id="tag"></small><p id="action"></p></div>
-<div class="sourceInfo"><span id="credit"></span><button id="share">{chain} Copy link</button></div>
+<div class="sourceInfo"><span id="credit"></span><div class="sourceLinks"><button id="recordButton">{page} Episode details</button><button id="share">{chain} Copy link</button></div></div>
 </div>
-<div class="browser">
-<div class="browserHead"><h2>Explore all <span id="count"></span> clips</h2>
+<div id="episodeInfo" hidden></div><div class="browser">
+<div class="browserHead"><h2>Explore <span id="count"></span> episodes</h2><button class="libraryLink" data-library>{grid} All episodes</button>
 <div class="family dropdown"><span id="familyText">All tasks</span>{v}<select id="family" aria-label="Filter by task family"></select></div>
 <div class="scrollBtns"><button id="scrollBack" aria-label="Earlier clips">{prev}</button><button id="scrollMore" aria-label="More clips">{next}</button></div></div>
 <div id="strip" role="group" aria-label="Choose a clip"></div>
@@ -87,16 +87,16 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 <div class="heading"><h2>Follow the object.</h2><p>People and robots can move differently while producing the same change in an object. Ego2Robot uses the object’s motion to plan the grasp, the approach and the release.</p></div>
 <div class="methodGrid">
 <ol>
-<li><h3>Read the demonstration</h3><p>OpenCV uses optical flow to select five keyframes. GPT-6.3 Astra identifies the active object, support surfaces and contact events.</p></li>
-<li><h3>Rebuild the interaction</h3><p>MuJoCo models the geometry that constrains contact. OpenCV masks the operator’s hands and repairs the background from nearby frames.</p></li>
+<li><h3>Read the demonstration</h3><p>OpenCV separates camera motion from local optical flow. GPT-6.3-Astra at Max effort reads 12 selected frames to identify objects, supports and contact events.</p></li>
+<li><h3>Rebuild the interaction</h3><p>A second reading adds masks and secondary objects. The renderer blends aligned frames to repair the background and keeps the moving view for mobile tasks.</p></li>
 <li><h3>Plan for the target robot</h3><p>A drawer handle becomes a grasp along a rail. A carried panel couples two arms to a moving base. Inverse kinematics respects the robot’s joint limits.</p></li>
-<li><h3>Verify and repair</h3><p>The critic checks contact, reachability and image alignment. It can revise the scene or plan twice under the same acceptance criteria.</p></li>
+<li><h3>Verify and repair</h3><p>A separate MuJoCo trial tests the physical goal. The local critic checks contact, reachability and image alignment, then tests up to two changes to control and camera calibration.</p></li>
 </ol>
 <div>{{FIG2}}</div>
 </div>
 <div class="motion">
 <div><h3>One trajectory, two cameras</h3>
-<p>For the <span data-number="motion_n"></span> gallery clips, an operator marks scene landmarks and object keyframes. A solver selects the robot mount, fits the wrist path and retimes the motion. Both cameras render the same joint states and retain the robot’s native geometry, including any occlusion.</p>
+<p>The gallery pairs each of the <span data-number="motion_n"></span> source clips with a registered replay. A solver selects the robot mount, fits the wrist path and retimes the motion. Both cameras use the same joint states and the original robot geometry.</p>
 <a href="#gallery">Inspect the frame data {arrow}</a></div>
 <div id="triptych"></div>
 </div>
@@ -123,13 +123,15 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 <div class="kicker">04 &nbsp; / &nbsp; Time and cost</div>
 <div class="heading"><h2>Conversion API usage</h2><p id="costNote"></p></div>
 <div class="metrics" id="costMetrics"></div>
+<div id="costStages"></div>
 <div class="ledgerBottom">
 <div><h3>Experiment wall time</h3><div id="times"></div></div>
 <div class="dataLinks"><h3>Reproduce the results</h3>
 <a href="{{REPO}}#readme">Source and run instructions {up}</a>
 <a download href="data/study.json">Experiment summaries {down}</a>
 <a download href="data/manifest.csv">Corpus manifest {down}</a>
-<a download href="data/costs.csv">API ledger {down}</a></div>
+<a download href="data/media-checks.csv">Video and trajectory checksums {down}</a>
+<a download href="data/usage.csv">Conversion accounting {down}</a></div>
 </div>
 </div></section>
 <section class="section white" id="cite"><div class="container">
@@ -138,12 +140,24 @@ if (new URLSearchParams(location.search).has('task')) location.replace('v6/' + l
 <div class="actions"><a href="Ego2Robot_Paper.pdf" class="primary">{page} Paper PDF</a><a href="citation.bib" download>{down} BibTeX</a></div></div>
 <div class="bibtex"><pre id="bib">{{BIBTEX}}</pre><button id="copyBib">{copy} Copy</button></div></div>
 <details class="credits"><summary>Source videos, models and licenses</summary>
-<p>Source imagery belongs to the credited creators. The <a href="data/media-credits.csv">gallery credits</a> and <a href="data/film-credits.csv">film credits</a> identify the recordings, authors and adaptations. See the <a href="data/manifest.csv">full manifest</a> for source terms, including <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. The cooking reference opens on YouTube.</p>
+<p>Project film by Jianli Sun, Institute of Automation, Chinese Academy of Science. Original score <i>Glass / Contact</i> by Jianli Sun.</p>
+<p>Source imagery belongs to the credited creators. The <a href="data/media-credits.csv">gallery credits</a> and <a href="data/film-credits.csv">film credits</a> identify the recordings, authors and adaptations. See the <a href="data/manifest.csv">full manifest</a> for source terms, including <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. The two linked cooking references open on YouTube.</p>
 <p>Robot assets draw on <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>, <a href="https://github.com/ARISE-Initiative/robosuite">robosuite</a> and Clearpath Ridgeback. The Allegro hand uses fitted visual meshes. The project repository includes model provenance and third-party notices. Fonts include <a href="assets/fonts/manrope-LICENSE.txt">Manrope</a>, <a href="assets/fonts/space-grotesk-LICENSE.txt">Space Grotesk</a> and <a href="assets/fonts/ibm-plex-mono-LICENSE.txt">IBM Plex Mono</a>.</p>
 </details>
 </div></section>
 </main>
-<footer><div class="container"><a class="brand" href="#top"><img src="mark.svg" width="25" height="25" alt="">Ego2Robot</a><a href="v6/">Earlier gallery {up}</a><a href="{{REPO}}">GitHub {up}</a><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="container"><a class="brand" href="#top"><img src="mark.svg" width="25" height="25" alt="">Ego2Robot</a><button data-library>Episode library {grid}</button><a href="{{REPO}}">GitHub {up}</a><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="library" aria-labelledby="libraryTitle">
+<div class="libHead"><h2 id="libraryTitle">Episode library</h2><span id="libTotal" aria-live="polite"></span><button id="closeLibrary" aria-label="Close library">{close}</button></div>
+<div class="filters">
+<label class="search">{search}<input type="search" id="keyword" placeholder="Search tasks or episode IDs" aria-label="Search tasks or episode IDs"></label>
+<label><select id="taskFilter" aria-label="Task family"></select>{v}</label>
+<label><select id="robotFilter" aria-label="Robot"></select>{v}</label>
+<label><select id="qualityFilter" aria-label="Evaluation"><option value="all">All outcomes</option><option value="motion">Motion passed</option><option value="strict">Strict pass</option><option value="physics">Physical task passed</option><option value="review">Motion review</option></select>{v}</label>
+<button id="clearFilters">Clear</button>
+</div>
+<div id="libGrid"></div>
+</dialog>
 <dialog id="modal"><div class="dialogHead"><span id="modalTitle"></span><a id="save" download>Download {down}</a><button id="closeModal" aria-label="Close">{close}</button></div><div id="modalBody"></div></dialog>
 </body>
 </html>

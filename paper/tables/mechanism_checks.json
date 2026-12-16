@@ -2,21 +2,21 @@
   "exp3": {
     "comparisons": 21,
     "traces": 21,
-    "physics_samples": 164108,
+    "physics_samples": 171532,
     "paired_groups": 8
   },
   "exp5": {
     "stress_trials": 720,
-    "stress_pass": 540,
+    "stress_pass": 402,
     "models": 60,
     "rollouts": 3000,
-    "demonstration_candidates": 138,
+    "demonstration_candidates": 184,
     "demonstrations_accepted": 135,
     "policy_pass": {
-      "1x Direct-Mapped Human": 10,
-      "1x Astra-Corrected": 291,
-      "10x Astra Code-World Digital Cousins": 515,
-      "25x Astra Code-World Digital Cousins": 547
+      "1x Direct-Mapped Human": 114,
+      "1x Astra-Corrected": 296,
+      "10x Astra Code-World Digital Cousins": 499,
+      "25x Astra Code-World Digital Cousins": 486
     }
   },
   "numerical_replication": {
@@ -26,10 +26,14 @@
     "independent_checks": 5040,
     "nonfinite_tensors": 0,
     "exact_all_ones_controls": 5,
-    "max_reference_discrepancy": 5.329070518200751e-15
+    "max_reference_discrepancy": 4.440892098500626e-15
   },
   "native_sensitivity": {
     "matched_episode_hashes": 32,
     "paired_draws": 960
+  },
+  "native_sensitivity_all": {
+    "matched_episode_hashes": 135,
+    "paired_draws": 4050
   }
 }

@@ -74,6 +74,12 @@ def make_world(spec, embodiment_id, resolution=(960,540)):
             moving.update(type='box',pos=[x,y,.75+size[2]],size=size,rgba=[.70,.68,.64,1])
             w['objects'].append(moving)
             w.update(task_family='pick_place',tolerance=.025)
+            shared_support=np.max(np.abs(goal[:2]-[x,y]))<.185 and goal[2]>.89
+            if shared_support:
+                # Overlapping vertical extrusions are a single worktop.
+                # Keep the horizontal displacement and use the measured pick level.
+                goal[2]=.75+size[2]
+                w['proxy_notes'].append('Unified overlapping pick and drop shelves on their common support plane.')
             for i,(cx,cy,top) in enumerate([(x,y,.75),(goal[0],goal[1],goal[2]-size[2])]):
                 w['fixtures'].append(dict(type='box',name=f'support{i}',pos=[cx,cy,top-.012],
                                           size=[.09,.09,.012],ego_invisible=True))

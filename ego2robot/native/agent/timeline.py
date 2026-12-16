@@ -48,3 +48,42 @@ def plan(g,m):
   q,e=attempt(s,f,info['incline'],range(len(x)),roll)
  p.update(retiming_passes=it,source_duration_s=(g['end']-g['start'])/m['fps'],pre_retime_maxima=[raw[k]for k in ('max_speed_m_s','max_angular_rad_s','max_joint_rad_s')])
  return s,f,q,e,d,trials,j
+
+def safe_plan(g,m):
+ """Try bounded camera / grasp refinements only when dense verification fails."""
+ from copy import deepcopy
+ best=None;tested=[]
+ two=g['robot'] in ('dual_panda','mobile_bimanual') and 'rim_plan' not in g
+ for step in range(10 if two else 6):
+  index=step if step<6 else [0,1,3,5][step-6]
+  v=deepcopy(g)
+  if step>=6:
+   # When both hands converge on fabric, keep the palm meshes apart
+   # without lengthening a finger or removing the modeled hand.
+   v['half_hand_clearance']=.123
+   v['splay']=0
+  if index:
+   v['azimuth']=[0,0,-18,16,0,0][index]
+   v['span']*= [1,.93,.83,.74,.69,.61][index]
+   v['tilt']=max(v['tilt'],[0,55,61,65,70,76][index])
+   v['incline']=[0,10,5,0,8,0][index]
+   v['splay']=min(v.get('splay',0),5)
+   v['clearance']+=min(.048,.012*index)
+   v['grip_yaw_keys']=np.array(v['grip_yaw_keys']).copy()
+   v['grip_yaw_keys'][:,1]*=[1,.85,.5,.25,0,0][index]
+   v['approach_m']*=.86
+   if index>=3 and 'goals_keys'in v:
+    v.pop('goals_keys');v['separation']=np.clip(v['separation'],.22,.385);v['grip_local']=[0,0,0]
+  try:ans=plan(v,m)
+  except ValueError as exc:
+   if 'No admissible interval' not in str(exc):raise
+   tested.append(dict(index=step,issue='workspace'));continue
+  p=ans[4][0]
+  score=(p['ik_ok']!=p['frames'],(p['native_radius_m'][0]<.25 or p['native_radius_m'][1]>.8 or p['native_z_m'][0]<.01 or not p['joint_limits_ok']),p['arm_contact_frames']>0,p['max_speed_m_s']>.6 or p['max_angular_rad_s']>1.5 or p['max_joint_rad_s']>2.175,1-p['ik_rate'],p['arm_contact_frames'])
+  tested.append(dict(index=step,ik=p['ik_rate'],contacts=p['arm_contact_frames'],max_speed=p['max_speed_m_s'],max_joint=p['max_joint_rad_s']))
+  if not best or score<best[0]:best=score,ans,step
+  if not any(score):break
+ if not best:raise ValueError('No mount found for '+g['eid'])
+ best[1][1].g.update(fit_attempts=tested,fit_index=best[2])
+ from .sightline import choose
+ return choose(best[1],m,plan)
