@@ -339,7 +339,7 @@ def results(t):
   text(p,820,442,'Inference strategy',32,muted)
   text(p,1525,442,'USD / ep.',32,muted,'m','r')
   text(p,1836,442,'Strict pass',32,muted,'m','r')
-  for j,(k,r) in enumerate([(0,'Medium, single pass'),(1,'High, single pass'),(5,'Max + local repair'),(3,'Medium → Max')]):
+  for j,(k,r) in enumerate([(0,'Medium, single pass'),(1,'High, single pass'),(5,'Max + local repair'),(3,'Medium, then Max')]):
    y=536+j*91
    v=out(d,.6+j*.42,.65)
    a=rows('exp4_agent_ablation')[k]
