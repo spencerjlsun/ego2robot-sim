@@ -1,11 +1,11 @@
 {
-  "title": "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos",
+  "title": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra",
   "authors": [
     "Jianli Sun",
     "Yonglin Tian"
   ],
   "affiliation": "Institute of Automation, Chinese Academy of Science",
-  "sha256": "d19d740ceeb855a9bda8e9ffba53c504c4a8c9b71c674aa016d5f2c5e629c85a",
+  "sha256": "4f7515cc9f3fa1af7110fbad98d74357e383ae53f24942c564ddf99db478cace",
   "duration_s": 114.0,
   "decoded": 3420,
   "fps": 30,

@@ -100,7 +100,7 @@ def main():
     # Keep the committed HTML title and author metadata when updating the gallery.
     html = re.sub(
         r'((?:site\.css|[a-z]+\.js|film\.(?:mp4|vtt)|Ego2Robot_Paper\.pdf|citation\.bib|credits\.html))(?:\?v=\d+)?(?=")',
-        r'\1?v=16',
+        r'\1?v=17',
         html,
     )
     chapters = '<div class="chapters"><span>Film chapters</span>'

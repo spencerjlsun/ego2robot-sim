@@ -6,7 +6,9 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \definecolor{link}{HTML}{136487}
-\newcommand{\papertitle}{Ego2Robot: Astra-Guided Robot Data Generation from Human Videos}
+\newcommand{\papertitle}{Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra}
+\title{\papertitle}
+\author{Jianli Sun \and Yonglin Tian}
 \hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,pdftitle={\papertitle},pdfauthor={Jianli Sun and Yonglin Tian}}
 \setlength{\columnsep}{.25in}
 \setlength{\parskip}{1pt}
@@ -38,14 +40,17 @@
 \begin{document}
 \twocolumn[{
 \centering
-{\fontsize{18}{20.5}\selectfont\bfseries\vphantom{Ego2Robot}{\fontsize{16.5}{20.5}\selectfont\papertitle}\par}
-\vspace{8pt}
+\vspace*{-14.805pt}
+{\fontsize{17.8}{19.7}\selectfont\bfseries
+Ego2Robot: Generating Object-Centric Robot Demonstrations\\
+from Egocentric Videos with Astra\par}
+\vspace{5.5pt}
 {\large Jianli Sun\qquad Yonglin Tian\par}
 \vspace{2pt}
 Institute of Automation, Chinese Academy of Science\par
 \vspace{3pt}
 {\small\href{\project}{Project and videos}\quad$\cdot$\quad\href{\repo}{Code and experiments}\quad$\cdot$\quad\href{\project \#data}{Motion archives}\par}
-\vspace{10pt}
+\vspace{7pt}
 \figureblock{hero}{\textbf{Overview of Ego2Robot.} \textbf{(a)} Monocular wearable and tabletop human videos exhibit head motion, clutter, and hand kinematics that fail under 1:1 copying or full-scene 3D reconstruction. \textbf{(b)} Our selective code world distills keyframes via GPT 6.3 Astra (Max) into an object program, simulates MuJoCo contact physics strictly for active payloads (retaining 64.8\% real background photography), and retargets contact-consistent motion across embodiments. \textbf{(c)} Verified replays span dual arms, 16-DoF Allegro hands, force-controlled surface tasks ($3.57$\,N wipe), and alternate mounts, halving localization error ($4.98\%$ vs.\ $11.11\%$) at \$13.97 API cost.}
 }]
 

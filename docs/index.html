@@ -1,25 +1,26 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot: Astra-Guided Robot Data Generation from Human Videos</title>
-<meta name="description" content="Jianli Sun and Yonglin Tian present Ego2Robot: Astra-Guided Robot Data Generation from Human Videos. Explore 64 robot trajectories, two arms with Allegro hands and five controlled studies.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra</title>
+<link rel="canonical" href="https://spencerjlsun.github.io/ego2robot-sim/">
+<meta name="description" content="Compare human videos with 64 synchronized robot replays. Jianli Sun and Yonglin Tian combine Astra’s object and grasp proposals with MuJoCo simulation.">
 <meta name="author" content="Jianli Sun">
 <meta name="author" content="Yonglin Tian">
-<meta name="citation_title" content="Ego2Robot: Astra-Guided Robot Data Generation from Human Videos">
+<meta name="citation_title" content="Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra">
 <meta name="citation_author" content="Jianli Sun">
 <meta name="citation_author_institution" content="Institute of Automation, Chinese Academy of Science">
 <meta name="citation_author" content="Yonglin Tian">
 <meta name="citation_author_institution" content="Institute of Automation, Chinese Academy of Science">
-<meta name="citation_pdf_url" content="https://spencerjlsun.github.io/ego2robot-sim/Ego2Robot_Paper.pdf?v=16">
-<meta property="og:title" content="Ego2Robot: Astra-Guided Robot Data Generation from Human Videos">
-<meta property="og:description" content="Jianli Sun and Yonglin Tian present Ego2Robot: Astra-Guided Robot Data Generation from Human Videos. Explore 64 robot trajectories, two arms with Allegro hands and five controlled studies.">
+<meta name="citation_pdf_url" content="https://spencerjlsun.github.io/ego2robot-sim/Ego2Robot_Paper.pdf?v=17">
+<meta property="og:title" content="Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra">
+<meta property="og:description" content="Compare human videos with 64 synchronized robot replays. Jianli Sun and Yonglin Tian combine Astra’s object and grasp proposals with MuJoCo simulation.">
 <meta property="og:url" content="https://spencerjlsun.github.io/ego2robot-sim/">
-<meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/cover.jpg"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=16"></head>
+<meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/cover.jpg"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=17"></head>
 <body><header><div class="wrap row"><a href="./" class="mark"><img src="mark.svg" width="33" alt="">Ego2Robot</a><nav><a href="#library">Demos</a><a href="#method">Method</a><a href="#study">Experiments</a><a href="#dexterity">Hands</a><a href="#data">Data</a></nav><a class="git" href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a></div></header>
 <main><div class="wrap">
 <section class="hero"><div>
 <div class="kicker">Embodied AI &nbsp; / &nbsp; Real-to-sim</div>
-<h1>Ego<span>2</span>Robot<span class="title-separator">:</span> <span class="lead">Astra-Guided Robot Data Generation from Human Videos</span></h1>
+<h1>Ego<span>2</span>Robot<span class="title-separator">:</span> <span class="lead">Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra</span></h1>
 <p class="hero-pitch">GPT 6.3 Astra identifies objects and grasp points. Ego2Robot plans the motion, simulates contact in MuJoCo and preserves the recorded background.</p>
 <p class="by"><b>Jianli Sun and Yonglin Tian</b> <span>Institute of Automation, Chinese Academy of Science</span></p></div>
-<div class="actions"><button id="watch" class="solid">▶ &nbsp; Watch film <small>01:54</small></button><a class="button" href="Ego2Robot_Paper.pdf?v=16">Read paper ↗</a></div></section>
+<div class="actions"><button id="watch" class="solid">▶ &nbsp; Watch film <small>01:54</small></button><a class="button" href="Ego2Robot_Paper.pdf?v=17">Read paper ↗</a></div></section>
 <div class="hero-metrics"><div><strong>4.98%</strong><span>Median localization error (down from 11.11%)</span></div><div><strong>64.77%</strong><span>Observed photographic background kept</span></div><div><strong>10 / 10</strong><span>Dexterous free-object strict grasps</span></div><div><strong>$13.97</strong><span>Total metered VLM cost across 171 calls</span></div></div>
 <div class="chapters"><span>Film chapters</span><button data-clip="10"><b>00:10</b> Dual arms</button><button data-clip="35"><b>00:35</b> Board wipe</button><button data-clip="55"><b>00:55</b> Mobile grasp</button><button data-clip="68"><b>01:08</b> Dexterous hands</button><a href="#dexterity">Compare hands ↓</a></div>
 <section id="viewer"><div class="row viewbar"><div><span class="kicker" id="ordinal"></span><h2 id="title"></h2></div><div class="switch"><button id="sourceView" aria-pressed="true">Source view</button><button id="wideView" aria-pressed="false">Workcell</button><button id="other" hidden>iiwa</button></div></div>
@@ -114,7 +115,7 @@
 </div>
 <details id="mobile"><summary>Mobile robots · navigation and manipulation</summary><p>Follow a TurtleBot3 around a coffee table and a Ridgeback carrying a Panda between tables. Play any view to synchronize the human recording, robot camera and workcell overview.</p><div id="archive"></div></details></section>
 <section id="data" class="block"><div class="kicker">04 &nbsp; / &nbsp; Data and code</div><h2>Inspect the evidence</h2><div class="resources">
-<a href="Ego2Robot_Paper.pdf?v=16"><strong>Paper ↗</strong><span>Method, figures and experiments</span></a>
+<a href="Ego2Robot_Paper.pdf?v=17"><strong>Paper ↗</strong><span>Method, figures and experiments</span></a>
 <a href="Motion.zip"><strong>Original motion data ↓</strong><span>59 scenes, trajectories and checks</span></a>
 <a href="Ego5.zip"><strong>Ego5 motion data ↓</strong><span>MuJoCo, motion states, proposals and verifier</span></a>
 <a href="episodes.csv"><strong>All 64 replays ↓</strong><span>Source clocks, viewpoints and motion files</span></a>
@@ -125,8 +126,8 @@
 <a href="checks.csv"><strong>Verification ↓</strong><span>Frame counts, speeds and checks by trajectory</span></a>
 <a href="hand/signals.csv"><strong>Dexterous trajectories ↓</strong><span>23 joint angles, object poses and finger forces</span></a>
 <a href="hand/trials.csv"><strong>Grasp comparisons ↓</strong><span>Ten arm and object pairs under three controls</span></a>
-<a href="citation.bib?v=16"><strong>Cite the work ↓</strong><span>BibTeX entry</span></a></div>
-<p class="small">The gallery contains 56 new reconstructions and eight verified replays. Six industrial clips form a single continuous operation. Two YouCook2 videos yield three shots. Each source retains its original terms. <a href="credits.html?v=16">Footage and model credits ↗</a></p>
+<a href="citation.bib?v=17"><strong>Cite the work ↓</strong><span>BibTeX entry</span></a></div>
+<p class="small">The gallery contains 56 new reconstructions and eight verified replays. Six industrial clips form a single continuous operation. Two YouCook2 videos yield three shots. Each source retains its original terms. <a href="credits.html?v=17">Footage and model credits ↗</a></p>
 </section><footer class="row"><strong>Ego2Robot</strong><span>Jianli Sun and Yonglin Tian · Institute of Automation, Chinese Academy of Science</span><a href="#">Back to top ↑</a></footer></div></main>
-<dialog id="movie"><div class="row"><strong>Ego2Robot &nbsp; / &nbsp; Project film</strong><button id="close" aria-label="Close film">×</button></div><video playsinline controls src="film.mp4?v=16" preload="none" aria-label="Ego2Robot: Astra-Guided Robot Data Generation from Human Videos" id="film"><track kind="descriptions" src="film.vtt?v=16" srclang="en" label="English"></video></dialog>
-<script src="cases.js?v=16"></script><script src="results.js?v=16"></script><script src="site.js?v=16"></script><script src="hand.js?v=16"></script></body></html>
+<dialog id="movie"><div class="row"><strong>Ego2Robot &nbsp; / &nbsp; Project film</strong><button id="close" aria-label="Close film">×</button></div><video playsinline controls src="film.mp4?v=17" preload="none" aria-label="Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra" id="film"><track kind="descriptions" src="film.vtt?v=17" srclang="en" label="English"></video></dialog>
+<script src="cases.js?v=17"></script><script src="results.js?v=17"></script><script src="site.js?v=17"></script><script src="hand.js?v=17"></script></body></html>

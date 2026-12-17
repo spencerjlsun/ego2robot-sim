@@ -25,8 +25,13 @@ HERE = Path(__file__).resolve().parent
 AUTHORS = ("Jianli Sun", "Yonglin Tian")
 BYLINE = " and ".join(AUTHORS)
 INSTITUTE = "Institute of Automation, Chinese Academy of Science"
-TITLE = "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
-SUBTITLE_LINES = ("Astra-Guided", "Robot Data Generation", "from Human Videos")
+TITLE = "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra"
+SUBTITLE_LINES = (
+    "Generating Object-Centric",
+    "Robot Demonstrations",
+    "from Egocentric Videos",
+    "with Astra",
+)
 assert "Ego2Robot: " + " ".join(SUBTITLE_LINES) == TITLE
 PROJECT = "spencerjlsun.github.io/ego2robot-sim"
 
@@ -525,8 +530,8 @@ class Source:
         return self.img
 
 
-def wordmark(im, x, y, size, opening=False):
-    parts = [("Ego", INK), ("2", TEAL), ("Robot:" if opening else "Robot", INK)]
+def wordmark(im, x, y, size):
+    parts = [("Ego", INK), ("2", TEAL), ("Robot:", INK)]
     while sum(font(size, "bold").getlength(s) for s, _ in parts) > 813:
         size -= 1
     for s, col in parts:
@@ -549,17 +554,17 @@ def heading(scene):
             TEAL,
             "mono",
         )
-        if s.kind == "intro":
-            wordmark(im, 60, 211, 144, opening=True)
-            size = 69
-            while any(font(size, "serif").getlength(line) > 798 for line in SUBTITLE_LINES):
-                size -= 1
-            for j, line in enumerate(SUBTITLE_LINES):
-                text(im, 69, 388 + j * 83, line, size, TEAL if j == 0 else INK, "serif")
-        else:
-            wordmark(im, 58, 282, 154)
-            text(im, 69, 469, f"{scene.study.count} robot trajectories", 62, INK, "serif")
-            text(im, 69, 551, f"{scene.study.frames:,} frames", 62, TEAL, "serif")
+        opening = s.kind == "intro"
+        wordmark(im, 60, 168 if opening else 142, 144 if opening else 122)
+        size, y, leading = (66, 344, 79) if opening else (56, 287, 66)
+        while any(font(size, "serif").getlength(line) > 798 for line in SUBTITLE_LINES):
+            size -= 1
+        for j, line in enumerate(SUBTITLE_LINES):
+            color = TEAL if j == len(SUBTITLE_LINES) - 1 else INK
+            text(im, 69, y + j * leading, line, size, color, "serif")
+        if not opening:
+            summary = f"{scene.study.count} robot trajectories   ·   {scene.study.frames:,} frames"
+            text(im, 69, 595, summary, 43, INK, "medium", width=798)
         text(im, 69, 762, "   ·   ".join(AUTHORS), 47, INK, "medium", width=798)
         text(im, 69, 843, INSTITUTE, 32, SUB, width=798)
         text(im, 69, 976, PROJECT, 30, TEAL, "mono")

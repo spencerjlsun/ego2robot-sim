@@ -1,6 +1,6 @@
 [
   {
-    "title": "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos",
+    "title": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra",
     "kind": "intro",
     "frame": 0,
     "episode": "fruit",

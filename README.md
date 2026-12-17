@@ -1,4 +1,4 @@
-# Ego2Robot: Astra-Guided Robot Data Generation from Human Videos
+# Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra
 
 **Jianli Sun** and **Yonglin Tian**<br>
 Institute of Automation, Chinese Academy of Science

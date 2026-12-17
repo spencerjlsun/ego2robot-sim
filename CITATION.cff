@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying report when using this research software."
-title: "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
+title: "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra"
 authors:
   - family-names: Sun
     given-names: Jianli
@@ -12,7 +12,7 @@ repository-code: "https://github.com/spencerjlsun/ego2robot-sim"
 url: "https://spencerjlsun.github.io/ego2robot-sim/"
 preferred-citation:
   type: report
-  title: "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
+  title: "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra"
   authors:
     - family-names: Sun
       given-names: Jianli

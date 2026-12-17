@@ -141,7 +141,7 @@
 #production figcaption{margin-top:9px}
 @media(max-width:940px){#production{grid-template-columns:1fr;gap:20px}}
 .hero h1{letter-spacing:-.05em}
-.hero h1 .lead{display:block;color:var(--ink);margin-top:12px;text-wrap:balance}
+.hero h1 .lead{display:block;color:var(--ink);margin-top:12px;max-width:24em;text-wrap:balance}
 .hero h1 .title-separator{margin-left:.035em;letter-spacing:0}
 .hero .actions{flex-shrink:0}
 .hero .by b{white-space:nowrap}
