@@ -168,97 +168,97 @@ def method():
  with np.load(D/'data'/(k+'.npz'))as z:
   uv=z['eef_uv_px'].copy();tm=z['timestamp_s'];normals=z['pad_normals_N']
  # Stage headers
- for num,x,w,label in [(1,0,96,'Video corpus (140)'),(2,106,112,'VLM object program'),(3,228,156,'Selective 3D & adaptation'),(4,394,116,'Verified outputs')]:
+ for num,x,w,label in [(1,0,96,'Video corpus (64)'),(2,104,112,'VLM object program'),(3,226,160,'Selective 3D & adaptation'),(4,394,116,'Verified outputs')]:
   b(x,0,12.5,12.5,green,r=2.8);t(x+6.25,6.5,str(num),'white',7.3,True,'center')
-  t(x+16,6.5,label,ink,7.75,True)
+  t(x+16,6.5,label,ink,7.7,True)
   b(x,15,w,.85,stroke)
- # Stage 1: Video corpus with accurate "Reference Ego" provenance
+ # Stage 1: Public open-source video corpus
  for j,(title,sub,ep,vi,ix) in enumerate([
-   ('Public Ego','135 RGB clips','hoyer_pick-03810','human',125),
-   ('Reference Ego','3 tabletop clips','erase','human',159),
-   ('Internet','2 YouCook2',None,None,None)]):
+   ('Public Ego','Wearable RGB','hoyer_pick-03810','human',125),
+   ('Aria Glasses','Tabletop RGB','erase','human',159),
+   ('Internet','YouCook2 clips',None,None,None)]):
   y=22+j*41
   b(0,y,96,35,'white',lw=.5,ec=stroke,r=3)
   if ep:
-   photo(3.5,y+7.5,35,plate(ep,vi,ix))
+   photo(3.5,y+7.5,34,plate(ep,vi,ix))
   else:
-   b(3.5,y+7.5,35,19.7,pale,lw=.45,ec=stroke,r=2)
-   ax.add_patch(Polygon([[17,y+11.5],[17,y+21],[26,y+16.2]],closed=True,color=blue,zorder=3))
-   b(7.5,y+23.5,27,.8,blue);b(7.5,y+23.5,11,.8,orange)
-  t(41,y+12.5,title,ink,6.05,True)
-  t(41,y+23.5,sub,soft,5.65)
-  ax.plot([96,100.5],[y+17.5,y+17.5],c=stroke,lw=.85,zorder=2)
- ax.plot([100.5,100.5],[39.5,121.5],c=stroke,lw=.85,zorder=2)
- arrow(100.5,56,105,56,soft,.95)
+   b(3.5,y+7.5,34,19.1,pale,lw=.45,ec=stroke,r=2)
+   ax.add_patch(Polygon([[16.5,y+11.2],[16.5,y+20.7],[25.5,y+16]],closed=True,color=blue,zorder=3))
+   b(7.5,y+23.2,26,.8,blue);b(7.5,y+23.2,10.5,.8,orange)
+  t(40.5,y+12.5,title,ink,6.0,True)
+  t(40.5,y+23.5,sub,soft,5.55)
+  ax.plot([96,100],[y+17.5,y+17.5],c=stroke,lw=.85,zorder=2)
+ ax.plot([100,100],[39.5,121.5],c=stroke,lw=.85,zorder=2)
+ arrow(100,56,103.5,56,soft,.95)
  b(0,152,96,45,mist,lw=.55,ec=stroke,r=3.5)
- t(48,162,'Screen 140 clips',soft,6.4,True,'center')
- t(48,174,'→ 64 trajectories',green,6.9,True,'center')
- t(48,186,'Rigid-contact filter',soft,6.1,False,'center')
+ t(48,162,'64 trajectories',green,6.9,True,'center')
+ t(48,174.5,'23,056 robot frames',ink,5.9,False,'center')
+ t(48,186,'37,550 arm poses',soft,5.75,False,'center')
  # Stage 2: VLM Object Program + visual grounding
- photo(106,22,112,sample(k,'human',i))
+ photo(104,22,112,sample(k,'human',i))
  # Visual grasp anchor markers & subtle tray ROI box framed around tray
- ax.add_patch(Rectangle((137,51.5),46,23.5,fill=False,ec='#33d6b8',ls='--',lw=1.0,zorder=6))
- ax.scatter([139,180.5],[63.5,64.5],c=orange,s=18,ec='white',lw=.65,zorder=8)
- pill(109,30,'Phase: carry tray',ink,size=5.4)
+ ax.add_patch(Rectangle((135,51.5),46,23.5,fill=False,ec='#33d6b8',ls='--',lw=1.0,zorder=6))
+ ax.scatter([137,178.5],[63.5,64.5],c=orange,s=18,ec='white',lw=.65,zorder=8)
+ pill(107,30,'Phase: carry tray',ink,size=5.4)
  # Phase timeline bar
- b(106,88.5,36,8.5,mist,ec=stroke,lw=.4,r=1.5);t(124,92.8,'t0: approach',soft,5.2,False,'center')
- b(144,88.5,36,8.5,'#dff1ec',ec='#76baa9',lw=.4,r=1.5);t(162,92.8,'t1: carry load',green,5.2,True,'center')
- b(182,88.5,36,8.5,mist,ec=stroke,lw=.4,r=1.5);t(200,92.8,'t2: place',soft,5.2,False,'center')
+ b(104,88.5,36,8.5,mist,ec=stroke,lw=.4,r=1.5);t(122,92.8,'t0 Approach',soft,4.95,False,'center')
+ b(142,88.5,36,8.5,'#dff1ec',ec='#76baa9',lw=.4,r=1.5);t(160,92.8,'t1 Carry',green,5.05,True,'center')
+ b(180,88.5,36,8.5,mist,ec=stroke,lw=.4,r=1.5);t(198,92.8,'t2 Place',soft,4.95,False,'center')
  # Code-world YAML/spec card
- b(106,102,112,44,'#f2f6fb',lw=.55,ec='#b8cee8',r=3.5)
- pill(110,110,'Astra Max',blue,size=5.2)
- t(146.5,110,'Object program',ink,6.35,True)
- for ln,txt in enumerate(['task: loaded_tray','bodies: [tray, sponge, tube]','frame: T_o(t), grasp: G_L, G_R']):
-  ax.text(110,120.5+ln*8.6,txt,fontsize=5.4,family='DejaVu Sans Mono',color=ink,va='center',zorder=4)
+ b(104,102,112,44,'#f2f6fb',lw=.55,ec='#b8cee8',r=3.5)
+ pill(108,110,'Astra Max',blue,size=5.15)
+ t(144.5,110,'Object program',ink,6.2,True)
+ for ln,txt in enumerate(['task: loaded_tray','bodies: [tray, sponge, tube]','frame: T_o(t), grasps: [G_L,G_R]']):
+  ax.text(108,120.5+ln*8.6,txt,fontsize=4.8,family='DejaVu Sans Mono',color=ink,va='center',zorder=4)
  # Vector ray-plane grounding graphic
- b(106,152,112,45,'white',lw=.55,ec=stroke,r=3.5)
- t(110.5,160.5,'Ray-plane calibration (Eq. 1)',ink,6.1,True)
- ax.add_patch(Polygon([[137,189],[205,189],[211,175],[147,175]],closed=True,fc='#e3f3ef',ec='#76baa9',lw=.65,zorder=3))
- ax.add_patch(Polygon([[113,174],[122,170],[122,178]],closed=True,fc=blue,ec=ink,lw=.45,zorder=4))
- ax.plot([122,172],[174,183],c=orange,lw=1.1,ls='--',zorder=6)
- ax.scatter([172],[183],c=orange,s=16,ec='white',lw=.5,zorder=7)
- t(117,184,'c',soft,5.9,True)
- t(148,171,'d',orange,5.9,True)
- t(178,182,'p',orange,6.1,True)
- t(198,183,'z=h',green,5.6,True)
- arrow(219,56,227,56,soft,.95)
+ b(104,152,112,45,'white',lw=.55,ec=stroke,r=3.5)
+ t(108.5,160.5,'Ray-plane grounding (Eq. 1)',ink,5.75,True)
+ ax.add_patch(Polygon([[133,189],[189,189],[195,175],[141,175]],closed=True,fc='#e3f3ef',ec='#76baa9',lw=.65,zorder=3))
+ ax.add_patch(Polygon([[111,174],[120,170],[120,178]],closed=True,fc=blue,ec=ink,lw=.45,zorder=4))
+ ax.plot([120,165],[174,183],c=orange,lw=1.1,ls='--',zorder=6)
+ ax.scatter([165],[183],c=orange,s=16,ec='white',lw=.5,zorder=7)
+ t(115,184,'c',soft,5.8,True)
+ t(143,171,'d',orange,5.8,True)
+ t(171,182,'p',orange,5.9,True)
+ t(198,183,'z=h',green,5.3,True)
+ arrow(217,56,225,56,soft,.95)
  # Stage 3: Selective 3D + real background + embodiment adaptation + closed-loop gate
- photo(228,22,74,sample(k,'wide',i))
- pill(230.5,30,'Active 3D Core',green,size=5.3)
- t(265,70,'MuJoCo 960 Hz',green,6.1,True,'center')
- photo(310,22,74,sample(k,'human',0))
- pill(312.5,30,'Photo Plate',blue,size=5.3)
- t(347,70,'64.8% real pixels',blue,6.1,True,'center')
+ photo(226,22,75,sample(k,'wide',i))
+ pill(228.5,30,'Active 3D Core',green,size=5.25)
+ t(263.5,70,'MuJoCo 960 Hz',green,5.95,True,'center')
+ photo(311,22,75,sample(k,'human',0))
+ pill(313.5,30,'Photo Plate',blue,size=5.25)
+ t(348.5,70,'64.8% real pixels',blue,5.95,True,'center')
  ax.text(306,42.8,'+',fontsize=7.6,weight='bold',color=ink,ha='center',va='center',zorder=10,
          bbox=dict(boxstyle='circle,pad=0.16',fc='white',ec=stroke,lw=.6))
  # Two visual embodiment-adaptation cards
  # Card A: Top-down coupled bimanual tray graphic
- b(228,79,74,78,'#f3faf8',lw=.55,ec='#9cd2c6',r=3.5)
- t(265,87.5,'Dual-arm coupled tray',ink,6.1,True,'center')
- b(247,96,36,24,'white',lw=.8,ec=green,r=3)
- b(253,102,11,12,'#f0d46b',lw=.45,ec='#b3942a',r=1.5)
- b(268,104,9,8,'#75b3d6',lw=.45,ec='#3469a5',r=1.5)
- b(242,102,4.5,12,orange,r=1);b(283.5,102,4.5,12,blue,r=1)
- ax.plot([249,281],[108,108],c=ink,ls=':',lw=.7,zorder=5)
- t(265,128,'T_i(t) = T_o(t) G_i',ink,5.8,False,'center')
- t(265,140,'Coupled wrists: 14/14',green,6.1,True,'center')
- t(265,150,'vs. 11/14 uncoupled',soft,5.6,False,'center')
+ b(226,79,77,78,'#f3faf8',lw=.55,ec='#9cd2c6',r=3.5)
+ t(264.5,87.5,'Coupled dual-arm',ink,5.75,True,'center')
+ b(246.5,96,36,24,'white',lw=.8,ec=green,r=3)
+ b(252.5,102,11,12,'#f0d46b',lw=.45,ec='#b3942a',r=1.5)
+ b(267.5,104,9,8,'#75b3d6',lw=.45,ec='#3469a5',r=1.5)
+ b(241.5,102,4.5,12,orange,r=1);b(283,102,4.5,12,blue,r=1)
+ ax.plot([248.5,280.5],[108,108],c=ink,ls=':',lw=.7,zorder=5)
+ t(264.5,128,'T_i(t) = T_o(t) G_i',ink,5.35,False,'center')
+ t(264.5,140,'Coupled: 14/14',green,5.75,True,'center')
+ t(264.5,150,'vs. 11/14 uncoupled',soft,5.15,False,'center')
  # Card B: Real Allegro 3-finger crop
- b(310,79,74,78,'#f4f7fc',lw=.55,ec='#b8cee8',r=3.5)
- t(347,87.5,'Allegro 3-finger tripod',ink,6.1,True,'center')
- photo(316,95,62,hand_frame('panda_dice-15494.mp4',105))
- t(347,140,'Free-object: 10/10',blue,6.1,True,'center')
- t(347,150,'Fixed mount: 13 → 45/128',soft,5.55,False,'center')
+ b(309,79,77,78,'#f4f7fc',lw=.55,ec='#b8cee8',r=3.5)
+ t(347.5,87.5,'Allegro 3-finger',ink,5.75,True,'center')
+ photo(317.5,95,60,hand_frame('panda_dice-15494.mp4',105))
+ t(347.5,140,'Free grasp: 10/10',blue,5.75,True,'center')
+ t(347.5,150,'Fixed: 13 → 45/128',soft,5.15,False,'center')
  # Closed-loop verification gate bar
- b(228,163,156,34,warm,lw=.55,ec='#ebbca2',r=3.5)
- t(306,173.5,'960 Hz Verification Gates',orange,6.65,True,'center')
- t(306,186,'Goal  ·  Pad/Tip Load  ·  Clearance  ·  IK Limits',ink,5.8,False,'center')
+ b(226,163,160,34,warm,lw=.55,ec='#ebbca2',r=3.5)
+ t(306,173.5,'960 Hz Verification Gates',orange,6.5,True,'center')
+ t(306,186,'Goal  ·  Pad/Tip Load  ·  Clearance  ·  IK Limits',ink,5.55,False,'center')
  # Feedback loop from Verifier back to VLM Object Program / Grasps
- ax.plot([306,306,161],[197,209,209],c=orange,lw=1.0,zorder=6)
- arrow(161,209,161,198,orange,1.0)
- t(233.5,209,' Revise grasp / clearance on fail ',orange,6.15,True,'center',
+ ax.plot([306,306,160],[197,209,209],c=orange,lw=1.0,zorder=6)
+ arrow(160,209,160,198,orange,1.0)
+ t(233,209,' Revise grasp / clearance on fail ',orange,6.0,True,'center',
    bbox={'facecolor':'white','edgecolor':'none','pad':.6},zorder=10)
- arrow(385,56,393,56,green,.95)
+ arrow(387,56,393,56,green,.95)
  # Stage 4: Verified outputs
  photo(394,22,116,sample(k,'ego',i))
  pill(397,30,'Registered composite',ink,size=5.4)
