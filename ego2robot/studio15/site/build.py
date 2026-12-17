@@ -71,13 +71,12 @@ def production(d):
         .replace("{BILL}", f"${total['est_cost_usd']:.2f}")
     )
     text = [
-        f"Across {per['n']} new trajectories, the middle half of solve and render times ranged from {lo:.2f} to {hi:.2f} s. "
-        f"The median was {per['median_seconds_per_output_second']:.2f} s of computation per second of robot video.",
-        f"The first 59 episodes took {duration('initial')} and Ego5 took {duration('Ego5')}. The batches took {duration('total')} in total, including retries and review.",
-        f"The {base['metered']} Astra Max proposals used {base['total_tokens']:,} tokens (USD {base['est_cost_usd']:.2f}). "
-        f"Matched inference used {matched['total_tokens']:,} tokens (USD {matched['est_cost_usd']:.2f}), "
-        f"including {extra['metered']} calls for Ego5 ({extra['inference_wall_s']:.1f} s, {extra['total_tokens']:,} tokens, USD {extra['est_cost_usd']:.2f}).",
-        f"The total covers {total['total_tokens']:,} metered tokens at unrounded rates. Routing and local fitting reused the same calls.",
+        f"Across {per['n']} newly generated trajectories, solve-and-render runtime spans an IQR of {lo:.2f}–{hi:.2f} s "
+        f"(median {per['median_seconds_per_output_second']:.2f} s per second of robot video).",
+        f"Batch execution finished in {duration('total')} total ({duration('initial')} initial batch; {duration('Ego5')} Ego5), including parallel inference and verification.",
+        f"All {base['metered']} primary scene proposals consumed {base['total_tokens']:,} tokens (USD {base['est_cost_usd']:.2f}); "
+        f"matched ablations used {matched['total_tokens']:,} tokens (USD {matched['est_cost_usd']:.2f}, including {extra['metered']} Ego5 calls at USD {extra['est_cost_usd']:.2f}).",
+        f"Total metered spend across 171 programs is {total['total_tokens']:,} tokens (USD {total['est_cost_usd']:.2f}); local color fitting adds zero extra API cost.",
     ]
     return markup, text
 
@@ -147,9 +146,9 @@ def main():
     (d / "hand.js").write_text(js("handTraces", traces(d)) + (HERE / "hand.js").read_text())
     metrics = json.loads((d / "results.js").read_text().split("=", 1)[1].strip().rstrip(";"))
     metrics["studies"][1]["copy"] = (
-        "Across 256 robot substitutions, 159 tracked every pose and 81 met motion and geometry limits. "
-        "Alternative IK seeds and pad assignments raised that count to 83. With the Allegro hand on two "
-        "arms, fitting three fingertips raised motion passes from 13 to 45 of 128 at the original mounts."
+        "Across 256 embodiment transfers, 159 satisfy full-trajectory IK and 81 clear strict motion bounds "
+        "(83 after IK replanning). Shifting the iiwa14 base back 200 mm raises free-object passes from 5 to 19/21, "
+        "and three-finger opposition fitting lifts Allegro motion passes from 13 to 45/128."
     )
     metrics["cost"] = cost
     (d / "results.js").write_text(js("results", metrics))

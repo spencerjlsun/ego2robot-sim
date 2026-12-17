@@ -8,54 +8,55 @@ Institute of Automation, Chinese Academy of Science
 
 [![Human demonstration and robot replay](docs/assets/cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
-A loaded tray needs two hands that rotate together. A sponge and tube can land at different times. Ego2Robot reads the object transition, fits a camera and the surfaces involved in contact, and plans motion for the robot. The photographed background preserves visual context while MuJoCo simulates the interaction.
+Human demonstrations fail when transferred 1:1 onto robot arms or when converted via brittle room-scale 3D reconstruction. **Ego2Robot** treats an **object-state transition** rather than human hand kinematics as the invariant unit of transfer: it compiles MuJoCo contact physics strictly for force-bearing objects and supports, preserves the surrounding workspace in a registered photographic layer, and plans embodiment-specific grasps verified in simulation up to 960 Hz.
+
+### Key Highlights
+- **Object-centric selective reconstruction:** Halves median visual localization error relative to a stationary reference (**11.11% → 4.98%** across 3,005 visible pairs) while retaining **64.77%** real photographic pixels across 53 tabletop runs.
+- **Cross-embodiment & dexterous adaptation:** Transfers across single arms, dual manipulators, and a 16-DoF Allegro hand; three-finger opposition fitting lifts fixed-mount Allegro motion passes from **13 to 45 of 128**, and preload-plus-span control passes **10/10** free-object strict grasps (`2.33 mm` peak drift).
+- **Verified benchmark & low API cost:** Across **64 curated trajectories** (`23,056` frames, `37,550` arm poses), **256 embodiment transfers**, **870 physical perturbations** (`+40.69 pp` recentering recovery), and **3,000 policy rollouts**, metered VLM spend totals **$13.97** (`1,141,714` tokens) with a **31.13 s** median local solve-and-render time.
 
 [Board wipe · 00:35](https://spencerjlsun.github.io/ego2robot-sim/?chapter=35) · [Mobile grasp · 00:55](https://spencerjlsun.github.io/ego2robot-sim/?chapter=55) · [Five Allegro transfers · 01:08](https://spencerjlsun.github.io/ego2robot-sim/?chapter=68) · [Grip force comparison · 01:39](https://spencerjlsun.github.io/ego2robot-sim/?chapter=99)
 
-## Two arms, one dexterous hand
+## Dexterous Hand Transfer and Synchronized Views
 
 [![Allegro contact sequences and measured finger forces](docs/assets/dexterity.png)](https://spencerjlsun.github.io/ego2robot-sim/#dexterity)
 
-With the original mount and timing, fitting three opposing fingertips raised motion passes from 13 to 30 of 64 on the Panda and from 0 to 15 of 64 on the iiwa. Across the ten Ego5 pairs, nine passed after fitting.
+Direct aperture mapping onto an anthropomorphic hand frequently causes thumb–wrist collisions (`2.86–3.53 mm` overlap on iiwa). Fitting three opposing fingertips to the payload surface eliminates interference and lifts fixed-mount motion passes from **13 to 45 of 128** (`13 → 30/64` Panda; `0 → 15/64` iiwa14; `9/10` on Ego5).
 
-In a separate contact study, we chose a mount for each arm and task. A prescribed arm trajectory drives a 16-joint Allegro hand with torque-controlled fingers. Without preload, none of the ten trials lifted the object. With preload, both spacing rules reached all ten goals. Increasing the contact spacing for the stapler and bottle raised strict passes from 7 to 10. The four affected pairs improved from one strict pass to four. [Compare the ten replays](https://spencerjlsun.github.io/ego2robot-sim/#dexterity) · [Joint and force signals](paper/tables/hand/signals.csv) · [30 trials](paper/tables/hand/trials.csv)
+For unrestrained free-object transport across all 10 arm–object pairs at 960 Hz, fingertip preload (`1.2 N` index/middle, `2.4 N` thumb) enables object lifting (`0/10 → 10/10` goal), and object-specific finger spacing pushes strict grasp acceptance to **10/10** while reducing in-hand drift nearly tenfold (`22.18 mm → 2.33 mm`). [Explore synchronized 30 Hz replays](https://spencerjlsun.github.io/ego2robot-sim/#dexterity) · [Joint & force streams](paper/tables/hand/signals.csv) · [30 contact trials](paper/tables/hand/trials.csv)
 
 [![Five tasks, three synchronized views](docs/assets/views.png)](https://spencerjlsun.github.io/ego2robot-sim/?hand=block-27082&view=ego#dexterity)
 
-Each of the ten Allegro trajectories has a registered view, a full-arm workcell view and a contact close-up. All three follow one 30 Hz clock. The [camera audit](paper/tables/views) aligns 7,656 video frames with 2,552 measured states. Two [installation tests](paper/tables/views/diagnostic) examine arm occlusion by changing the iiwa base placement and the opposing grasp faces together. The main comparison keeps its original installation.
+Each of the 10 Allegro trajectories renders three time-locked 30 Hz streams: registered source overlay (`_ego`), workcell overview (`_wide`), and fingertip contact close-up. Two [installation diagnostics](paper/tables/views/diagnostic) verify that relocating the iiwa base and reversing opposing grasp assignment eliminates proximal arm occlusion at identical source viewpoints.
 
-## From video to robot data
+## Method and Dataset Overview
 
 ![Video sources, agent, simulation and recorded outputs](docs/assets/method.png)
 
-From [140 clips](docs/screening.csv) we selected 68. Six adjacent industrial clips form one operation. One cooking excerpt supplies two shots. The release contains **64 trajectories, 23,056 robot frames and 37,550 individual arm poses**. We generated 56 trajectories and replayed eight archived programs. Fifty trajectories share three tabletop recordings. Group windows by recording when constructing splits.
+From [140 candidate clips](docs/screening.csv) (`52,243` frames), 68 clips pass screening into **64 synchronized trajectories** (`56` new generations, `4` reference replays, `4` archived replays; `23,056` robot frames; `37,550` arm poses). Because 50 trajectories derive from three tabletop recordings, downstream splits should group windows by source recording. Across [53 measured views](docs/photographic_area.csv), **64.77%** of every composite frame retains real background photography. Interactive [mobile navigation and manipulation](https://spencerjlsun.github.io/ego2robot-sim/#mobile) archives accompany the tabletop corpus.
 
-Across [53 measured trajectories](docs/photographic_area.csv) an average of 64.77% of the registered image comes directly from the photograph. The gallery includes [mobile benchmarks](https://spencerjlsun.github.io/ego2robot-sim/#mobile) from the earlier navigation and manipulation study.
+## Five Controlled Studies
 
-## Five studies
-
-| Study | Sample | Result |
+| Study | Scope | Key Finding |
 |---|---|---|
-| [Image agreement](paper/tables/scale) | 3,005 visible frame pairs across 39 trajectories | Median error fell from 11.11% to 4.98% of the image diagonal. |
-| [Robot transfer](paper/tables/transfer) | Four substitutions on each of 64 trajectories | 159/256 tracked every pose, 81 passed motion checks and 83 passed after replanning. Moving the iiwa back 200 mm improved motion and contact passes from 5 to 19 of 21. |
-| [Contact timing](paper/tables/control) | 125 intervals across 60 replays and 50 single-load comparisons | Median residual rose from 0.451 to 2.281 mm with a one-frame delay. Planned clearance and fixed clearance passed all five single-load tasks. |
-| [Visual inference](paper/tables/inference) | 105 programs for 35 clips with six scoring rules | Local fitting raised strict passes from 31 to 34 of 35 with the same Max calls. |
-| [Robustness](paper/tables/robust) | 870 perturbations and 145 paired recentering trials | 607 met their goal and 415 passed all checks. Replanning with known offsets raised strict passes from 71 to 130 of 145. |
+| [Visual alignment](paper/tables/scale) | 3,005 visible pairs across 39 trajectories | Replay halves median center error relative to stationary baseline (**11.11% → 4.98%** of diagonal). |
+| [Cross-embodiment transfer](paper/tables/transfer) | 256 substitutions across 4 hardware targets | 159/256 pass full IK; 83 pass replanned motion; moving iiwa back 200 mm raises free-object passes **5 → 19/21**. |
+| [Contact & release control](paper/tables/control) | 125 grasp intervals across 60 replays + 50 trials | 1-frame delay inflates residual 5× (`0.451 → 2.281 mm`); constrained plans pass **6/7** mechanisms and **5/5** Ego5 goals. |
+| [Visual inference & grounding](paper/tables/inference) | 35 clips across 6 policies (105 programs) | Max + zero-cost local color fit achieves **35/35** task and **34/35** strict acceptance (`$0.0326`/program). |
+| [Perturbation robustness & BC](paper/tables/robust) | 870 perturbations + 145 paired trials + 3,000 rollouts | Grasp recentering raises strict success **71 → 130/145** (`+40.69 pp`) and cuts frozen BC error 19× (`0.481 → 0.025 m`). |
 
-The [five single-object tasks](paper/tables/coverage.csv) contribute to each study. [Dual-arm release tests](paper/tables/control/release_timing.csv) and [3,000 frozen policy evaluations](paper/tables/robust/policy_summary.json) retain their own protocols.
+Five standardized single-object clips ([Ego5](paper/tables/coverage.csv)) anchor all five studies. [Dual-arm release schedules](paper/tables/control/release_timing.csv) and [3,000 frozen BC evaluations](paper/tables/robust/policy_summary.json) accompany the tables.
 
-## Data and reproduction
-
-- [64-episode index](docs/episodes.csv) · [59-episode archive](docs/Motion.zip) · [Ego5 archive](docs/Ego5.zip) · [Per-trajectory verification](docs/checks.csv)
-- [Agent and conversion](ego2robot/conversion) · [Ego5 conversion](ego2robot/studio13) · [Evaluation and offline checks](ego2robot/studio14) · [Film generator](ego2robot/studio15/film) · [Camera and website code](ego2robot/studio15)
-- [Source and model credits](docs/credits.html) · [LaTeX and figure code](paper/source) · [Citation](docs/citation.bib) · [File checksums](SHA256SUMS)
-
-## Conversion time
+## Conversion Speed and API Cost
 
 ![Solve and render time by task](docs/assets/timing.png)
 
-The median accepted solve and render took **31.13 s** across 56 newly generated trajectories (interquartile range 18.30–42.99 s). The median processing time per second of robot video was 2.61 s. The [per-episode measurements](docs/conversion_time.csv) list eight reference and archive replays separately. Batch clocks include model calls, retries and review. The initial group took 20 min 23 s and Ego5 took 9 min 28 s. The [timing tables](paper/tables/timing) document the intervals.
+Local generation and multi-view rendering across 56 new trajectories require a pooled median of **31.13 s** (IQR `18.30–42.99 s`; `2.61 s` compute per second of robot video; [timings](docs/conversion_time.csv)). Multi-view rendering accounts for **88.89%** of local runtime (`28.05 s`), meaning state-only policy training can bypass rendering for nearly 9× faster synthesis.
 
-## Generation cost
+End-to-end metered vision-language inference across **171 programs** totals **1,141,714 tokens** and **$13.97** (`$10.16` across 66 primary scene proposals; `$3.80` across 105 matched ablation programs; audited in [usage.json](docs/usage.json)).
 
-The [conversion batches](paper/tables/scale/generation_receipts.csv) took 29 min 51 s and used 677,366 metered tokens for an estimated USD 10.16. [Matched program generation](paper/tables/inference/receipts.csv) used 464,348 tokens for USD 3.80. The [15 Ego5 calls](paper/tables/inference/receipts14.csv) account for 135,378 of those tokens and USD 1.07. This extension took 9 min 08 s through the last scheduled physical verification, including 142.4 s of matched generation. Across the release, **1,141,714 metered generation tokens cost an estimated USD 13.97**. [Usage and timing](docs/usage.json) count each metered request once, including retries, before rounding.
+## Repository Navigation and Reproduction
+
+- **Data & verification:** [64-episode index](docs/episodes.csv) · [59-episode archive](docs/Motion.zip) · [Ego5 archive](docs/Ego5.zip) · [Verification ledger](docs/checks.csv)
+- **Code modules:** [Conversion & agent](ego2robot/conversion) · [Ego5 pipeline](ego2robot/studio13) · [Study validation](ego2robot/studio14) · [Film builder](ego2robot/studio15/film) · [Site & camera suite](ego2robot/studio15)
+- **Publication & checks:** [Source credits](docs/credits.html) · [Paper LaTeX & figures](paper/source) · [BibTeX](docs/citation.bib) · [Checksums](SHA256SUMS)

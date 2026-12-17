@@ -140,6 +140,11 @@
 #production figure img{display:block;width:100%;border-radius:6px}
 #production figcaption{margin-top:9px}
 @media(max-width:940px){#production{grid-template-columns:1fr;gap:20px}}
+.hero-pitch{max-width:680px;margin:14px 0 0;color:var(--mid);font-size:16px;line-height:1.55}
+.hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px;padding:18px 20px;background:#edf2ec;border:1px solid var(--border);border-radius:10px}
+.hero-metrics div strong{display:block;font:600 22px/1.2 Georgia,serif;color:var(--sea)}
+.hero-metrics div span{display:block;font-size:13px;color:var(--mid);margin-top:3px}
+@media(max-width:740px){.hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}}
 @media(max-width:470px){
   #production{padding:20px 14px}
   .production-metrics{gap:10px 15px}

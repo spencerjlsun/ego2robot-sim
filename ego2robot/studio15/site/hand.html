@@ -1,7 +1,7 @@
 <section id="dexterity" class="newtrials" aria-labelledby="dexheading">
-<div class="kicker">Robot transfer &nbsp; / &nbsp; Allegro hand</div>
-<h2 id="dexheading">One grasp, two robot arms</h2>
-<p>Compare the human demonstration with two four-finger hands. Switch cameras at any frame.</p>
+<div class="kicker">Cross-embodiment transfer &nbsp; / &nbsp; 16-DoF Allegro hand</div>
+<h2 id="dexheading">One object transition, dexterous control</h2>
+<p>Compare human demonstrations side by side with Panda and KUKA iiwa14 arms driving a 16-DoF Allegro hand across synchronized views.</p>
 <div class="hand-toolbar">
   <div class="hand-options" id="dexoptions" role="group" aria-label="Object"></div>
   <div class="switch" id="dexcamera" role="group" aria-label="Robot camera">
@@ -47,10 +47,10 @@
 <div class="hand-feedback" id="dexfeedback" hidden><span role="status" id="dexstatus"></span><button id="dexretry" hidden>Retry</button></div>
 <div class="hand-caption"><p class="small">Simulated normal forces in newtons, sampled at 30 Hz. All three views share a single clock.</p><a href="hand/signals.csv">Joint angles, forces and object states ↓</a></div>
 <div class="hand-study">
-<div><h3>What changes at the wrist?</h3><p>With fixed mounts and timing, mapping jaw width to finger angles passed 13 of 128 motion checks. Fitting the thumb, index and middle fingers to opposing faces raised that count to 45. The die shows where the thumb clears the wrist.</p>
-<a href="assets/grasp_frame.png?v=15"><img src="assets/grasp_frame.png?v=15" alt="The fitted thumb moves from 3.20 mm overlap with the flange to 0.95 mm clearance." loading="lazy"></a></div>
-<div><h3>Can the hand hold the load?</h3><p>We chose a mount for each arm and object, then tested three control settings. Preload helped the fingers hold each free object. A wider span kept all three fingers in contact with the stapler and bottle.</p>
-<table><thead><tr><th>Hand control</th><th>Goal</th><th>Strict</th></tr></thead><tbody><tr><td>No preload</td><td>0/10</td><td>0/10</td></tr><tr><td>Fixed spacing</td><td>10/10</td><td>7/10</td></tr><tr><td>Object-specific spacing</td><td>10/10</td><td>10/10</td></tr></tbody></table>
+<div><h3>Solving wrist collision via opposition fitting</h3><p>Direct aperture mapping often collides thumb and wrist flange. Fitting opposing thumb, index, and middle targets raises fixed-mount motion passes from 13 to 45 of 128.</p>
+<a href="assets/grasp_frame.png?v=15"><img src="assets/grasp_frame.png?v=15" alt="Opposition-frame fitting eliminates 3.20 mm thumb-flange overlap, leaving 0.95 mm clearance." loading="lazy"></a></div>
+<div><h3>Sustaining three-finger force under load</h3><p>With selected mounts across 10 arm–object pairs, fingertip preload enables object lifting and task-tuned finger span achieves 10/10 strict grasps with 2.33 mm peak drift.</p>
+<table><thead><tr><th>Finger control</th><th>Goal pass</th><th>Strict pass</th></tr></thead><tbody><tr><td>No preload</td><td>0/10</td><td>0/10</td></tr><tr><td>Fixed spacing</td><td>10/10</td><td>7/10</td></tr><tr><td>Object-specific spacing</td><td>10/10</td><td>10/10</td></tr></tbody></table>
 <p class="small"><a href="hand/trials.csv">30 contact trials ↓</a> &nbsp; <a href="hand/forces_960hz.npz">960 Hz force traces ↓</a></p></div>
 <button class="pressure-link" data-clip="99">▶ &nbsp; Compare finger pressure in the film <small>01:39</small></button>
 </div></section>

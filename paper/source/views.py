@@ -47,12 +47,12 @@ def timing():
     ax.tick_params(axis="x", length=2, pad=2, labelsize=7.0)
     ax.grid(axis="x", color=grid, linewidth=0.55)
     ax.axvline(stat["per_episode"]["median_s"], lw=0.86, ls=(0, (2, 2)), color="#697D80", zorder=1)
-    for pos, (x, s) in enumerate([(-45, "Group"), (-7, "n"), (0, "Solve and render (s)"), (108, "Median")]):
+    for pos, (x, s) in enumerate([(-45, "Group"), (-7, "n"), (0, "Solve and render (s)"), (120, "Median (s)")]):
         ax.text(
             x,
             -0.97,
             s,
-            ha="right" if pos == 1 else ("center" if pos == 3 else "left"),
+            ha="right" if pos in (1, 3) else "left",
             va="center",
             weight="bold",
             size=7.4,
@@ -80,8 +80,8 @@ def timing():
             ypos.append(offsets[0] if offsets else jitter[j % 5])
         ax.scatter(v, np.array(ypos) + i, edgecolors="white", linewidth=0.28, color=teal, s=10, zorder=3)
         ax.vlines(np.median(v), i - 0.35, i + 0.35, color=orange, lw=1.4, zorder=4)
-    fig.text(0.28, 0.023, "All 56 trajectories", color=soft, size=7.1)
-    fig.text(0.695, 0.023, "31.13 s median", color=ink, weight="bold", size=7.1)
+    fig.text(0.278, 0.023, "56 new trajectories", color=soft, size=7.1)
+    fig.text(0.985, 0.023, "Pooled median: 31.13 s", color=ink, weight="bold", size=7.1, ha="right")
     save(fig, "timing")
 
 
@@ -122,7 +122,9 @@ def views():
             pic = get(path, idx)
             ax = fig.add_axes([(58 + j * (w + 2)) / W, 1 - (y + h) / H, w / W, h / H])
             ax.imshow(pic, aspect="equal", interpolation="lanczos")
-            ax.set_axis_off()
+            ax.set_xticks([]); ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(True); sp.set_edgecolor("#C9D6DA"); sp.set_linewidth(0.45)
         label(0, y + h / 2 - 10, name, weight="bold", size=8.25)
         label(0, y + h / 2 + 0.5, {"panda": "Panda", "iiwa": "iiwa 14"}[arm], color=teal, size=7.9)
         label(0, y + h / 2 + 11.2, f"{idx / 30:.2f} s", color=soft, size=7.4)
@@ -131,10 +133,16 @@ def views():
 
 def installation():
     fig = plt.figure(figsize=(3.42, 0.952))
+    badges = ["(a) Original mount (occluded)", "(b) Relocated + rotated grasp (clear)"]
     for i, folder in enumerate([D / "hand", D / "hand/diagnostic"]):
         ax = fig.add_axes([i * 0.505, 0, 0.495, 1])
         ax.imshow(get(folder / "iiwa_dice-15494_ego.mp4", 100), interpolation="lanczos")
-        ax.set_axis_off()
+        ax.text(0.03, 0.93, badges[i], transform=ax.transAxes, fontsize=5.2, weight="bold",
+                color="white", va="top", ha="left",
+                bbox=dict(boxstyle="round,pad=0.22", fc="#102835", ec="none", alpha=0.82))
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_visible(True); sp.set_edgecolor("#C9D6DA"); sp.set_linewidth(0.45)
     save(fig, "installation")
 
 
