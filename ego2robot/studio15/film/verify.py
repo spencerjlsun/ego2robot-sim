@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse, hashlib, subprocess
 from collections import defaultdict
+from cut import TITLE, AUTHORS, BYLINE, INSTITUTE
 from cut import Study, Scene, W, H, HZ, HERE, capture, read, save, stamp, load, ff, np, cv, crop
 
 
@@ -14,7 +15,17 @@ def verify(root, directory):
     assert report["sha256"] == hashlib.sha256(film.read_bytes()).hexdigest()
     assert report["measurements"]["comparisons"] == study.comparisons
     assert len(index) == len(study.shots) == 20
+    assert report["title"] == index[0]["title"] == TITLE
+    assert report["authors"] == list(AUTHORS) and report["affiliation"] == INSTITUTE
+    metadata = subprocess.check_output(
+        [ff.get_ffmpeg_exe(), "-v", "error", "-nostdin", "-i", str(film), "-f", "ffmetadata", "-"],
+        text=True,
+    )
+    header = metadata.split("[CHAPTER]", 1)[0].splitlines()
+    for key, expected in (("title", TITLE), ("artist", BYLINE), ("comment", INSTITUTE)):
+        assert f"{key}={expected}" in header, key
     vtt = load(directory / "film.vtt")
+    assert TITLE in vtt and f"{BYLINE}\n{INSTITUTE}" in vtt
     c = capture(film)
     assert (int(c.get(3)), int(c.get(4)), int(c.get(7))) == (W, H, 3420)
     assert abs(c.get(5) - HZ) < 0.01
@@ -24,7 +35,7 @@ def verify(root, directory):
     samples = []
     with np.load(study.docs / "hand/forces_960hz.npz") as f:
         for j, (s, entry) in enumerate(zip(study.shots, index)):
-            assert entry["frame"] == i and entry["kind"] == s.kind
+            assert entry["frame"] == i and entry["kind"] == s.kind and entry["title"] == s.title
             assert f"{stamp(i)} --> {stamp(i + s.frames - 1)}" in vtt and s.text in vtt
             scene = Scene(study, s)
             if s.kind == "hand":

@@ -22,9 +22,12 @@ INK, DARK, WHITE, MINT = "#0D2828", "#0D2223", "#F7F7F1", "#93F0C9"
 TEAL, AMBER, ORANGE = "#007664", "#FFC783", "#D75B31"
 MUTED, SUB, FAINT = "#AFCDC3", "#48635E", "#31504D"
 HERE = Path(__file__).resolve().parent
-AUTHOR = "Jianli Sun"
+AUTHORS = ("Jianli Sun", "Yonglin Tian")
+BYLINE = " and ".join(AUTHORS)
 INSTITUTE = "Institute of Automation, Chinese Academy of Science"
-TITLE = "Ego2Robot"
+TITLE = "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
+SUBTITLE_LINES = ("Astra-Guided", "Robot Data Generation", "from Human Videos")
+assert "Ego2Robot: " + " ".join(SUBTITLE_LINES) == TITLE
 PROJECT = "spencerjlsun.github.io/ego2robot-sim"
 
 
@@ -280,7 +283,7 @@ class Study:
             ],
         ]
         self.shots = [
-            Shot(4, "intro", "fruit", "Ego2Robot", "From human video to robot motion.", 34),
+            Shot(4, "intro", "fruit", TITLE, TITLE, 34),
             Shot(
                 6,
                 "method",
@@ -449,7 +452,7 @@ class Study:
                 "end",
                 "hoyer_tray-03300",
                 "Data and code",
-                f"Explore {self.count} trajectories and {self.frames:,} robot frames at {PROJECT}.",
+                f"{BYLINE}\n{INSTITUTE}",
                 91,
             ),
         ]
@@ -522,8 +525,11 @@ class Source:
         return self.img
 
 
-def wordmark(im, x, y, size):
-    for s, col in [("Ego", INK), ("2", TEAL), ("Robot", INK)]:
+def wordmark(im, x, y, size, opening=False):
+    parts = [("Ego", INK), ("2", TEAL), ("Robot:" if opening else "Robot", INK)]
+    while sum(font(size, "bold").getlength(s) for s, _ in parts) > 813:
+        size -= 1
+    for s, col in parts:
         text(im, x, y, s, size, col, "bold")
         x += round(font(size, "bold").getlength(s))
 
@@ -543,15 +549,19 @@ def heading(scene):
             TEAL,
             "mono",
         )
-        wordmark(im, 58, 282, 154)
         if s.kind == "intro":
-            text(im, 69, 469, "From human video", 67, INK, "serif")
-            text(im, 69, 552, "to robot motion", 67, INK, "serif")
+            wordmark(im, 60, 211, 144, opening=True)
+            size = 69
+            while any(font(size, "serif").getlength(line) > 798 for line in SUBTITLE_LINES):
+                size -= 1
+            for j, line in enumerate(SUBTITLE_LINES):
+                text(im, 69, 388 + j * 83, line, size, TEAL if j == 0 else INK, "serif")
         else:
+            wordmark(im, 58, 282, 154)
             text(im, 69, 469, f"{scene.study.count} robot trajectories", 62, INK, "serif")
             text(im, 69, 551, f"{scene.study.frames:,} frames", 62, TEAL, "serif")
-        text(im, 69, 775, AUTHOR, 40, INK, "medium")
-        text(im, 69, 843, INSTITUTE, 29, SUB, width=798)
+        text(im, 69, 762, "   ·   ".join(AUTHORS), 47, INK, "medium", width=798)
+        text(im, 69, 843, INSTITUTE, 32, SUB, width=798)
         text(im, 69, 976, PROJECT, 30, TEAL, "mono")
         return im
     group = {
@@ -1027,7 +1037,7 @@ def merge(study, out):
             "-b:a",
             "192k",
             "-metadata",
-            "artist=" + AUTHOR,
+            "artist=" + BYLINE,
             "-metadata",
             "title=" + TITLE,
             "-metadata",
@@ -1045,6 +1055,9 @@ def merge(study, out):
     save(
         out / "film_check.json",
         dict(
+            title=TITLE,
+            authors=list(AUTHORS),
+            affiliation=INSTITUTE,
             sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),
             duration_s=idx / HZ,
             decoded=idx,

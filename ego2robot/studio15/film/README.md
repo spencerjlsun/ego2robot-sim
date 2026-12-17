@@ -1,6 +1,10 @@
-# Ego2Robot short film
+# Ego2Robot: Astra-Guided Robot Data Generation from Human Videos
 
-The 114-second cut pairs demonstrations with simulation at 1920 × 1080 and 30 frames per second. The 20 chapters include two mobile tasks, all five single-load Allegro transfers, and a matched failed grasp. The music is synthesized locally. Jianli Sun, Institute of Automation, Chinese Academy of Science.
+**Jianli Sun and Yonglin Tian**
+
+Institute of Automation, Chinese Academy of Science
+
+The 114-second cut pairs demonstrations with simulation at 1920 × 1080 and 30 frames per second. The 20 chapters include two mobile tasks, all five single-load Allegro transfers, and a matched failed grasp. The music is synthesized locally.
 
 Run from the repository root with the dependencies in requirements.txt.
 
@@ -18,5 +22,6 @@ Use `--preview` to inspect stills, `--chapters 12 13` to render selected zero-ba
 - At 00:50 the Project Aria route and Humyn Labs pickup use their original 15 Hz clocks with speed factors on screen. The mobile pickup chapter cuts between the three placements and two travel intervals. The JSON lists inclusive source-frame ranges.
 - At 01:03 the Panda and KUKA iiwa 14 transfer the bottle. At 01:08 the five Allegro shots pair the source and the registered robot view with a cut from contact detail to the full workcell and back. All views use the same robot timestamp. The three contact bars read the simulated index, middle and thumb forces in newtons every 32nd physics tick.
 - At 01:39 a Panda and Allegro hand attempt the same die pickup with and without preload. The counts pool five tasks on each of two arms. At 01:44 the comparison card reports median image error, the kinematic feasibility test for two Allegro installations and strict passes in the inference and disturbance studies.
+- At 01:50 the workcell view of the tray accompanies the dataset size, both authors, their affiliation and the project address.
 
-The verifier decodes the film, checks its audio and caption clocks, compares sampled panels against their media files, and validates the contact displays against the released force arrays. Source and license credits are listed in [credits.html](../../../docs/credits.html).
+The verifier checks the title and credits in the MP4 metadata and captions, decodes the film, checks its audio and caption clocks, compares sampled panels against their media files, and validates the contact displays against the released force arrays. Source and license credits are listed in [credits.html](../../../docs/credits.html).

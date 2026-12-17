@@ -1,14 +1,13 @@
-# Ego2Robot
-## Object-Centric Robot Replay from Human Video
+# Ego2Robot: Astra-Guided Robot Data Generation from Human Videos
 
-**Jianli Sun**  
+**Jianli Sun** and **Yonglin Tian**<br>
 Institute of Automation, Chinese Academy of Science
 
 [Interactive gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Paper](docs/Ego2Robot_Paper.pdf) · [Project film · 01:54](https://spencerjlsun.github.io/ego2robot-sim/film.mp4) · [Experiments](paper/tables) · [Reproduction](ego2robot/studio15)
 
 [![Human demonstration and robot replay](docs/assets/cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
-Human demonstrations fail when transferred 1:1 onto robot arms or when converted via brittle room-scale 3D reconstruction. **Ego2Robot** treats an **object-state transition** rather than human hand kinematics as the invariant unit of transfer: it compiles MuJoCo contact physics strictly for force-bearing objects and supports, preserves the surrounding workspace in a registered photographic layer, and plans embodiment-specific grasps verified in simulation up to 960 Hz.
+**Ego2Robot** turns human videos into robot trajectories, contact measurements and synchronized camera views. GPT 6.3 Astra identifies the task, the objects in contact and the intended outcome. A local planner adapts the grasp and motion to each robot. MuJoCo checks the interaction at up to 960 Hz, while a registered photograph preserves the surroundings.
 
 ### Key Highlights
 - **Object-centric selective reconstruction:** Halves median visual localization error relative to a stationary reference (**11.11% → 4.98%** across 3,005 visible pairs) while retaining **64.77%** real photographic pixels across 53 tabletop runs.

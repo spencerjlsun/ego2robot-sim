@@ -5,21 +5,21 @@
       "chapter": 1,
       "view": "human",
       "samples": 2,
-      "max_frame_rgb_mae": 1.9284698278525438
+      "max_frame_rgb_mae": 1.9279183504492146
     },
     {
       "episode": "fruit",
       "chapter": 1,
       "view": "ego",
       "samples": 2,
-      "max_frame_rgb_mae": 2.6715780595410226
+      "max_frame_rgb_mae": 2.6737221789690926
     },
     {
       "episode": "fruit",
       "chapter": 1,
       "view": "wide",
       "samples": 2,
-      "max_frame_rgb_mae": 1.7251621992362733
+      "max_frame_rgb_mae": 1.7256617728839951
     },
     {
       "episode": "hoyer_reorient-03060",
@@ -362,7 +362,7 @@
       "chapter": 20,
       "view": "wide",
       "samples": 6,
-      "max_frame_rgb_mae": 0.6780221579604295
+      "max_frame_rgb_mae": 0.6779921897205848
     }
   ],
   "total_panel_samples": 270,

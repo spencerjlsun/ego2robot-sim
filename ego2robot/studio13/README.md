@@ -1,6 +1,6 @@
 # Five additional egocentric conversions
 
-**Jianli Sun**  
+**Jianli Sun** and **Yonglin Tian**<br>
 Institute of Automation, Chinese Academy of Science
 
 The experiment takes five new wearable-camera clips through the conversion and contact checks. The [pinned source manifest](source_manifest.json) contains the original authors, licenses, file digests and exact dataset revisions. The four manipulation videos are from [Kavin60606, organized from angkul07/ego-data](https://huggingface.co/datasets/Kavin60606/ego-data-by-object). [suz22](https://huggingface.co/datasets/suz22/egocentric_adjust_bottle) supplies bottle episode 11. The 4:3 bottle view is centered in the 16:9 player. The source-area denominator excludes the sidebars.

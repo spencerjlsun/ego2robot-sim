@@ -1,6 +1,6 @@
 # Reproducing the five studies
 
-Jianli Sun · Institute of Automation, Chinese Academy of Science
+Jianli Sun and Yonglin Tian · Institute of Automation, Chinese Academy of Science
 
 The first archive contains 59 trajectories. The second contains five single-object tasks, called Ego5. The main tables combine both, with eligibility determined by each measurement. The [coverage matrix](../../paper/tables/coverage.csv) lists the five tasks and the number of rows in each test.
 

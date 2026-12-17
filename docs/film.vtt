@@ -2,7 +2,7 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:03.967
-From human video to robot motion.
+Ego2Robot: Astra-Guided Robot Data Generation from Human Videos
 
 2
 00:00:04.000 --> 00:00:09.967
@@ -78,4 +78,5 @@ Image error fell from 11.11% to 4.98%. Replanning for known offsets passed 130 o
 
 20
 00:01:50.000 --> 00:01:53.967
-Explore 64 trajectories and 23,056 robot frames at spencerjlsun.github.io/ego2robot-sim.
+Jianli Sun and Yonglin Tian
+Institute of Automation, Chinese Academy of Science

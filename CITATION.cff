@@ -1,18 +1,25 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying report when using this research software."
-title: "Ego2Robot"
+title: "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
 authors:
   - family-names: Sun
     given-names: Jianli
+    affiliation: "Institute of Automation, Chinese Academy of Science"
+  - family-names: Tian
+    given-names: Yonglin
     affiliation: "Institute of Automation, Chinese Academy of Science"
 repository-code: "https://github.com/spencerjlsun/ego2robot-sim"
 url: "https://spencerjlsun.github.io/ego2robot-sim/"
 preferred-citation:
   type: report
-  title: "Ego2Robot: Object-Centric Robot Replay from Human Video"
+  title: "Ego2Robot: Astra-Guided Robot Data Generation from Human Videos"
   authors:
     - family-names: Sun
       given-names: Jianli
+      affiliation: "Institute of Automation, Chinese Academy of Science"
+    - family-names: Tian
+      given-names: Yonglin
+      affiliation: "Institute of Automation, Chinese Academy of Science"
   institution:
     name: "Institute of Automation, Chinese Academy of Science"
   year: 2026

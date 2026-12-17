@@ -6,7 +6,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \definecolor{link}{HTML}{136487}
-\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,pdftitle={Ego2Robot: Object-Centric Robot Replay from Human Video},pdfauthor={Jianli Sun}}
+\newcommand{\papertitle}{Ego2Robot: Astra-Guided Robot Data Generation from Human Videos}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,pdftitle={\papertitle},pdfauthor={Jianli Sun and Yonglin Tian}}
 \setlength{\columnsep}{.25in}
 \setlength{\parskip}{1pt}
 \setlength{\parindent}{1em}
@@ -32,15 +33,14 @@
 \newcommand{\widefig}[2]{\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{fig:#1}\end{figure*}}
 \newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
 \newcommand{\tab}[2]{\begin{table}[htbp]\centering\small\renewcommand{\arraystretch}{1.05}#1\caption{#2}\end{table}}
-\newcommand{\papertitle}{Ego2Robot: Object-Centric Robot Replay from Human Video}
 \linespread{1.035}\raggedbottom
 \emergencystretch=1.8em
 \begin{document}
 \twocolumn[{
 \centering
-{\fontsize{18}{20.5}\selectfont\bfseries\papertitle\par}
+{\fontsize{18}{20.5}\selectfont\bfseries\vphantom{Ego2Robot}{\fontsize{16.5}{20.5}\selectfont\papertitle}\par}
 \vspace{8pt}
-{\large Jianli Sun\par}
+{\large Jianli Sun\qquad Yonglin Tian\par}
 \vspace{2pt}
 Institute of Automation, Chinese Academy of Science\par
 \vspace{3pt}

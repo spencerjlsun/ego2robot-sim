@@ -168,6 +168,12 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.1}h1{fon
 #production figure img{display:block;width:100%;border-radius:6px}
 #production figcaption{margin-top:9px}
 @media(max-width:940px){#production{grid-template-columns:1fr;gap:20px}}
+.hero h1{letter-spacing:-.05em}
+.hero h1 .lead{display:block;color:var(--ink);margin-top:12px;text-wrap:balance}
+.hero h1 .title-separator{margin-left:.035em;letter-spacing:0}
+.hero .actions{flex-shrink:0}
+.hero .by b{white-space:nowrap}
+.hero .by span,.hero-pitch{text-wrap:pretty}
 .hero-pitch{max-width:680px;margin:14px 0 0;color:var(--mid);font-size:16px;line-height:1.55}
 .hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 26px;padding:18px 20px;background:#edf2ec;border:1px solid var(--border);border-radius:10px}
 .hero-metrics div strong{display:block;font:600 22px/1.2 Georgia,serif;color:var(--sea)}

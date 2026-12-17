@@ -88,7 +88,7 @@ def main():
     d = args.docs
     markup, cost = production(d)
     target = d / "index.html"
-    html = target.read_text().replace("?v=14", "?v=15")
+    html = target.read_text()
     html = re.sub(
         r'<section id="dexterity".*?</section>',
         (HERE / "hand.html").read_text().strip(),
@@ -97,10 +97,11 @@ def main():
         flags=re.S,
     )
     html = html.replace("Watch film <small>02:48", "Watch film <small>01:54")
-    html = html.replace('src="film.vtt"', 'src="film.vtt?v=15"')
-    html = html.replace(
-        "Explore 64 synchronized robot replays with source and workcell cameras, downloadable motion and five controlled studies by Jianli Sun.",
-        "Explore 64 robot replays, two arms with four-finger hands, three synchronized camera views and five controlled studies by Jianli Sun.",
+    # Keep the committed HTML title and author metadata when updating the gallery.
+    html = re.sub(
+        r'((?:site\.css|[a-z]+\.js|film\.(?:mp4|vtt)|Ego2Robot_Paper\.pdf|citation\.bib|credits\.html))(?:\?v=\d+)?(?=")',
+        r'\1?v=16',
+        html,
     )
     chapters = '<div class="chapters"><span>Film chapters</span>'
     for t, label in CHAPTERS:
