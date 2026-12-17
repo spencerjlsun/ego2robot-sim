@@ -99,10 +99,11 @@ def main():
     html = html.replace("Watch film <small>02:48", "Watch film <small>01:54")
     # Keep the committed HTML title and author metadata when updating the gallery.
     html = re.sub(
-        r'((?:site\.css|[a-z]+\.js|film\.(?:mp4|vtt)|Ego2Robot_Paper\.pdf|citation\.bib|credits\.html))(?:\?v=\d+)?(?=")',
+        r'((?:[a-z]+\.js|film\.(?:mp4|vtt)|Ego2Robot_Paper\.pdf|citation\.bib|credits\.html))(?:\?v=\d+)?(?=")',
         r'\1?v=17',
         html,
     )
+    html = re.sub(r'site\.css(?:\?v=\d+)?(?=")', 'site.css?v=18', html)
     chapters = '<div class="chapters"><span>Film chapters</span>'
     for t, label in CHAPTERS:
         chapters += f'<button data-clip="{t}"><b>{t // 60:02d}:{t % 60:02d}</b> {label}</button>'
