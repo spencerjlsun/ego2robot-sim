@@ -33,7 +33,7 @@ Each of the 10 Allegro trajectories renders three time-locked 30 Hz streams: reg
 
 ![Video sources, agent, simulation and recorded outputs](docs/assets/method.png)
 
-The benchmark comprises **64 synchronized trajectories** (`23,056` robot frames, `37,550` arm poses; [source manifest](docs/screening.csv)) drawn from public wearable egocentric datasets, Project Aria tabletop clips, and YouCook2 internet videos. Because 50 trajectories derive from three tabletop recordings, downstream splits should group windows by source recording. Across [53 measured views](docs/photographic_area.csv), **64.77%** of every composite frame retains real background photography. Interactive [mobile navigation and manipulation](https://spencerjlsun.github.io/ego2robot-sim/#mobile) archives accompany the tabletop corpus.
+The benchmark comprises **64 synchronized trajectories** (`23,056` robot frames, `37,550` arm poses; [source manifest](docs/screening.csv)) drawn from public wearable egocentric datasets, Project Aria tabletop clips, and YouCook2 internet videos. Across [53 measured views](docs/photographic_area.csv), **64.77%** of every composite frame retains real background photography. Interactive [mobile navigation and manipulation](https://spencerjlsun.github.io/ego2robot-sim/#mobile) archives accompany the tabletop corpus.
 
 ## Five Controlled Studies
 
