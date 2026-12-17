@@ -1,8 +1,8 @@
 {
-  "start_epoch": 1797422074.2082062,
-  "end_epoch": 1797422169.574498,
-  "wall_s": 95.36629176139832,
-  "workers": 3,
+  "start_epoch": 1797476955.353885,
+  "end_epoch": 1797476971.668447,
+  "wall_s": 16.31456208229065,
+  "workers": 2,
   "substeps": 828000,
   "station": "Mount position = original minus setback times local unit X. The base is static during each trial. A single half turn of the symmetric jaw can be applied at all times.",
   "hardware": "KUKA LBR iiwa 14 with the exact same Panda hand, collision pads and TCP from the primary scene attached at its flange. Per-frame arm position servo with 960 Hz clamped cubic interpolation and force-limited jaws (14 N per finger).",

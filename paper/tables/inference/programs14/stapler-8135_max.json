@@ -1,0 +1,18 @@
+{
+  "id": "stapler-8135",
+  "effort": "max",
+  "program": {
+    "primitive": "place_stapler",
+    "anchor_xy_px": [
+      552,
+      464
+    ],
+    "confidence": 0.86,
+    "goal": "inside_container",
+    "initial_attribute": "left"
+  },
+  "image_sha256": [
+    "e6d70a312956510203ff906e75d0e23d85c9d1ff55c110e4dd02c598471b6a47",
+    "f5e14ac9bb4705c59e00c922d9b36327f316de2075c6a3f6895bdfe4a7c69d3f"
+  ]
+}

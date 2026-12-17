@@ -1,0 +1,62 @@
+[
+  {
+    "id": "block-27082",
+    "robot": "panda",
+    "frames": 248,
+    "sha256": "af9e4779a5acd6e464be8e02455c54873a6f4cbb0fade893c3b41b1208a98b1f"
+  },
+  {
+    "id": "block-27082",
+    "robot": "iiwa",
+    "frames": 248,
+    "sha256": "7d74fa7209aa7d908c5d2a5148f0e7452237d7d836e50f3756fa40565d61e9c4"
+  },
+  {
+    "id": "dice-15494",
+    "robot": "panda",
+    "frames": 248,
+    "sha256": "6b3dd9dd5974478b293019643f191765ac5c36a3a1a760930767248cd5393722"
+  },
+  {
+    "id": "dice-15494",
+    "robot": "iiwa",
+    "frames": 248,
+    "sha256": "3f41f75291a1f38587137606212d3e012ce180b458d22e48fe5a8e7054bdaec2"
+  },
+  {
+    "id": "stapler-8135",
+    "robot": "panda",
+    "frames": 248,
+    "sha256": "efc70bd2814759f07831b86d2b88444248779f502f2e4a79f3a84cd67ea5c633"
+  },
+  {
+    "id": "stapler-8135",
+    "robot": "iiwa",
+    "frames": 248,
+    "sha256": "6ef30f7238dcb72867d1960f4ea05096d80263668928a6ae521842a31eef8338"
+  },
+  {
+    "id": "tape_measure-15517",
+    "robot": "panda",
+    "frames": 248,
+    "sha256": "d5c316a10dc550629e3db945f41d8616b5f1cfdbfc045f4a186a68207c1f8330"
+  },
+  {
+    "id": "tape_measure-15517",
+    "robot": "iiwa",
+    "frames": 248,
+    "sha256": "1fc658a8b88868ffcfc2fcd51ba92757fbc02fbe05fd7e6d972f6358e9d29a72"
+  },
+  {
+    "id": "suz_011",
+    "robot": "panda",
+    "frames": 284,
+    "sha256": "4d39f8a3d2e3e31dfb3e30e5efa9079e9433ec02d55aff7c3e35e52b66ab8f40"
+  },
+  {
+    "id": "suz_011",
+    "robot": "iiwa",
+    "frames": 284,
+    "sha256": "a8f461c5335a1f87c1d39804140fed0437034b9a3ace1ed8a1d1c0ff5aeb1387"
+  }
+]

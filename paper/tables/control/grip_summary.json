@@ -1,6 +1,6 @@
 {
   "protocol": "Object-relative TCP stability under measured bilateral contact",
-  "scope": "New 59 trajectories, excluding fixed-tool episodes",
+  "scope": "64 trajectories, excluding four fixed-tool episodes. Each new source MP4 is a separate recording.",
   "sampling": "Per arm at saved robot timestamps, both pad normal forces > 0.01 N. First frame of each continuous grasp anchors a point in object coordinates. Later frames score TCP-to-anchor Euclidean distance.",
   "negative_controls": "lag1 uses the object pose from the previous sample. world_fixed holds the anchor at its initial world position.",
   "units": "millimetres, degrees, newtons",
@@ -11,44 +11,44 @@
     "batter_in"
   ],
   "coverage": {
-    "arm_samples": 34121,
-    "flagged": 16675,
-    "both_loaded": 16674,
+    "arm_samples": 35397,
+    "flagged": 17351,
+    "both_loaded": 17350,
     "excluded_zero_or_low_load": 1
   },
-  "recordings": 8,
+  "recordings": 13,
   "overall": {
-    "episodes": 55,
-    "intervals": 120,
-    "samples": 16554,
-    "median_drift_mm": 0.46661792964283955,
-    "p95_drift_mm": 1.8446454331490816,
+    "episodes": 60,
+    "intervals": 125,
+    "samples": 17225,
+    "median_drift_mm": 0.45149824617088674,
+    "p95_drift_mm": 1.8321950576535895,
     "max_drift_mm": 2.452597719242145,
-    "median_lag1_mm": 2.253812239560757,
-    "p95_lag1_mm": 11.204956318795102,
+    "median_lag1_mm": 2.281384246224093,
+    "p95_lag1_mm": 11.13258171900875,
     "max_lag1_mm": 16.036180133104352,
-    "median_world_fixed_mm": 129.97099192521932,
-    "p95_world_fixed_mm": 325.2694070979411,
+    "median_world_fixed_mm": 130.1002502441406,
+    "p95_world_fixed_mm": 324.3659199345095,
     "max_world_fixed_mm": 382.74340583236744,
-    "median_rot_deg": 0.20364262645517556,
-    "p95_rot_deg": 0.8093043487632333,
+    "median_rot_deg": 0.19660957938268647,
+    "p95_rot_deg": 0.7886660614750869,
     "max_rot_deg": 11.167595374482687,
-    "median_lesser_pad_force_N": 7.979842945060422,
-    "p95_lesser_pad_force_N": 12.920629820410355,
+    "median_lesser_pad_force_N": 8.486363415298978,
+    "p95_lesser_pad_force_N": 12.913397813973326,
     "max_lesser_pad_force_N": 14.440910271209448,
-    "fraction_under_2mm": 0.9733599130119609,
+    "fraction_under_2mm": 0.9743976777939042,
     "fraction_under_5mm": 1.0
   },
   "recording_contrast": {
     "statistic": "Unweighted mean of recording medians, lagged minus synchronized (mm)",
-    "recordings": 8,
-    "positive": 8,
-    "mean_gap_mm": 2.4760267588038536,
+    "recordings": 13,
+    "positive": 13,
+    "mean_gap_mm": 2.4897352511086885,
     "seed": 1203,
     "bootstrap_draws": 20000,
     "percentile_95_mm": [
-      1.1056646095104208,
-      3.756413111260081
+      1.64615893341563,
+      3.300277508924994
     ]
   },
   "by_family": [
@@ -168,6 +168,29 @@
       "fraction_under_5mm": 1.0
     },
     {
+      "family": "Single load",
+      "episodes": 5,
+      "intervals": 5,
+      "samples": 671,
+      "median_drift_mm": 0.12387724134910738,
+      "p95_drift_mm": 0.7443608057365826,
+      "max_drift_mm": 0.8123591840205178,
+      "median_lag1_mm": 2.66688820270655,
+      "p95_lag1_mm": 8.632006849190123,
+      "max_lag1_mm": 11.659997033900801,
+      "median_world_fixed_mm": 179.72331609828336,
+      "p95_world_fixed_mm": 285.1288924731474,
+      "max_world_fixed_mm": 300.79918194917855,
+      "median_rot_deg": 0.008255125608019541,
+      "p95_rot_deg": 0.3399848363709748,
+      "max_rot_deg": 0.36178454079290623,
+      "median_lesser_pad_force_N": 8.528815107898762,
+      "p95_lesser_pad_force_N": 8.869857663672137,
+      "max_lesser_pad_force_N": 8.871443644995306,
+      "fraction_under_2mm": 1.0,
+      "fraction_under_5mm": 1.0
+    },
+    {
       "family": "Surface contact",
       "episodes": 1,
       "intervals": 1,
@@ -215,8 +238,8 @@
     }
   ],
   "timing": {
-    "start_utc": "2026-12-16T11:57:00.281776+00:00",
-    "end_utc": "2026-12-16T11:57:02.081675+00:00",
-    "wall_s": 1.79987583309412
+    "start_utc": "2026-12-17T03:09:28.669615+00:00",
+    "end_utc": "2026-12-17T03:09:29.000188+00:00",
+    "wall_s": 0.33057395787909627
   }
 }

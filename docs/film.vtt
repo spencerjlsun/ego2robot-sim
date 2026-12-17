@@ -46,7 +46,7 @@ Transfer the task to another arm. Moving the iiwa mount back 200 mm raised stric
 
 12
 00:01:25.000 --> 00:01:32.933
-Measure the replay. Median sponge-center error fell from 11.09% to 4.72% of the image diagonal.
+Measure the replay. Median object-center error fell from 11.11% to 4.98% of the image diagonal.
 
 13
 00:01:33.000 --> 00:01:41.200
@@ -69,5 +69,17 @@ Return the tape measure to its case. Lift the tape measure over the front edge a
 Stand the green bottle upright. Rotate the bottle onto its base before opening the gripper.
 
 18
-00:02:15.533 --> 00:02:21.933
+00:02:15.533 --> 00:02:23.733
+Pick up a die with three fingers. Without preload, the hands lifted 0 of 10 loads. With fitted spacing and preload, they lifted all 10.
+
+19
+00:02:23.800 --> 00:02:33.200
+Turn a bottle without losing contact. Three fingers stayed in contact through 40,714 carry steps across five objects and two arms.
+
+20
+00:02:33.267 --> 00:02:41.200
+How many trials passed? Local fitting raised strict passes from 31 to 34 of 35. Replanning for known offsets raised them from 71 to 130 of 145.
+
+21
+00:02:41.267 --> 00:02:47.933
 Ego2Robot. Browse the paired videos, robot trajectories and evaluation data at spencerjlsun.github.io/ego2robot-sim.

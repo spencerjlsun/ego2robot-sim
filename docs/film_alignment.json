@@ -2,84 +2,139 @@
   "synchronized_panels": [
     {
       "episode": "erase",
+      "chapter": 5,
       "view": "human",
       "samples": 5,
       "max_frame_rgb_mae": 1.308146797381247
     },
     {
       "episode": "erase",
+      "chapter": 5,
       "view": "ego",
       "samples": 5,
       "max_frame_rgb_mae": 1.2525615001691557
     },
     {
       "episode": "block-27082",
+      "chapter": 13,
       "view": "human",
       "samples": 5,
       "max_frame_rgb_mae": 1.0684051948724422
     },
     {
       "episode": "block-27082",
+      "chapter": 13,
       "view": "ego",
       "samples": 5,
       "max_frame_rgb_mae": 0.9854486181634989
     },
     {
       "episode": "dice-15494",
+      "chapter": 14,
       "view": "human",
       "samples": 5,
-      "max_frame_rgb_mae": 1.3271520435473483
+      "max_frame_rgb_mae": 1.3274584111388352
     },
     {
       "episode": "dice-15494",
+      "chapter": 14,
       "view": "ego",
       "samples": 5,
-      "max_frame_rgb_mae": 1.1121273022068174
+      "max_frame_rgb_mae": 1.1092275976789419
     },
     {
       "episode": "stapler-8135",
+      "chapter": 15,
       "view": "human",
       "samples": 5,
       "max_frame_rgb_mae": 1.251333615968224
     },
     {
       "episode": "stapler-8135",
+      "chapter": 15,
       "view": "ego",
       "samples": 5,
       "max_frame_rgb_mae": 1.064911094066717
     },
     {
       "episode": "tape_measure-15517",
+      "chapter": 16,
       "view": "human",
       "samples": 5,
-      "max_frame_rgb_mae": 1.3054118109021555
+      "max_frame_rgb_mae": 1.3059058825813843
     },
     {
       "episode": "tape_measure-15517",
+      "chapter": 16,
       "view": "ego",
       "samples": 5,
-      "max_frame_rgb_mae": 1.0210012826445996
+      "max_frame_rgb_mae": 1.0186215400149516
     },
     {
       "episode": "suz_011",
+      "chapter": 17,
       "view": "human",
       "samples": 5,
       "max_frame_rgb_mae": 1.807564330079858
     },
     {
       "episode": "suz_011",
+      "chapter": 17,
       "view": "ego",
       "samples": 5,
       "max_frame_rgb_mae": 1.651358695652174
     },
     {
       "episode": "suz_011",
+      "chapter": 17,
       "view": "wide",
       "samples": 5,
       "max_frame_rgb_mae": 0.8484268707482994
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 18,
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.5352310861900513
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 18,
+      "view": "panda",
+      "samples": 5,
+      "max_frame_rgb_mae": 0.443242557257607
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 19,
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.6441846140775669
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 19,
+      "view": "iiwa",
+      "samples": 5,
+      "max_frame_rgb_mae": 0.4701151870763534
     }
   ],
-  "total_panel_samples": 65,
+  "hand_signals": [
+    {
+      "episode": "dice-15494",
+      "robot": "panda",
+      "force_frames": 248,
+      "physics_samples": 7905
+    },
+    {
+      "episode": "suz_011",
+      "robot": "iiwa",
+      "force_frames": 284,
+      "physics_samples": 9057
+    }
+  ],
+  "total_panel_samples": 85,
   "audio_peak_dbfs": -6.2855978386257005,
   "board_contact_samples": 38,
   "board_in_plane_travel_mm": 103.00000000660991,

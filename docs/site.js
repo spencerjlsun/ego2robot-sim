@@ -109,7 +109,7 @@ for(const id of ['block-27082','dice-15494','stapler-8135','tape_measure-15517',
 $('close').onclick=()=>$('movie').close();$('movie').onclose=()=>$('film').pause()
 if('requestVideoFrameCallback'in vid){const tick=()=>{report();vid.requestVideoFrameCallback(tick)};vid.requestVideoFrameCallback(tick)}
 function study(i){
- const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png';$('plot').alt=s.title;put('legend',s.caption)
+ const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png?v=14';$('plot').alt=s.title;put('legend',s.caption)
  document.querySelectorAll('#studies button').forEach((el,k)=>{el.setAttribute('aria-pressed',k===i);el.nextSibling.hidden=k!==i})
 }
 results.studies.forEach((s,i)=>{const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('p');n.textContent='0'+(i+1);b.append(n,s.title);b.onclick=()=>study(i);text.textContent=s.copy;$('studies').append(b,text)})

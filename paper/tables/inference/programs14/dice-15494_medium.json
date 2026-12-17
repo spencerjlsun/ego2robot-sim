@@ -1,0 +1,18 @@
+{
+  "id": "dice-15494",
+  "effort": "medium",
+  "program": {
+    "primitive": "place_brick",
+    "anchor_xy_px": [
+      600,
+      320
+    ],
+    "confidence": 0.91,
+    "goal": "on_plate",
+    "initial_attribute": "right"
+  },
+  "image_sha256": [
+    "c20a672135a08ac596ff1db47e1450e84a4fa72b9f553f2fddd8ca417c4e816a",
+    "96c899b40c7fb81effadbd6faf80bdee375ca47dc77ac48a69ef06910763fbf8"
+  ]
+}

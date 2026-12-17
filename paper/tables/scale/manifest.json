@@ -1,12 +1,12 @@
 {
   "author": "Jianli Sun",
   "institution": "Institute of Automation, Chinese Academy of Science",
-  "input_clips": 135,
-  "input_frames": 51589,
-  "accepted_source_clips": 63,
+  "input_clips": 140,
+  "input_frames": 52243,
+  "accepted_source_clips": 68,
   "accepted_by_collection": {
     "Own demonstrations": 3,
-    "Public Ego": 58,
+    "Public Ego": 63,
     "YouCook2": 2
   },
   "skipped": 72,
@@ -18,9 +18,9 @@
     "hidden_state": 9,
     "material_change": 3
   },
-  "trajectories": 59,
+  "trajectories": 64,
   "production": {
-    "New": 51,
+    "New": 56,
     "Reference replay": 4,
     "Archive replay": 4
   },
@@ -32,12 +32,13 @@
     "Drawer": 1,
     "Cap removal": 2,
     "Surface contact": 2,
-    "Fruit": 1
+    "Fruit": 1,
+    "Additional Ego": 5
   },
-  "frames": 21780,
-  "seconds": 763.3333,
-  "solver_steps": 730939,
-  "arm_samples": 36274,
+  "frames": 23056,
+  "seconds": 805.8667,
+  "solver_steps": 771616,
+  "arm_samples": 37550,
   "peak": {
     "max_linear_m_s": 0.5626094186122887,
     "max_angular_rad_s": 1.4756663969486363,
@@ -50,7 +51,7 @@
   },
   "minimum": {
     "min_radius_m": 0.3312959402105603,
-    "min_height_m": 0.01929999999991756
+    "min_height_m": 0.013999999999999999
   },
   "tasks": [
     {
@@ -2453,6 +2454,196 @@
       "contact_marks": [
         70,
         280
+      ]
+    },
+    {
+      "id": "block-27082",
+      "family": "Additional Ego",
+      "mode": "New",
+      "sources": [
+        "block-27082"
+      ],
+      "first": 0,
+      "last": 68,
+      "frames": 248,
+      "hz": 30,
+      "poster": 106,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_load"
+      ],
+      "title": "Brick to bowl",
+      "goal": "Place the blue brick in the white bowl with the four studs facing up.",
+      "notes": "The grip closes on opposite faces. The wrist turns the four studs above the bowl before release.",
+      "contact_frames": 128,
+      "correction": "parallel_jaws_clear_rim",
+      "segment_fields": [
+        0,
+        30,
+        "approach",
+        [
+          false
+        ]
+      ],
+      "max_overlap_mm": 0.23671476188470136,
+      "speed": 0.22796240680202728,
+      "time_s": 8.266666666666667,
+      "contact_marks": [
+        41
+      ]
+    },
+    {
+      "id": "dice-15494",
+      "family": "Additional Ego",
+      "mode": "New",
+      "sources": [
+        "dice-15494"
+      ],
+      "first": 0,
+      "last": 131,
+      "frames": 248,
+      "hz": 30,
+      "poster": 106,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_load"
+      ],
+      "title": "Die to plate",
+      "goal": "Lift the green die above the neighboring toys and place it on the yellow plate.",
+      "notes": "The green die clears the smaller pieces. A fixed yellow plate provides the target support.",
+      "contact_frames": 128,
+      "correction": "parallel_jaws_clear_rim",
+      "segment_fields": [
+        0,
+        30,
+        "approach",
+        [
+          false
+        ]
+      ],
+      "max_overlap_mm": 0.24450815553838176,
+      "speed": 0.3550509376729102,
+      "time_s": 8.266666666666667,
+      "contact_marks": [
+        41
+      ]
+    },
+    {
+      "id": "stapler-8135",
+      "family": "Additional Ego",
+      "mode": "New",
+      "sources": [
+        "stapler-8135"
+      ],
+      "first": 0,
+      "last": 103,
+      "frames": 248,
+      "hz": 30,
+      "poster": 106,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_load"
+      ],
+      "title": "Stapler to tray",
+      "goal": "Turn the stapler parallel to the long edge of the cardboard tray and seat it flat.",
+      "notes": "The wrist aligns the long edge of the stapler with the tray before lowering it between the walls.",
+      "contact_frames": 128,
+      "correction": "parallel_jaws_clear_rim",
+      "segment_fields": [
+        0,
+        30,
+        "approach",
+        [
+          false
+        ]
+      ],
+      "max_overlap_mm": 0.2023685688339542,
+      "speed": 0.2689950408111113,
+      "time_s": 8.266666666666667,
+      "contact_marks": [
+        41
+      ]
+    },
+    {
+      "id": "tape_measure-15517",
+      "family": "Additional Ego",
+      "mode": "New",
+      "sources": [
+        "tape_measure-15517"
+      ],
+      "first": 0,
+      "last": 272,
+      "frames": 248,
+      "hz": 30,
+      "poster": 106,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_load"
+      ],
+      "title": "Tape measure to case",
+      "goal": "Place the tape measure upright in the free left compartment of the open case.",
+      "notes": "The tape measure rotates for clearance between the hand and the open lid. Its final yaw differs from the demonstration.",
+      "contact_frames": 128,
+      "correction": "parallel_jaws_clear_rim",
+      "segment_fields": [
+        0,
+        30,
+        "approach",
+        [
+          false
+        ]
+      ],
+      "max_overlap_mm": 0.3365680455093026,
+      "speed": 0.3024242219437045,
+      "time_s": 8.266666666666667,
+      "contact_marks": [
+        41
+      ]
+    },
+    {
+      "id": "suz_011",
+      "family": "Additional Ego",
+      "mode": "New",
+      "sources": [
+        "suz_011"
+      ],
+      "first": 0,
+      "last": 75,
+      "frames": 284,
+      "hz": 30,
+      "poster": 123,
+      "arms": [
+        "arm"
+      ],
+      "objects": [
+        "obj_load"
+      ],
+      "title": "Bottle to upright",
+      "goal": "Turn the green bottle upright and leave it standing unsupported on the checkered cloth.",
+      "notes": "The camera keeps the original 4:3 image area. The bottle is a rigid proxy. The second camera reveals the turn behind the fingers.",
+      "contact_frames": 164,
+      "correction": "lift_then_turn_upright",
+      "segment_fields": [
+        0,
+        30,
+        "approach",
+        [
+          false
+        ]
+      ],
+      "max_overlap_mm": 0.25044798951273317,
+      "speed": 0.25242109999281764,
+      "time_s": 9.466666666666667,
+      "contact_marks": [
+        41
       ]
     }
   ]

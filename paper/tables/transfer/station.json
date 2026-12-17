@@ -1,27 +1,39 @@
 {
-  "start_epoch": 1797421965.4459121,
-  "end_epoch": 1797421982.44285,
-  "wall_s": 16.9969379901886,
-  "workers": 3,
-  "protocol": "Static setback along each base negative X axis. World targets, object paths, finger schedules, orientation plane and frame times stay fixed. Both arms, if present, receive the same setback along their own X axes. One constant 180-degree pad exchange is allowed for each sequence.",
+  "protocol": "Both bases move along their local negative X axes. World paths and timing stay fixed.",
   "stations": [
     {
       "setback_m": 0.0,
-      "n": 59,
-      "passed": 10,
-      "ik": 10,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 27555,
-      "median_rms_mm": 4.524955914146652,
+      "n": 64,
+      "passed": 11,
+      "ik": 11,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 28504,
+      "median_rms_mm": 5.778460051953832,
       "fail": {
-        "ik": 49,
+        "ik": 53,
         "speed": 1,
         "workspace": 0,
         "limits": 0,
         "geometry": 23
       },
       "by_family": {
+        "Additional Ego": {
+          "n": 5,
+          "passed": 1,
+          "ik": 1,
+          "frames": 1276,
+          "arm_samples": 1276,
+          "tracked": 949,
+          "median_rms_mm": 39.45074492951834,
+          "fail": {
+            "ik": 4,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
         "Bottle": {
           "n": 16,
           "passed": 4,
@@ -156,21 +168,37 @@
     },
     {
       "setback_m": 0.05,
-      "n": 59,
-      "passed": 21,
-      "ik": 35,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 32731,
-      "median_rms_mm": 0.0410408975225669,
+      "n": 64,
+      "passed": 24,
+      "ik": 38,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 33815,
+      "median_rms_mm": 0.040703015587352565,
       "fail": {
-        "ik": 24,
+        "ik": 26,
         "speed": 0,
         "workspace": 0,
         "limits": 0,
         "geometry": 18
       },
       "by_family": {
+        "Additional Ego": {
+          "n": 5,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1276,
+          "arm_samples": 1276,
+          "tracked": 1084,
+          "median_rms_mm": 0.03621231194890582,
+          "fail": {
+            "ik": 2,
+            "speed": 0,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
         "Bottle": {
           "n": 16,
           "passed": 12,
@@ -300,26 +328,42 @@
           }
         }
       },
-      "gains": 11,
+      "gains": 13,
       "losses": 0
     },
     {
       "setback_m": 0.1,
-      "n": 59,
-      "passed": 36,
-      "ik": 54,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 35957,
-      "median_rms_mm": 0.03980992716727142,
+      "n": 64,
+      "passed": 39,
+      "ik": 57,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37091,
+      "median_rms_mm": 0.039488687369651866,
       "fail": {
-        "ik": 5,
-        "speed": 1,
+        "ik": 7,
+        "speed": 2,
         "workspace": 1,
         "limits": 0,
         "geometry": 18
       },
       "by_family": {
+        "Additional Ego": {
+          "n": 5,
+          "passed": 3,
+          "ik": 3,
+          "frames": 1276,
+          "arm_samples": 1276,
+          "tracked": 1134,
+          "median_rms_mm": 0.03648107007128337,
+          "fail": {
+            "ik": 2,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
         "Bottle": {
           "n": 16,
           "passed": 12,
@@ -449,26 +493,42 @@
           }
         }
       },
-      "gains": 27,
+      "gains": 29,
       "losses": 1
     },
     {
       "setback_m": 0.15,
-      "n": 59,
-      "passed": 36,
-      "ik": 54,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36153,
-      "median_rms_mm": 0.03914608002829641,
+      "n": 64,
+      "passed": 40,
+      "ik": 58,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37287,
+      "median_rms_mm": 0.038447916336434414,
       "fail": {
-        "ik": 5,
-        "speed": 2,
+        "ik": 6,
+        "speed": 3,
         "workspace": 2,
         "limits": 0,
         "geometry": 17
       },
       "by_family": {
+        "Additional Ego": {
+          "n": 5,
+          "passed": 4,
+          "ik": 4,
+          "frames": 1276,
+          "arm_samples": 1276,
+          "tracked": 1134,
+          "median_rms_mm": 0.024723280442643582,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
         "Bottle": {
           "n": 16,
           "passed": 13,
@@ -598,26 +658,42 @@
           }
         }
       },
-      "gains": 28,
+      "gains": 31,
       "losses": 2
     },
     {
       "setback_m": 0.2,
-      "n": 59,
-      "passed": 36,
-      "ik": 54,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 35860,
-      "median_rms_mm": 0.03800948655694756,
+      "n": 64,
+      "passed": 40,
+      "ik": 58,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 36989,
+      "median_rms_mm": 0.0376562195138601,
       "fail": {
-        "ik": 5,
-        "speed": 7,
+        "ik": 6,
+        "speed": 8,
         "workspace": 5,
         "limits": 0,
         "geometry": 16
       },
       "by_family": {
+        "Additional Ego": {
+          "n": 5,
+          "passed": 4,
+          "ik": 4,
+          "frames": 1276,
+          "arm_samples": 1276,
+          "tracked": 1129,
+          "median_rms_mm": 0.02835409069482098,
+          "fail": {
+            "ik": 1,
+            "speed": 1,
+            "workspace": 0,
+            "limits": 0,
+            "geometry": 0
+          }
+        },
         "Bottle": {
           "n": 16,
           "passed": 16,
@@ -747,9 +823,11 @@
           }
         }
       },
-      "gains": 28,
+      "gains": 31,
       "losses": 2
     }
   ],
-  "any_station": 41
+  "any_station": 45,
+  "worker_s": 7.3212981226388365,
+  "timing": "Station processing shares the wall interval in summary.json."
 }

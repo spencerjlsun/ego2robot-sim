@@ -1,25 +1,25 @@
 {
   "total": {
-    "available": 3573,
-    "visible": 2725,
-    "episodes": 34,
-    "median_pct": 4.724841761241102,
-    "p90_pct": 14.774759108395173,
-    "fixed_pct": 11.093032810922352,
-    "mean_pct": 6.418839496465959,
-    "mean_fixed_pct": 11.345345730177447,
-    "below5_pct": 51.22935779816514
+    "available": 4058,
+    "visible": 3005,
+    "episodes": 39,
+    "median_pct": 4.982376711718463,
+    "p90_pct": 14.70469931707452,
+    "fixed_pct": 11.10792663500198,
+    "mean_pct": 6.485280902944379,
+    "mean_fixed_pct": 11.322959514816347,
+    "below5_pct": 50.11647254575708
   },
   "interior": {
-    "available": 3204,
-    "visible": 2356,
-    "episodes": 34,
-    "median_pct": 5.237542721759146,
-    "p90_pct": 15.196833388032116,
-    "fixed_pct": 11.13909282103889,
-    "mean_pct": 6.810075483291384,
-    "mean_fixed_pct": 11.407687389911832,
-    "below5_pct": 48.64176570458404
+    "available": 3649,
+    "visible": 2604,
+    "episodes": 39,
+    "median_pct": 5.539767096020139,
+    "p90_pct": 15.00948908047055,
+    "fixed_pct": 11.169147553021489,
+    "mean_pct": 6.913188133360127,
+    "mean_fixed_pct": 11.440281149948783,
+    "below5_pct": 47.004608294930875
   },
   "groups": {
     "Two objects": {
@@ -43,47 +43,57 @@
       "mean_pct": 7.41652788576815,
       "mean_fixed_pct": 14.252754794374288,
       "below5_pct": 40.60846560846561
+    },
+    "Ego5": {
+      "available": 485,
+      "visible": 280,
+      "episodes": 5,
+      "median_pct": 7.514449443463347,
+      "p90_pct": 13.509542110104809,
+      "fixed_pct": 11.368375437481923,
+      "mean_pct": 7.131898162421858,
+      "mean_fixed_pct": 11.105093668891385,
+      "below5_pct": 39.285714285714285
     }
   },
-  "improved_clips": 33,
-  "elapsed_s": 88.225594997406,
-  "recordings": 2,
+  "improved_clips": 36,
+  "elapsed_s": 1.7275378704071045,
   "threshold_sweep": [
     {
       "min_area": 1200,
-      "available": 3573,
-      "visible": 2725,
-      "episodes": 34,
-      "median_pct": 4.724841761241102,
-      "p90_pct": 14.774759108395173,
-      "fixed_pct": 11.093032810922352,
-      "mean_pct": 6.418839496465959,
-      "mean_fixed_pct": 11.345345730177447,
-      "below5_pct": 51.22935779816514
+      "available": 4058,
+      "visible": 3005,
+      "episodes": 39,
+      "median_pct": 4.982376711718463,
+      "p90_pct": 14.70469931707452,
+      "fixed_pct": 11.10792663500198,
+      "mean_pct": 6.485280902944379,
+      "mean_fixed_pct": 11.322959514816347,
+      "below5_pct": 50.11647254575708
     },
     {
       "min_area": 1800,
-      "available": 3573,
-      "visible": 2314,
-      "episodes": 34,
-      "median_pct": 3.8919292202792093,
-      "p90_pct": 14.618218384783491,
-      "fixed_pct": 11.366681497982714,
-      "mean_pct": 6.103853443252149,
-      "mean_fixed_pct": 11.575037616055171,
-      "below5_pct": 54.62402765773552
+      "available": 4058,
+      "visible": 2553,
+      "episodes": 38,
+      "median_pct": 4.170272936632926,
+      "p90_pct": 14.551394591275418,
+      "fixed_pct": 11.58326485096815,
+      "mean_pct": 6.241077842067681,
+      "mean_fixed_pct": 11.642646554507557,
+      "below5_pct": 52.87896592244419
     },
     {
       "min_area": 2400,
-      "available": 3573,
-      "visible": 1869,
-      "episodes": 34,
-      "median_pct": 2.751419214262153,
-      "p90_pct": 12.77029687911237,
-      "fixed_pct": 11.035287023867795,
-      "mean_pct": 5.208178166871677,
-      "mean_fixed_pct": 11.395935453074749,
-      "below5_pct": 61.904761904761905
+      "available": 4058,
+      "visible": 2084,
+      "episodes": 38,
+      "median_pct": 3.099701125464904,
+      "p90_pct": 13.281688336237941,
+      "fixed_pct": 11.327633014871546,
+      "mean_pct": 5.488203618000047,
+      "mean_fixed_pct": 11.582506926987524,
+      "below5_pct": 58.97312859884837
     }
   ]
 }

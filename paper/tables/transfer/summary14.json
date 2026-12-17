@@ -1,0 +1,335 @@
+{
+  "trajectories": 64,
+  "recording_groups": 16,
+  "frames": 23056,
+  "arm_samples": 37550,
+  "additional_ids": [
+    "block-27082",
+    "dice-15494",
+    "stapler-8135",
+    "suz_011",
+    "tape_measure-15517"
+  ],
+  "fixed_clock": {
+    "panda": {
+      "n": 64,
+      "ik": 64,
+      "motion": 64,
+      "replan": 64
+    },
+    "iiwa": {
+      "n": 64,
+      "ik": 11,
+      "motion": 11,
+      "replan": 11
+    },
+    "ur5e": {
+      "n": 64,
+      "ik": 64,
+      "motion": 57,
+      "replan": 57
+    },
+    "dexterous_allegro": {
+      "n": 64,
+      "ik": 59,
+      "motion": 13,
+      "replan": 15
+    },
+    "iiwa_allegro": {
+      "n": 64,
+      "ik": 25,
+      "motion": 0,
+      "replan": 0
+    },
+    "changed_original_three": {
+      "n": 192,
+      "ik": 134,
+      "motion": 81,
+      "replan": 83
+    },
+    "changed": {
+      "n": 256,
+      "ik": 159,
+      "motion": 81,
+      "replan": 83
+    }
+  },
+  "additional": {
+    "panda": {
+      "n": 5,
+      "ik": 5,
+      "motion": 5,
+      "replan": 5
+    },
+    "iiwa": {
+      "n": 5,
+      "ik": 1,
+      "motion": 1,
+      "replan": 1
+    },
+    "ur5e": {
+      "n": 5,
+      "ik": 5,
+      "motion": 5,
+      "replan": 5
+    },
+    "dexterous_allegro": {
+      "n": 5,
+      "ik": 4,
+      "motion": 1,
+      "replan": 1
+    },
+    "iiwa_allegro": {
+      "n": 5,
+      "ik": 1,
+      "motion": 0,
+      "replan": 0
+    },
+    "changed_original_three": {
+      "n": 15,
+      "ik": 10,
+      "motion": 7,
+      "replan": 7
+    },
+    "changed": {
+      "n": 20,
+      "ik": 11,
+      "motion": 7,
+      "replan": 7
+    }
+  },
+  "registration": {
+    "pairs": 1920,
+    "fixed": 22,
+    "retarget": 1920,
+    "fixed_median_rms_mm": 8.127224759081312,
+    "retarget_median_rms_mm": 0.03898785662240228,
+    "gain_pp": {
+      "recordings": 16,
+      "seed": 31047,
+      "samples": 10000,
+      "estimate": 98.85416666666667,
+      "ci95_pp": [
+        98.23529411764706,
+        99.16666666666667
+      ]
+    }
+  },
+  "station_motion": [
+    {
+      "setback_m": 0.0,
+      "n": 64,
+      "ik": 11,
+      "passed": 11
+    },
+    {
+      "setback_m": 0.05,
+      "n": 64,
+      "ik": 38,
+      "passed": 24
+    },
+    {
+      "setback_m": 0.1,
+      "n": 64,
+      "ik": 57,
+      "passed": 39
+    },
+    {
+      "setback_m": 0.15,
+      "n": 64,
+      "ik": 58,
+      "passed": 40
+    },
+    {
+      "setback_m": 0.2,
+      "n": 64,
+      "ik": 58,
+      "passed": 40
+    }
+  ],
+  "station_gain_100mm_pp": {
+    "recordings": 16,
+    "seed": 31047,
+    "samples": 10000,
+    "estimate": 43.75,
+    "ci95_pp": [
+      6.666666666666667,
+      70.93023255813954
+    ]
+  },
+  "motion_and_contact": {
+    "bottles": [
+      16,
+      4,
+      12,
+      12,
+      13,
+      15
+    ],
+    "additional": [
+      5,
+      1,
+      3,
+      3,
+      4,
+      4
+    ],
+    "pooled": [
+      {
+        "robot": "panda",
+        "setback_m": 0.0,
+        "n": 21,
+        "motion_pass": 21,
+        "terminal_pass": 21,
+        "physics_pass": 21,
+        "task_and_motion": 21
+      },
+      {
+        "robot": "iiwa",
+        "setback_m": 0.0,
+        "n": 21,
+        "motion_pass": 5,
+        "terminal_pass": 18,
+        "physics_pass": 17,
+        "task_and_motion": 5
+      },
+      {
+        "robot": "iiwa",
+        "setback_m": 0.05,
+        "n": 21,
+        "motion_pass": 15,
+        "terminal_pass": 20,
+        "physics_pass": 19,
+        "task_and_motion": 15
+      },
+      {
+        "robot": "iiwa",
+        "setback_m": 0.1,
+        "n": 21,
+        "motion_pass": 15,
+        "terminal_pass": 20,
+        "physics_pass": 19,
+        "task_and_motion": 15
+      },
+      {
+        "robot": "iiwa",
+        "setback_m": 0.15,
+        "n": 21,
+        "motion_pass": 17,
+        "terminal_pass": 20,
+        "physics_pass": 19,
+        "task_and_motion": 17
+      },
+      {
+        "robot": "iiwa",
+        "setback_m": 0.2,
+        "n": 21,
+        "motion_pass": 20,
+        "terminal_pass": 20,
+        "physics_pass": 19,
+        "task_and_motion": 19
+      }
+    ],
+    "substeps": 1072062,
+    "trial_count": 126,
+    "rule": "Common motion limits plus each group\u2019s original free-body checks. The first row is the Panda control, followed by five iiwa setbacks in ascending order."
+  },
+  "dexterous_motion": {
+    "dexterous_allegro": {
+      "all": {
+        "n": 64,
+        "gains": 18,
+        "losses": 1,
+        "direct": 13,
+        "tripod": 30
+      },
+      "additional": {
+        "n": 5,
+        "gains": 4,
+        "losses": 0,
+        "direct": 1,
+        "tripod": 5
+      },
+      "gain_pp": {
+        "recordings": 16,
+        "seed": 31047,
+        "samples": 10000,
+        "estimate": 26.5625,
+        "ci95_pp": [
+          14.285714285714285,
+          58.06451612903226
+        ]
+      }
+    },
+    "iiwa_allegro": {
+      "all": {
+        "n": 64,
+        "gains": 15,
+        "losses": 0,
+        "direct": 0,
+        "tripod": 15
+      },
+      "additional": {
+        "n": 5,
+        "gains": 4,
+        "losses": 0,
+        "direct": 0,
+        "tripod": 4
+      },
+      "gain_pp": {
+        "recordings": 16,
+        "seed": 31047,
+        "samples": 10000,
+        "estimate": 23.4375,
+        "ci95_pp": [
+          10.0,
+          72.22222222222221
+        ]
+      }
+    },
+    "both": {
+      "all": {
+        "n": 128,
+        "gains": 33,
+        "losses": 1,
+        "direct": 13,
+        "tripod": 45
+      },
+      "additional": {
+        "n": 10,
+        "gains": 8,
+        "losses": 0,
+        "direct": 1,
+        "tripod": 9
+      },
+      "gain_pp": {
+        "recordings": 16,
+        "seed": 31047,
+        "samples": 10000,
+        "estimate": 25.0,
+        "ci95_pp": [
+          13.181220095693778,
+          66.66666666666666
+        ]
+      }
+    },
+    "iiwa_thumb_cap_passes": 7,
+    "direct_iiwa_peak_flange_thumb_mm": [
+      2.8612675113354054,
+      3.531937778668788
+    ],
+    "scope": "Each arm uses its original static base. The calibrated three-digit opposition frame follows the same path and clock. These tests evaluate joint kinematics and collision geometry."
+  },
+  "conditions": "Translation error at most 1 mm, angular error at most 0.01 rad for every arm at every frame. Arm joint speed at most 2.175 rad/s, TCP speed at most 0.6 m/s, angular speed at most 1.5 rad/s. Radius 0.25\u20130.80 m, height at least 0.01 m, model joint limits, maximum self, inter-arm and support penetration 1 mm.",
+  "seconds": {
+    "motion_registration_station": 19.691942930221558,
+    "bottle_16": 16.31456208229065,
+    "additional_5": 7.335062026977539,
+    "hand_motion": 18.228187799453735,
+    "independent_checks": 13.810415744781494
+  },
+  "wall_s": 75.38017058372498,
+  "timing_definition": "Sum of completed experiment wall times, including independent readback. The five programs ran in disjoint intervals.",
+  "api_tokens": 0,
+  "api_cost_usd": 0.0
+}

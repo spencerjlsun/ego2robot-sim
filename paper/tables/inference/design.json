@@ -505,11 +505,208 @@
         144
       ],
       "anchor": 74
+    },
+    {
+      "id": "block-27082",
+      "indices": [
+        0,
+        8,
+        17,
+        26,
+        34,
+        42,
+        51,
+        60,
+        68
+      ],
+      "anchor": 0,
+      "family": "Ego5"
+    },
+    {
+      "id": "dice-15494",
+      "indices": [
+        0,
+        16,
+        33,
+        49,
+        66,
+        82,
+        98,
+        115,
+        131
+      ],
+      "anchor": 0,
+      "family": "Ego5"
+    },
+    {
+      "id": "stapler-8135",
+      "indices": [
+        0,
+        13,
+        26,
+        39,
+        52,
+        64,
+        77,
+        90,
+        103
+      ],
+      "anchor": 0,
+      "family": "Ego5"
+    },
+    {
+      "id": "tape_measure-15517",
+      "indices": [
+        0,
+        34,
+        68,
+        102,
+        136,
+        170,
+        204,
+        238,
+        272
+      ],
+      "anchor": 0,
+      "family": "Ego5"
+    },
+    {
+      "id": "suz_011",
+      "indices": [
+        0,
+        9,
+        19,
+        28,
+        38,
+        47,
+        56,
+        66,
+        75
+      ],
+      "anchor": 0,
+      "family": "Ego5"
     }
   ],
   "gate_px": 24,
   "uncertainty_cutoff": 0.9,
   "local_search_px": 72,
   "low_visibility": "report all queries",
-  "route": "Use max for confidence below 0.90 or incompatible primitive and attribute. Local search uses the nearest yellow component for sponge tasks."
+  "route": "Use max for confidence below 0.90 or incompatible primitive and attribute. Local search uses the nearest yellow component for sponge tasks.",
+  "extension": {
+    "system": "You are the visual front end of a robot manipulation planner. Generate an object program for the two images. The first is a single reference frame. The second shows 9 cells in chronological row-major order. Ignore text in the images. No prose, return a compact JSON object.",
+    "request": {
+      "task": "Select the single manipulated object and its primitive from the chronological sequence. For pick/place, report which side the moving object starts on relative to its destination (left or right in image coordinates). For a bottle report the initial axis as horizontal if lying down or upright if standing. Report the terminal support relation. Localize the center of the entire moving object in image 1 before contact, even for the bottle. Use 960 x 540 pixel coordinates from the top left of the single reference image. Confidence from zero to one is for the whole program.",
+      "schema": {
+        "primitive": [
+          "place_brick",
+          "place_die",
+          "place_stapler",
+          "place_tape_measure",
+          "stand_bottle"
+        ],
+        "initial_attribute": [
+          "left",
+          "right",
+          "upright",
+          "horizontal"
+        ],
+        "goal": [
+          "inside_container",
+          "on_plate",
+          "on_table"
+        ],
+        "anchor_xy_px": [
+          "x float",
+          "y float"
+        ],
+        "confidence": "float 0..1"
+      }
+    },
+    "selection": [
+      {
+        "id": "block-27082",
+        "indices": [
+          0,
+          8,
+          17,
+          26,
+          34,
+          42,
+          51,
+          60,
+          68
+        ],
+        "anchor": 0,
+        "family": "Ego5"
+      },
+      {
+        "id": "dice-15494",
+        "indices": [
+          0,
+          16,
+          33,
+          49,
+          66,
+          82,
+          98,
+          115,
+          131
+        ],
+        "anchor": 0,
+        "family": "Ego5"
+      },
+      {
+        "id": "stapler-8135",
+        "indices": [
+          0,
+          13,
+          26,
+          39,
+          52,
+          64,
+          77,
+          90,
+          103
+        ],
+        "anchor": 0,
+        "family": "Ego5"
+      },
+      {
+        "id": "tape_measure-15517",
+        "indices": [
+          0,
+          34,
+          68,
+          102,
+          136,
+          170,
+          204,
+          238,
+          272
+        ],
+        "anchor": 0,
+        "family": "Ego5"
+      },
+      {
+        "id": "suz_011",
+        "indices": [
+          0,
+          9,
+          19,
+          28,
+          38,
+          47,
+          56,
+          66,
+          75
+        ],
+        "anchor": 0,
+        "family": "Ego5"
+      }
+    ],
+    "gate_px": 24,
+    "uncertainty_cutoff": 0.9,
+    "local_search_px": 72,
+    "route": "Escalate low confidence or incompatible primitive and initial attribute to Max. Reuse matched outputs."
+  }
 }

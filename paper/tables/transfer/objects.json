@@ -1,0 +1,66 @@
+{
+  "start_epoch": 1797476922.601436,
+  "end_epoch": 1797476929.936498,
+  "wall_s": 7.335062026977539,
+  "workers": 3,
+  "substeps": 244062,
+  "protocol": "Five targets, free objects, 960 Hz physics, 30 Hz arm commands. Each iiwa installation retains its nominal motion pass and actual IK output, including failures.",
+  "contact": "The two pads each transmit more than 0.01 N from lift through lowering. Drift below 3 mm, overlap below 1.5 mm and no unexpected contacts.",
+  "terminal": "Lift above 50 mm. No opposed contact during the last 384 steps. Final tilt below 5 degrees, 3D error below 9 mm, drift below 0.6 mm in the last 12 frames and continuous floor or tabletop contact during the last 320 steps.",
+  "cases": [
+    {
+      "robot": "panda",
+      "setback_m": 0.0,
+      "n": 5,
+      "motion_pass": 5,
+      "terminal_pass": 5,
+      "physics_pass": 5,
+      "task_and_motion": 5
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.0,
+      "n": 5,
+      "motion_pass": 1,
+      "terminal_pass": 3,
+      "physics_pass": 3,
+      "task_and_motion": 1
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.05,
+      "n": 5,
+      "motion_pass": 3,
+      "terminal_pass": 4,
+      "physics_pass": 4,
+      "task_and_motion": 3
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.1,
+      "n": 5,
+      "motion_pass": 3,
+      "terminal_pass": 4,
+      "physics_pass": 4,
+      "task_and_motion": 3
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.15,
+      "n": 5,
+      "motion_pass": 4,
+      "terminal_pass": 4,
+      "physics_pass": 4,
+      "task_and_motion": 4
+    },
+    {
+      "robot": "iiwa",
+      "setback_m": 0.2,
+      "n": 5,
+      "motion_pass": 4,
+      "terminal_pass": 4,
+      "physics_pass": 4,
+      "task_and_motion": 4
+    }
+  ]
+}

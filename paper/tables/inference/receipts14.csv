@@ -1,0 +1,16 @@
+episode_id,requested_effort,response_effort,http_status,parsed,elapsed_s,uncached_input_tokens,cached_input_tokens,output_tokens,total_tokens,est_cost_usd
+block-27082,high,high,200,True,6.6405,1267,0,68,1335,0.012856
+block-27082,medium,medium,200,True,6.9592,4742,0,39,4781,0.039496
+block-27082,max,max,200,True,9.0958,4742,0,102,4844,0.042016
+dice-15494,medium,medium,200,True,13.3827,1186,8748,551,10485,0.0350272
+dice-15494,high,high,200,True,12.074,964,8970,469,10403,0.03006
+dice-15494,max,max,200,True,18.5348,935,8999,1544,11478,0.0728396
+stapler-8135,medium,medium,200,True,8.1396,1185,8749,76,10010,0.0160196
+stapler-8135,high,high,200,True,10.5673,954,8980,547,10481,0.033104
+stapler-8135,max,max,200,True,10.4248,978,8956,560,10494,0.0338064
+tape_measure-15517,medium,medium,200,True,12.1342,1187,8747,456,10390,0.0312348
+tape_measure-15517,high,high,200,True,117.4609,2355,0,12354,14709,0.513
+tape_measure-15517,max,max,200,True,25.3046,934,9000,2242,12176,0.100752
+suz_011,medium,medium,200,True,30.9533,2355,0,668,3023,0.04556
+suz_011,high,high,200,True,10.4735,1188,8746,280,10214,0.0242024
+suz_011,max,max,200,True,10.9467,950,8984,621,10555,0.0360336

@@ -1,33 +1,33 @@
 {
   "verified": true,
-  "wall_s": 38.43142104148865,
-  "transfer_rows": 472,
-  "transfer_frames": 174240,
-  "arm_samples": 290192,
+  "wall_s": 13.810415744781494,
+  "transfer_rows": 640,
+  "transfer_frames": 230560,
+  "arm_samples": 375500,
   "max_fk_m": 0.0,
   "max_rotation_element": 0.0,
   "max_overlap_discrepancy_m": 0.0,
-  "offset_comparison_rows": 3540,
-  "station_rows": 295,
-  "dynamic_trials": 96,
+  "offset_comparison_rows": 3840,
+  "station_rows": 320,
+  "dynamic_trials": 126,
   "registration_gain_pp": {
-    "recordings": 11,
+    "recordings": 16,
     "seed": 31047,
     "samples": 10000,
-    "estimate": 98.92655367231639,
+    "estimate": 98.85416666666667,
     "ci95_pp": [
-      98.39080459770115,
-      99.26553672316383
+      98.23529411764706,
+      99.16666666666667
     ]
   },
   "iiwa_100mm_gain_pp": {
-    "recordings": 11,
+    "recordings": 16,
     "seed": 31047,
     "samples": 10000,
-    "estimate": 44.067796610169495,
+    "estimate": 43.75,
     "ci95_pp": [
-      2.5,
-      73.75
+      6.666666666666667,
+      70.93023255813954
     ]
   },
   "source_groups": [
@@ -88,6 +88,18 @@
       "return"
     ],
     [
+      "block-27082"
+    ],
+    [
+      "dice-15494"
+    ],
+    [
+      "stapler-8135"
+    ],
+    [
+      "tape_measure-15517"
+    ],
+    [
       "redcap"
     ],
     [
@@ -95,6 +107,9 @@
     ],
     [
       "polish"
+    ],
+    [
+      "suz_011"
     ],
     [
       "batter_in",

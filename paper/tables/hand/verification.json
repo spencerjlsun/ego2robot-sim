@@ -1,0 +1,10 @@
+{
+  "checked_trials": 30,
+  "frames": 7656,
+  "contact_substeps": 244062,
+  "peak_position_residual_m": 9.21484013146209e-10,
+  "peak_rotation_frobenius": 1.3605416285948711e-09,
+  "verified_strict": 17,
+  "passed": true,
+  "wall_s": 2.8908650875091553
+}

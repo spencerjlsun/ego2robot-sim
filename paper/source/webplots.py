@@ -33,17 +33,17 @@ def plot1():
  for k,name,col in [('frozen_pct_diag','Fixed start',rust),('error_pct_diag','Replay',teal)]:
   d=np.sort([float(x[k])for x in rows]);a.plot(d,np.arange(1,len(d)+1)/len(d),color=col,lw=1.7,label=name);a.scatter(np.median(d),.5,c=col,s=14)
  a.set(xlim=(0,32),ylim=(0,1.02),xlabel='Image error (% of diagonal)');a.legend(loc='lower right');label(a,'A   Visible center error','Cumulative share')
- for j,(k,col)in enumerate([('Two objects',teal),('Loaded tray',rust)]):
+ for j,(k,col)in enumerate([('Two objects',teal),('Loaded tray',rust),('Ego5','#3469a5')]):
   rr=[x for x in tab('scale/clips.csv')if x['group']==k]
   b.scatter([float(x['mean_fixed_pct'])for x in rr],[float(x['mean_pct'])for x in rr],s=17,edgecolors='white',linewidths=.4,c=col,label=k,zorder=5)
  b.plot([0,22],[0,22],'--',lw=.8,color=gray);b.set(xlim=(0,22),ylim=(0,22),xlabel='Fixed start (%)');b.legend(loc='upper left',handletextpad=.1);label(b,'B   One mean per replay','Replay (%)')
  save(f,1)
 def plot2():
- f,a,b=make(2.6);z=read('transfer/summary.json');names=['panda','iiwa','ur5e','dexterous_allegro']
- grouped(a,['Panda','iiwa','UR5e','Allegro'],[[z['fixed'][n][v]for n in names]for v in ('ik','passed')],['All-frame IK','Motion'],[mint,teal],60)
- label(a,'A   Fixed mounts and timing','Passes / 59');d=read('transfer/bottles.json')['cases'][1:];x=[round(1000*y['setback_m'])for y in d]
+ f,a,b=make(2.6);z=read('transfer/summary.json');names=['panda','iiwa','ur5e','dexterous_allegro','iiwa_allegro']
+ grouped(a,['Panda','iiwa','UR5e','Panda\nAllegro','iiwa\nAllegro'],[[z['fixed'][n][v]for n in names]for v in ('ik','passed')],['All-frame IK','Motion'],[mint,teal],64)
+ label(a,'A   Fixed mounts and timing','Passes / 64');d=read('transfer/summary14.json')['motion_and_contact']['pooled'][1:];x=[round(1000*y['setback_m'])for y in d]
  b.plot(x,[r['task_and_motion']for r in d],marker='o',lw=1.7,color=teal,ms=4)
- b.set(xticks=x,ylim=(0,17.5),yticks=[0,4,8,12,16],xlabel='Mount setback (mm)');label(b,'B   Bottle transfer with iiwa','Strict passes / 16')
+ b.set(xticks=x,ylim=(0,22),yticks=[0,5,10,15,20],xlabel='Mount setback (mm)');label(b,'B   Free-object transfer with iiwa','Strict passes / 21')
  for u,r in zip(x,d):b.text(u,r['task_and_motion']+.86,str(r['task_and_motion']),ha='center',fontsize=7.5)
  save(f,2)
 def plot3():
@@ -54,12 +54,12 @@ def plot3():
  label(b,'B   Object-relative grasp','Position residual (mm)');save(f,3)
 def plot4():
  f,a,b=make(2.6);rows=tab('inference/policies.csv');v=[rows[i]for i in [0,1,2,5]];nm=['Medium','High','Max','Max + fit']
- grouped(a,nm,[[int(x['task'])for x in v],[int(x['strict'])for x in v]],['Task','Strict'],[mint,teal],31);label(a,'A   Matched programs','Passes / 30')
- grouped(b,nm,[[round(float(x['usd_each'])*100,2)for x in v]],['Generation cost'],[rust],4);label(b,'B   Cost per program','US cents');save(f,4)
+ grouped(a,nm,[[int(x['task'])for x in v],[int(x['strict'])for x in v]],['Task','Strict'],[mint,teal],35);label(a,'A   Matched programs','Passes / 35')
+ grouped(b,nm,[[round(float(x['usd_each'])*100,2)for x in v]],['Generation cost'],[rust],5.2);label(b,'B   Cost per program','US cents');save(f,4)
 def plot5():
- f,a,b=make(2.62);r=tab('robust/exp5_robustness.csv')[1:4]
- grouped(a,['Packing','Bottle','Tray'],[[int(x[y])for x in r]for y in ('task','strict')],['Task','Strict'],[mint,teal],240);label(a,'A   Perturbed dynamics','Passes / 240')
- r=tab('robust/stress_paired.csv');grouped(b,['Task','Strict','Contact'],[[int(x[y])for x in r]for y in ('fixed','shifted')],['Fixed','Recentered'],[rust,teal],120);label(b,'B   Paired initial translations','Passes / 120');save(f,5)
+ f,a,b=make(2.62);r=tab('robust/exp5_robustness.csv')[1:5]
+ grouped(a,['Packing','Bottle','Tray','Ego5'],[[round(100*int(x[y])/int(x['trials']),1)for x in r]for y in ('task','strict')],['Task','Strict'],[mint,teal],100);label(a,'A   Perturbed dynamics','Pass rate (%)')
+ r=tab('robust/stress_paired.csv');grouped(b,['Task','Strict','Contact'],[[int(x[y])for x in r]for y in ('fixed','shifted')],['Fixed','Recentered'],[rust,teal],145);label(b,'B   Paired initial translations','Passes / 145');save(f,5)
 
 def website_plots(tables,destination):
  global T,WEB

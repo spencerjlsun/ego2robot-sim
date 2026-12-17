@@ -1,0 +1,37 @@
+[
+  {
+    "id": "block-27082",
+    "title": "Place the studded block in the bowl",
+    "line": "Grasp opposite faces of the block, clear the rim and release it inside the bowl."
+  },
+  {
+    "id": "dice-15494",
+    "title": "Select the large green die",
+    "line": "The yellow plate marks the destination among several nearby dice."
+  },
+  {
+    "id": "stapler-8135",
+    "title": "Put the stapler in the organizer",
+    "line": "Carry the black stapler clear of the desktop and lower it into the tray."
+  },
+  {
+    "id": "tape_measure-15517",
+    "title": "Return the tape measure to its case",
+    "line": "Lift the tape measure over the front edge and set it down inside the open case."
+  },
+  {
+    "id": "suz_011",
+    "title": "Stand the green bottle upright",
+    "line": "Rotate the bottle onto its base before opening the gripper.",
+    "views": [
+      "human",
+      "ego",
+      "wide"
+    ],
+    "labels": [
+      "HUMAN VIDEO",
+      "ROBOT   /   SOURCE VIEW",
+      "ROBOT   /   WORKCELL"
+    ]
+  }
+]

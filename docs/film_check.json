@@ -1,11 +1,11 @@
 {
-  "sha256": "10245f0afbe46ac1b220c925e25ffbf8bf0701195abd6d11bcc45b7a5d6bfceb",
-  "duration_s": 142.0,
-  "decoded": 4260,
+  "sha256": "e386f28d24055c23b16197f4459f431ccc66c6a1f0b691f230d26faa2f73a716",
+  "duration_s": 168.0,
+  "decoded": 5040,
   "fps": 30,
   "width": 1600,
   "height": 900,
-  "chapters": 18,
+  "chapters": 21,
   "extra_ids": [
     "block-27082",
     "dice-15494",
@@ -13,5 +13,89 @@
     "tape_measure-15517",
     "suz_011"
   ],
-  "sampled_frame_std_min": 24.71
+  "sampled_frame_std_min": 24.73,
+  "measurements": {
+    "source": {
+      "available": 4058,
+      "visible": 3005,
+      "episodes": 39,
+      "median_pct": 4.982376711718463,
+      "p90_pct": 14.70469931707452,
+      "fixed_pct": 11.10792663500198,
+      "mean_pct": 6.485280902944379,
+      "mean_fixed_pct": 11.322959514816347,
+      "below5_pct": 50.11647254575708
+    },
+    "retained": {
+      "trajectories": 53,
+      "mean_pct": 64.77063770291659
+    },
+    "grip": {
+      "episodes": 60,
+      "intervals": 125,
+      "samples": 17225,
+      "median_drift_mm": 0.45149824617088674,
+      "p95_drift_mm": 1.8321950576535895,
+      "max_drift_mm": 2.452597719242145,
+      "median_lag1_mm": 2.281384246224093,
+      "p95_lag1_mm": 11.13258171900875,
+      "max_lag1_mm": 16.036180133104352,
+      "median_world_fixed_mm": 130.1002502441406,
+      "p95_world_fixed_mm": 324.3659199345095,
+      "max_world_fixed_mm": 382.74340583236744,
+      "median_rot_deg": 0.19660957938268647,
+      "p95_rot_deg": 0.7886660614750869,
+      "max_rot_deg": 11.167595374482687,
+      "median_lesser_pad_force_N": 8.486363415298978,
+      "p95_lesser_pad_force_N": 12.913397813973326,
+      "max_lesser_pad_force_N": 14.440910271209448,
+      "fraction_under_2mm": 0.9743976777939042,
+      "fraction_under_5mm": 1.0
+    },
+    "count": 64,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "perturb": {
+      "mode": "fixed",
+      "family": "all",
+      "clips": 29,
+      "trials": 870,
+      "task": 607,
+      "strict": 415,
+      "continuous": 552,
+      "within_overlap": 588,
+      "no_unexpected": 626,
+      "mean_contact_fraction": 0.8090183052222836
+    },
+    "comparisons": [
+      [
+        "Visual inference",
+        "Add local image fitting to Astra Max",
+        31,
+        34,
+        35
+      ],
+      [
+        "Allegro motion",
+        "Plan a three-finger grasp",
+        13,
+        45,
+        128
+      ],
+      [
+        "Allegro grasp",
+        "Fit finger spacing to the object",
+        7,
+        10,
+        10
+      ],
+      [
+        "Perturbed objects",
+        "Replan for the known pickup offset",
+        71,
+        130,
+        145
+      ]
+    ]
+  }
 }

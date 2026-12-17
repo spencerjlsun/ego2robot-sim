@@ -1,0 +1,19 @@
+<section id="dexterity" class="newtrials">
+<div class="kicker">Robot transfer &nbsp; / &nbsp; Allegro hand</div>
+<h2>One object, two robot arms</h2>
+<p>Follow the human demonstration alongside two four-finger hands. Both robots use the same object clock. Choose a task or scrub the recording to compare the contacts on the Panda and the iiwa.</p>
+<div class="hand-options" id="dexoptions" aria-label="Demonstration"></div>
+<div class="hand-views">
+<figure><figcaption>Human demonstration</figcaption><video muted playsinline preload="metadata" id="dh" aria-label="Human demonstration"></video><div id="dphase"></div></figure>
+<figure><figcaption>Franka Panda <span>+ Allegro</span></figcaption><video muted playsinline preload="metadata" id="dp" aria-label="Panda with Allegro hand"></video><div id="dpn"></div></figure>
+<figure><figcaption>KUKA iiwa 14 <span>+ Allegro</span></figcaption><video muted playsinline preload="metadata" id="dk" aria-label="iiwa with Allegro hand"></video><div id="dkn"></div></figure>
+</div>
+<div class="hand-controls"><button id="dexplay" class="solid" aria-label="Play or pause hand comparison">▶ Play</button><input id="dexseek" aria-label="Hand replay position" type="range" min="0" value="0" step="1"><output id="dtime"></output><button id="dexlift">Go to lift</button></div>
+<p class="small">The readouts show simulated thumb, index and middle finger forces in newtons. <a href="hand/signals.csv">Download joint angles, forces and object states ↓</a></p>
+<div class="hand-study">
+<div><h3>What changes at the wrist?</h3><p>With the original mount and timing, a direct width mapping passed 13 of 128 motion checks. Fitting the three fingertips raised that count to 45. The die example shows where the thumb clears the wrist.</p>
+<a href="assets/grasp_frame.png"><img src="assets/grasp_frame.png" alt="The fitted thumb moves from 3.20 mm overlap with the flange to 0.95 mm clearance." loading="lazy"></a></div>
+<div><h3>Can the hand hold the load?</h3><p>For the five objects above, we chose a mount for each arm and task. Each object moves freely under contact. Widening the finger spacing for the stapler and bottle kept all three fingers loaded through transport.</p>
+<table><thead><tr><th>Hand control</th><th>Goal</th><th>Strict</th></tr></thead><tbody><tr><td>No preload</td><td>0/10</td><td>0/10</td></tr><tr><td>Fixed spacing</td><td>10/10</td><td>7/10</td></tr><tr><td>Object-specific spacing</td><td>10/10</td><td>10/10</td></tr></tbody></table>
+<p class="small"><a href="hand/trials.csv">30 contact trials ↓</a> &nbsp; <a href="hand/forces_960hz.npz">960 Hz force traces ↓</a></p></div>
+</div></section>

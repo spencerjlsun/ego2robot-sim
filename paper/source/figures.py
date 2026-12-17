@@ -176,54 +176,54 @@ def bar(ax,xticks,values,names,colors,maxval,step):
  for k,(series,col,label) in enumerate(zip(values,colors,names)):
   x=np.arange(n)+(k-(len(names)-1)/2)*w
   rect=ax.bar(x,series,width=w*.91,fc=col,label=label,zorder=3)
-  if n==4 and k==0 and len(values)==2:
+  if n==4 and maxval>500 and k==0 and len(values)==2:
    labels=['' if v==v2 else str(v) for v,v2 in zip(series,values[1])]
    ax.bar_label(rect,labels=labels,padding=1.6,fontsize=6.9)
-  elif n==4 and k==1 and len(values)==2:
+  elif n==4 and maxval>500 and k==1 and len(values)==2:
    for i,(v,v2) in enumerate(zip(values[0],series)):
     ax.text(i if v==v2 else x[i],v2+18,str(v2),ha='center',va='bottom',fontsize=6.9)
   else:ax.bar_label(rect,padding=1.6,fontsize=6.9,fmt='%g')
  ax.legend(ncol=len(values),loc='upper center',bbox_to_anchor=(.50,1.072),columnspacing=.87,handlelength=1.10,handletextpad=.48)
 def agreement():
- f,a,b,c=chart(('(a)  Visible sponge centers','Cumulative share'),('(b)  Error per trajectory','Replay error (%)'),('(c)  Bottle transfer with iiwa','Strict passes / 16'))
+ f,a,b,c=chart(('(a)  Visible object centers','Cumulative share'),('(b)  Error per trajectory','Replay error (%)'),('(c)  Transfer with iiwa','Strict passes / 21'))
  r=[x for x in table('scale/points.csv') if x['eligible']=='True']
  for k,n,color in [('frozen_pct_diag','Fixed start',orange),('error_pct_diag','Replay',green)]:
   v=np.sort([float(x[k]) for x in r]);a.plot(v,np.arange(1,len(v)+1)/len(v),c=color,lw=1.4,label=n)
   a.scatter([np.median(v)],[.5],c=color,s=14)
  a.set(xlim=(0,34),ylim=(0,1.02),yticks=[0,.25,.5,.75,1],xlabel='Image error (% of diagonal)')
  a.legend(loc='lower right',handlelength=1.4)
- for key,label,col,mark in [('Two objects','Packing',green,'o'),('Loaded tray','Tray',orange,'^')]:
+ for key,label,col,mark in [('Two objects','Packing',green,'o'),('Loaded tray','Tray',orange,'^'),('Ego5','Ego5',blue,'s')]:
   rr=[x for x in table('scale/clips.csv') if x['group']==key]
   b.scatter([float(x['mean_fixed_pct']) for x in rr],[float(x['mean_pct']) for x in rr],marker=mark,s=16,c=col,edgecolors='white',lw=.35,label=label,zorder=4)
  b.plot([0,22],[0,22],'--',lw=.82,color=soft)
  b.set(xlim=(0,22),ylim=(0,22),xlabel='Fixed start error (%)')
  b.legend(loc='upper left',handlelength=.7)
- d=read('transfer/bottles.json')['cases'][1:]
+ d=read('transfer/summary14.json')['motion_and_contact']['pooled'][1:]
  xx=[round(1000*x['setback_m']) for x in d];yy=[x['task_and_motion'] for x in d]
  c.plot(xx,yy,c=green,lw=1.4,ms=4,marker='o')
- c.set(xlim=(-9,210),xticks=xx,ylim=(0,17.6),yticks=[0,4,8,12,16],xlabel='Mount setback (mm)')
+ c.set(xlim=(-9,210),xticks=xx,ylim=(0,22),yticks=[0,5,10,15,20],xlabel='Mount setback (mm)')
  for x,y in zip(xx,yy):c.text(x,y+.9,str(y),ha='center',fontsize=7.25)
  save(f,'agreement')
 def control():
- f,a,b,c=chart(('(a)  Control strategy','Passes / 7'),('(b)  Object-relative grasp','Residual (mm)'),('(c)  Inference and local fit','Strict passes / 30'))
+ f,a,b,c=chart(('(a)  Control strategy','Passes / 7'),('(b)  Object-relative grasp','Residual (mm)'),('(c)  Inference and local fit','Strict passes / 35'))
  outcomes=read('control/control_summary.json')['exp3_mechanisms']['outcomes']
  bar(a,['Direct','Smooth','Constrained'],[[r[k] for r in outcomes] for k in ('task_pass','motion_task_pass')],['Task','Task + motion'],[mint,green],7,2)
  g=read('control/grip_summary.json')['overall']
  bar(b,['Median','95th percentile'],[[round(g[x+'_'+metric+'_mm'],2) for x in ('median','p95')] for metric in ('drift','lag1')],['Aligned','One frame late'],[green,orange],12,3)
  q=table('inference/policies.csv')
- for idx,ix,iy in [(0,-7,5),(1,-1,4),(2,3,-5),(5,4,4)]:
+ for idx,ix,iy in [(0,-7,-5),(1,1,5),(2,5,-1),(5,4,1)]:
   row=q[idx];x=100*float(row['usd_each']);y=int(row['strict'])
   c.scatter([x],[y],s=23,c=green if idx==5 else blue,ec='white',lw=.5,zorder=3)
   c.annotate(['Medium','High','Max','','','Max + fit'][idx],(x,y),xytext=(ix,iy),textcoords='offset points',fontsize=7.4,ha='right' if idx==1 else 'left',va='bottom'if iy>0 else 'top')
- c.annotate('',xy=(2.849,28.88),xytext=(2.849,27.12),arrowprops=dict(arrowstyle='-|>',color=green,lw=1.1))
- c.set(xlim=(2.27,4.01),ylim=(26,30),xticks=[2.5,3,3.5,4],yticks=[26,27,28,29,30],xlabel='Generation cost (US cents)')
+ c.annotate('',xy=(3.258,33.86),xytext=(3.258,31.14),arrowprops=dict(arrowstyle='-|>',color=green,lw=1.1))
+ c.set(xlim=(2.28,5.36),ylim=(28.6,35),xticks=[2.5,3,3.5,4,4.5,5],yticks=[29,30,31,32,33,34,35],xlabel='Generation cost (US cents)')
  save(f,'control')
 def robustness():
- f,a,b,c=chart(('(a)  Dynamics perturbations','Passes / 240'),('(b)  Paired translations','Passes / 120'),('(c)  Frozen policy evaluation','Passes / 750'))
- r=table('robust/exp5_robustness.csv')[1:4]
- bar(a,['Packing','Bottle','Tray'],[[int(x[k]) for x in r] for k in ('task','strict')],['Task','Strict'],[mint,green],240,60)
+ f,a,b,c=chart(('(a)  Dynamics perturbations','Pass rate (%)'),('(b)  Paired translations','Passes / 145'),('(c)  Frozen policy evaluation','Passes / 750'))
+ r=table('robust/exp5_robustness.csv')[1:5]
+ bar(a,['Pack','Bottle','Tray','Ego5'],[[round(100*int(x[k])/int(x['trials'])) for x in r] for k in ('task','strict')],['Task','Strict'],[mint,green],100,25)
  r=table('robust/stress_paired.csv')
- bar(b,['Task','Strict','Contact'],[[int(x[k]) for x in r] for k in ('fixed','shifted')],['Fixed','Recentered'],[orange,green],120,30)
+ bar(b,['Task','Strict','Contact'],[[int(x[k]) for x in r] for k in ('fixed','shifted')],['Fixed','Recentered'],[orange,green],145,30)
  r=table('robust/exp5_policy.csv')[:4]
  bar(c,['1 raw','1','10','25'],[[int(x[k]) for x in r]for k in ('task_success','motion_valid')],['Task','Valid task'],[mint,green],600,150)
  c.set_xlabel('Demonstrations per policy')
@@ -245,7 +245,32 @@ def extension():
    if col==0:t(8,y+27,['Human','Robot','Final state'][row],ink,7.8,True,'center',rotation=90)
  save(f,'extension')
 
+def dexterity():
+ f,a,t,b,arrow,photo,axes=canvas(192)
+ demos=[('panda','dice-15494','Panda   /   green die',[43,105,188]),('iiwa','suz_011','iiwa 14   /   bottle',[43,123,244])]
+ data=table('hand/signals.csv')
+ for r,(bot,key,name,frames) in enumerate(demos):
+  y=14+92*r
+  t(0,y-8,name,ink,8.4,True)
+  sub=[s for s in data if s['robot']==bot and s['id']==key]
+  cap=cv.VideoCapture(str(D/'hand'/(bot+'_'+key+'.mp4')))
+  for j,idx in enumerate(frames):
+   cap.set(1,idx);ok,img=cap.read();assert ok
+   photo(117*j,y,115,cv.cvtColor(img,cv.COLOR_BGR2RGB))
+   t(117*j+57.5,y+71,['Grasp','Carry','Released'][j]+'   '+format(idx/30,'.2f')+' s',soft,7.2,False,'center')
+  cap.release()
+  ax=axes(381,y+1,125,59)
+  times=np.array([float(s['timestamp_s'])for s in sub])
+  for j in frames:ax.axvline(j/30,lw=.7,color=soft,ls='--')
+  for label,col in [('thumb',green),('index',orange),('middle',blue)]:
+   ax.plot(times,[float(s[label+'_N']) for s in sub],color=col,lw=.95,label=label.title())
+  ax.set_xlim(0,times[-1]);ax.set_ylim(bottom=-.1);ax.set_ylabel('Force (N)',labelpad=1)
+  ax.set_xticks(range(0,round(times[-1])+1,2))
+  ax.set_xlabel('Time (s)',labelpad=0)
+  ax.tick_params(length=2,pad=1)
+  if r==0:ax.legend(ncol=3,bbox_to_anchor=(.47,1.32),loc='upper center',columnspacing=.9,handlelength=1.1,handletextpad=.35,fontsize=7.1)
+ save(f,'dexterity')
 if __name__=='__main__':
- for fn in [hero,method,agreement,control,robustness,extension]:fn()
+ for fn in [hero,method,agreement,control,robustness,extension,dexterity]:fn()
  from webplots import website_plots
  if args.web:website_plots(T,args.web)

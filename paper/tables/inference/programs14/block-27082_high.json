@@ -1,0 +1,18 @@
+{
+  "id": "block-27082",
+  "effort": "high",
+  "program": {
+    "anchor_xy_px": [
+      721.0,
+      361.0
+    ],
+    "confidence": 0.99,
+    "goal": "inside_container",
+    "initial_attribute": "right",
+    "primitive": "place_brick"
+  },
+  "image_sha256": [
+    "06a3e3fa203deb16b554a781c56614c7ae985bb1f484e0b8b5c5dcaa0aa88314",
+    "d4dc9e3538ede3f872a82e1a5d719c3fa7db97140295eb9548cc7e911ed25ee4"
+  ]
+}

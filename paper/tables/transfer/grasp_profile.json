@@ -1,0 +1,15 @@
+{
+  "id": "dice-15494",
+  "frame": 98,
+  "robot": "iiwa_allegro",
+  "units": "mm",
+  "description": "Signed separation between iiwa link 7 collision sphere and thumb proximal collision box. Cyan wireframe indicates the grasp target, without a simulated load.",
+  "direct": {
+    "distance_mm": -3.195595343377329,
+    "radius_mm": 60.0
+  },
+  "tripod": {
+    "distance_mm": 0.9501643887785058,
+    "radius_mm": 60.0
+  }
+}

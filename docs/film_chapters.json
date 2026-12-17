@@ -1,6 +1,7 @@
 [
   {
     "title": "Ego2Robot",
+    "kind": "intro",
     "frame": 0,
     "episode": "hoyer_reorient-03060",
     "at": 0.0,
@@ -14,6 +15,7 @@
   },
   {
     "title": "From a video to a robot program",
+    "kind": "method",
     "frame": 180,
     "episode": "hoyer_tray-03690",
     "at": 6.0,
@@ -28,6 +30,7 @@
   },
   {
     "title": "Export the motion and contact states",
+    "kind": "motion",
     "frame": 420,
     "episode": "hoyer_tray-03300",
     "at": 14.0,
@@ -41,6 +44,7 @@
   },
   {
     "title": "Two objects, two release times",
+    "kind": "pair",
     "frame": 630,
     "episode": "hoyer_pick-03810",
     "at": 21.0,
@@ -54,6 +58,7 @@
   },
   {
     "title": "Wipe the board",
+    "kind": "pair",
     "frame": 960,
     "episode": "erase",
     "at": 32.0,
@@ -67,6 +72,7 @@
   },
   {
     "title": "How hard does the eraser press?",
+    "kind": "stroke",
     "frame": 1260,
     "episode": "erase",
     "at": 42.0,
@@ -80,6 +86,7 @@
   },
   {
     "title": "Open the drawer and stow the block",
+    "kind": "pair",
     "frame": 1440,
     "episode": "drawer",
     "at": 48.0,
@@ -93,6 +100,7 @@
   },
   {
     "title": "Brace the bottle and turn the cap",
+    "kind": "pair",
     "frame": 1740,
     "episode": "tallcap",
     "at": 58.0,
@@ -106,6 +114,7 @@
   },
   {
     "title": "Guide the tool along the bore",
+    "kind": "pair",
     "frame": 1950,
     "episode": "polish",
     "at": 65.0,
@@ -119,6 +128,7 @@
   },
   {
     "title": "Recover a stirring motion",
+    "kind": "pair",
     "frame": 2130,
     "episode": "batter_out",
     "at": 71.0,
@@ -132,6 +142,7 @@
   },
   {
     "title": "Transfer the task to another arm",
+    "kind": "pair",
     "frame": 2310,
     "episode": "hoyer_reorient-03060",
     "at": 77.0,
@@ -145,6 +156,7 @@
   },
   {
     "title": "Measure the replay",
+    "kind": "evidence",
     "frame": 2550,
     "episode": "hoyer_pick-02340",
     "at": 85.0,
@@ -158,6 +170,7 @@
   },
   {
     "title": "Place the studded block in the bowl",
+    "kind": "pair",
     "frame": 2790,
     "episode": "block-27082",
     "at": 93.0,
@@ -171,6 +184,7 @@
   },
   {
     "title": "Select the large green die",
+    "kind": "pair",
     "frame": 3038,
     "episode": "dice-15494",
     "at": 101.267,
@@ -184,6 +198,7 @@
   },
   {
     "title": "Put the stapler in the organizer",
+    "kind": "pair",
     "frame": 3286,
     "episode": "stapler-8135",
     "at": 109.533,
@@ -197,6 +212,7 @@
   },
   {
     "title": "Return the tape measure to its case",
+    "kind": "pair",
     "frame": 3534,
     "episode": "tape_measure-15517",
     "at": 117.8,
@@ -210,6 +226,7 @@
   },
   {
     "title": "Stand the green bottle upright",
+    "kind": "pair",
     "frame": 3782,
     "episode": "suz_011",
     "at": 126.067,
@@ -223,13 +240,53 @@
     ]
   },
   {
-    "title": "Data and code",
+    "title": "Pick up a die with three fingers",
+    "kind": "hand",
     "frame": 4066,
-    "episode": "hoyer_tray-03690",
+    "episode": "dice-15494",
     "at": 135.533,
     "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 247,
+    "cameras": [
+      "human",
+      "panda"
+    ]
+  },
+  {
+    "title": "Turn a bottle without losing contact",
+    "kind": "hand",
+    "frame": 4314,
+    "episode": "suz_011",
+    "at": 143.8,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 283,
+    "cameras": [
+      "human",
+      "iiwa"
+    ]
+  },
+  {
+    "title": "How many trials passed?",
+    "kind": "summary",
+    "frame": 4598,
+    "episode": null,
+    "at": 153.267,
+    "speed": 1.0,
+    "first_frame": null,
+    "last_frame": null,
+    "cameras": []
+  },
+  {
+    "title": "Data and code",
+    "kind": "end",
+    "frame": 4838,
+    "episode": "hoyer_tray-03690",
+    "at": 161.267,
+    "speed": 1.0,
     "first_frame": 36,
-    "last_frame": 229,
+    "last_frame": 237,
     "cameras": [
       "ego",
       "wide"

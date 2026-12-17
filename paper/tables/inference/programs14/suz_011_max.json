@@ -1,0 +1,19 @@
+{
+  "id": "suz_011",
+  "effort": "max",
+  "program": {
+    "object": "green bottle",
+    "primitive": "stand_bottle",
+    "anchor_xy_px": [
+      512,
+      207
+    ],
+    "confidence": 0.94,
+    "goal": "on_table",
+    "initial_attribute": "horizontal"
+  },
+  "image_sha256": [
+    "be8317a254569bfa4d6ce760b82e0a2f7f5fb0beab148e6098c4a52c58b006f9",
+    "d3511796fb5b65c46194ac58d290471c94371450b759c6d6ec423471b7631de2"
+  ]
+}

@@ -1,15 +1,15 @@
 {
   "sensitivity": {
     "fixed": {
-      "n": 1770,
-      "passed": 19,
-      "ik": 19,
-      "frames": 653400,
-      "arm_samples": 1088220,
-      "tracked": 11342,
-      "median_rms_mm": 8.108600828736389,
+      "n": 1920,
+      "passed": 22,
+      "ik": 22,
+      "frames": 691680,
+      "arm_samples": 1126500,
+      "tracked": 12086,
+      "median_rms_mm": 8.127224759081312,
       "fail": {
-        "ik": 1751,
+        "ik": 1898,
         "speed": 0,
         "workspace": 0,
         "limits": 0,
@@ -17,13 +17,13 @@
       }
     },
     "retarget": {
-      "n": 1770,
-      "passed": 1770,
-      "ik": 1770,
-      "frames": 653400,
-      "arm_samples": 1088220,
-      "tracked": 1088220,
-      "median_rms_mm": 0.0388036207584045,
+      "n": 1920,
+      "passed": 1920,
+      "ik": 1920,
+      "frames": 691680,
+      "arm_samples": 1126500,
+      "tracked": 1126500,
+      "median_rms_mm": 0.03898785662240228,
       "fail": {
         "ik": 0,
         "speed": 0,
@@ -32,20 +32,20 @@
         "geometry": 0
       }
     },
-    "gain_pp": 98.9265536723164,
+    "gain_pp": 98.85416666666667,
     "episode_bootstrap_ci95": [
-      98.41807909604522,
-      99.37853107344633
+      98.38541666666667,
+      99.27083333333333
     ]
   },
   "fixed": {
     "panda": {
-      "n": 59,
-      "passed": 59,
-      "ik": 59,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36274,
+      "n": 64,
+      "passed": 64,
+      "ik": 64,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37550,
       "median_rms_mm": 0.0,
       "fail": {
         "ik": 0,
@@ -56,15 +56,15 @@
       }
     },
     "iiwa": {
-      "n": 59,
-      "passed": 10,
-      "ik": 10,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 27555,
-      "median_rms_mm": 4.524955914146652,
+      "n": 64,
+      "passed": 11,
+      "ik": 11,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 28504,
+      "median_rms_mm": 5.778460051953832,
       "fail": {
-        "ik": 49,
+        "ik": 53,
         "speed": 1,
         "workspace": 0,
         "limits": 0,
@@ -72,13 +72,13 @@
       }
     },
     "ur5e": {
-      "n": 59,
-      "passed": 52,
-      "ik": 59,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36274,
-      "median_rms_mm": 0.044646201743460165,
+      "n": 64,
+      "passed": 57,
+      "ik": 64,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37550,
+      "median_rms_mm": 0.044277020023730546,
       "fail": {
         "ik": 0,
         "speed": 4,
@@ -88,95 +88,143 @@
       }
     },
     "dexterous_allegro": {
-      "n": 59,
-      "passed": 12,
-      "ik": 55,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36131,
-      "median_rms_mm": 0.04398938054758877,
+      "n": 64,
+      "passed": 13,
+      "ik": 59,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37364,
+      "median_rms_mm": 0.04371570808223727,
       "fail": {
-        "ik": 4,
-        "speed": 5,
-        "workspace": 0,
-        "limits": 0,
-        "geometry": 45
-      }
-    },
-    "changed": {
-      "n": 177,
-      "passed": 74,
-      "ik": 124,
-      "frames": 65340,
-      "arm_samples": 108822,
-      "tracked": 99960,
-      "median_rms_mm": 0.05137559716883643,
-      "fail": {
-        "ik": 53,
-        "speed": 10,
-        "workspace": 0,
-        "limits": 0,
-        "geometry": 71
-      }
-    },
-    "changed_single": {
-      "n": 69,
-      "passed": 41,
-      "ik": 55,
-      "frames": 21858,
-      "arm_samples": 21858,
-      "tracked": 20893,
-      "median_rms_mm": 0.03858811752831712,
-      "fail": {
-        "ik": 14,
+        "ik": 5,
         "speed": 6,
         "workspace": 0,
         "limits": 0,
-        "geometry": 11
+        "geometry": 49
+      }
+    },
+    "changed": {
+      "n": 256,
+      "passed": 81,
+      "ik": 159,
+      "frames": 92224,
+      "arm_samples": 150200,
+      "tracked": 128664,
+      "median_rms_mm": 0.05196682826877373,
+      "fail": {
+        "ik": 97,
+        "speed": 23,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 139
+      }
+    },
+    "changed_single": {
+      "n": 112,
+      "passed": 48,
+      "ik": 76,
+      "frames": 34248,
+      "arm_samples": 34248,
+      "tracked": 30726,
+      "median_rms_mm": 0.03931841777433974,
+      "fail": {
+        "ik": 36,
+        "speed": 11,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 43
       }
     },
     "changed_dual": {
-      "n": 108,
+      "n": 144,
       "passed": 33,
-      "ik": 69,
-      "frames": 43482,
-      "arm_samples": 86964,
-      "tracked": 79067,
-      "median_rms_mm": 0.05643739263822933,
+      "ik": 83,
+      "frames": 57976,
+      "arm_samples": 115952,
+      "tracked": 97938,
+      "median_rms_mm": 0.05783914137085053,
       "fail": {
-        "ik": 39,
-        "speed": 4,
+        "ik": 61,
+        "speed": 12,
         "workspace": 0,
         "limits": 0,
-        "geometry": 60
+        "geometry": 96
       }
     },
     "changed_jaws": {
-      "n": 118,
-      "passed": 62,
-      "ik": 69,
-      "frames": 43560,
-      "arm_samples": 72548,
-      "tracked": 63829,
-      "median_rms_mm": 0.055754381810698736,
+      "n": 128,
+      "passed": 68,
+      "ik": 75,
+      "frames": 46112,
+      "arm_samples": 75100,
+      "tracked": 66054,
+      "median_rms_mm": 0.05570452034693227,
       "fail": {
-        "ik": 49,
+        "ik": 53,
         "speed": 5,
         "workspace": 0,
         "limits": 0,
         "geometry": 26
       }
     },
-    "retimed": 0
+    "retimed": 0,
+    "iiwa_allegro": {
+      "n": 64,
+      "passed": 0,
+      "ik": 25,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 25246,
+      "median_rms_mm": 29.755469856341882,
+      "fail": {
+        "ik": 39,
+        "speed": 12,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 64
+      }
+    },
+    "changed_hands": {
+      "n": 128,
+      "passed": 13,
+      "ik": 84,
+      "frames": 46112,
+      "arm_samples": 75100,
+      "tracked": 62610,
+      "median_rms_mm": 0.045728920376516144,
+      "fail": {
+        "ik": 44,
+        "speed": 18,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 113
+      }
+    },
+    "changed_original_three": {
+      "n": 192,
+      "passed": 81,
+      "ik": 134,
+      "frames": 69168,
+      "arm_samples": 112650,
+      "tracked": 103418,
+      "median_rms_mm": 0.050556385741217694,
+      "fail": {
+        "ik": 58,
+        "speed": 11,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 75
+      }
+    }
   },
   "replan": {
     "panda": {
-      "n": 59,
-      "passed": 59,
-      "ik": 59,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36274,
+      "n": 64,
+      "passed": 64,
+      "ik": 64,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37550,
       "median_rms_mm": 0.0,
       "fail": {
         "ik": 0,
@@ -187,15 +235,15 @@
       }
     },
     "iiwa": {
-      "n": 59,
-      "passed": 10,
-      "ik": 10,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 27559,
-      "median_rms_mm": 4.53101786643751,
+      "n": 64,
+      "passed": 11,
+      "ik": 11,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 28508,
+      "median_rms_mm": 5.737983072938159,
       "fail": {
-        "ik": 49,
+        "ik": 53,
         "speed": 1,
         "workspace": 0,
         "limits": 0,
@@ -203,13 +251,13 @@
       }
     },
     "ur5e": {
-      "n": 59,
-      "passed": 52,
-      "ik": 59,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36274,
-      "median_rms_mm": 0.044509817732506986,
+      "n": 64,
+      "passed": 57,
+      "ik": 64,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37550,
+      "median_rms_mm": 0.04406315071928377,
       "fail": {
         "ik": 0,
         "speed": 4,
@@ -219,98 +267,147 @@
       }
     },
     "dexterous_allegro": {
-      "n": 59,
-      "passed": 14,
-      "ik": 58,
-      "frames": 21780,
-      "arm_samples": 36274,
-      "tracked": 36203,
-      "median_rms_mm": 0.04432656046483793,
+      "n": 64,
+      "passed": 15,
+      "ik": 62,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 37436,
+      "median_rms_mm": 0.0438957434448789,
       "fail": {
-        "ik": 1,
-        "speed": 1,
-        "workspace": 0,
-        "limits": 0,
-        "geometry": 45
-      }
-    },
-    "changed": {
-      "n": 177,
-      "passed": 76,
-      "ik": 127,
-      "frames": 65340,
-      "arm_samples": 108822,
-      "tracked": 100036,
-      "median_rms_mm": 0.04810741851665984,
-      "fail": {
-        "ik": 50,
-        "speed": 6,
-        "workspace": 0,
-        "limits": 0,
-        "geometry": 67
-      }
-    },
-    "changed_single": {
-      "n": 69,
-      "passed": 41,
-      "ik": 56,
-      "frames": 21858,
-      "arm_samples": 21858,
-      "tracked": 20906,
-      "median_rms_mm": 0.038047534098674604,
-      "fail": {
-        "ik": 13,
-        "speed": 4,
-        "workspace": 0,
-        "limits": 0,
-        "geometry": 11
-      }
-    },
-    "changed_dual": {
-      "n": 108,
-      "passed": 35,
-      "ik": 71,
-      "frames": 43482,
-      "arm_samples": 86964,
-      "tracked": 79130,
-      "median_rms_mm": 0.05581710573249195,
-      "fail": {
-        "ik": 37,
+        "ik": 2,
         "speed": 2,
         "workspace": 0,
         "limits": 0,
-        "geometry": 56
+        "geometry": 49
+      }
+    },
+    "changed": {
+      "n": 256,
+      "passed": 83,
+      "ik": 163,
+      "frames": 92224,
+      "arm_samples": 150200,
+      "tracked": 129175,
+      "median_rms_mm": 0.050556385741217694,
+      "fail": {
+        "ik": 93,
+        "speed": 16,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 135
+      }
+    },
+    "changed_single": {
+      "n": 112,
+      "passed": 48,
+      "ik": 78,
+      "frames": 34248,
+      "arm_samples": 34248,
+      "tracked": 30967,
+      "median_rms_mm": 0.03902870972357404,
+      "fail": {
+        "ik": 34,
+        "speed": 8,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 43
+      }
+    },
+    "changed_dual": {
+      "n": 144,
+      "passed": 35,
+      "ik": 85,
+      "frames": 57976,
+      "arm_samples": 115952,
+      "tracked": 98208,
+      "median_rms_mm": 0.057167848764784826,
+      "fail": {
+        "ik": 59,
+        "speed": 8,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 92
       }
     },
     "changed_jaws": {
-      "n": 118,
-      "passed": 62,
-      "ik": 69,
-      "frames": 43560,
-      "arm_samples": 72548,
-      "tracked": 63833,
-      "median_rms_mm": 0.05570452034693227,
+      "n": 128,
+      "passed": 68,
+      "ik": 75,
+      "frames": 46112,
+      "arm_samples": 75100,
+      "tracked": 66058,
+      "median_rms_mm": 0.055463400436003576,
       "fail": {
-        "ik": 49,
+        "ik": 53,
         "speed": 5,
         "workspace": 0,
         "limits": 0,
         "geometry": 22
       }
     },
-    "retimed": 0
+    "retimed": 0,
+    "iiwa_allegro": {
+      "n": 64,
+      "passed": 0,
+      "ik": 26,
+      "frames": 23056,
+      "arm_samples": 37550,
+      "tracked": 25681,
+      "median_rms_mm": 15.838986747842982,
+      "fail": {
+        "ik": 38,
+        "speed": 9,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 64
+      }
+    },
+    "changed_hands": {
+      "n": 128,
+      "passed": 15,
+      "ik": 88,
+      "frames": 46112,
+      "arm_samples": 75100,
+      "tracked": 63117,
+      "median_rms_mm": 0.04488958525321898,
+      "fail": {
+        "ik": 40,
+        "speed": 11,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 113
+      }
+    },
+    "changed_original_three": {
+      "n": 192,
+      "passed": 83,
+      "ik": 137,
+      "frames": 69168,
+      "arm_samples": 112650,
+      "tracked": 103494,
+      "median_rms_mm": 0.04700078684153519,
+      "fail": {
+        "ik": 55,
+        "speed": 7,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 71
+      }
+    }
   },
   "gains": {
     "panda": 0,
     "iiwa": 0,
     "ur5e": 0,
-    "dexterous_allegro": 2
+    "dexterous_allegro": 2,
+    "iiwa_allegro": 0
   },
-  "start_epoch": 1797421864.9894211,
-  "end_epoch": 1797421924.9948642,
-  "wall_s": 60.00544309616089,
+  "start_epoch": 1797476838.0630069,
+  "end_epoch": 1797476857.754949,
+  "wall_s": 19.691942930221558,
   "workers": 3,
-  "episodes": 59,
+  "episodes": 64,
   "mujoco": "3.17.0",
   "seed_base": 62000
 }

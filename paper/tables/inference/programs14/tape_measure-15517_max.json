@@ -1,0 +1,18 @@
+{
+  "id": "tape_measure-15517",
+  "effort": "max",
+  "program": {
+    "anchor_xy_px": [
+      641,
+      370
+    ],
+    "confidence": 0.84,
+    "goal": "inside_container",
+    "initial_attribute": "right",
+    "primitive": "place_tape_measure"
+  },
+  "image_sha256": [
+    "c70a4577459e5caa1e01eace3357961929079d83c95ccbd16901a86c6ebcf3b3",
+    "ec942ed8d28c7f1f2e76837bb1553599f1e77ee5c136c770f45b06005932a76c"
+  ]
+}

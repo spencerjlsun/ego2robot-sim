@@ -1,0 +1,22 @@
+#dexterity{scroll-margin-top:24px}
+.hand-options,.hand-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:19px 0}
+.hand-options button{border-radius:2rem}
+.hand-options button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+.hand-views,.hand-study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hand-views figure{margin:0}
+.hand-views figcaption{font-size:16px;font-weight:560;color:var(--ink);margin:0 0 10px}
+.hand-views span{color:var(--sea);font-weight:460}
+.hand-views video{display:block;width:100%;aspect-ratio:16/9;background:#d3dcdf;border-radius:6px;cursor:pointer}
+.hand-views figure div,.hand-controls output{margin:10px 0;font:13px/1.5 var(--type);font-variant-numeric:tabular-nums;color:var(--sea)}
+.hand-controls{margin:8px 0 0;gap:16px}
+.hand-controls input{accent-color:var(--sea);flex:1;min-width:62px;cursor:pointer}
+#dexplay{width:94px;text-align:center;padding:10px;display:block}
+.hand-study{grid-template-columns:1fr 1fr;gap:6%;margin:36px 0 12px;border-top:1px solid var(--border);padding-top:26px}
+.hand-study h3{font-size:22px;font-weight:560}
+.hand-study p{margin:10px 0!important;font-size:15px!important}
+.hand-study table{font-size:14px;border-collapse:collapse;width:100%;color:var(--mid);text-align:right;margin:18px 0}
+.hand-study td,.hand-study th{padding:9px 0 9px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.hand-study th:first-child,.hand-study td:first-child{text-align:left}
+.hand-study tbody tr:last-child{font-weight:600;color:var(--sea)}
+.chapters{flex-wrap:wrap}
+@media(max-width:780px){.hand-views{grid-template-columns:1fr 1fr;gap:8px}.hand-views figure:first-child{grid-column:1/-1}.hand-views figcaption{font-size:13px}.hand-views figure div{font-size:11px}.hand-study{grid-template-columns:1fr;gap:24px}.hand-controls{gap:8px}.hand-options button{padding:7px 11px;font-size:13px}.hand-controls output{font-size:11px}.hand-controls input{order:-1;flex-basis:100%}.hand-controls #dexlift{margin-left:auto}.hand-views figure:first-child video{max-height:38vh}.hand-controls #dexplay{width:80px}.hand-views span{display:block}}

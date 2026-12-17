@@ -1,15 +1,54 @@
-\pagefig{extension}{\textbf{Five new egocentric conversions.} Each column follows a different object. The top two rows show the same event on the human and robot clocks. The bottom row shows the final state from the workcell camera.}
-\section{Additional conversions}
-We select four clips at 30 Hz from the \href{https://huggingface.co/datasets/Kavin60606/ego-data-by-object}{Kavin60606 collection} and one at 15 Hz from the \href{https://huggingface.co/datasets/suz22/egocentric_adjust_bottle}{suz22 bottle collection}. The expanded gallery contains 64 trajectories and 23,056 frames. The five studies retain their original samples.
+\pagefig{dexterity}{\textbf{Three-finger contact on two arms.} The thumb opposes the index and middle fingers to place a die and stand a bottle upright. Dashed lines link the pictured events to simulated fingertip forces. The arm follows a prescribed path while the 16 hand joints and the object evolve under contact.}
+\section{Dexterous transfer}
+\lead{Fixed mounts}A parallel gripper specifies an aperture, but the same aperture is compatible with many hand postures. We first map width to a fixed hand synergy on the right Allegro hand. On the iiwa, the proximal thumb overlaps the flange by 2.86--3.53 mm across the 64 trajectories. Limiting thumb abduction alone recovers seven motion passes.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{figures/grasp_frame.pdf}
+\captionof{figure}{\textbf{Wrist clearance.} Both panels use the same iiwa mount, die target (cyan) and frame. Fitting the three-finger grasp changes 3.20 mm of overlap to 0.95 mm of clearance. The insets show sections of the collision geometry.}
+\end{minipage}\par
+\lead{Opposition frame}We fit three fingertip locations and approach directions on opposing faces and align the center of opposition to the original grasp frame. We keep the source mount, target path and clock. The new posture recovers 33 previously failed paths and loses one. The paired change is 25.0 percentage points across both arms. Among the ten Ego5 pairs, only the iiwa tape measure path fails after fitting.
 \tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Goal & Frames & Drift & Offset\\\midrule
-Block inside bowl & 248 & 0.21 & 0.15\\
-Die on plate & 248 & 0.33 & 0.32\\
-Stapler in tray & 248 & 0.19 & 0.19\\
-Tape measure in case & 248 & 0.17 & 0.02\\
-Bottle upright & 284 & 1.00 & 0.55\\\bottomrule
-\end{tabular*}}{\textbf{Additional trials.} Drift is peak object displacement in the gripper frame during transport. Offset is distance to the fitted simulation target at rest. Both are in millimeters.}
-All five replays use a Panda with its 80 mm gripper. Rotating the tape measure about the vertical axis clears the case lid. The bottle approach uses a $13^\circ$ wrist pitch. We log 1,276 frames at 30 Hz and check contact at 960 Hz. All five maintain opposed pad contact and settle within 9 mm of the fitted goal. Peak modeled overlap is 0.34 mm. Peak TCP, angular and joint speeds are 0.355 m/s, 1.217 rad/s and 1.975 rad/s.
-\lead{Camera and mobile protocols}An earlier audit covered 15 cases, 39 views, 26,395 frames and 9,906 arm samples. Mobile paths span 6.910 m of navigation and 0.852 m under load.
-\lead{Generation cost}The 61 initial proposals used 584,155 tokens (USD 8.53). Matched inference used 328,970 (USD 2.74) and five new programs used 93,211 (USD 1.63). In total, 1,006,336 metered tokens cost an estimated USD 12.90. Rates per million tokens are USD 8 for uncached input, 0.40 for cached input and 40 for output. Initial production took 20 min 23 s and evaluation took 15 min 56 s. The five additions took 568 s including review, with 157.60 s for inference and 21.59 s for the final simulation and rendering pass.
+Allegro mounting & Paths & Direct & Three fingers\\\midrule
+Panda & 64 & 13 & 30\\
+iiwa 14 & 64 & 0 & 15\\\midrule
+Both & 128 & 13 & 45\\\bottomrule
+\end{tabular*}}{\textbf{Fixed-mount motion checks.} Each path must pass all tracking, geometry and motion criteria in Section~3.2.}
+\breakcol
+\subsection{Contact with a free object}
+We next choose a mount for each of the ten arm and object pairs. We raise the block release by 25 mm to clear the bowl and shift the bottle grasp 30 mm toward its base. These settings stay fixed across three hand controls. The fingers open 7 mm per side. Its ring finger stays clear of the payload.
+
+The torque command combines a position servo with a preload term. Let $J_i$ denote the translational contact Jacobian, $n_i$ the direction of applied force and $c$ the fraction of closure. We use
+\begin{equation}
+  \tau_{\rm load}=c^4\sum_{i=1}^3 J_i^\top n_i f_i ,
+\end{equation}
+with nominal forces of 1.2 N on each opposing finger and 2.4 N on the thumb. Joint torques are limited to 0.45 Nm. MuJoCo integrates the fingers and the unrestrained object at 960 Hz. The three measured forces must exceed 0.01 N throughout transport.
+\lead{Success}Each task requires lift above 50 mm, release, stable support, tilt below $5^\circ$ and terminal error below 9 mm. Strict checks add continuous three-finger force, drift below 3 mm, overlap below 1.5 mm, valid motion and absence of unexpected contacts.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Hand control & Goal & Strict & Peak drift\\\midrule
+No preload & 0/10 & 0/10 & --\\
+Fixed span & 10/10 & 7/10 & 22.18 mm\\
+Object-specific span & 10/10 & 10/10 & 2.33 mm\\\bottomrule
+\end{tabular*}}{\textbf{Paired contact trials.} Without preload the hand lifts no object. The two loaded conditions use the same torque limits.}
+\lead{Finger spacing}We increase index--middle spacing from 34 to 62 mm for the stapler and bottle. Strict passes rise from one to four on those four trials. The other six use the same span. The fitted hands maintain three contacts for all 40,714 loaded steps. The largest final error is 4.28 mm.
+\pagefig{extension}{\textbf{Five single-object cases in the evaluation.} Each column follows one object. The top two rows show the same event on the human and robot clocks. The last row shows the final state from the workcell camera.}
+\section{Object-level outcomes}
+Ego5 contributes 1,276 frames at 30 Hz. All five nominal Panda replays maintain opposed pad contact and settle within 0.56 mm of their fitted goals. The tape measure rotates to clear the case lid. The bottle approach uses a $13^\circ$ wrist pitch.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Task & Drift & Offset & Strict / 30\\\midrule
+Block in bowl & 0.21 & 0.15 & 26\\
+Die on plate & 0.33 & 0.32 & 27\\
+Stapler in tray & 0.19 & 0.19 & 25\\
+Tape measure in case & 0.17 & 0.02 & 11\\
+Bottle upright & 1.00 & 0.55 & 23\\\bottomrule
+\end{tabular*}}{\textbf{Nominal accuracy and perturbations.} Drift is peak object displacement in the gripper frame. Offset measures final distance to the fitted target. Both are in mm. The last column counts strict passes with perturbed physics.}
+\lead{Generation cost}Conversion took 29 min 51 s across two batches, including review of the five new programs. The matched extension took 142.4 s for 15 requests. The six rules reuse calls. We count each metered response once.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Generation & Programs & Tokens & USD\\\midrule
+Conversion & 66 & 677,366 & 10.16\\
+Matched inference & 105 & 464,348 & 3.80\\\midrule
+Total & 171 & 1,141,714 & 13.97\\\bottomrule
+\end{tabular*}}{\textbf{Generation API estimates.} Rates per million tokens are USD 8 for input, 0.40 for cached input and 40 for output. Costs include metered retries and screened proposals. Totals use unrounded rates.}

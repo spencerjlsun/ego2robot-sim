@@ -1,0 +1,6 @@
+id,image_pairs,visible,substitutions,hand_trials,grip_intervals,control_trials,model_programs,inference_rows,fixed,recentered
+block-27082,69,68,4,6,1,10,3,6,30,5
+dice-15494,105,12,4,6,1,10,3,6,30,5
+stapler-8135,89,89,4,6,1,10,3,6,30,5
+tape_measure-15517,146,35,4,6,1,10,3,6,30,5
+suz_011,76,76,4,6,1,10,3,6,30,5

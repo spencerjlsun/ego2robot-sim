@@ -47,44 +47,44 @@
   },
   "current_grips": {
     "coverage": {
-      "arm_samples": 34121,
-      "flagged": 16675,
-      "both_loaded": 16674,
+      "arm_samples": 35397,
+      "flagged": 17351,
+      "both_loaded": 17350,
       "excluded_zero_or_low_load": 1
     },
-    "recordings": 8,
+    "recordings": 13,
     "overall": {
-      "episodes": 55,
-      "intervals": 120,
-      "samples": 16554,
-      "median_drift_mm": 0.46661792964283955,
-      "p95_drift_mm": 1.8446454331490816,
+      "episodes": 60,
+      "intervals": 125,
+      "samples": 17225,
+      "median_drift_mm": 0.45149824617088674,
+      "p95_drift_mm": 1.8321950576535895,
       "max_drift_mm": 2.452597719242145,
-      "median_lag1_mm": 2.253812239560757,
-      "p95_lag1_mm": 11.204956318795102,
+      "median_lag1_mm": 2.281384246224093,
+      "p95_lag1_mm": 11.13258171900875,
       "max_lag1_mm": 16.036180133104352,
-      "median_world_fixed_mm": 129.97099192521932,
-      "p95_world_fixed_mm": 325.2694070979411,
+      "median_world_fixed_mm": 130.1002502441406,
+      "p95_world_fixed_mm": 324.3659199345095,
       "max_world_fixed_mm": 382.74340583236744,
-      "median_rot_deg": 0.20364262645517556,
-      "p95_rot_deg": 0.8093043487632333,
+      "median_rot_deg": 0.19660957938268647,
+      "p95_rot_deg": 0.7886660614750869,
       "max_rot_deg": 11.167595374482687,
-      "median_lesser_pad_force_N": 7.979842945060422,
-      "p95_lesser_pad_force_N": 12.920629820410355,
+      "median_lesser_pad_force_N": 8.486363415298978,
+      "p95_lesser_pad_force_N": 12.913397813973326,
       "max_lesser_pad_force_N": 14.440910271209448,
-      "fraction_under_2mm": 0.9733599130119609,
+      "fraction_under_2mm": 0.9743976777939042,
       "fraction_under_5mm": 1.0
     },
     "recording_contrast": {
       "statistic": "Unweighted mean of recording medians, lagged minus synchronized (mm)",
-      "recordings": 8,
-      "positive": 8,
-      "mean_gap_mm": 2.4760267588038536,
+      "recordings": 13,
+      "positive": 13,
+      "mean_gap_mm": 2.4897352511086885,
       "seed": 1203,
       "bootstrap_draws": 20000,
       "percentile_95_mm": [
-        1.1056646095104208,
-        3.756413111260081
+        1.64615893341563,
+        3.300277508924994
       ]
     }
   },
@@ -220,5 +220,116 @@
         "single_object_only": 0
       }
     }
+  },
+  "single_load": {
+    "episodes": 5,
+    "simulations": 50,
+    "solver_steps": 406770,
+    "simulation_hz": 960,
+    "by_variant": [
+      {
+        "variant": "planned",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 5,
+        "strict": 5,
+        "median_error_mm": 0.1883747209245786,
+        "max_overlap_mm": 0.3365680455093026
+      },
+      {
+        "variant": "shift_-28",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 0,
+        "strict": 0,
+        "median_error_mm": 0.13745892029272502,
+        "max_overlap_mm": 1.5420017460842657
+      },
+      {
+        "variant": "shift_-14",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 0,
+        "strict": 0,
+        "median_error_mm": 0.18492839994411067,
+        "max_overlap_mm": 0.7944425408530226
+      },
+      {
+        "variant": "shift_-7",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 0,
+        "strict": 0,
+        "median_error_mm": 0.18838580703622793,
+        "max_overlap_mm": 0.38348784187384166
+      },
+      {
+        "variant": "shift_+7",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 5,
+        "strict": 5,
+        "median_error_mm": 0.18824850376809907,
+        "max_overlap_mm": 0.33956140700424325
+      },
+      {
+        "variant": "shift_+14",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 5,
+        "strict": 5,
+        "median_error_mm": 0.18845781081037272,
+        "max_overlap_mm": 0.40599683667675507
+      },
+      {
+        "variant": "shift_+28",
+        "n": 5,
+        "placement": 4,
+        "task": 4,
+        "continuous": 5,
+        "strict": 4,
+        "median_error_mm": 0.27014617624709103,
+        "max_overlap_mm": 1.3689701467262751
+      },
+      {
+        "variant": "direct",
+        "n": 5,
+        "placement": 0,
+        "task": 0,
+        "continuous": 1,
+        "strict": 0,
+        "median_error_mm": 100.39725288255558,
+        "max_overlap_mm": 24.441574880771284
+      },
+      {
+        "variant": "gaussian",
+        "n": 5,
+        "placement": 0,
+        "task": 0,
+        "continuous": 1,
+        "strict": 0,
+        "median_error_mm": 152.56205655942838,
+        "max_overlap_mm": 25.300441842225553
+      },
+      {
+        "variant": "fixed_clearance",
+        "n": 5,
+        "placement": 5,
+        "task": 5,
+        "continuous": 5,
+        "strict": 5,
+        "median_error_mm": 0.1423747680242672,
+        "max_overlap_mm": 0.3335076393324191
+      }
+    ],
+    "release": "Shift the same 14-frame jaw opening by half, one or two ramp durations in either direction. Arm commands are identical.",
+    "path": "Compare direct TCP interpolation, Gaussian smoothing (sigma four frames), a 65 mm clearance over the higher endpoint, and planned motion. Same opening, closing and force limits.",
+    "placement": "Final location, support, upright, settling and release. Task additionally requires lift. Strict also checks continuous opposed contact, unintended robot contacts, overlap and kinematics."
   }
 }

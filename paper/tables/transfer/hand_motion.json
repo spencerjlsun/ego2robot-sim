@@ -1,0 +1,181 @@
+{
+  "dexterous_allegro_direct": {
+    "n": 64,
+    "passed": 13,
+    "ik": 59,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "tracked": 37364,
+    "median_rms_mm": 0.04371570808223727,
+    "fail": {
+      "ik": 5,
+      "speed": 6,
+      "workspace": 0,
+      "limits": 0,
+      "geometry": 49
+    },
+    "flange_thumb_max_mm": 0.0,
+    "flange_thumb_min_mm": 0.0,
+    "flange_thumb_violations": 0,
+    "extra": {
+      "n": 5,
+      "passed": 1,
+      "ik": 4,
+      "frames": 1276,
+      "arm_samples": 1276,
+      "tracked": 1233,
+      "median_rms_mm": 0.0382791191943755,
+      "fail": {
+        "ik": 1,
+        "speed": 1,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 4
+      }
+    }
+  },
+  "iiwa_allegro_direct": {
+    "n": 64,
+    "passed": 0,
+    "ik": 25,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "tracked": 25246,
+    "median_rms_mm": 29.755469856341882,
+    "fail": {
+      "ik": 39,
+      "speed": 12,
+      "workspace": 1,
+      "limits": 0,
+      "geometry": 64
+    },
+    "flange_thumb_max_mm": 3.531937778668788,
+    "flange_thumb_min_mm": 2.8612675113354054,
+    "flange_thumb_violations": 64,
+    "extra": {
+      "n": 5,
+      "passed": 0,
+      "ik": 1,
+      "frames": 1276,
+      "arm_samples": 1276,
+      "tracked": 702,
+      "median_rms_mm": 90.62954377980591,
+      "fail": {
+        "ik": 4,
+        "speed": 1,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 5
+      }
+    }
+  },
+  "iiwa_allegro_thumb_cap": {
+    "n": 64,
+    "passed": 7,
+    "ik": 25,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "tracked": 25246,
+    "median_rms_mm": 29.755469856341882,
+    "fail": {
+      "ik": 39,
+      "speed": 12,
+      "workspace": 1,
+      "limits": 0,
+      "geometry": 51
+    },
+    "flange_thumb_max_mm": 0.0,
+    "flange_thumb_min_mm": 0.0,
+    "flange_thumb_violations": 0,
+    "extra": {
+      "n": 5,
+      "passed": 0,
+      "ik": 1,
+      "frames": 1276,
+      "arm_samples": 1276,
+      "tracked": 702,
+      "median_rms_mm": 90.62954377980591,
+      "fail": {
+        "ik": 4,
+        "speed": 1,
+        "workspace": 1,
+        "limits": 0,
+        "geometry": 4
+      }
+    }
+  },
+  "dexterous_allegro_tripod": {
+    "n": 64,
+    "passed": 30,
+    "ik": 52,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "tracked": 36796,
+    "median_rms_mm": 0.05287051440068192,
+    "fail": {
+      "ik": 12,
+      "speed": 17,
+      "workspace": 0,
+      "limits": 0,
+      "geometry": 32
+    },
+    "flange_thumb_max_mm": 0.0,
+    "flange_thumb_min_mm": 0.0,
+    "flange_thumb_violations": 0,
+    "extra": {
+      "n": 5,
+      "passed": 5,
+      "ik": 5,
+      "frames": 1276,
+      "arm_samples": 1276,
+      "tracked": 1276,
+      "median_rms_mm": 0.028018597973201567,
+      "fail": {
+        "ik": 0,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    }
+  },
+  "iiwa_allegro_tripod": {
+    "n": 64,
+    "passed": 15,
+    "ik": 18,
+    "frames": 23056,
+    "arm_samples": 37550,
+    "tracked": 19848,
+    "median_rms_mm": 42.90390131586798,
+    "fail": {
+      "ik": 46,
+      "speed": 36,
+      "workspace": 32,
+      "limits": 0,
+      "geometry": 40
+    },
+    "flange_thumb_max_mm": 0.0,
+    "flange_thumb_min_mm": 0.0,
+    "flange_thumb_violations": 0,
+    "extra": {
+      "n": 5,
+      "passed": 4,
+      "ik": 4,
+      "frames": 1276,
+      "arm_samples": 1276,
+      "tracked": 1239,
+      "median_rms_mm": 0.03060904319013174,
+      "fail": {
+        "ik": 1,
+        "speed": 0,
+        "workspace": 0,
+        "limits": 0,
+        "geometry": 0
+      }
+    }
+  },
+  "start_epoch": 1797477113.292952,
+  "end_epoch": 1797477131.521139,
+  "wall_s": 18.228187799453735,
+  "workers": 3
+}

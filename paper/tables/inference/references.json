@@ -518,5 +518,115 @@
         372.6353895163626
       ]
     ]
+  },
+  "block-27082": {
+    "id": "block-27082",
+    "semantic": [
+      "place_brick",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      720,
+      360
+    ],
+    "height": 0.0135,
+    "local_candidates": [
+      [
+        721.7502113271344,
+        360.74006762468304
+      ]
+    ]
+  },
+  "dice-15494": {
+    "id": "dice-15494",
+    "semantic": [
+      "place_die",
+      "right",
+      "on_plate"
+    ],
+    "xy": [
+      611,
+      376
+    ],
+    "height": 0.0235,
+    "local_candidates": [
+      [
+        612.2437411431271,
+        376.69437883797826
+      ],
+      [
+        110.0497617787189,
+        428.82706899594143
+      ]
+    ]
+  },
+  "stapler-8135": {
+    "id": "stapler-8135",
+    "semantic": [
+      "place_stapler",
+      "left",
+      "inside_container"
+    ],
+    "xy": [
+      555,
+      461
+    ],
+    "height": 0.021,
+    "local_candidates": [
+      [
+        947.6168505516549,
+        269.09729187562687
+      ],
+      [
+        905.8137755102041,
+        315.27264030612247
+      ],
+      [
+        552.0856168411149,
+        460.05268728683996
+      ]
+    ]
+  },
+  "tape_measure-15517": {
+    "id": "tape_measure-15517",
+    "semantic": [
+      "place_tape_measure",
+      "right",
+      "inside_container"
+    ],
+    "xy": [
+      639,
+      366
+    ],
+    "height": 0.0295,
+    "local_candidates": [
+      [
+        172.42599672310212,
+        244.63571818678318
+      ],
+      [
+        639.1274966711052,
+        365.60319573901467
+      ],
+      [
+        687.7379799935463,
+        447.0467892868667
+      ]
+    ]
+  },
+  "suz_011": {
+    "id": "suz_011",
+    "semantic": [
+      "stand_bottle",
+      "horizontal",
+      "on_table"
+    ],
+    "xy": [
+      502,
+      195
+    ],
+    "height": 0.0305,
+    "local_candidates": []
   }
 }
