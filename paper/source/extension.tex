@@ -16,7 +16,7 @@ Both & 128 & 13 & 45\\\bottomrule
 \end{tabular*}}{\textbf{Fixed-mount motion checks.} Each path must pass all tracking, geometry and motion criteria in Section~3.2.}
 \breakcol
 \subsection{Contact with a free object}
-We next choose a mount for each of the ten arm and object pairs. We raise the block release by 25 mm to clear the bowl and shift the bottle grasp 30 mm toward its base. These settings stay fixed across three hand controls. The fingers open 7 mm per side. Its ring finger stays clear of the payload.
+We next choose a mount for each of the ten arm and object pairs. We raise the block release by 25 mm to clear the bowl and shift the bottle grasp 30 mm toward its base. These settings stay fixed across three hand controls. The fingers open 7 mm per side. The ring finger stays clear of the payload.
 
 The torque command combines a position servo with a preload term. Let $J_i$ denote the translational contact Jacobian, $n_i$ the direction of applied force and $c$ the fraction of closure. We use
 \begin{equation}
@@ -32,8 +32,9 @@ Fixed span & 10/10 & 7/10 & 22.18 mm\\
 Object-specific span & 10/10 & 10/10 & 2.33 mm\\\bottomrule
 \end{tabular*}}{\textbf{Paired contact trials.} Without preload the hand lifts no object. The two loaded conditions use the same torque limits.}
 \lead{Finger spacing}We increase index--middle spacing from 34 to 62 mm for the stapler and bottle. Strict passes rise from one to four on those four trials. The other six use the same span. The fitted hands maintain three contacts for all 40,714 loaded steps. The largest final error is 4.28 mm.
+\input{views}
 \pagefig{extension}{\textbf{Five single-object cases in the evaluation.} Each column follows one object. The top two rows show the same event on the human and robot clocks. The last row shows the final state from the workcell camera.}
-\section{Object-level outcomes}
+\section{Single-object results and cost}
 Ego5 contributes 1,276 frames at 30 Hz. All five nominal Panda replays maintain opposed pad contact and settle within 0.56 mm of their fitted goals. The tape measure rotates to clear the case lid. The bottle approach uses a $13^\circ$ wrist pitch.
 \tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -44,7 +45,8 @@ Stapler in tray & 0.19 & 0.19 & 25\\
 Tape measure in case & 0.17 & 0.02 & 11\\
 Bottle upright & 1.00 & 0.55 & 23\\\bottomrule
 \end{tabular*}}{\textbf{Nominal accuracy and perturbations.} Drift is peak object displacement in the gripper frame. Offset measures final distance to the fitted target. Both are in mm. The last column counts strict passes with perturbed physics.}
-\lead{Generation cost}Conversion took 29 min 51 s across two batches, including review of the five new programs. The matched extension took 142.4 s for 15 requests. The six rules reuse calls. We count each metered response once.
+\lead{Ego5 timing}Median request, simulation and rendering times per video were 82.86, 3.62 and 15.17 s. The five requests spanned 157.60 s. The final parallel pass took 21.59 s for all five videos, with a median of 18.78 s per video. Ego5 timed two robot views per trajectory. The initial batch timed one.
+\lead{Generation cost}The 15 additional matched requests took 142.4 s. Each metered response counts once.
 \tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Generation & Programs & Tokens & USD\\\midrule

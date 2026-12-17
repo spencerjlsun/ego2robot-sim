@@ -1,0 +1,92 @@
+{
+  "processor": "Apple M5",
+  "memory_GiB": 32,
+  "per_episode": {
+    "n": 56,
+    "output_median_s": 11.4667,
+    "median_s": 31.1266,
+    "iqr_s": [
+      18.2968,
+      42.9893
+    ],
+    "p90_s": 63.4745,
+    "median_seconds_per_output_second": 2.6056
+  },
+  "groups": {
+    "Additional Ego": {
+      "n": 5,
+      "output_median_s": 8.2667,
+      "median_s": 18.7784,
+      "iqr_s": [
+        18.4041,
+        19.0597
+      ],
+      "p90_s": 20.5753,
+      "median_seconds_per_output_second": 2.2716
+    },
+    "Bottle": {
+      "n": 16,
+      "output_median_s": 8.7,
+      "median_s": 27.8946,
+      "iqr_s": [
+        16.9781,
+        33.9013
+      ],
+      "p90_s": 37.9147,
+      "median_seconds_per_output_second": 2.9886
+    },
+    "Loaded tray": {
+      "n": 14,
+      "output_median_s": 15.1667,
+      "median_s": 43.2726,
+      "iqr_s": [
+        39.16,
+        59.1401
+      ],
+      "p90_s": 68.3008,
+      "median_seconds_per_output_second": 2.7166
+    },
+    "Two objects": {
+      "n": 18,
+      "output_median_s": 12.2667,
+      "median_s": 22.9226,
+      "iqr_s": [
+        15.2504,
+        40.6971
+      ],
+      "p90_s": 45.4519,
+      "median_seconds_per_output_second": 1.8533
+    },
+    "Whisking": {
+      "n": 3,
+      "output_median_s": 11.9667,
+      "median_s": 80.6456,
+      "iqr_s": [
+        80.2972,
+        86.4951
+      ],
+      "p90_s": 90.0047,
+      "median_seconds_per_output_second": 7.6142
+    }
+  },
+  "production_windows_s": {
+    "initial": 1222.6,
+    "Ego5": 568.25,
+    "total": 1790.85
+  },
+  "ego5_intervals_within_batch_s": {
+    "request_window": 157.604,
+    "parallel_final_pass": 21.587
+  },
+  "ego5_per_episode_median_s": {
+    "request": 82.8602,
+    "simulation": 3.6216,
+    "render": 15.1676
+  },
+  "definitions": [
+    "Per-episode samples cover the accepted solve and image generation. Tray timers include encoded readback. Whisk timers include source remapping. Some intervals overlap across workers.",
+    "Eight archived or reference sequences do not have comparable generation clocks. Six have separate replay-only timers. Blank cells denote unmeasured or inapplicable fields.",
+    "Production uses two disjoint wall-clock windows, including parallel runs, retries, screening and review. The first runs from batch setup through the last retained render or source remap. Ego5 runs from the first request to the final render.",
+    "The new camera exports, film edit and evaluation runs are outside the two original conversion windows. Quantiles use linear interpolation. Ratios use output duration, frames divided by frame rate."
+  ]
+}

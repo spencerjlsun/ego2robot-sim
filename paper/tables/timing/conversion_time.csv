@@ -1,0 +1,65 @@
+id,batch,category,mode,output_s,solve_render_s,seconds_per_output_second,request_s,simulation_s,render_s,replay_only_s,scope
+hoyer_reorient-03060,initial,Bottle,New,10.5,36.076988,3.435904,,,,,accepted solve and render
+batter_out,initial,Whisking,New,10.5,79.948701,7.614162,,,,,accepted solve and render
+hoyer_tray-03300,initial,Loaded tray,New,15.6,43.839307,2.810212,,,,,accepted solve and render
+hoyer_pick-02340,initial,Two objects,New,12.833333,40.712566,3.172408,,,,,accepted solve and render
+drawer,initial,Drawer,Reference replay,10.733333,,,,,,6.538990250090137,controller replay only
+tallcap,initial,Cap removal,Archive replay,19.333333,,,,,,24.391654166858643,controller replay only
+polish,initial,Surface contact,Archive replay,74.666667,,,,,,24.677973000099882,controller replay only
+eggs,initial,Whisking,New,11.966667,80.6456,6.739187,,,,,accepted solve and render
+fruit,initial,Fruit,Reference replay,6.2,,,,,,3.9412647921126336,controller replay only
+hoyer_pick-03810,initial,Two objects,New,12.766667,15.180838,1.1891,,,,,accepted solve and render
+erase,initial,Surface contact,Archive replay,9.9,,,,,,6.615870667155832,controller replay only
+batter_in,initial,Whisking,New,11.966667,92.344507,7.716811,,,,,accepted solve and render
+redcap,initial,Cap removal,Archive replay,12.2,,,,,,15.986714500002563,controller replay only
+pack,initial,Two objects,Reference replay,10.733333,,,,,,,reference verification grouped in batch wall clock
+return,initial,Loaded tray,Reference replay,14.833333,,,,,,,reference verification grouped in batch wall clock
+hoyer_reorient-05220,initial,Bottle,New,9.733333,33.139494,3.404743,,,,,accepted solve and render
+hoyer_tray-03690,initial,Loaded tray,New,8.166667,17.974774,2.200993,,,,,accepted solve and render
+hoyer_pick-00156,initial,Two objects,New,11.533333,14.767572,1.280425,,,,,accepted solve and render
+hoyer_pick-00510,initial,Two objects,New,11.466667,14.955623,1.304269,,,,,accepted solve and render
+hoyer_pick-00900,initial,Two objects,New,12.9,21.447909,1.662629,,,,,accepted solve and render
+hoyer_pick-01260,initial,Two objects,New,11.333333,15.45904,1.364033,,,,,accepted solve and render
+hoyer_pick-01620,initial,Two objects,New,12.366667,13.749888,1.111851,,,,,accepted solve and render
+hoyer_pick-01980,initial,Two objects,New,11.333333,19.286868,1.701782,,,,,accepted solve and render
+hoyer_pick-02700,initial,Two objects,New,15.4,54.873892,3.56324,,,,,accepted solve and render
+hoyer_pick-03450,initial,Two objects,New,15.366667,46.023766,2.995039,,,,,accepted solve and render
+hoyer_pick-04140,initial,Two objects,New,11.333333,28.734359,2.535385,,,,,accepted solve and render
+hoyer_pick-04500,initial,Two objects,New,13.666667,34.282878,2.508503,,,,,accepted solve and render
+hoyer_pick-04860,initial,Two objects,New,11.4,19.826127,1.739134,,,,,accepted solve and render
+hoyer_pick-05250,initial,Two objects,New,12.2,44.990307,3.68773,,,,,accepted solve and render
+hoyer_pick-05640,initial,Two objects,New,12.233333,40.650689,3.322945,,,,,accepted solve and render
+hoyer_pick-06000,initial,Two objects,New,12.3,45.206835,3.675352,,,,,accepted solve and render
+hoyer_pick-06360,initial,Two objects,New,11.466667,14.267071,1.244221,,,,,accepted solve and render
+hoyer_pick-06720,initial,Two objects,New,12.4,24.397278,1.967522,,,,,accepted solve and render
+hoyer_reorient-00180,initial,Bottle,New,7.7,23.071425,2.996289,,,,,accepted solve and render
+hoyer_reorient-00540,initial,Bottle,New,7.7,26.970502,3.502663,,,,,accepted solve and render
+hoyer_reorient-00900,initial,Bottle,New,7.7,20.611161,2.676774,,,,,accepted solve and render
+hoyer_reorient-01260,initial,Bottle,New,7.7,15.446419,2.006028,,,,,accepted solve and render
+hoyer_reorient-01620,initial,Bottle,New,7.7,13.806994,1.793116,,,,,accepted solve and render
+hoyer_reorient-01980,initial,Bottle,New,7.7,11.948681,1.551777,,,,,accepted solve and render
+hoyer_reorient-02340,initial,Bottle,New,7.7,13.943659,1.810865,,,,,accepted solve and render
+hoyer_reorient-02700,initial,Bottle,New,7.7,17.488678,2.271257,,,,,accepted solve and render
+hoyer_reorient-03420,initial,Bottle,New,9.833333,33.176035,3.373834,,,,,accepted solve and render
+hoyer_reorient-03780,initial,Bottle,New,12.133333,40.146446,3.308773,,,,,accepted solve and render
+hoyer_reorient-04140,initial,Bottle,New,9.766667,29.113648,2.98092,,,,,accepted solve and render
+hoyer_reorient-04500,initial,Bottle,New,11.066667,38.877885,3.513062,,,,,accepted solve and render
+hoyer_reorient-04860,initial,Bottle,New,9.933333,36.951452,3.719945,,,,,accepted solve and render
+hoyer_reorient-05550,initial,Bottle,New,9.7,28.818718,2.971002,,,,,accepted solve and render
+hoyer_tray-00150,initial,Loaded tray,New,15.433333,39.821066,2.580199,,,,,accepted solve and render
+hoyer_tray-00540,initial,Loaded tray,New,15.1,70.284453,4.6546,,,,,accepted solve and render
+hoyer_tray-00960,initial,Loaded tray,New,15.2,53.223271,3.501531,,,,,accepted solve and render
+hoyer_tray-01350,initial,Loaded tray,New,15.133333,51.415668,3.397511,,,,,accepted solve and render
+hoyer_tray-01740,initial,Loaded tray,New,15.1,61.11242,4.04718,,,,,accepted solve and render
+hoyer_tray-02130,initial,Loaded tray,New,15.433333,69.356893,4.493967,,,,,accepted solve and render
+hoyer_tray-02910,initial,Loaded tray,New,16.4,65.836613,4.014428,,,,,accepted solve and render
+hoyer_tray-04080,initial,Loaded tray,New,16.5,42.705935,2.588238,,,,,accepted solve and render
+hoyer_tray-04470,initial,Loaded tray,New,7.933333,16.737376,2.109753,,,,,accepted solve and render
+hoyer_tray-04860,initial,Loaded tray,New,15.533333,39.010819,2.511426,,,,,accepted solve and render
+hoyer_tray-05250,initial,Loaded tray,New,15.1,39.607371,2.623005,,,,,accepted solve and render
+hoyer_tray-05640,initial,Loaded tray,New,15.1,35.501622,2.351101,,,,,accepted solve and render
+block-27082,Ego5,Additional Ego,New,8.266667,18.404079,2.2263,82.8602,3.621636152267456,14.782442808151245,,accepted solve and render
+dice-15494,Ego5,Additional Ego,New,8.266667,19.059743,2.305614,68.5821,3.6778740882873535,15.381868839263916,,accepted solve and render
+stapler-8135,Ego5,Additional Ego,New,8.266667,17.638334,2.133669,84.5934,3.510658025741577,14.127675771713257,,accepted solve and render
+tape_measure-15517,Ego5,Additional Ego,New,8.266667,18.77841,2.271582,69.7956,3.6108551025390625,15.16755485534668,,accepted solve and render
+suz_011,Ego5,Additional Ego,New,9.466667,21.585688,2.280178,88.7525,3.828404188156128,17.757283926010132,,accepted solve and render

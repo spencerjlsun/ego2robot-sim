@@ -1,0 +1,15 @@
+<div class="callout" id="production">
+  <div class="production-summary">
+    <h3>Generation time and API cost</h3>
+    <div class="production-metrics">
+      <div><strong>{TIME}</strong><span>Median solve and render</span></div>
+      <div><strong>{BILL}</strong><span>Estimated API total</span></div>
+    </div>
+    <div id="cost"></div>
+    <div class="production-links"><a href="usage.json">Generation ledger ↗</a><a href="conversion_time.csv">Conversion times ↓</a><a href="conversion_stages.csv">Stage data ↓</a></div>
+  </div>
+  <figure>
+    <a href="assets/timing.png?v=15" target="_blank" rel="noopener"><img loading="lazy" src="assets/timing.png?v=15" alt="Time to solve and render each of 56 newly generated trajectories, grouped by task."></a>
+    <figcaption>Each dot represents one new trajectory. Orange marks show group medians. Image production took {SHARE} of local time at the median. The eight reference and archive replays are excluded.</figcaption>
+  </figure>
+</div>

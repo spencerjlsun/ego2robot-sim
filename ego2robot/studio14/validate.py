@@ -121,8 +121,13 @@ def audit(root, write=False):
         assert math.isclose(sum(float(x[key]) for x in metered), u["combined"][key], abs_tol=1e-7)
     assert u["combined"]["total_tokens"] == 1141714 and round(u["combined"]["est_cost_usd"], 2) == 13.97
     film = load(d / "film_check.json")
-    assert sha(d / "film.mp4") == film["sha256"] and film["decoded"] == 5040
-    assert film["measurements"]["source"] == load(t / "scale/visual.json")["total"]
+    assert sha(d / "film.mp4") == film["sha256"] and film["decoded"] == 3420
+    assert film["chapters"] == len(load(d / "film_chapters.json")) == 20
+    assert film["duration_s"] * film["fps"] == film["decoded"]
+    assert film["measurements"]["frames"] == sum(int(x["n"]) for x in rows("scale/episodes.csv"))
+    assert film["measurements"]["trajectories"] == len(ids)
+    assert film["measurements"]["tripod_trials"] == film["measurements"]["tripod_strict"] == 10
+    assert film["measurements"]["comparisons"][0][1] == f"{load(t / 'scale/visual.json')['total']['visible']:,} visible pairs"
     cases = json.loads((d / "cases.js").read_text().split("=", 1)[1].strip().rstrip(";"))
     assert {x["id"] for x in cases} == ids
     for x in cases:

@@ -80,7 +80,7 @@ Let $s(k)$ be the index of the human frame corresponding to robot step $k$. Alig
 \begin{equation}
  \mathcal{D}=\{s(k),q_k,\dot q_k,T_k,w_k,C_k,X_k\}_{k=1}^N ,
 \end{equation}
-where $q$ denotes arm joints, $T$ the tool center point (TCP) pose, $w$ the jaw opening, $C$ contact indicators and $X$ object poses. Positions use meters and quaternions follow $(x,y,z,w)$ order. Camera parameters link base poses to image coordinates. Phase labels and gripper commands accompany the states. Both robot cameras use the same physical trajectory.
+where $q$ denotes arm joints, $T$ the tool center point (TCP) pose, $w$ the jaw opening, $C$ contact indicators and $X$ object poses. Positions use meters and quaternions follow $(x,y,z,w)$ order. Camera parameters link base poses to image coordinates. Phase labels and gripper commands accompany the states. All robot views share a physical trajectory.
 % PAGE 3
 \pagefig{agreement}{\textbf{Image agreement and arm placement.} (a) Error over 3,005 visible frame pairs. (b) Each marker represents a trajectory. Points below the diagonal favor replay. (c) Moving the iiwa mount changes how often the robot completes the task while satisfying the motion and contact criteria.}
 \section{Evaluation}
@@ -120,7 +120,7 @@ Tracking tolerances are 1 mm and 0.01 rad. Speed limits are 0.6 m/s at the TCP, 
 
 Independent interpolation interrupts contact in three trials. The common transform maintains all pad contacts across all 14 transfers. The largest modeled overlap decreases from 1.583 to 0.573 mm.
 \lead{Separate loads}We vary the release onset for a sponge and a tube, fixing the arm paths and opening profiles. Both items must stay supported inside the bin and clear of the fingers for 12 final samples. Independent schedules pass all 18 trials. A common release at the earlier onset, midpoint or later onset fails all 18 in each condition.
-\lead{Single loads}In Ego5, a straight transport path and its smoothed version each miss all five goals. Using 65 mm clearance above the higher endpoint or planned clearance passes all five. Opening 7, 14 or 28 frames early places all 15 objects but breaks continuous contact. Opening 28 frames late displaces the bottle.
+\lead{Single loads}In Ego5, both straight paths and their smoothed versions miss all five goals. Both planned clearance and a fixed 65 mm above the higher endpoint pass all five. Opening 7, 14 or 28 frames early places all 15 objects but breaks continuous contact. Opening 28 frames late displaces the bottle.
 \lead{Mechanisms}On seven fixtures, direct paths, smoothing and constrained control yield 2, 3 and 6 goals. Adding motion limits gives 0, 1 and 6. No door trial meets both tests. The cap variants use closed reset, open reset and three-finger twisting.
 \lead{Grasp consistency}We anchor the first TCP position in the object frame while both pads exceed 0.01 N. Across 125 grasp intervals in 60 replays, the median residual over 17,225 later samples is 0.451 mm. Delaying the object by one frame raises it to 2.281 mm, with increases in all 13 recordings. Freezing the position gives 130.10 mm.
 \breakcol
@@ -168,10 +168,9 @@ Examples & Task & Valid task & Final error (m)\\\midrule
 \input{extension}
 \breakcol
 \section{Discussion}
-A gripper can lose pressure during a plausible replay, and a valid path can miss the intended object. These failure modes motivate checking the photographed view, the robot configuration and the loaded contact separately. Shared tray motion and independent release both improve coordination, each for a different object constraint.
-
-The results depend on a small set of recording sessions. A useful next test is to estimate the displacement from an unseen viewpoint and compare visual recentering with the known-offset intervention in Section~3.5.
-\lead{Data and code}The \href{\project}{project site} pairs source excerpts and robot views. The \href{\repo/tree/main/paper/tables}{evidence tables} report trial outcomes and usage receipts. The \href{\repo/tree/main/ego2robot/studio14}{reproduction guide} describes the motion archive, stored program proposals and offline evaluation.
+\lead{Runtime}Across 56 trajectories, median solution and image production times were 2.26 and 28.05 s. Images accounted for a median 88.89\% of local time. We timed 52 image passes directly and derived four by subtraction. State-only consumers could defer rendering.
+\lead{Verification}A plausible grasp can lose pressure, and a valid path can miss its target. We check image alignment, motion and contact separately. To test generalization across recordings, future work could estimate displacement from a new view and compare with the known offsets in Section~3.5.
+\lead{Data and code}The \href{\project}{gallery} pairs human and robot views. We release \href{\repo/tree/main/paper/tables}{trial records}, \href{\project conversion_time.csv}{timings} and \href{\repo/tree/main/ego2robot/studio15}{reproduction scripts}.
 \begingroup\raggedright\footnotesize\setlength{\bibsep}{2.5pt}
 \bibliographystyle{unsrtnat}
 \bibliography{references}

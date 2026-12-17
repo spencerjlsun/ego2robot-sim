@@ -37,9 +37,10 @@ The source annotations in [agree.py](scale/agree.py) mark 17 approximate locatio
 ```sh
 python ego2robot/studio14/validate.py
 python paper/source/figures.py --web docs/assets
+python paper/source/views.py
 tectonic paper/source/Ego2Robot_Paper.tex
 ```
 
-The paper reads the published tables and media. Figure 7 is produced by the optional transfer renderer. The [film](film/README.md) can be generated separately. The static site is self-contained under `docs`. To serve it locally, run `python -m http.server --directory docs 8000`.
+The paper reads the published tables and media. Figure 7 is produced by the optional transfer renderer. See the [current film](../studio15/film/README.md) and [camera and timing checks](../studio15/README.md). The static site is self-contained under `docs`. To serve it locally, run `python -m http.server --directory docs 8000`.
 
 The batch assembly scripts `aggregate.py` and `site/build.py` are for the release workspace. They require `E2R_OLD` pointing at the previous release's paper/tables, `E2R_BUILD` pointing at a separate copy of that release, the lab14 run directories, the motion archives and source clips. The offline commands above use the published tables directly.

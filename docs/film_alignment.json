@@ -1,142 +1,407 @@
 {
   "synchronized_panels": [
     {
-      "episode": "erase",
-      "chapter": 5,
+      "episode": "fruit",
+      "chapter": 1,
       "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.308146797381247
+      "samples": 2,
+      "max_frame_rgb_mae": 1.9284698278525438
     },
     {
-      "episode": "erase",
-      "chapter": 5,
+      "episode": "fruit",
+      "chapter": 1,
       "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.2525615001691557
+      "samples": 2,
+      "max_frame_rgb_mae": 2.6715780595410226
     },
     {
-      "episode": "block-27082",
-      "chapter": 13,
-      "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.0684051948724422
-    },
-    {
-      "episode": "block-27082",
-      "chapter": 13,
-      "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 0.9854486181634989
-    },
-    {
-      "episode": "dice-15494",
-      "chapter": 14,
-      "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.3274584111388352
-    },
-    {
-      "episode": "dice-15494",
-      "chapter": 14,
-      "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.1092275976789419
-    },
-    {
-      "episode": "stapler-8135",
-      "chapter": 15,
-      "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.251333615968224
-    },
-    {
-      "episode": "stapler-8135",
-      "chapter": 15,
-      "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.064911094066717
-    },
-    {
-      "episode": "tape_measure-15517",
-      "chapter": 16,
-      "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.3059058825813843
-    },
-    {
-      "episode": "tape_measure-15517",
-      "chapter": 16,
-      "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.0186215400149516
-    },
-    {
-      "episode": "suz_011",
-      "chapter": 17,
-      "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.807564330079858
-    },
-    {
-      "episode": "suz_011",
-      "chapter": 17,
-      "view": "ego",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.651358695652174
-    },
-    {
-      "episode": "suz_011",
-      "chapter": 17,
+      "episode": "fruit",
+      "chapter": 1,
       "view": "wide",
-      "samples": 5,
-      "max_frame_rgb_mae": 0.8484268707482994
+      "samples": 2,
+      "max_frame_rgb_mae": 1.7251621992362733
     },
     {
-      "episode": "dice-15494",
-      "chapter": 18,
+      "episode": "hoyer_reorient-03060",
+      "chapter": 2,
       "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.5352310861900513
+      "samples": 6,
+      "max_frame_rgb_mae": 1.096928667535412
     },
     {
-      "episode": "dice-15494",
-      "chapter": 18,
-      "view": "panda",
-      "samples": 5,
-      "max_frame_rgb_mae": 0.443242557257607
+      "episode": "hoyer_reorient-03060",
+      "chapter": 2,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 2.4242112428355
     },
     {
-      "episode": "suz_011",
-      "chapter": 19,
+      "episode": "hoyer_reorient-03060",
+      "chapter": 2,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.6563900454502114
+    },
+    {
+      "episode": "hoyer_tray-03690",
+      "chapter": 3,
       "view": "human",
-      "samples": 5,
-      "max_frame_rgb_mae": 1.6441846140775669
+      "samples": 6,
+      "max_frame_rgb_mae": 1.2809142089620484
     },
     {
-      "episode": "suz_011",
-      "chapter": 19,
+      "episode": "hoyer_tray-03690",
+      "chapter": 3,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.4730170467535437
+    },
+    {
+      "episode": "hoyer_tray-03690",
+      "chapter": 3,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.6938285387183546
+    },
+    {
+      "episode": "hoyer_pick-03810",
+      "chapter": 4,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.9194982894880835
+    },
+    {
+      "episode": "hoyer_pick-03810",
+      "chapter": 4,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.8577390553406512
+    },
+    {
+      "episode": "redcap",
+      "chapter": 5,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.1513309400440594
+    },
+    {
+      "episode": "redcap",
+      "chapter": 5,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.0492729729601133
+    },
+    {
+      "episode": "drawer",
+      "chapter": 6,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.8666579832612492
+    },
+    {
+      "episode": "drawer",
+      "chapter": 6,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.73621360701524
+    },
+    {
+      "episode": "erase",
+      "chapter": 7,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.1523959466666667
+    },
+    {
+      "episode": "erase",
+      "chapter": 7,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.0108023466666667
+    },
+    {
+      "episode": "polish",
+      "chapter": 8,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.7083803188831952
+    },
+    {
+      "episode": "polish",
+      "chapter": 8,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.4094017490519624
+    },
+    {
+      "episode": "eggs",
+      "chapter": 9,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 2.1015780007708007
+    },
+    {
+      "episode": "eggs",
+      "chapter": 9,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.1873872941557113
+    },
+    {
+      "episode": "nav",
+      "chapter": 10,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 2.1238586676954734
+    },
+    {
+      "episode": "nav",
+      "chapter": 10,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.8505390517832647
+    },
+    {
+      "episode": "nav",
+      "chapter": 10,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 2.294304769661637
+    },
+    {
+      "episode": "pick",
+      "chapter": 11,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.425992012459991
+    },
+    {
+      "episode": "pick",
+      "chapter": 11,
+      "view": "ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.3393704275262917
+    },
+    {
+      "episode": "pick",
+      "chapter": 11,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.300031078532236
+    },
+    {
+      "episode": "hoyer_reorient-03060",
+      "chapter": 12,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.541278887191858
+    },
+    {
+      "episode": "hoyer_reorient-03060",
+      "chapter": 12,
       "view": "iiwa",
-      "samples": 5,
-      "max_frame_rgb_mae": 0.4701151870763534
+      "samples": 6,
+      "max_frame_rgb_mae": 0.6049472810235474
+    },
+    {
+      "episode": "block-27082",
+      "chapter": 13,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.154653206447188
+    },
+    {
+      "episode": "block-27082",
+      "chapter": 13,
+      "view": "hand_ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.9608374771376315
+    },
+    {
+      "episode": "block-27082",
+      "chapter": 13,
+      "view": "contact",
+      "samples": 4,
+      "max_frame_rgb_mae": 0.3987549045120883
+    },
+    {
+      "episode": "block-27082",
+      "chapter": 13,
+      "view": "hand_wide",
+      "samples": 2,
+      "max_frame_rgb_mae": 0.6395085661077733
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 14,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.375598351051669
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 14,
+      "view": "hand_ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.235185899634202
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 14,
+      "view": "contact",
+      "samples": 4,
+      "max_frame_rgb_mae": 0.4020742372260587
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 14,
+      "view": "hand_wide",
+      "samples": 2,
+      "max_frame_rgb_mae": 0.5565189624371889
+    },
+    {
+      "episode": "stapler-8135",
+      "chapter": 15,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.233637331390032
+    },
+    {
+      "episode": "stapler-8135",
+      "chapter": 15,
+      "view": "hand_ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.1809467163923182
+    },
+    {
+      "episode": "stapler-8135",
+      "chapter": 15,
+      "view": "contact",
+      "samples": 4,
+      "max_frame_rgb_mae": 0.5302685344775204
+    },
+    {
+      "episode": "stapler-8135",
+      "chapter": 15,
+      "view": "hand_wide",
+      "samples": 2,
+      "max_frame_rgb_mae": 0.550719244628661
+    },
+    {
+      "episode": "tape_measure-15517",
+      "chapter": 16,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.3640403520804756
+    },
+    {
+      "episode": "tape_measure-15517",
+      "chapter": 16,
+      "view": "hand_ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.2128736568358482
+    },
+    {
+      "episode": "tape_measure-15517",
+      "chapter": 16,
+      "view": "contact",
+      "samples": 4,
+      "max_frame_rgb_mae": 0.4760151915729765
+    },
+    {
+      "episode": "tape_measure-15517",
+      "chapter": 16,
+      "view": "hand_wide",
+      "samples": 2,
+      "max_frame_rgb_mae": 0.5340739707072345
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 17,
+      "view": "human",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.3737139917695473
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 17,
+      "view": "hand_ego",
+      "samples": 6,
+      "max_frame_rgb_mae": 1.3793688557384545
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 17,
+      "view": "contact",
+      "samples": 3,
+      "max_frame_rgb_mae": 0.3695082350545169
+    },
+    {
+      "episode": "suz_011",
+      "chapter": 17,
+      "view": "hand_wide",
+      "samples": 3,
+      "max_frame_rgb_mae": 0.6084620564776856
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 18,
+      "view": "no_preload",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.4628963764993177
+    },
+    {
+      "episode": "dice-15494",
+      "chapter": 18,
+      "view": "tripod",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.46851881778352367
+    },
+    {
+      "episode": "hoyer_tray-03300",
+      "chapter": 20,
+      "view": "wide",
+      "samples": 6,
+      "max_frame_rgb_mae": 0.6780221579604295
     }
   ],
+  "total_panel_samples": 270,
   "hand_signals": [
+    {
+      "episode": "block-27082",
+      "robot": "iiwa",
+      "force_frames": 180,
+      "physics_samples": 7905
+    },
     {
       "episode": "dice-15494",
       "robot": "panda",
-      "force_frames": 248,
+      "force_frames": 180,
+      "physics_samples": 7905
+    },
+    {
+      "episode": "stapler-8135",
+      "robot": "panda",
+      "force_frames": 180,
+      "physics_samples": 7905
+    },
+    {
+      "episode": "tape_measure-15517",
+      "robot": "panda",
+      "force_frames": 180,
       "physics_samples": 7905
     },
     {
       "episode": "suz_011",
       "robot": "iiwa",
-      "force_frames": 284,
+      "force_frames": 210,
       "physics_samples": 9057
     }
   ],
-  "total_panel_samples": 85,
-  "audio_peak_dbfs": -6.2855978386257005,
+  "audio_peak_dbfs": -6.292784124273937,
   "board_contact_samples": 38,
   "board_in_plane_travel_mm": 103.00000000660991,
-  "board_peak_normal_force_N": 3.619048527572887
+  "board_peak_normal_force_N": 3.619048527572887,
+  "decoded": 3420,
+  "sampled_frame_std_min": 31.57009016512811
 }

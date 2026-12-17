@@ -4,13 +4,13 @@
 **Jianli Sun**  
 Institute of Automation, Chinese Academy of Science
 
-[Interactive gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Paper](docs/Ego2Robot_Paper.pdf) · [Project film · 02:48](https://spencerjlsun.github.io/ego2robot-sim/film.mp4) · [Experiments](paper/tables) · [Reproduction](ego2robot/studio14)
+[Interactive gallery](https://spencerjlsun.github.io/ego2robot-sim/) · [Paper](docs/Ego2Robot_Paper.pdf) · [Project film · 01:54](https://spencerjlsun.github.io/ego2robot-sim/film.mp4) · [Experiments](paper/tables) · [Reproduction](ego2robot/studio15)
 
 [![Human demonstration and robot replay](docs/assets/cover.jpg)](https://spencerjlsun.github.io/ego2robot-sim/)
 
 A loaded tray needs two hands that rotate together. A sponge and tube can land at different times. Ego2Robot reads the object transition, fits a camera and the surfaces involved in contact, and plans motion for the robot. The photographed background preserves visual context while MuJoCo simulates the interaction.
 
-[Board wipe · 00:32](https://spencerjlsun.github.io/ego2robot-sim/film.mp4#t=32) · [Five single-object tasks · 01:33](https://spencerjlsun.github.io/ego2robot-sim/film.mp4#t=93) · [Dexterous transfer · 02:15](https://spencerjlsun.github.io/ego2robot-sim/film.mp4#t=135.54)
+[Board wipe · 00:35](https://spencerjlsun.github.io/ego2robot-sim/?chapter=35) · [Mobile grasp · 00:55](https://spencerjlsun.github.io/ego2robot-sim/?chapter=55) · [Five Allegro transfers · 01:08](https://spencerjlsun.github.io/ego2robot-sim/?chapter=68) · [Grip force comparison · 01:39](https://spencerjlsun.github.io/ego2robot-sim/?chapter=99)
 
 ## Two arms, one dexterous hand
 
@@ -19,6 +19,10 @@ A loaded tray needs two hands that rotate together. A sponge and tube can land a
 With the original mount and timing, fitting three opposing fingertips raised motion passes from 13 to 30 of 64 on the Panda and from 0 to 15 of 64 on the iiwa. Across the ten Ego5 pairs, nine passed after fitting.
 
 In a separate contact study, we chose a mount for each arm and task. A prescribed arm trajectory drives a 16-joint Allegro hand with torque-controlled fingers. Without preload, none of the ten trials lifted the object. With preload, both spacing rules reached all ten goals. Increasing the contact spacing for the stapler and bottle raised strict passes from 7 to 10. The four affected pairs improved from one strict pass to four. [Compare the ten replays](https://spencerjlsun.github.io/ego2robot-sim/#dexterity) · [Joint and force signals](paper/tables/hand/signals.csv) · [30 trials](paper/tables/hand/trials.csv)
+
+[![Five tasks, three synchronized views](docs/assets/views.png)](https://spencerjlsun.github.io/ego2robot-sim/?hand=block-27082&view=ego#dexterity)
+
+Each of the ten Allegro trajectories has a registered view, a full-arm workcell view and a contact close-up. All three follow one 30 Hz clock. The [camera audit](paper/tables/views) aligns 7,656 video frames with 2,552 measured states. Two [installation tests](paper/tables/views/diagnostic) examine arm occlusion by changing the iiwa base placement and the opposing grasp faces together. The main comparison keeps its original installation.
 
 ## From video to robot data
 
@@ -43,8 +47,14 @@ The [five single-object tasks](paper/tables/coverage.csv) contribute to each stu
 ## Data and reproduction
 
 - [64-episode index](docs/episodes.csv) · [59-episode archive](docs/Motion.zip) · [Ego5 archive](docs/Ego5.zip) · [Per-trajectory verification](docs/checks.csv)
-- [Agent and conversion](ego2robot/conversion) · [Ego5 conversion](ego2robot/studio13) · [Evaluation and offline checks](ego2robot/studio14) · [Film generator](ego2robot/studio14/film)
+- [Agent and conversion](ego2robot/conversion) · [Ego5 conversion](ego2robot/studio13) · [Evaluation and offline checks](ego2robot/studio14) · [Film generator](ego2robot/studio15/film) · [Camera and website code](ego2robot/studio15)
 - [Source and model credits](docs/credits.html) · [LaTeX and figure code](paper/source) · [Citation](docs/citation.bib) · [File checksums](SHA256SUMS)
+
+## Conversion time
+
+![Solve and render time by task](docs/assets/timing.png)
+
+The median accepted solve and render took **31.13 s** across 56 newly generated trajectories (interquartile range 18.30–42.99 s). The median processing time per second of robot video was 2.61 s. The [per-episode measurements](docs/conversion_time.csv) list eight reference and archive replays separately. Batch clocks include model calls, retries and review. The initial group took 20 min 23 s and Ego5 took 9 min 28 s. The [timing tables](paper/tables/timing) document the intervals.
 
 ## Generation cost
 

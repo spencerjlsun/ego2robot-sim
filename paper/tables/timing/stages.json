@@ -1,0 +1,383 @@
+{
+  "scope": "Accepted local trajectory generation and image production for 56 of 64 trajectories. The four reference and four archive replays have different timing boundaries.",
+  "overall": {
+    "solve_s": {
+      "n": 56,
+      "median": 2.2609,
+      "iqr": [
+        1.4885,
+        3.8463
+      ],
+      "p90": 6.8963
+    },
+    "render_s": {
+      "n": 56,
+      "median": 28.0501,
+      "iqr": [
+        14.7374,
+        36.1586
+      ],
+      "p90": 54.5099
+    },
+    "readback_s": {
+      "n": 14,
+      "median": 5.0921,
+      "iqr": [
+        3.3835,
+        6.1605
+      ],
+      "p90": 7.9033
+    },
+    "total_s": {
+      "n": 56,
+      "median": 31.1266,
+      "iqr": [
+        18.2968,
+        42.9893
+      ],
+      "p90": 63.4745
+    },
+    "render_percent": {
+      "n": 56,
+      "median": 88.8928,
+      "iqr": [
+        81.7214,
+        92.2737
+      ],
+      "p90": 94.6491
+    },
+    "summed_worker_seconds": {
+      "solve_s": 173.0973,
+      "render_s": 1678.0673,
+      "readback_s": 72.0698,
+      "total_s": 1923.2343
+    },
+    "render_percent_of_summed_worker_seconds": 87.2524
+  },
+  "categories": {
+    "Additional Ego": {
+      "solve_s": {
+        "n": 5,
+        "median": 3.6216,
+        "iqr": [
+          3.6109,
+          3.6779
+        ],
+        "p90": 3.7682
+      },
+      "render_s": {
+        "n": 5,
+        "median": 15.1676,
+        "iqr": [
+          14.7824,
+          15.3819
+        ],
+        "p90": 16.8071
+      },
+      "readback_s": null,
+      "total_s": {
+        "n": 5,
+        "median": 18.7784,
+        "iqr": [
+          18.4041,
+          19.0597
+        ],
+        "p90": 20.5753
+      },
+      "render_percent": {
+        "n": 5,
+        "median": 80.7034,
+        "iqr": [
+          80.3216,
+          80.7712
+        ],
+        "p90": 81.667
+      },
+      "summed_worker_seconds": {
+        "solve_s": 18.2494,
+        "render_s": 77.2168,
+        "total_s": 95.4663
+      },
+      "render_percent_of_summed_worker_seconds": 80.8839
+    },
+    "Bottle": {
+      "solve_s": {
+        "n": 16,
+        "median": 1.2494,
+        "iqr": [
+          0.8943,
+          2.2296
+        ],
+        "p90": 3.3052
+      },
+      "render_s": {
+        "n": 16,
+        "median": 26.0682,
+        "iqr": [
+          16.0802,
+          32.1456
+        ],
+        "p90": 34.8371
+      },
+      "readback_s": null,
+      "total_s": {
+        "n": 16,
+        "median": 27.8946,
+        "iqr": [
+          16.9781,
+          33.9013
+        ],
+        "p90": 37.9147
+      },
+      "render_percent": {
+        "n": 16,
+        "median": 94.1161,
+        "iqr": [
+          92.1627,
+          95.0847
+        ],
+        "p90": 96.2134
+      },
+      "summed_worker_seconds": {
+        "solve_s": 27.4907,
+        "render_s": 392.0974,
+        "total_s": 419.5882
+      },
+      "render_percent_of_summed_worker_seconds": 93.4482
+    },
+    "Loaded tray": {
+      "solve_s": {
+        "n": 14,
+        "median": 1.8064,
+        "iqr": [
+          1.651,
+          2.4343
+        ],
+        "p90": 3.925
+      },
+      "render_s": {
+        "n": 14,
+        "median": 36.6466,
+        "iqr": [
+          31.5674,
+          51.524
+        ],
+        "p90": 57.5948
+      },
+      "readback_s": {
+        "n": 14,
+        "median": 5.0921,
+        "iqr": [
+          3.3835,
+          6.1605
+        ],
+        "p90": 7.9033
+      },
+      "total_s": {
+        "n": 14,
+        "median": 43.2726,
+        "iqr": [
+          39.16,
+          59.1401
+        ],
+        "p90": 68.3008
+      },
+      "render_percent": {
+        "n": 14,
+        "median": 84.2589,
+        "iqr": [
+          80.2671,
+          85.9371
+        ],
+        "p90": 87.0886
+      },
+      "summed_worker_seconds": {
+        "solve_s": 31.7394,
+        "render_s": 542.6184,
+        "readback_s": 72.0698,
+        "total_s": 646.4276
+      },
+      "render_percent_of_summed_worker_seconds": 83.9411
+    },
+    "Two objects": {
+      "solve_s": {
+        "n": 18,
+        "median": 3.4941,
+        "iqr": [
+          1.9006,
+          5.125
+        ],
+        "p90": 8.6766
+      },
+      "render_s": {
+        "n": 18,
+        "median": 20.3338,
+        "iqr": [
+          13.3004,
+          34.9581
+        ],
+        "p90": 38.398
+      },
+      "readback_s": null,
+      "total_s": {
+        "n": 18,
+        "median": 22.9226,
+        "iqr": [
+          15.2504,
+          40.6971
+        ],
+        "p90": 45.4519
+      },
+      "render_percent": {
+        "n": 18,
+        "median": 88.3093,
+        "iqr": [
+          81.3176,
+          91.3583
+        ],
+        "p90": 92.5175
+      },
+      "summed_worker_seconds": {
+        "solve_s": 73.9758,
+        "render_s": 434.8377,
+        "total_s": 508.8135
+      },
+      "render_percent_of_summed_worker_seconds": 85.4611
+    },
+    "Whisking": {
+      "solve_s": {
+        "n": 3,
+        "median": 7.5935,
+        "iqr": [
+          7.0189,
+          7.5988
+        ],
+        "p90": 7.6019
+      },
+      "render_s": {
+        "n": 3,
+        "median": 73.5044,
+        "iqr": [
+          73.2782,
+          79.1224
+        ],
+        "p90": 82.4932
+      },
+      "readback_s": null,
+      "total_s": {
+        "n": 3,
+        "median": 80.6456,
+        "iqr": [
+          80.2972,
+          86.4951
+        ],
+        "p90": 90.0047
+      },
+      "render_percent": {
+        "n": 3,
+        "median": 91.7655,
+        "iqr": [
+          91.1749,
+          91.8525
+        ],
+        "p90": 91.9046
+      },
+      "summed_worker_seconds": {
+        "solve_s": 21.6419,
+        "render_s": 231.2969,
+        "total_s": 252.9388
+      },
+      "render_percent_of_summed_worker_seconds": 91.4438
+    }
+  },
+  "render_method_counts": {
+    "view_fit": 47,
+    "whisk_difference": 3,
+    "first_pass_difference": 1,
+    "worker": 5
+  },
+  "sources": {
+    "inventory": "paper/tables/scale/episodes.csv and processing.csv, checked against paper/tables/timing/conversion_time.csv and docs/Motion.zip audit/processing.csv.",
+    "initial": "In docs/Motion.zip each path starts with the trajectory ID. summary.json elapsed_s supplies the accepted total for 51 trajectories.",
+    "Bottle": "Solve from waypoints.json elapsed_s.",
+    "Two objects": "Solve from gate.json elapsed_s.",
+    "Loaded tray": "Solve from plan.json solve_s. Encoded video readback and contact checks from gate.json readback_seconds are a third separate interval.",
+    "Whisking": "Solve is the sum of gate.json timing.plan_and_ik_s and timing.physics_and_measurements_s. Both appear as whisk_* columns.",
+    "Additional Ego": "The outer simulation_s and render_s intervals from paper/tables/supplement/timing.json by_episode sum to the total. The ego5_inner_* columns are nested gate.json and render.json elapsed_s from docs/Ego5.zip and serve as lower bounds. The worker also loads and checks states and starts and waits for the rendering process."
+  },
+  "render_methods": {
+    "view_fit": "Direct view_fit.json render_seconds. The stage sum matches the archived total.",
+    "worker": "Direct Ego5 worker interval including process overhead.",
+    "whisk_difference": "The rendering program added its elapsed time to the two solve timers. Recover the image interval as total_s minus solve_s, including source remapping.",
+    "first_pass_difference": "Recover the first accepted image interval as total_s minus solve_s. The archived view_fit.json measures a later rendering pass."
+  },
+  "sensitivity": {
+    "id": "hoyer_reorient-04140",
+    "comparison": "Replace only this trajectory's first image interval by later_render_s from view_fit.json. The main table keeps the original accepted total in summary.json.",
+    "first_render_s": 27.36687025008723,
+    "first_total_s": 29.11364800017327,
+    "later_render_s": 19.3662239999976,
+    "later_total_s": 21.11300175008364,
+    "overall_with_replacement": {
+      "solve_s": {
+        "n": 56,
+        "median": 2.2609,
+        "iqr": [
+          1.4885,
+          3.8463
+        ],
+        "p90": 6.8963
+      },
+      "render_s": {
+        "n": 56,
+        "median": 27.7677,
+        "iqr": [
+          14.7374,
+          36.1586
+        ],
+        "p90": 54.5099
+      },
+      "readback_s": {
+        "n": 14,
+        "median": 5.0921,
+        "iqr": [
+          3.3835,
+          6.1605
+        ],
+        "p90": 7.9033
+      },
+      "total_s": {
+        "n": 56,
+        "median": 30.9791,
+        "iqr": [
+          18.2968,
+          42.9893
+        ],
+        "p90": 63.4745
+      },
+      "render_percent": {
+        "n": 56,
+        "median": 88.8928,
+        "iqr": [
+          81.7214,
+          92.0026
+        ],
+        "p90": 94.6491
+      },
+      "summed_worker_seconds": {
+        "solve_s": 173.0973,
+        "render_s": 1670.0667,
+        "readback_s": 72.0698,
+        "total_s": 1915.2337
+      },
+      "render_percent_of_summed_worker_seconds": 87.1991
+    }
+  },
+  "interpretation": [
+    "All times are elapsed seconds. Each total is solve + render + separately timed readback where available. A blank cell denotes an interval outside the breakdown or without a separate timer. Nested and alternate intervals are never added to the total.",
+    "Solve includes task-specific planning, inverse kinematics, dynamics and checks. Image production includes composition, the aligned source stream and encoding. The initial batch renders one robot view and Ego5 renders two. The timers cover different workloads.",
+    "These intervals exclude API requests, candidate search, retries and subsequent experiments, camera exports and film production. Concurrent workers overlap. Summed worker seconds measure aggregate elapsed work across accepted episodes and cannot give batch wall time.",
+    "Per-trajectory render_percent equals 100 times render_s divided by total_s. The pooled fraction weights episodes by their total duration. Each reported quantile uses linear interpolation across unrounded trajectory values. Component medians need not add to the median total. Readback quantiles use the 14 loaded trays only.",
+    "The four difference estimates lack independent render timers for the accepted pass. The other 52 render intervals are directly recorded. The released archives and tables supply all inputs to this calculation."
+  ]
+}

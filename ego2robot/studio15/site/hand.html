@@ -1,0 +1,56 @@
+<section id="dexterity" class="newtrials" aria-labelledby="dexheading">
+<div class="kicker">Robot transfer &nbsp; / &nbsp; Allegro hand</div>
+<h2 id="dexheading">One grasp, two robot arms</h2>
+<p>Compare the human demonstration with two four-finger hands. Switch cameras at any frame.</p>
+<div class="hand-toolbar">
+  <div class="hand-options" id="dexoptions" role="group" aria-label="Object"></div>
+  <div class="switch" id="dexcamera" role="group" aria-label="Robot camera">
+    <button data-view="ego" aria-pressed="true">Source view</button>
+    <button data-view="wide" aria-pressed="false">Workcell</button>
+    <button data-view="close" aria-pressed="false">Close-up</button>
+  </div>
+</div>
+<div class="hand-task"><strong id="dexgoal"></strong><button id="dexfilm" title="Open this object in the project film"></button></div>
+<div class="hand-deck" id="dexdeck">
+  <div class="hand-views" id="dexviews" aria-busy="true">
+    <figure>
+      <figcaption>Human <span>Demonstration</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dh" aria-label="Human demonstration"></video><canvas aria-hidden="true" hidden></canvas></div>
+      <div id="dphase"></div>
+    </figure>
+    <figure>
+      <figcaption>Franka Panda <span>+ Allegro</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dp" aria-label="Panda with Allegro hand"></video><canvas aria-hidden="true" hidden></canvas></div>
+      <div id="dpn" class="hand-force" aria-label="Panda normal forces in newtons"></div>
+    </figure>
+    <figure>
+      <figcaption>KUKA iiwa 14 <span>+ Allegro</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dk" aria-label="iiwa with Allegro hand"></video><canvas aria-hidden="true" hidden></canvas>
+        <button id="dexinset" hidden aria-pressed="false"><span>Contact</span></button>
+      </div>
+      <div id="dkn" class="hand-force" aria-label="iiwa normal forces in newtons"></div>
+    </figure>
+    <div id="dexdiagnostic" hidden>
+      <span>Same source camera, a different base position and reversed finger contacts.</span>
+      <a id="dexalt" target="_blank" rel="noopener">See alternate iiwa approach ↗</a>
+    </div>
+  </div>
+  <div class="hand-controls">
+    <button id="dexplay" aria-label="Play or pause hand comparison">▶ Play</button>
+    <input id="dexseek" aria-label="Hand replay position" type="range" min="0" value="0" step="1">
+    <output id="dtime" for="dexseek"></output>
+    <select id="dexrate" aria-label="Hand comparison speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+    <button id="dexlift">Go to lift</button>
+    <button id="dexrelease">Release</button>
+  </div>
+</div>
+<div class="hand-feedback" id="dexfeedback" hidden><span role="status" id="dexstatus"></span><button id="dexretry" hidden>Retry</button></div>
+<div class="hand-caption"><p class="small">Simulated normal forces in newtons, sampled at 30 Hz. All three views share a single clock.</p><a href="hand/signals.csv">Joint angles, forces and object states ↓</a></div>
+<div class="hand-study">
+<div><h3>What changes at the wrist?</h3><p>With fixed mounts and timing, mapping jaw width to finger angles passed 13 of 128 motion checks. Fitting the thumb, index and middle fingers to opposing faces raised that count to 45. The die shows where the thumb clears the wrist.</p>
+<a href="assets/grasp_frame.png?v=15"><img src="assets/grasp_frame.png?v=15" alt="The fitted thumb moves from 3.20 mm overlap with the flange to 0.95 mm clearance." loading="lazy"></a></div>
+<div><h3>Can the hand hold the load?</h3><p>We chose a mount for each arm and object, then tested three control settings. Preload helped the fingers hold each free object. A wider span kept all three fingers in contact with the stapler and bottle.</p>
+<table><thead><tr><th>Hand control</th><th>Goal</th><th>Strict</th></tr></thead><tbody><tr><td>No preload</td><td>0/10</td><td>0/10</td></tr><tr><td>Fixed spacing</td><td>10/10</td><td>7/10</td></tr><tr><td>Object-specific spacing</td><td>10/10</td><td>10/10</td></tr></tbody></table>
+<p class="small"><a href="hand/trials.csv">30 contact trials ↓</a> &nbsp; <a href="hand/forces_960hz.npz">960 Hz force traces ↓</a></p></div>
+<button class="pressure-link" data-clip="99">▶ &nbsp; Compare finger pressure in the film <small>01:39</small></button>
+</div></section>

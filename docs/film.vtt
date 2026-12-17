@@ -1,85 +1,81 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.933
-Object-centric robot replay from human video. A bottle turns upright and lands in a basket.
+00:00:00.000 --> 00:00:03.967
+From human video to robot motion.
 
 2
-00:00:06.000 --> 00:00:13.933
-From a video to a robot program. The tray and its contents travel together. Both wrists follow the same tray rotation.
+00:00:04.000 --> 00:00:09.967
+Astra Max reads the event. We fit the objects and simulate contact in MuJoCo.
 
 3
-00:00:14.000 --> 00:00:20.933
-Export the motion and contact states. Independent wrists lost contact in 3 of 14 trials. Coupled rotation kept contact in all 14.
+00:00:10.000 --> 00:00:16.967
+Both wrists follow the same rotation to keep the tray level.
 
 4
-00:00:21.000 --> 00:00:31.933
-Two objects, two release times. The right hand places the tube first. The left hand turns the sponge onto its edge.
+00:00:17.000 --> 00:00:22.967
+The tube lands first. The sponge follows on its edge.
 
 5
-00:00:32.000 --> 00:00:41.933
-Wipe the board. Pick up the eraser, press the felt against the board, sweep once and put the tool down.
+00:00:23.000 --> 00:00:28.967
+One hand holds the bottle while the other releases, resets and twists again.
 
 6
-00:00:42.000 --> 00:00:47.933
-How hard does the eraser press? Quarter-speed close-up. The trace measures simulated force normal to the board.
+00:00:29.000 --> 00:00:34.967
+The robot releases the handle before reaching for the block.
 
 7
-00:00:48.000 --> 00:00:57.933
-Open the drawer and stow the block. The gripper pulls along the rail, releases the handle and returns for the block.
+00:00:35.000 --> 00:00:40.967
+The eraser slides 103 mm across the board. Simulated normal force peaks at 3.62 N.
 
 8
-00:00:58.000 --> 00:01:04.933
-Brace the bottle and turn the cap. One arm holds the bottle while the other releases, regrips and lifts the cap.
+00:00:41.000 --> 00:00:45.967
+Industrial footage supplies the tool axis and contact sequence.
 
 9
-00:01:05.000 --> 00:01:10.933
-Guide the tool along the bore. Six industrial clips describe a continuous operation with two loaded passes.
+00:00:46.000 --> 00:00:49.967
+A YouCook2 demonstration drives a whisk through 144 simulated particles.
 
 10
-00:01:11.000 --> 00:01:16.933
-Recover a stirring motion. A YouCook2 excerpt supplies the motion. The whisk moves simulated particles around the bowl.
+00:00:50.000 --> 00:00:54.967
+The TurtleBot3 follows a 6.91 m route from Project Aria.
 
 11
-00:01:17.000 --> 00:01:24.933
-Transfer the task to another arm. Moving the iiwa mount back 200 mm raised strict passes from 4 to 15 across 16 bottle trials.
+00:00:55.000 --> 00:01:02.967
+A Ridgeback carries a Panda arm and a tray. Three pickup events map to three placements.
 
 12
-00:01:25.000 --> 00:01:32.933
-Measure the replay. Median object-center error fell from 11.11% to 4.98% of the image diagonal.
+00:01:03.000 --> 00:01:07.967
+Moving the iiwa base back 200 mm raised strict passes from 4 to 15 of 16 bottle trials.
 
 13
-00:01:33.000 --> 00:01:41.200
-Place the studded block in the bowl. Grasp opposite faces of the block, clear the rim and release it inside the bowl.
+00:01:08.000 --> 00:01:13.967
+A tripod grasp carries the studded block into a bowl.
 
 14
-00:01:41.267 --> 00:01:49.467
-Select the large green die. The yellow plate marks the destination among several nearby dice.
+00:01:14.000 --> 00:01:19.967
+The hand clears nearby toys and releases the die onto the yellow plate.
 
 15
-00:01:49.533 --> 00:01:57.733
-Put the stapler in the organizer. Carry the black stapler clear of the desktop and lower it into the tray.
+00:01:20.000 --> 00:01:25.967
+The wrist turns the stapler parallel to the long edge.
 
 16
-00:01:57.800 --> 00:02:06.000
-Return the tape measure to its case. Lift the tape measure over the front edge and set it down inside the open case.
+00:01:26.000 --> 00:01:31.967
+The tape measure turns to fit in the open compartment.
 
 17
-00:02:06.067 --> 00:02:15.467
-Stand the green bottle upright. Rotate the bottle onto its base before opening the gripper.
+00:01:32.000 --> 00:01:38.967
+The thumb opposes two fingers as the hand turns the bottle onto its base.
 
 18
-00:02:15.533 --> 00:02:23.733
-Pick up a die with three fingers. Without preload, the hands lifted 0 of 10 loads. With fitted spacing and preload, they lifted all 10.
+00:01:39.000 --> 00:01:43.967
+Without preload the die stays on the table. With preload the hand lifts it and reaches the plate.
 
 19
-00:02:23.800 --> 00:02:33.200
-Turn a bottle without losing contact. Three fingers stayed in contact through 40,714 carry steps across five objects and two arms.
+00:01:44.000 --> 00:01:49.967
+Image error fell from 11.11% to 4.98%. Replanning for known offsets passed 130 of 145 paired trials.
 
 20
-00:02:33.267 --> 00:02:41.200
-How many trials passed? Local fitting raised strict passes from 31 to 34 of 35. Replanning for known offsets raised them from 71 to 130 of 145.
-
-21
-00:02:41.267 --> 00:02:47.933
-Ego2Robot. Browse the paired videos, robot trajectories and evaluation data at spencerjlsun.github.io/ego2robot-sim.
+00:01:50.000 --> 00:01:53.967
+Explore 64 trajectories and 23,056 robot frames at spencerjlsun.github.io/ego2robot-sim.

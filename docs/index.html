@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ego2Robot · Object-centric robot replay from human video</title>
-<meta name="description" content="Explore 64 synchronized robot replays with source and workcell cameras, downloadable motion and five controlled studies by Jianli Sun."><meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/cover.jpg"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=14"></head>
+<meta name="description" content="Explore 64 robot replays, two arms with four-finger hands, three synchronized camera views and five controlled studies by Jianli Sun."><meta property="og:image" content="https://spencerjlsun.github.io/ego2robot-sim/assets/cover.jpg"><meta name="theme-color" content="#fafaf6"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css?v=15"></head>
 <body><header><div class="wrap row"><a href="./" class="mark"><img src="mark.svg" width="33" alt="">Ego2Robot</a><nav><a href="#library">Demos</a><a href="#method">Method</a><a href="#study">Experiments</a><a href="#dexterity">Hands</a><a href="#data">Data</a></nav><a class="git" href="https://github.com/spencerjlsun/ego2robot-sim">GitHub ↗</a></div></header>
 <main><div class="wrap">
 <section class="hero"><div><div class="kicker">Robot learning &nbsp; / &nbsp; Human demonstrations</div><h1>Ego<span>2</span>Robot</h1><p class="lead">Object-centric robot replay from human video</p><p class="by"><b>Jianli Sun</b> <span>Institute of Automation, Chinese Academy of Science</span></p></div>
-<div class="actions"><button id="watch" class="solid">▶ &nbsp; Watch film <small>02:48</small></button><a class="button" href="Ego2Robot_Paper.pdf?v=14">Read paper ↗</a></div></section>
-<div class="chapters"><span>Film chapters</span><button data-clip="32"><b>00:32</b> Board wipe</button><button data-clip="93"><b>01:33</b> Five objects</button><button data-clip="135.54"><b>02:15</b> Dexterous hands</button></div>
+<div class="actions"><button id="watch" class="solid">▶ &nbsp; Watch film <small>01:54</small></button><a class="button" href="Ego2Robot_Paper.pdf?v=15">Read paper ↗</a></div></section>
+<div class="chapters"><span>Film chapters</span><button data-clip="10"><b>00:10</b> Dual arms</button><button data-clip="35"><b>00:35</b> Board wipe</button><button data-clip="55"><b>00:55</b> Mobile grasp</button><button data-clip="68"><b>01:08</b> Dexterous hands</button><a href="#dexterity">Compare hands ↓</a></div>
 <section id="viewer"><div class="row viewbar"><div><span class="kicker" id="ordinal"></span><h2 id="title"></h2></div><div class="switch"><button id="sourceView" aria-pressed="true">Source view</button><button id="wideView" aria-pressed="false">Workcell</button><button id="other" hidden>iiwa</button></div></div>
 <div class="pair"><div class="screen"><video muted playsinline id="human" preload="metadata"></video><div id="embed" hidden><div id="yt"></div></div><span class="tag" id="leftTitle">Human video</span></div><div class="screen"><video id="bot" muted playsinline preload="metadata"></video><span class="tag" id="rightTitle">Dual Panda</span></div></div>
 <div class="controls"><button id="play" aria-label="Play or pause" title="Play / pause">▶</button><span id="time"></span><input aria-label="Robot frame" type="range" id="seek" min="0" max="100" step="1" value="0"><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><button id="prev" aria-label="Previous episode">←</button><button id="next" aria-label="Next episode">→</button><button id="expand" aria-label="Full screen">⛶</button></div>
@@ -17,36 +17,87 @@
 <section id="method"><div class="wrap"><div class="kicker">02 &nbsp; / &nbsp; Method</div><h2>Reconstruct the interaction.</h2><p class="sub">A changing camera can make a stationary object look mobile. Ego2Robot anchors the task to its support surface and follows the physical change the person produces.</p>
 <div class="steps"><article><img src="assets/observe.webp" alt="Three moments from a human demonstration"><h3>Read the video</h3><p>OpenCV locates shot changes. Astra Max proposes the moving bodies, grasp order and destination. We select a continuous interval with an observable outcome.</p></article><article><img src="assets/fit.webp" alt="Calibrated hand positions and the destination"><h3>Fit the active geometry</h3><p>Fit landmarks on the work surface. Reuse the static surroundings as an image layer and model the objects that carry load or constrain the motion.</p></article><article><img src="assets/verify.webp" alt="Two Panda arms holding a tray in MuJoCo"><h3>Replay and check</h3><p>Solve for the wrists and fingers. MuJoCo evaluates contact at 960 Hz. A failed grip, unstable release or image mismatch directs the next revision.</p></article></div>
 <div class="refarea"><div><strong>64.77%</strong><span>of the image retained</span></div><p>Across 53 tabletop trajectories, about two thirds of each registered view comes directly from the photograph. We exclude foreground objects, repaired areas and added shadows, then weight each trajectory equally. <a href="photographic_area.csv">See the measurements ↗</a></p></div>
-<details class="schematic"><summary>See the full pipeline and output formats</summary><a href="assets/method.png?v=14" target="_blank" rel="noopener"><img loading="lazy" src="assets/method.png?v=14" alt="Public ego footage, head-camera recordings and internet clips become reviewed object programs. Photographic context and contact geometry are combined with a kinematic solution. A contact simulation checks the resulting trajectory before export."></a><p>Every sample links the source frame to the robot joints, gripper width, tool pose, object pose and measured contacts. Select the diagram to enlarge it.</p></details>
+<details class="schematic"><summary>See the full pipeline and output formats</summary><a href="assets/method.png?v=15" target="_blank" rel="noopener"><img loading="lazy" src="assets/method.png?v=15" alt="Public ego footage, head-camera recordings and internet clips become reviewed object programs. Photographic context and contact geometry are combined with a kinematic solution. A contact simulation checks the resulting trajectory before export."></a><p>Every sample links the source frame to the robot joints, gripper width, tool pose, object pose and measured contacts. Select the diagram to enlarge it.</p></details>
 <div class="numbers"><div><strong>140</strong>candidate clips</div><div><strong>64</strong>verified trajectories</div><div><strong>37,550</strong>arm samples</div><div><strong>23,056</strong>robot frames</div></div></div></section>
 <div class="wrap"><section id="study" class="block"><div class="kicker">03 &nbsp; / &nbsp; Five studies</div><h2>What changes the outcome?</h2>
 <div class="studygrid"><div id="studies"></div><figure><img id="plot" alt=""><figcaption id="legend"></figcaption></figure></div>
-<section id="dexterity" class="newtrials">
+<section id="dexterity" class="newtrials" aria-labelledby="dexheading">
 <div class="kicker">Robot transfer &nbsp; / &nbsp; Allegro hand</div>
-<h2>One object, two robot arms</h2>
-<p>Follow the human demonstration alongside two four-finger hands. Both robots use the same object clock. Choose a task or scrub the recording to compare the contacts on the Panda and the iiwa.</p>
-<div class="hand-options" id="dexoptions" aria-label="Demonstration"></div>
-<div class="hand-views">
-<figure><figcaption>Human demonstration</figcaption><video muted playsinline preload="metadata" id="dh" aria-label="Human demonstration"></video><div id="dphase"></div></figure>
-<figure><figcaption>Franka Panda <span>+ Allegro</span></figcaption><video muted playsinline preload="metadata" id="dp" aria-label="Panda with Allegro hand"></video><div id="dpn"></div></figure>
-<figure><figcaption>KUKA iiwa 14 <span>+ Allegro</span></figcaption><video muted playsinline preload="metadata" id="dk" aria-label="iiwa with Allegro hand"></video><div id="dkn"></div></figure>
+<h2 id="dexheading">One grasp, two robot arms</h2>
+<p>Compare the human demonstration with two four-finger hands. Switch cameras at any frame.</p>
+<div class="hand-toolbar">
+  <div class="hand-options" id="dexoptions" role="group" aria-label="Object"></div>
+  <div class="switch" id="dexcamera" role="group" aria-label="Robot camera">
+    <button data-view="ego" aria-pressed="true">Source view</button>
+    <button data-view="wide" aria-pressed="false">Workcell</button>
+    <button data-view="close" aria-pressed="false">Close-up</button>
+  </div>
 </div>
-<div class="hand-controls"><button id="dexplay" class="solid" aria-label="Play or pause hand comparison">▶ Play</button><input id="dexseek" aria-label="Hand replay position" type="range" min="0" value="0" step="1"><output id="dtime"></output><button id="dexlift">Go to lift</button></div>
-<p class="small">The readouts show simulated thumb, index and middle finger forces in newtons. <a href="hand/signals.csv">Download joint angles, forces and object states ↓</a></p>
+<div class="hand-task"><strong id="dexgoal"></strong><button id="dexfilm" title="Open this object in the project film"></button></div>
+<div class="hand-deck" id="dexdeck">
+  <div class="hand-views" id="dexviews" aria-busy="true">
+    <figure>
+      <figcaption>Human <span>Demonstration</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dh" aria-label="Human demonstration"></video><canvas aria-hidden="true" hidden></canvas></div>
+      <div id="dphase"></div>
+    </figure>
+    <figure>
+      <figcaption>Franka Panda <span>+ Allegro</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dp" aria-label="Panda with Allegro hand"></video><canvas aria-hidden="true" hidden></canvas></div>
+      <div id="dpn" class="hand-force" aria-label="Panda normal forces in newtons"></div>
+    </figure>
+    <figure>
+      <figcaption>KUKA iiwa 14 <span>+ Allegro</span></figcaption>
+      <div class="hand-screen"><video muted playsinline preload="auto" id="dk" aria-label="iiwa with Allegro hand"></video><canvas aria-hidden="true" hidden></canvas>
+        <button id="dexinset" hidden aria-pressed="false"><span>Contact</span></button>
+      </div>
+      <div id="dkn" class="hand-force" aria-label="iiwa normal forces in newtons"></div>
+    </figure>
+    <div id="dexdiagnostic" hidden>
+      <span>Same source camera, a different base position and reversed finger contacts.</span>
+      <a id="dexalt" target="_blank" rel="noopener">See alternate iiwa approach ↗</a>
+    </div>
+  </div>
+  <div class="hand-controls">
+    <button id="dexplay" aria-label="Play or pause hand comparison">▶ Play</button>
+    <input id="dexseek" aria-label="Hand replay position" type="range" min="0" value="0" step="1">
+    <output id="dtime" for="dexseek"></output>
+    <select id="dexrate" aria-label="Hand comparison speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+    <button id="dexlift">Go to lift</button>
+    <button id="dexrelease">Release</button>
+  </div>
+</div>
+<div class="hand-feedback" id="dexfeedback" hidden><span role="status" id="dexstatus"></span><button id="dexretry" hidden>Retry</button></div>
+<div class="hand-caption"><p class="small">Simulated normal forces in newtons, sampled at 30 Hz. All three views share a single clock.</p><a href="hand/signals.csv">Joint angles, forces and object states ↓</a></div>
 <div class="hand-study">
-<div><h3>What changes at the wrist?</h3><p>With the original mount and timing, a direct width mapping passed 13 of 128 motion checks. Fitting the three fingertips raised that count to 45. The die example shows where the thumb clears the wrist.</p>
-<a href="assets/grasp_frame.png"><img src="assets/grasp_frame.png" alt="The fitted thumb moves from 3.20 mm overlap with the flange to 0.95 mm clearance." loading="lazy"></a></div>
-<div><h3>Can the hand hold the load?</h3><p>For the five objects above, we chose a mount for each arm and task. Each object moves freely under contact. Widening the finger spacing for the stapler and bottle kept all three fingers loaded through transport.</p>
+<div><h3>What changes at the wrist?</h3><p>With fixed mounts and timing, mapping jaw width to finger angles passed 13 of 128 motion checks. Fitting the thumb, index and middle fingers to opposing faces raised that count to 45. The die shows where the thumb clears the wrist.</p>
+<a href="assets/grasp_frame.png?v=15"><img src="assets/grasp_frame.png?v=15" alt="The fitted thumb moves from 3.20 mm overlap with the flange to 0.95 mm clearance." loading="lazy"></a></div>
+<div><h3>Can the hand hold the load?</h3><p>We chose a mount for each arm and object, then tested three control settings. Preload helped the fingers hold each free object. A wider span kept all three fingers in contact with the stapler and bottle.</p>
 <table><thead><tr><th>Hand control</th><th>Goal</th><th>Strict</th></tr></thead><tbody><tr><td>No preload</td><td>0/10</td><td>0/10</td></tr><tr><td>Fixed spacing</td><td>10/10</td><td>7/10</td></tr><tr><td>Object-specific spacing</td><td>10/10</td><td>10/10</td></tr></tbody></table>
 <p class="small"><a href="hand/trials.csv">30 contact trials ↓</a> &nbsp; <a href="hand/forces_960hz.npz">960 Hz force traces ↓</a></p></div>
+<button class="pressure-link" data-clip="99">▶ &nbsp; Compare finger pressure in the film <small>01:39</small></button>
 </div></section>
 
-<article class="newtrials" id="additional"><div class="kicker">Ego5 &nbsp; / &nbsp; Single-object tasks</div><h2>Five objects, five new recordings</h2><p>The hand must clear a case lid, follow the edge of a tray or turn a bottle upright. We tested each conversion with the same Panda gripper. All five objects settled on their intended support. The largest measured slip during transport was 1.00 mm in the gripper frame.</p><a href="assets/extension.png?v=14" target="_blank" rel="noopener"><img loading="lazy" src="assets/extension.png?v=14" alt="Source video, registered robot replay and final workcell state for a brick, die, stapler, tape measure and bottle."></a>
+<article class="newtrials" id="additional"><div class="kicker">Ego5 &nbsp; / &nbsp; Single-object tasks</div><h2>Five objects, five new recordings</h2><p>The hand must clear a case lid, follow the edge of a tray or turn a bottle upright. We tested each conversion with the same Panda gripper. All five objects settled on their intended support. The largest measured slip during transport was 1.00 mm in the gripper frame.</p><a href="assets/extension.png?v=15" target="_blank" rel="noopener"><img loading="lazy" src="assets/extension.png?v=15" alt="Source video, registered robot replay and final workcell state for a brick, die, stapler, tape measure and bottle."></a>
 <div class="newnav" id="quick"></div><p class="small">The five additional videos contribute 1,276 robot frames. Each simulation runs at 960 Hz. All five studies include these recordings. They contribute 280 visible pairs and 150 perturbation trials. <a href="supplement.csv">Inspect nominal results ↗</a></p></article>
-<div class="callout"><h3>Generation time and API cost</h3><div id="cost"></div><a href="usage.json">Generation ledger ↗</a></div>
-<details id="mobile"><summary>Earlier mobile benchmarks · navigation and manipulation</summary><p>Two archived demonstrations from the separate mobile protocol. The base traces and camera checks were recomputed alongside this study.</p><div id="archive"></div></details></section>
+<div class="callout" id="production">
+  <div class="production-summary">
+    <h3>Generation time and API cost</h3>
+    <div class="production-metrics">
+      <div><strong>31.13 s</strong><span>Median solve and render</span></div>
+      <div><strong>$13.97</strong><span>Estimated API total</span></div>
+    </div>
+    <div id="cost"></div>
+    <div class="production-links"><a href="usage.json">Generation ledger ↗</a><a href="conversion_time.csv">Conversion times ↓</a><a href="conversion_stages.csv">Stage data ↓</a></div>
+  </div>
+  <figure>
+    <a href="assets/timing.png?v=15" target="_blank" rel="noopener"><img loading="lazy" src="assets/timing.png?v=15" alt="Time to solve and render each of 56 newly generated trajectories, grouped by task."></a>
+    <figcaption>Each dot represents one new trajectory. Orange marks show group medians. Image production took 88.89% of local time at the median. The eight reference and archive replays are excluded.</figcaption>
+  </figure>
+</div>
+<details id="mobile"><summary>Mobile robots · navigation and manipulation</summary><p>Follow a TurtleBot3 around a coffee table and a Ridgeback carrying a Panda between tables. Play any view to synchronize the human recording, robot camera and workcell overview.</p><div id="archive"></div></details></section>
 <section id="data" class="block"><div class="kicker">04 &nbsp; / &nbsp; Data and code</div><h2>Inspect the evidence</h2><div class="resources">
-<a href="Ego2Robot_Paper.pdf?v=14"><strong>Paper ↗</strong><span>Method, figures and experiments</span></a>
+<a href="Ego2Robot_Paper.pdf?v=15"><strong>Paper ↗</strong><span>Method, figures and experiments</span></a>
 <a href="Motion.zip"><strong>Original motion data ↓</strong><span>59 scenes, trajectories and checks</span></a>
 <a href="Ego5.zip"><strong>Ego5 motion data ↓</strong><span>MuJoCo, motion states, proposals and verifier</span></a>
 <a href="episodes.csv"><strong>All 64 replays ↓</strong><span>Source clocks, viewpoints and motion files</span></a>
@@ -60,5 +111,5 @@
 <a href="citation.bib"><strong>Cite the work ↓</strong><span>BibTeX entry</span></a></div>
 <p class="small">The gallery contains 56 new reconstructions and eight verified replays. Six industrial clips form a single continuous operation. Two YouCook2 videos yield three shots. Each source retains its original terms. <a href="credits.html">Footage and model credits ↗</a></p>
 </section><footer class="row"><strong>Ego2Robot</strong><span>Jianli Sun · Institute of Automation, Chinese Academy of Science</span><a href="#">Back to top ↑</a></footer></div></main>
-<dialog id="movie"><div class="row"><strong>Ego2Robot &nbsp; / &nbsp; Project film</strong><button id="close" aria-label="Close film">×</button></div><video playsinline controls src="film.mp4?v=14" preload="none" id="film"><track kind="descriptions" src="film.vtt" srclang="en" label="English"></video></dialog>
-<script src="cases.js?v=14"></script><script src="results.js?v=14"></script><script src="site.js?v=14"></script><script src="hand.js?v=14"></script></body></html>
+<dialog id="movie"><div class="row"><strong>Ego2Robot &nbsp; / &nbsp; Project film</strong><button id="close" aria-label="Close film">×</button></div><video playsinline controls src="film.mp4?v=15" preload="none" id="film"><track kind="descriptions" src="film.vtt?v=15" srclang="en" label="English"></video></dialog>
+<script src="cases.js?v=15"></script><script src="results.js?v=15"></script><script src="site.js?v=15"></script><script src="hand.js?v=15"></script></body></html>

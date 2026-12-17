@@ -3,293 +3,430 @@
     "title": "Ego2Robot",
     "kind": "intro",
     "frame": 0,
-    "episode": "hoyer_reorient-03060",
+    "episode": "fruit",
     "at": 0.0,
-    "speed": 1.0,
-    "first_frame": 55,
-    "last_frame": 234,
-    "cameras": [
-      "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "From a video to a robot program",
-    "kind": "method",
-    "frame": 180,
-    "episode": "hoyer_tray-03690",
-    "at": 6.0,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 239,
-    "cameras": [
-      "human",
-      "ego",
-      "wide"
-    ]
-  },
-  {
-    "title": "Export the motion and contact states",
-    "kind": "motion",
-    "frame": 420,
-    "episode": "hoyer_tray-03300",
-    "at": 14.0,
-    "speed": 1.0,
-    "first_frame": 15,
-    "last_frame": 224,
-    "cameras": [
-      "ego",
-      "wide"
-    ]
-  },
-  {
-    "title": "Two objects, two release times",
-    "kind": "pair",
-    "frame": 630,
-    "episode": "hoyer_pick-03810",
-    "at": 21.0,
-    "speed": 1.0,
+    "duration": 4,
     "first_frame": 34,
-    "last_frame": 363,
-    "cameras": [
-      "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "Wipe the board",
-    "kind": "pair",
-    "frame": 960,
-    "episode": "erase",
-    "at": 32.0,
+    "last_frame": 153,
     "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 296,
     "cameras": [
       "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "How hard does the eraser press?",
-    "kind": "stroke",
-    "frame": 1260,
-    "episode": "erase",
-    "at": 42.0,
-    "speed": 0.25,
-    "first_frame": 137,
-    "last_frame": 181,
-    "cameras": [
-      "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "Open the drawer and stow the block",
-    "kind": "pair",
-    "frame": 1440,
-    "episode": "drawer",
-    "at": 48.0,
-    "speed": 1.0,
-    "first_frame": 14,
-    "last_frame": 313,
-    "cameras": [
-      "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "Brace the bottle and turn the cap",
-    "kind": "pair",
-    "frame": 1740,
-    "episode": "tallcap",
-    "at": 58.0,
-    "speed": 1.0,
-    "first_frame": 364,
-    "last_frame": 573,
-    "cameras": [
-      "human",
-      "ego"
-    ]
-  },
-  {
-    "title": "Guide the tool along the bore",
-    "kind": "pair",
-    "frame": 1950,
-    "episode": "polish",
-    "at": 65.0,
-    "speed": 1.0,
-    "first_frame": 275,
-    "last_frame": 364,
-    "cameras": [
-      "human",
+      "ego",
       "wide"
-    ]
+    ],
+    "media": {
+      "human": "media/fruit/human.mp4",
+      "ego": "media/fruit/ego.mp4",
+      "wide": "media/fruit/wide.mp4"
+    }
+  },
+  {
+    "title": "One video, one robot program",
+    "kind": "method",
+    "frame": 120,
+    "episode": "hoyer_reorient-03060",
+    "at": 4.0,
+    "duration": 6,
+    "first_frame": 45,
+    "last_frame": 259,
+    "speed": 1.2,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ],
+    "media": {
+      "human": "media/hoyer_reorient-03060/human.mp4",
+      "ego": "media/hoyer_reorient-03060/ego.mp4",
+      "wide": "media/hoyer_reorient-03060/wide.mp4"
+    }
+  },
+  {
+    "title": "Two hands, one rigid tray",
+    "kind": "tray",
+    "frame": 300,
+    "episode": "hoyer_tray-03690",
+    "at": 10.0,
+    "duration": 7,
+    "first_frame": 19,
+    "last_frame": 228,
+    "speed": 1.0,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ],
+    "media": {
+      "human": "media/hoyer_tray-03690/human.mp4",
+      "ego": "media/hoyer_tray-03690/ego.mp4",
+      "wide": "media/hoyer_tray-03690/wide.mp4"
+    }
+  },
+  {
+    "title": "Release the tube before the sponge",
+    "kind": "pack",
+    "frame": 510,
+    "episode": "hoyer_pick-03810",
+    "at": 17.0,
+    "duration": 6,
+    "first_frame": 43,
+    "last_frame": 311,
+    "speed": 1.5,
+    "cameras": [
+      "human",
+      "ego"
+    ],
+    "media": {
+      "human": "media/hoyer_pick-03810/human.mp4",
+      "ego": "media/hoyer_pick-03810/ego.mp4"
+    }
+  },
+  {
+    "title": "Regrasp before the next turn",
+    "kind": "cap",
+    "frame": 690,
+    "episode": "redcap",
+    "at": 23.0,
+    "duration": 6,
+    "first_frame": 77,
+    "last_frame": 345,
+    "speed": 1.5,
+    "cameras": [
+      "human",
+      "ego"
+    ],
+    "media": {
+      "human": "media/redcap/human.mp4",
+      "ego": "media/redcap/ego.mp4"
+    }
+  },
+  {
+    "title": "Follow the rail, then stow the block",
+    "kind": "drawer",
+    "frame": 870,
+    "episode": "drawer",
+    "at": 29.0,
+    "duration": 6,
+    "first_frame": 34,
+    "last_frame": 302,
+    "speed": 1.5,
+    "cameras": [
+      "human",
+      "ego"
+    ],
+    "media": {
+      "human": "media/drawer/human.mp4",
+      "ego": "media/drawer/ego.mp4"
+    }
+  },
+  {
+    "title": "Control pressure through a wipe",
+    "kind": "board",
+    "frame": 1050,
+    "episode": "erase",
+    "at": 35.0,
+    "duration": 6,
+    "first_frame": 49,
+    "last_frame": 228,
+    "speed": 1.0,
+    "cameras": [
+      "human",
+      "ego"
+    ],
+    "media": {
+      "human": "media/erase/human.mp4",
+      "ego": "media/erase/ego.mp4"
+    }
+  },
+  {
+    "title": "Guide a tool inside a bore",
+    "kind": "polish",
+    "frame": 1230,
+    "episode": "polish",
+    "at": 41.0,
+    "duration": 5,
+    "first_frame": 491,
+    "last_frame": 602,
+    "speed": 1.5,
+    "cameras": [
+      "human",
+      "ego"
+    ],
+    "media": {
+      "human": "media/polish/human.mp4",
+      "ego": "media/polish/ego.mp4"
+    }
   },
   {
     "title": "Recover a stirring motion",
-    "kind": "pair",
-    "frame": 2130,
-    "episode": "batter_out",
-    "at": 71.0,
-    "speed": 1.0,
-    "first_frame": 103,
-    "last_frame": 282,
+    "kind": "kitchen",
+    "frame": 1380,
+    "episode": "eggs",
+    "at": 46.0,
+    "duration": 4,
+    "first_frame": 184,
+    "last_frame": 320,
+    "speed": 1.15,
     "cameras": [
       "ego",
       "wide"
+    ],
+    "media": {
+      "ego": "media/eggs/ego.mp4",
+      "wide": "media/eggs/wide.mp4"
+    }
+  },
+  {
+    "title": "Navigate around a coffee table",
+    "kind": "nav",
+    "frame": 1500,
+    "episode": "nav",
+    "at": 50.0,
+    "duration": 5,
+    "first_frame": 215,
+    "last_frame": 438,
+    "speed": 3,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ],
+    "media": {
+      "human": "v6/nav-human.mp4",
+      "ego": "v6/nav-ego.mp4",
+      "wide": "v6/nav-wide.mp4"
+    }
+  },
+  {
+    "title": "Move between tables and collect glasses",
+    "kind": "pick",
+    "frame": 1650,
+    "episode": "pick",
+    "at": 55.0,
+    "duration": 8,
+    "first_frame": 131,
+    "last_frame": 688,
+    "speed": 2,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ],
+    "media": {
+      "human": "v6/pick-human.mp4",
+      "ego": "v6/pick-ego.mp4",
+      "wide": "v6/pick-wide.mp4"
+    },
+    "ranges": [
+      [
+        131,
+        190
+      ],
+      [
+        271,
+        315
+      ],
+      [
+        387,
+        461
+      ],
+      [
+        573,
+        617
+      ],
+      [
+        674,
+        688
+      ]
     ]
   },
   {
-    "title": "Transfer the task to another arm",
-    "kind": "pair",
-    "frame": 2310,
+    "title": "Change arms, keep the goal",
+    "kind": "swap",
+    "frame": 1890,
     "episode": "hoyer_reorient-03060",
-    "at": 77.0,
+    "at": 63.0,
+    "duration": 5,
+    "first_frame": 108,
+    "last_frame": 257,
     "speed": 1.0,
-    "first_frame": 26,
-    "last_frame": 265,
     "cameras": [
       "wide",
       "iiwa"
-    ]
+    ],
+    "media": {
+      "wide": "media/hoyer_reorient-03060/wide.mp4",
+      "iiwa": "media/hoyer_reorient-03060/iiwa.mp4"
+    }
   },
   {
-    "title": "Measure the replay",
-    "kind": "evidence",
-    "frame": 2550,
-    "episode": "hoyer_pick-02340",
-    "at": 85.0,
-    "speed": 1.0,
-    "first_frame": 97,
-    "last_frame": 336,
-    "cameras": [
-      "ego",
-      "wide"
-    ]
-  },
-  {
-    "title": "Place the studded block in the bowl",
-    "kind": "pair",
-    "frame": 2790,
+    "title": "Lift a block over the rim",
+    "kind": "hand",
+    "frame": 2040,
     "episode": "block-27082",
-    "at": 93.0,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 247,
+    "at": 68.0,
+    "duration": 6,
+    "first_frame": 27,
+    "last_frame": 206,
+    "speed": 1,
     "cameras": [
       "human",
-      "ego"
-    ]
+      "hand_ego",
+      "hand_wide",
+      "contact"
+    ],
+    "media": {
+      "human": "media/block-27082/human.mp4",
+      "hand_ego": "hand/iiwa_block-27082_ego.mp4",
+      "hand_wide": "hand/iiwa_block-27082_wide.mp4",
+      "contact": "hand/iiwa_block-27082.mp4"
+    },
+    "arm": "iiwa"
   },
   {
     "title": "Select the large green die",
-    "kind": "pair",
-    "frame": 3038,
+    "kind": "hand",
+    "frame": 2220,
     "episode": "dice-15494",
-    "at": 101.267,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 247,
+    "at": 74.0,
+    "duration": 6,
+    "first_frame": 28,
+    "last_frame": 207,
+    "speed": 1,
     "cameras": [
       "human",
-      "ego"
-    ]
+      "hand_ego",
+      "hand_wide",
+      "contact"
+    ],
+    "media": {
+      "human": "media/dice-15494/human.mp4",
+      "hand_ego": "hand/panda_dice-15494_ego.mp4",
+      "hand_wide": "hand/panda_dice-15494_wide.mp4",
+      "contact": "hand/panda_dice-15494.mp4"
+    },
+    "arm": "panda"
   },
   {
-    "title": "Put the stapler in the organizer",
-    "kind": "pair",
-    "frame": 3286,
+    "title": "Align the stapler with the tray",
+    "kind": "hand",
+    "frame": 2400,
     "episode": "stapler-8135",
-    "at": 109.533,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 247,
+    "at": 80.0,
+    "duration": 6,
+    "first_frame": 26,
+    "last_frame": 205,
+    "speed": 1,
     "cameras": [
       "human",
-      "ego"
-    ]
+      "hand_ego",
+      "hand_wide",
+      "contact"
+    ],
+    "media": {
+      "human": "media/stapler-8135/human.mp4",
+      "hand_ego": "hand/panda_stapler-8135_ego.mp4",
+      "hand_wide": "hand/panda_stapler-8135_wide.mp4",
+      "contact": "hand/panda_stapler-8135.mp4"
+    },
+    "arm": "panda"
   },
   {
-    "title": "Return the tape measure to its case",
-    "kind": "pair",
-    "frame": 3534,
+    "title": "Clear the lid of the case",
+    "kind": "hand",
+    "frame": 2580,
     "episode": "tape_measure-15517",
-    "at": 117.8,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 247,
+    "at": 86.0,
+    "duration": 6,
+    "first_frame": 29,
+    "last_frame": 208,
+    "speed": 1,
     "cameras": [
       "human",
-      "ego"
-    ]
+      "hand_ego",
+      "hand_wide",
+      "contact"
+    ],
+    "media": {
+      "human": "media/tape_measure-15517/human.mp4",
+      "hand_ego": "hand/panda_tape_measure-15517_ego.mp4",
+      "hand_wide": "hand/panda_tape_measure-15517_wide.mp4",
+      "contact": "hand/panda_tape_measure-15517.mp4"
+    },
+    "arm": "panda"
   },
   {
-    "title": "Stand the green bottle upright",
-    "kind": "pair",
-    "frame": 3782,
-    "episode": "suz_011",
-    "at": 126.067,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 283,
-    "cameras": [
-      "human",
-      "ego",
-      "wide"
-    ]
-  },
-  {
-    "title": "Pick up a die with three fingers",
+    "title": "Stand the bottle upright",
     "kind": "hand",
-    "frame": 4066,
+    "frame": 2760,
+    "episode": "suz_011",
+    "at": 92.0,
+    "duration": 7,
+    "first_frame": 26,
+    "last_frame": 235,
+    "speed": 1,
+    "cameras": [
+      "human",
+      "hand_ego",
+      "hand_wide",
+      "contact"
+    ],
+    "media": {
+      "human": "media/suz_011/human.mp4",
+      "hand_ego": "hand/iiwa_suz_011_ego.mp4",
+      "hand_wide": "hand/iiwa_suz_011_wide.mp4",
+      "contact": "hand/iiwa_suz_011.mp4"
+    },
+    "arm": "iiwa"
+  },
+  {
+    "title": "Why finger pressure matters",
+    "kind": "compare",
+    "frame": 2970,
     "episode": "dice-15494",
-    "at": 135.533,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 247,
+    "at": 99.0,
+    "duration": 5,
+    "first_frame": 27,
+    "last_frame": 176,
+    "speed": 1,
     "cameras": [
-      "human",
-      "panda"
-    ]
+      "no_preload",
+      "tripod"
+    ],
+    "media": {
+      "no_preload": "hand/panda_dice-15494_no_preload.mp4",
+      "tripod": "hand/panda_dice-15494.mp4"
+    },
+    "arm": "panda"
   },
   {
-    "title": "Turn a bottle without losing contact",
-    "kind": "hand",
-    "frame": 4314,
-    "episode": "suz_011",
-    "at": 143.8,
-    "speed": 1.0,
-    "first_frame": 0,
-    "last_frame": 283,
-    "cameras": [
-      "human",
-      "iiwa"
-    ]
-  },
-  {
-    "title": "How many trials passed?",
-    "kind": "summary",
-    "frame": 4598,
+    "title": "What changed in the replay?",
+    "kind": "results",
+    "frame": 3120,
     "episode": null,
-    "at": 153.267,
-    "speed": 1.0,
+    "at": 104.0,
+    "duration": 6,
     "first_frame": null,
     "last_frame": null,
-    "cameras": []
+    "speed": 1.0,
+    "cameras": [],
+    "media": {}
   },
   {
     "title": "Data and code",
     "kind": "end",
-    "frame": 4838,
-    "episode": "hoyer_tray-03690",
-    "at": 161.267,
+    "frame": 3300,
+    "episode": "hoyer_tray-03300",
+    "at": 110.0,
+    "duration": 4,
+    "first_frame": 91,
+    "last_frame": 210,
     "speed": 1.0,
-    "first_frame": 36,
-    "last_frame": 237,
     "cameras": [
-      "ego",
       "wide"
-    ]
+    ],
+    "media": {
+      "wide": "media/hoyer_tray-03300/wide.mp4"
+    }
   }
 ]

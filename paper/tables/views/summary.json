@@ -1,0 +1,283 @@
+{
+  "primary_hand_videos": 30,
+  "primary_frames": 7656,
+  "simulation_states": 2552,
+  "sources": 5,
+  "diagnostics": 2,
+  "no_preload": 1,
+  "visible_any_px": 1993,
+  "visible_1200_px": 1631,
+  "definitions": [
+    "Primary views are contact (no suffix), workcell (_wide) and registered (_ego). Each shares the state clock. Source videos are retimed according to the source column.",
+    "Visible counts use the projected target after foreground occlusion in the registered view. Mean photo fraction excludes foreground, repair and shadow masks, and pillarboxes.",
+    "The installation diagnostics and no-preload control are separate from the ten primary paths."
+  ],
+  "videos": {
+    "hand/panda_block-27082.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "af9e4779a5acd6e464be8e02455c54873a6f4cbb0fade893c3b41b1208a98b1f"
+    },
+    "hand/panda_block-27082_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "fb27793ec238d96ff40949b0b3cc47f70d3a314df4591cac24a0a0284bc83bb4"
+    },
+    "hand/panda_block-27082_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "66235bb49b80db16b2e63c07e64993c1bbf451639d2c6d6aff34c9e8f75e988f"
+    },
+    "media/block-27082/human.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "180180dec2054e6a573bc6e076da5c41877c714c22bd1e15c779575002ce5e74"
+    },
+    "hand/iiwa_block-27082.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "7d74fa7209aa7d908c5d2a5148f0e7452237d7d836e50f3756fa40565d61e9c4"
+    },
+    "hand/iiwa_block-27082_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "12152fb84a981825702d4f892454b5699d633f9f37d179e8de78a8ec05414f11"
+    },
+    "hand/iiwa_block-27082_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "fe7dc32c27bc8887f9cfec2c6e03374e3788d113dae725c38abdec7180eddb10"
+    },
+    "hand/panda_dice-15494.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "6b3dd9dd5974478b293019643f191765ac5c36a3a1a760930767248cd5393722"
+    },
+    "hand/panda_dice-15494_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "d8813ae9972c5022a22af1701bac1359fe64955f2e7fb7fdac148960ba0acc69"
+    },
+    "hand/panda_dice-15494_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "1893f7ac6f484c851947a4f80c77a6d219034a82aab59a40dd9127a87f2f065f"
+    },
+    "media/dice-15494/human.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "09ae32674163be4e0031a9ba8dcfaddff23df7ac478f5dfcb993da795762f673"
+    },
+    "hand/iiwa_dice-15494.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "3f41f75291a1f38587137606212d3e012ce180b458d22e48fe5a8e7054bdaec2"
+    },
+    "hand/iiwa_dice-15494_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "941ff3bf6adc3b8fdf76bfd3bdd5710494ec08a5da98375920c498527a4fdbc8"
+    },
+    "hand/iiwa_dice-15494_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "36ddc9029f1fdde45087895648fbdbb5238501c2e05639c8ee01980508511296"
+    },
+    "hand/panda_stapler-8135.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "efc70bd2814759f07831b86d2b88444248779f502f2e4a79f3a84cd67ea5c633"
+    },
+    "hand/panda_stapler-8135_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "5cd833c79e0e97d39e4a61f13ba6bf4354df74e21c8d85dd978ebc187ec9e70e"
+    },
+    "hand/panda_stapler-8135_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "1125d4df7d9f5fc975840c52e40196d1eec1161aeb8bc092428010acc87f884e"
+    },
+    "media/stapler-8135/human.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "d69096242580e542292483191680bfbe4bca757da4cfd07de5258569856e590b"
+    },
+    "hand/iiwa_stapler-8135.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "6ef30f7238dcb72867d1960f4ea05096d80263668928a6ae521842a31eef8338"
+    },
+    "hand/iiwa_stapler-8135_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "1f72feb11a725c6126636d8062fe9a5d94dbf19a83b2ed498a5255520705f0c0"
+    },
+    "hand/iiwa_stapler-8135_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "c128c60ff1a85ed42e5d2224daabf6eadeedac45d2860c085f0f88bf1c656f30"
+    },
+    "hand/panda_tape_measure-15517.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "d5c316a10dc550629e3db945f41d8616b5f1cfdbfc045f4a186a68207c1f8330"
+    },
+    "hand/panda_tape_measure-15517_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "4a45cc335603fe55be53a496d21d3873ec988b1387bba51a56c183dd173ab419"
+    },
+    "hand/panda_tape_measure-15517_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "824543dabeaaa6e8737f56fbbf0a972a1e4760edd12ae45e48ade695b07debc3"
+    },
+    "media/tape_measure-15517/human.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "579c0ccf47d3b59cbc9bb2ea6d43d05b51e23bb303f3277c900b70aa0af8046b"
+    },
+    "hand/iiwa_tape_measure-15517.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "1fc658a8b88868ffcfc2fcd51ba92757fbc02fbe05fd7e6d972f6358e9d29a72"
+    },
+    "hand/iiwa_tape_measure-15517_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "c7c9cc8b88532a08400de0faeefbac6ba53b9fd961c45cb48912b205da3a7b3b"
+    },
+    "hand/iiwa_tape_measure-15517_wide.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "68299920e16efb0d1e2f63d93672264205a067bb256db23fdad1e7fa0cac745c"
+    },
+    "hand/panda_suz_011.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "4d39f8a3d2e3e31dfb3e30e5efa9079e9433ec02d55aff7c3e35e52b66ab8f40"
+    },
+    "hand/panda_suz_011_ego.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "643362171022282fbde2daafb899d93a7153f70c561b6c7bc2420fb24015fe80"
+    },
+    "hand/panda_suz_011_wide.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "b0dc8b9f3446cbe2bd5ca265172994e945ecc14fbba95813690d7c72f610193a"
+    },
+    "media/suz_011/human.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "dd7b02b6fd53e1504a0d7cb64434d1bd230133066792da81ec137ff1ed2dbdad"
+    },
+    "hand/iiwa_suz_011.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "a8f461c5335a1f87c1d39804140fed0437034b9a3ace1ed8a1d1c0ff5aeb1387"
+    },
+    "hand/iiwa_suz_011_ego.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "4e312406bb452ac0465fd43ed124f2d14deb914cd40184d65532515df7dbe1ae"
+    },
+    "hand/iiwa_suz_011_wide.mp4": {
+      "frames": 284,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "ec4c000b0c7e906bcf7adbc63bd0beaac1a425be431c005b4d0b7c2c328929e1"
+    },
+    "hand/diagnostic/iiwa_dice-15494_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "5c3f00b4f5d3af64406f7689238524fd9ebe82ebf9f7144117f4999adf8d107b"
+    },
+    "hand/diagnostic/iiwa_stapler-8135_ego.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 960,
+      "height": 540,
+      "sha256": "8eac776ae1279ec965756e5d0b341598bb7a18943ea31ce2a01a7dd479aa9a7a"
+    },
+    "hand/panda_dice-15494_no_preload.mp4": {
+      "frames": 248,
+      "hz": 30,
+      "width": 1280,
+      "height": 720,
+      "sha256": "6912bbea374b5f1e102623621bda006d3b0e2f10b565642a4854886872d7af83"
+    }
+  }
+}

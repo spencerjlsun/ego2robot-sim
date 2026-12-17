@@ -1,0 +1,237 @@
+{
+  "scope": "Two installation diagnostics excluded from the nominal experiment. Same source camera and task path, changed mounting pose and opposing contact assignment.",
+  "segments": "Finite eye-to-center tests against the iiwa collision spheres, across sampled IK postures.",
+  "visibility": "Visible pixels in a paired 960 x 540 segmentation pass with and without the arm. Both passes retain the hand, including self-occlusion.",
+  "order": [
+    "obj_load",
+    "tool_ff_tip",
+    "tool_mf_tip",
+    "tool_th_tip"
+  ],
+  "cases": [
+    {
+      "id": "dice-15494",
+      "mount": {
+        "base": [
+          0.704069500894,
+          -0.500820628102,
+          0.0
+        ],
+        "yaw": 1.7890338364202447
+      },
+      "settings": {
+        "flip": 0,
+        "yaw": -60,
+        "dist": 0.57,
+        "release": 0,
+        "shift": 0,
+        "K": 8,
+        "F": 1.2,
+        "thumb": 1.04,
+        "robot": "iiwa",
+        "spread": 0.017
+      },
+      "nominal_fixed_base_search": {
+        "seeds": 19,
+        "sampled_frames": 19,
+        "feasible_ik_and_speed": 18,
+        "clear": 0,
+        "best_blocked_segments": 71
+      },
+      "results": {
+        "id": "dice-15494",
+        "policy": "tripod",
+        "frames": 248,
+        "substeps": 7905,
+        "max_arm_rad_s": 0.8616073846857745,
+        "acc_ratio": 0.1622461678437004,
+        "min_radius_m": 0.5267206578877458,
+        "max_radius_m": 0.6285258317001029,
+        "min_z_m": 0.025999999999999995,
+        "peak_torque_Nm": 0.12163361326785324,
+        "joint_overrun_rad": 0.0,
+        "peak_overlap_mm": 0.9697098567110242,
+        "unexpected": 0,
+        "peak_height_mm": 100.1126703436921,
+        "drift_mm": 1.1441143951111905,
+        "offset_mm": 2.1252702145137254,
+        "tilt_deg": 0.0,
+        "tripod_fraction": 1.0,
+        "min_tripod_N": 0.6642014642246834,
+        "max_finger_N": 2.373761715965998,
+        "supported": true,
+        "released": true,
+        "settle_mm": 1.6671631241819988e-13,
+        "robot": "iiwa",
+        "span_mm": 34.0,
+        "base_x_m": 0.704069500894,
+        "base_y_m": -0.500820628102,
+        "base_yaw_rad": 1.7890338364202447,
+        "release_raise_mm": 0,
+        "grasp_shift_mm": 0,
+        "max_grasp_m_s": 0.35505099441606947,
+        "max_angular_rad_s": 0.030528787754279012,
+        "non_tip_contacts": 0,
+        "carry_substeps": 3841,
+        "weak_substeps": 0,
+        "task_pass": true,
+        "strict_pass": true,
+        "failures": ""
+      },
+      "states_sha256": "0542818fd1057aa995b0da7c47ea8c6211d16af6a6b6ef7b34796790fb447b16",
+      "nominal": {
+        "min_visible_pixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frames_losing_pixels_to_arm": [
+          242,
+          100,
+          163,
+          248
+        ],
+        "max_abs_change_pixels": [
+          1795,
+          207,
+          269,
+          86
+        ]
+      },
+      "diagnostic": {
+        "min_visible_pixels": [
+          331,
+          51,
+          54,
+          0
+        ],
+        "frames_losing_pixels_to_arm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_change_pixels": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "video_sha256": "5c3f00b4f5d3af64406f7689238524fd9ebe82ebf9f7144117f4999adf8d107b"
+    },
+    {
+      "id": "stapler-8135",
+      "mount": {
+        "base": [
+          0.823812165517,
+          0.465866133967,
+          0.0
+        ],
+        "yaw": -2.0697591339899444
+      },
+      "settings": {
+        "flip": 0,
+        "yaw": 60,
+        "dist": 0.61,
+        "release": 0,
+        "shift": 0,
+        "K": 8,
+        "F": 1.2,
+        "thumb": 1.04,
+        "robot": "iiwa",
+        "spread": 0.031
+      },
+      "nominal_fixed_base_search": {
+        "seeds": 19,
+        "sampled_frames": 19,
+        "feasible_ik_and_speed": 19,
+        "clear": 0,
+        "best_blocked_segments": 22
+      },
+      "results": {
+        "id": "stapler-8135",
+        "policy": "tripod",
+        "frames": 248,
+        "substeps": 7905,
+        "max_arm_rad_s": 1.6511154724535377,
+        "acc_ratio": 0.2003244440862006,
+        "min_radius_m": 0.5979555082661817,
+        "max_radius_m": 0.7595101140265168,
+        "min_z_m": 0.027999999999999997,
+        "peak_torque_Nm": 0.09936694996546663,
+        "joint_overrun_rad": 0.0,
+        "peak_overlap_mm": 0.8545216854026899,
+        "unexpected": 0,
+        "peak_height_mm": 97.65998653454238,
+        "drift_mm": 1.637569559143625,
+        "offset_mm": 1.565652065026959,
+        "tilt_deg": 0.0,
+        "tripod_fraction": 1.0,
+        "min_tripod_N": 0.6346365558978947,
+        "max_finger_N": 2.6246329726632025,
+        "supported": true,
+        "released": true,
+        "settle_mm": 3.50978993767004e-11,
+        "robot": "iiwa",
+        "span_mm": 62.0,
+        "base_x_m": 0.823812165517,
+        "base_y_m": 0.465866133967,
+        "base_yaw_rad": -2.0697591339899444,
+        "release_raise_mm": 0,
+        "grasp_shift_mm": 0,
+        "max_grasp_m_s": 0.2689949346465015,
+        "max_angular_rad_s": 0.6411294172800623,
+        "non_tip_contacts": 0,
+        "carry_substeps": 3841,
+        "weak_substeps": 0,
+        "task_pass": true,
+        "strict_pass": true,
+        "failures": ""
+      },
+      "states_sha256": "f7b88c32b1eba04cf875145add786a03f022cf9f0e23f3e2606849a94823af67",
+      "nominal": {
+        "min_visible_pixels": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "frames_losing_pixels_to_arm": [
+          193,
+          187,
+          6,
+          144
+        ],
+        "max_abs_change_pixels": [
+          4877,
+          598,
+          3,
+          85
+        ]
+      },
+      "diagnostic": {
+        "min_visible_pixels": [
+          1437,
+          21,
+          21,
+          0
+        ],
+        "frames_losing_pixels_to_arm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_abs_change_pixels": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "video_sha256": "8eac776ae1279ec965756e5d0b341598bb7a18943ea31ce2a01a7dd479aa9a7a"
+    }
+  ]
+}

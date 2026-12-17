@@ -95,8 +95,28 @@ $('sourceView').onclick=()=>mode('ego');$('wideView').onclick=()=>mode('wide');$
 function showFilm(t){
  pause()
  document.querySelectorAll('#archive video').forEach(v=>v.pause())
- const v=$('film');$('movie').showModal()
- v.currentTime=t;v.play().catch(()=>{})
+ const v=$('film'), modal=$('movie')
+ if(!modal.open)modal.showModal()
+ v.preload='auto'
+ if(v.dataset.mutedFallback && navigator.userActivation?.isActive){
+  v.muted=false
+  delete v.dataset.mutedFallback
+ }
+ if(v.error)v.load()
+ function position(){
+  if(!modal.open)return
+  const when=Math.max(0, Math.min(t, Number.isFinite(v.duration)?v.duration-.1:t))
+  if(Math.abs(v.currentTime-when)>.05)v.currentTime=when
+ }
+ v.onloadedmetadata=position
+ position()
+ v.play().catch(error=>{
+  if(!modal.open || error.name!=='NotAllowedError' || v.onloadedmetadata!==position)return
+  // A link opened directly has no playback gesture. Native controls allow unmuting.
+  v.muted=true
+  v.dataset.mutedFallback='1'
+  v.play().catch(()=>{})
+ })
 }
 $('watch').onclick=()=>showFilm(0)
 for(const b of document.querySelectorAll('[data-clip]'))b.onclick=()=>showFilm(+b.dataset.clip)
@@ -106,10 +126,10 @@ for(const id of ['block-27082','dice-15494','stapler-8135','tape_measure-15517',
  b.onclick=()=>{chosen='All';$('search').value='';limit=9;find();select(t,true)}
  $('quick').append(b)
 }
-$('close').onclick=()=>$('movie').close();$('movie').onclose=()=>$('film').pause()
+$('close').onclick=()=>$('movie').close();$('movie').onclose=()=>{$('film').onloadedmetadata=null;$('film').pause()}
 if('requestVideoFrameCallback'in vid){const tick=()=>{report();vid.requestVideoFrameCallback(tick)};vid.requestVideoFrameCallback(tick)}
 function study(i){
- const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png?v=14';$('plot').alt=s.title;put('legend',s.caption)
+ const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png?v=15';$('plot').alt=s.title;put('legend',s.caption)
  document.querySelectorAll('#studies button').forEach((el,k)=>{el.setAttribute('aria-pressed',k===i);el.nextSibling.hidden=k!==i})
 }
 results.studies.forEach((s,i)=>{const b=document.createElement('button'),n=document.createElement('span'),text=document.createElement('p');n.textContent='0'+(i+1);b.append(n,s.title);b.onclick=()=>study(i);text.textContent=s.copy;$('studies').append(b,text)})
@@ -165,5 +185,5 @@ $('mobile').ontoggle=()=>{
 }
 const key=new URL(location.href).searchParams.get('task')
 select(cases.find(t=>t.id===key||t.sourceId===key)||cases[0]);find();study(0)
-if(new URL(location.href).searchParams.has('chapter'))showFilm(Math.min(141,Math.max(0,Number(new URL(location.href).searchParams.get('chapter'))||0)))
+if(new URL(location.href).searchParams.has('chapter'))showFilm(Math.min(113.9,Math.max(0,Number(new URL(location.href).searchParams.get('chapter'))||0)))
 if(key==='nav'||key==='pick'){$('mobile').open=true;$('mobile').scrollIntoView()}

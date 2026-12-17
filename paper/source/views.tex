@@ -1,0 +1,18 @@
+\pagefig{views}{\textbf{Three synchronized robot views.} Each row aligns the human demonstration with one simulated state. The registered view retains the original workspace. The other two views show arm placement and fingertip contact.}
+\subsection{Viewpoint and occlusion}
+We render each of ten Allegro trajectories from three cameras at 30 Hz (Fig.~\ref{fig:views}). In the registered view, the target occupies at least one pixel in 1,993 of 2,552 frames and at least 1,200 pixels in 1,631. A close-up reveals contacts hidden by the forearm.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{figures/installation.pdf}
+\captionof{figure}{\textbf{Camera clearance.} The iiwa forearm hides the die on the left. A new installation and grasp expose it at the same instant on the right. The camera stays fixed.}
+\end{minipage}
+\lead{Installation test}We render masks with and without the arm, retaining the hand. The arm hides target pixels in 242 of 248 die frames and 193 of 248 stapler frames. At each fixed mount, a search over 19 IK seeds finds no path with clear sight lines to all three fingertips and the load center at all 19 sampled times. Moving the base and swapping the opposing grasp faces together eliminates arm occlusion in both clips. These two additional trials pass the strict checks with final errors of 2.13 and 1.57 mm.
+\breakcol
+\section{Conversion time}
+On an Apple M5 (32 GiB), 56 new trajectories took a median of 31.13 s each to solve and render (interquartile range 18.30--42.99 s). The median was 2.61 s per second of robot video. We exclude eight reference and archive replays.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{figures/timing.pdf}
+\captionof{figure}{\textbf{Local time per accepted trajectory.} Each point represents one run. Orange bars indicate group medians. The dashed line marks the pooled median. Tray timers include video readback and whisking includes source remapping.}
+\end{minipage}
+\lead{Batch time}Production took 29 min 51 s across the first 59 episodes (20 min 23 s) and Ego5 (9 min 28 s). This includes parallel model calls, retries and review. Local timers exclude these steps and later camera exports.
