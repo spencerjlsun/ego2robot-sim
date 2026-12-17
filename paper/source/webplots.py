@@ -31,11 +31,15 @@ def label(ax,title,unit):
 def plot1():
  f,a,b=make(2.7);z=read('scale/visual.json');rows=[x for x in tab('scale/points.csv')if x['eligible']=='True']
  a.axhline(.5,color=light,lw=.9,ls=':',zorder=1)
- for k,name,col,dx,ha in [('frozen_pct_diag','Fixed start',rust,1.1,'left'),('error_pct_diag','Replay',teal,-1.0,'right')]:
+ for k,name,col in [('frozen_pct_diag','Fixed start',rust),('error_pct_diag','Replay',teal)]:
   d=np.sort([float(x[k])for x in rows]);med=np.median(d)
   a.plot(d,np.arange(1,len(d)+1)/len(d),color=col,lw=1.7,label=name,zorder=3)
   a.scatter(med,.5,c=col,s=18,zorder=5)
-  a.text(med+dx,.54,f'{med:.2f}%',color=col,fontsize=7.3,weight='bold',ha=ha)
+  if k=='error_pct_diag':
+   a.annotate(f'{med:.2f}%',xy=(med,.5),xytext=(1.5,.81),color=col,fontsize=7.3,weight='bold',ha='left',va='center',
+              arrowprops=dict(arrowstyle='-',color=col,lw=.8,shrinkA=2,shrinkB=2))
+  else:
+   a.text(med+1.3,.485,f'{med:.2f}%',color=col,fontsize=7.3,weight='bold',ha='left',va='center')
  a.set(xlim=(0,32),ylim=(0,1.04),xlabel='Image error (% of diagonal)');a.legend(loc='lower right');label(a,'A   Visible center error','Cumulative share')
  for j,(k,col)in enumerate([('Two objects',teal),('Loaded tray',rust),('Ego5','#3469a5')]):
   rr=[x for x in tab('scale/clips.csv')if x['group']==k]

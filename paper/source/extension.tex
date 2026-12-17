@@ -1,15 +1,9 @@
-\pagefig{dexterity}{\textbf{Dexterous three-finger transfer on Panda and KUKA iiwa14.} Thumb--index--middle opposition frames grasp a die and upright a bottle under torque control at 960\,Hz. Vertical dashed lines link keyframe instants to measured fingertip forces.}
-
 \section{Dexterous Hand Transfer}
 \subsection{Wrist Clearance and Opposition-Frame Fitting}
 Mapping a parallel-jaw aperture directly onto a fixed Allegro hand synergy fails frequently because thumb abduction collides with the wrist flange ($2.86$--$3.53$\,mm overlap on iiwa across 64 trajectories). Simply limiting thumb abduction recovers seven motion passes.
 
 To solve wrist interference systematically without changing the object path, we fit three fingertip targets on opposing object surfaces and align the center of opposition with the original grasp frame (Fig.~\ref{fig:grasp_frame}). Table~\ref{tab:allegro_fixed} shows that \textbf{opposition-frame fitting raises fixed-mount motion passes from 13 to 45 of 128} (+25.0\,pp paired gain across Panda and iiwa, recovering 33 failed paths while losing only one).
-\par\medskip
-\noindent\begin{minipage}{\linewidth}
-\includegraphics[width=\linewidth]{figures/grasp_frame.pdf}
-\captionof{figure}{\textbf{Wrist clearance via opposition fitting.} On identical iiwa mounts and targets, three-finger opposition turns 3.20\,mm thumb--flange overlap into 0.95\,mm clearance.}\label{fig:grasp_frame}
-\end{minipage}\par
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/grasp_frame.pdf}\caption{\textbf{Wrist clearance via opposition fitting.} On identical iiwa mounts and targets, three-finger opposition turns 3.20\,mm thumb--flange overlap into 0.95\,mm clearance.}\label{fig:grasp_frame}\end{figure}
 \tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Allegro mount & Paths & Direct & Opposition fit\\\midrule
@@ -19,6 +13,7 @@ Combined & 128 & 13 & \textbf{45}\\\bottomrule
 \end{tabular*}}{\textbf{Fixed-mount Allegro motion checks.} All paths obey strict tracking, speed, and collision tolerances.\label{tab:allegro_fixed}}
 
 \subsection{Torque-Controlled Free-Object Grasping}
+\widefig{views}{\textbf{Three synchronized robot cameras across Ego5 and two arms.} All streams share one 30\,Hz clock: registered source overlay retaining real clutter (column 2), full-arm workcell overview (column 3), and close-up fingertip contact (column 4).}
 Next, we simulate unrestrained free-object dynamics across all 10 arm--object pairs (5 Ego5 objects $\times$ 2 arms) at 960\,Hz. We assign each pair a clear mounting pose, add $25$\,mm block lift clearance and a $30$\,mm bottle base offset, and combine joint position servos with a fingertip preload torque:
 \begin{equation}
   \tau_{\rm load}=c^4\sum_{i=1}^3 J_i^\top n_i f_i ,
@@ -36,9 +31,6 @@ Object-specific span & \textbf{10/10} & \textbf{10/10} & \textbf{2.33\,mm}\\\bot
 Without preload, the hand lifts zero objects (Table~\ref{tab:hand_trials}). Adding preload achieves 10/10 goal completion, and widening index--middle span from 34\,mm to 62\,mm for wider payloads (stapler and bottle) lifts strict acceptance to \textbf{10/10} while slashing peak in-hand drift nearly tenfold (from 22.18\,mm to \textbf{2.33\,mm}; max final error 4.28\,mm).
 
 \input{views}
-
-% PAGE 8
-\pagefig{extension}{\textbf{Ego5 single-object benchmark.} Five independent objects (block, die, stapler, tape measure, and upright bottle) from public datasets show synchronized source, registered robot composite, and third-person final workcell state.}
 
 \section{Single-Object Benchmark and Cost}\label{sec:ego5}
 \subsection{Ego5 Accuracy and Perturbation Sensitivity}
@@ -64,11 +56,14 @@ Total & 171 & 1,141,714 & \textbf{13.97}\\\bottomrule
 \end{tabular*}}{\textbf{End-to-end vision-language API ledger.}\label{tab:cost}}
 
 \section{Discussion and Conclusion}
-Ego2Robot shows that human videos need neither brittle room-scale 3D synthesis nor raw 1:1 wrist copying to generate multi-embodiment manipulation data. Anchoring simulation strictly to force-bearing contacts while keeping real background plates halves visual localization error (11.11\% to 4.98\%) and scales across fixed, dual-arm, and 16-DoF dexterous hands at \$13.97 API cost.
+Ego2Robot demonstrates that converting monocular human videos into multi-embodiment robot demonstrations requires neither brittle room-scale 3D reconstruction nor literal 1:1 wrist copying. Modeling physics strictly at active contacts while preserving real photographic plates halves visual localization error (11.11\% to 4.98\%) and generalizes across single arms, dual arms, and 16-DoF Allegro hands at \$13.97 total API cost.
 
-\lead{Scope and limitations}We note three current boundaries: (1) evaluations and closed-loop rollouts run in MuJoCo state simulation rather than physical hardware; (2) visual registration assumes mostly static cameras and rigid payloads; and (3) egocentric composites retain natural upper-arm occlusion unless mounting offsets are adapted (Fig.~\ref{fig:installation}). Bridging these verified datasets to real-robot visuomotor policies remains immediate future work.
+\lead{Failure modes and practical design rules}Our stress tests isolate three actionable lessons for real-to-sim transfer: (1) articulated or narrow-clearance cavities (such as the tape measure case lid at 11/30 strict passes) remain far more sensitive to pose perturbations than open tabletop placements (25--27/30); (2) mounting offsets and opposing fingertip assignment must be optimized jointly with the object plan to avoid base limits and proximal arm occlusion; and (3) bypassing multi-view rendering cuts local synthesis runtime by nearly ninefold (2.26\,s median solve vs.\ 31.13\,s with rendering).
 
-\begingroup\raggedright\fontsize{7.7}{8.7}\selectfont\setlength{\bibsep}{1.1pt}
+\lead{Scope and limitations}We note four current boundaries: (1) evaluations and closed-loop rollouts run in MuJoCo state simulation rather than physical hardware; (2) visual registration assumes largely static cameras and rigid payloads (explaining the 72 filtered clips with mobile workspaces, fluid state changes, or soft deformation); (3) egocentric composites retain natural upper-arm occlusion unless mounting offsets are adapted (Fig.~\ref{fig:installation}); and (4) because 50 of 64 trajectories originate from three multi-task tabletop recordings, downstream training splits should group segments by source recording. Bridging these verified datasets to real-robot visuomotor policies remains immediate future work.
+
+\begingroup\raggedright\fontsize{7.8}{8.9}\selectfont\setlength{\bibsep}{1.6pt}
+\balance
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \endgroup

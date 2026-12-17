@@ -1,19 +1,10 @@
-\pagefig{views}{\textbf{Three synchronized robot cameras across Ego5 and two arms.} All streams share one 30\,Hz clock: registered source overlay retaining real clutter (column 2), full-arm workcell overview (column 3), and close-up fingertip contact (column 4).}
-
 \subsection{Multi-View Synthesis and Arm Occlusion}
 Rendering each of the 10 Allegro trajectories from three cameras at 30\,Hz exposes trade-offs between realism and visibility (Fig.~\ref{fig:views}). In the registered ego view, the target object remains visible in 1,993/2,552 frames ($\ge 1{,}200$ pixels in 1,631 frames), while the close-up contact camera captures fingertip forces hidden behind the forearm.
-\par\medskip
-\noindent\begin{minipage}{\linewidth}
-\includegraphics[width=\linewidth]{figures/installation.pdf}
-\captionof{figure}{\textbf{Mitigating arm occlusion via base and grasp placement.} Relocating the iiwa base and reversing opposing finger assignment removes proximal arm occlusion at the identical timestep and camera view.}\label{fig:installation}
-\end{minipage}\par
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/installation.pdf}\caption{\textbf{Mitigating arm occlusion via base and grasp placement.} Relocating the iiwa base and reversing opposing finger assignment removes proximal arm occlusion at the identical timestep and camera view.}\label{fig:installation}\end{figure}
 
 \lead{Occlusion diagnostic}At the default fixed mount, exhaustive search across 19 IK seeds fails to yield any trajectory with clear sight lines to both the load and all three fingertips across all sampled steps (arm links occlude target pixels in 242/248 die frames and 193/248 stapler frames). Jointly relocating the base and swapping opposing grasp faces completely eliminates arm occlusion in both tasks, passing all strict checks at $2.13$\,mm and $1.57$\,mm final error (Fig.~\ref{fig:installation}).
 
 \section{Conversion Runtime}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/timing.pdf}\caption{\textbf{Local conversion runtime across 56 new trajectories.} Dots show individual episodes; orange ticks mark task medians relative to the 31.13\,s pooled median.}\label{fig:timing}\end{figure}
 On an Apple M5 (32\,GiB), generating and rendering all 56 newly synthesized trajectories requires a pooled median of \textbf{31.13\,s} per trajectory (IQR $18.30$--$42.99$\,s; $2.61$\,s compute per second of robot video, Fig.~\ref{fig:timing}). Simulation solving takes just $2.26$\,s at the median, whereas multi-view video rendering accounts for \textbf{88.89\%} of local wall time ($28.05$\,s)---meaning state-only training pipelines can bypass rendering to cut local compute nearly ninefold. Production windows totaled 29\,min 51\,s (including parallel API calls, retries, and review).
-\par\medskip
-\noindent\begin{minipage}{\linewidth}
-\includegraphics[width=\linewidth]{figures/timing.pdf}
-\captionof{figure}{\textbf{Local conversion runtime across 56 new trajectories.} Dots show individual episodes; orange ticks mark task medians relative to the 31.13\,s pooled median.}\label{fig:timing}
-\end{minipage}\par
+\widefig{extension}{\textbf{Ego5 single-object benchmark.} Five independent objects (block, die, stapler, tape measure, and upright bottle) from public datasets show synchronized source, registered robot composite, and third-person final workcell state.}
