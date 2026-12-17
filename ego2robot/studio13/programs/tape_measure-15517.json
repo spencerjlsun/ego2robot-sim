@@ -1,0 +1,58 @@
+{
+  "id": "tape_measure-15517",
+  "source_sha256": "5d5453a9989c34fe6d5bd2c9fe5142dfb2e6425e4d4407f16063d80e51444bb8",
+  "indices": [
+    0,
+    25,
+    49,
+    74,
+    99,
+    124,
+    148,
+    173,
+    198,
+    223,
+    247,
+    272
+  ],
+  "hz": 30.0,
+  "program": {
+    "object": "black-and-yellow short cylinder",
+    "geometry": "cylinder",
+    "goal": "object upright inside the open case",
+    "mode": "place",
+    "orientation_change": "remains upright while moving from the worktop into the case",
+    "grasp_cell": 4,
+    "lift_cell": 6,
+    "release_cell": 8,
+    "landmarks": {
+      "start_xy": [
+        0.66,
+        0.68
+      ],
+      "destination_xy": [
+        0.51,
+        0.56
+      ],
+      "end_xy": [
+        0.48,
+        0.61
+      ]
+    },
+    "keep": [
+      "open black case",
+      "yellow die",
+      "blue die",
+      "smartphone",
+      "red marker",
+      "white round object",
+      "small yellow item beside blue die"
+    ],
+    "risk": "Fingers partly obscure the object during insertion, so its exact final seating is unclear.",
+    "robot_plan": "Pinch the cylinder from the sides, lift clear of the nearby yellow die and case rim, move into the open case, lower it upright, release, withdraw, and verify it remains inside."
+  },
+  "call_ids": [
+    "bb826bfc46d842e0ade7f10221a3a582"
+  ],
+  "elapsed_s": 69.807049036026
+}

@@ -1,0 +1,358 @@
+{
+  "format": "external-replay-verification-1",
+  "mujoco": "3.17.0",
+  "summary": {
+    "episodes": 5,
+    "source_frames": 654,
+    "frames": 1276,
+    "substeps": 40677,
+    "passed": true
+  },
+  "episodes": [
+    {
+      "id": "block-27082",
+      "frames": 248,
+      "hz": 30,
+      "source_frames": 69,
+      "passed": true,
+      "joint_hash": "04a05c07b12cda8579104f8b8f0336f93a07b07a23209076cd47ee2f48c13ba5",
+      "files_sha256": {
+        "scene.xml": "d8d36394693bb50ebc93228971867ce015ab4014398b6b59eefe653fe9bf6973",
+        "state.npz": "e63d7eb7526dce9f94610be0d43c6c492ead79f3bcc69d840d6f534cd94dd9a2",
+        "object_states.json": "6d53a01bb1455f9b23547894932a295e9d0bf3c6a72125469520b0ebad94d463",
+        "eef_trajectory.json": "7899f10331e272e734a7564c885a8fa6f6e06b091c183e390e88537320329d0c",
+        "fit.json": "96e84655a20a9c70d29043e3c0ccd0fb56ed5b48de422751be20d662d89eded7",
+        "gate.json": "3965f9e26396291142fbd52cbc1de67964cc5c8ed06d51778e526e933f93e291",
+        "motion.npz": "fb463ef1ec95c4137837166d7c56fc01c4b31d60cf475ad8637efc8e859575dd",
+        "eef_trajectory.csv": "4103a2ada7a33a773f3e27b49026ae56deabd0dc2f12ba70f4258a821e0afce6",
+        "task_analysis.json": "2537d75c9f20ff9ddaba0b7a11f9b96408b4c9f7b2c3cffd22fc35f1802571e5"
+      },
+      "max_fk_error_rad": 8.287926345378319e-10,
+      "max_substep_overlap_m": 0.00023671476188470136,
+      "max_joint_rad_s": 0.6464769100268035,
+      "max_linear_m_s": 0.22796240680202728,
+      "max_angular_rad_s": 0.8967167587564461,
+      "peak_acc_rad_s2": [
+        0.84215458640607,
+        2.0177333683425354,
+        0.9248769070926313,
+        1.7005876494016385,
+        1.1561249900537065,
+        1.7402192546672905,
+        1.176046125802577
+      ],
+      "max_pad_normal_N": 8.255216298614942,
+      "bilateral_frames": [
+        41,
+        168
+      ],
+      "substeps": 7905,
+      "physics_hz": 960,
+      "max_grasp_drift_m": 0.00020781401528423608,
+      "final_pose": [
+        0.35022731779541394,
+        0.15284020544474677,
+        0.008995627991030262
+      ],
+      "initial_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "final_axis": [
+        9.990999417983308e-17,
+        6.807134183709254e-17,
+        1.0
+      ],
+      "terminal_drift_m": 1.734723475976807e-17,
+      "final_tilt_deg": 0.0,
+      "endpoint_error_m": 0.0001538009420910042,
+      "min_z_m": 0.013999999999999999,
+      "max_radius_m": 0.5530285870425798,
+      "min_radius_m": 0.3993095711219281,
+      "max_fk_error_m": 9.754431756807505e-10,
+      "min_final_support_force_N": 0.35315999999968917,
+      "max_replay_qpos_delta": 4.440892098500626e-16,
+      "max_replay_qvel_delta": 1.0709315378942819e-14,
+      "max_force_delta_N": 0.0,
+      "carry_substeps": 3841,
+      "minimum_carry_pad_N": 8.243395847459503
+    },
+    {
+      "id": "dice-15494",
+      "frames": 248,
+      "hz": 30,
+      "source_frames": 132,
+      "passed": true,
+      "joint_hash": "1fc7540d1c7da1d1a6675f14d56cb76f3fabd7449e124696a768427c58edd18b",
+      "files_sha256": {
+        "scene.xml": "f7fb37367ee0e298f371019046f9037dbf623ee156635fb3cc551ca0654f1201",
+        "state.npz": "d525ebeee33b8e302f8414441f5fc769320f77fb1827aebaff1989dbeeecd7df",
+        "object_states.json": "9508abc2c0f4b2e547b514f90bd9be594b1db650dc62bb848c813ca065d82e2d",
+        "eef_trajectory.json": "fd4c237e711dcf0d85589e04445b6a9ba51332cb28daf23ef625681b3dc6c28c",
+        "fit.json": "33eff8d47c7c1c03dddb70205f3800bb9e56ce5e47d474e371f26e7cbc5205b8",
+        "gate.json": "df2e0e2461c96684bcede7f0ddb3dd488e3b006ff6875a0666775fff634af26f",
+        "motion.npz": "ebc4db5cb0c237a439321270296aa35abaa535460fd8af92162d50907866c947",
+        "eef_trajectory.csv": "97a2b7eafa757a569bed0935d26d884e0964371b20d05c99d1a538c48c2d65d8",
+        "task_analysis.json": "664aca9322cc186af4043ffd8c7f12d2c7da56a78c0e2e4de309d87821c855b1"
+      },
+      "max_fk_error_rad": 8.207523505085663e-10,
+      "max_substep_overlap_m": 0.00024450815553838176,
+      "max_joint_rad_s": 0.886385176532966,
+      "max_linear_m_s": 0.3550509376729102,
+      "max_angular_rad_s": 0.030528677156474247,
+      "peak_acc_rad_s2": [
+        1.09252663935969,
+        1.9324735067967962,
+        1.238337210405123,
+        1.68183623044497,
+        1.6180800441063552,
+        1.6934435576805955,
+        1.910143905767322
+      ],
+      "max_pad_normal_N": 8.259383034960482,
+      "bilateral_frames": [
+        41,
+        168
+      ],
+      "substeps": 7905,
+      "physics_hz": 960,
+      "max_grasp_drift_m": 0.0003265548453263782,
+      "final_pose": [
+        0.7114169579921643,
+        0.11162036734077722,
+        0.004995627991030262
+      ],
+      "initial_axis": [
+        0.0,
+        0.0,
+        1.0000000000000002
+      ],
+      "final_axis": [
+        -5.649841320198879e-16,
+        -1.5782097815852047e-15,
+        1.0
+      ],
+      "terminal_drift_m": 2.914348346781174e-16,
+      "final_tilt_deg": 0.0,
+      "endpoint_error_m": 0.00031749148681602335,
+      "min_z_m": 0.025999999999999995,
+      "max_radius_m": 0.5679200656623596,
+      "min_radius_m": 0.41129081311002874,
+      "max_fk_error_m": 8.805216884175586e-10,
+      "min_final_support_force_N": 0.3531599999997048,
+      "max_replay_qpos_delta": 4.440892098500626e-16,
+      "max_replay_qvel_delta": 1.0709315378942819e-14,
+      "max_force_delta_N": 0.0,
+      "carry_substeps": 3841,
+      "minimum_carry_pad_N": 8.239287135343972
+    },
+    {
+      "id": "stapler-8135",
+      "frames": 248,
+      "hz": 30,
+      "source_frames": 104,
+      "passed": true,
+      "joint_hash": "ff694ab31e6829075131de4917c8d7a6739c586958e196b2d3fbcbdfcb804451",
+      "files_sha256": {
+        "scene.xml": "3e481eee0fbaeb25eb2c78bed9b46e81b82d8501c4917cf772646085af0ff301",
+        "state.npz": "86bc9d68a5885f7b0757045a9a9dd3a3b5aa571516dc07cc087978486e8c2aeb",
+        "object_states.json": "5357669124564d3bd70e23ed41a1b0524162a1d3d8acd19821c1be8bf828bfbb",
+        "eef_trajectory.json": "8d36929874860406582b3e3f4676abb8bb7599f1b2f4a49b6c68ebaf379008bb",
+        "fit.json": "d5cd40789e7255bf9abf6ef3511df6b73603cae8141480e440ab35dc244949f4",
+        "gate.json": "66da0d1b228ae1ba47c4fa4dc503f7aeafd977099454d63ddf2434acb9f9c059",
+        "motion.npz": "27c2599f48613cb90c0aee83098126e68797252163f57c9ad7a1f97b0f1da34f",
+        "eef_trajectory.csv": "1bc540c0c6c4822c196d51aeef735d807c68181b7bbd970865e630e82820dc1d",
+        "task_analysis.json": "55875496e8f867c28519da778ce4e73d703c1033ccd823a22ac31ff856d840a1"
+      },
+      "max_fk_error_rad": 8.420435243484592e-10,
+      "max_substep_overlap_m": 0.00020236856883395422,
+      "max_joint_rad_s": 0.5973297454509815,
+      "max_linear_m_s": 0.2689950408111113,
+      "max_angular_rad_s": 0.6411293851090748,
+      "peak_acc_rad_s2": [
+        0.7785223721191833,
+        1.665461666220605,
+        0.8488634481956772,
+        1.4145380002005652,
+        1.1105743711647482,
+        1.503519282915174,
+        0.8020274102255172
+      ],
+      "max_pad_normal_N": 8.887937002645204,
+      "bilateral_frames": [
+        41,
+        168
+      ],
+      "substeps": 7905,
+      "physics_hz": 960,
+      "max_grasp_drift_m": 0.00019130467520836995,
+      "final_pose": [
+        0.6138791990748629,
+        -0.13934124193000705,
+        0.0049956279910302595
+      ],
+      "initial_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "final_axis": [
+        2.952032354629891e-14,
+        -6.97972953306579e-15,
+        1.0
+      ],
+      "terminal_drift_m": 3.6776556804058055e-14,
+      "final_tilt_deg": 0.0,
+      "endpoint_error_m": 0.0001883747209245786,
+      "min_z_m": 0.027999999999999997,
+      "max_radius_m": 0.5447508217387241,
+      "min_radius_m": 0.35162225569137373,
+      "max_fk_error_m": 9.2811488809406e-10,
+      "min_final_support_force_N": 0.735749999999969,
+      "max_replay_qpos_delta": 1.1102230246251565e-16,
+      "max_replay_qvel_delta": 2.6773288447357046e-15,
+      "max_force_delta_N": 0.0,
+      "carry_substeps": 3841,
+      "minimum_carry_pad_N": 8.851755746912533
+    },
+    {
+      "id": "tape_measure-15517",
+      "frames": 248,
+      "hz": 30,
+      "source_frames": 273,
+      "passed": true,
+      "joint_hash": "dd57108493c8f0f551e097568fd4a824d5dce14f4c0be70f89452c745356031e",
+      "files_sha256": {
+        "scene.xml": "a38e26fc1f5f1298ba30040cd75dd284c447105cf9c98f0ca5a49da648b5604f",
+        "state.npz": "bdc487d5bd5c7136632e5cdff6d842abb8be1e4d190b9fcd9a5a7a9daf45a07e",
+        "object_states.json": "e3073ab05d330d9a9a4b62fb4d250ebcdaf78334eb7825f12808876d9cc00d24",
+        "eef_trajectory.json": "54c779a458b478a88eeacb5e911af21390229acaa8c99561dd934b2b0e940a15",
+        "fit.json": "88e0acdabbc1fcc8334131081161e736bbb0160bc8214328216231970b12bbcd",
+        "gate.json": "5f7b34f62e16411cf05057410d01ee9e326fb69dedd70086c8a0fe68cd662bf8",
+        "motion.npz": "cb9d3b23c84af53e8d76b0dd2b60e5e9c4986d833abbb36f45702d7707a0707e",
+        "eef_trajectory.csv": "99674bfd371e1fc6b437575eb4e92900880449b8dcf743b7c1d880fc0d5ffe30",
+        "task_analysis.json": "01f61c65a16dc739f467d3ebeb4c215ab1538b88fdc78a5e8a2bdbf32440c1c9"
+      },
+      "max_fk_error_rad": 7.383526736200509e-10,
+      "max_substep_overlap_m": 0.0003365680455093026,
+      "max_joint_rad_s": 0.8473751469694504,
+      "max_linear_m_s": 0.3024242219437045,
+      "max_angular_rad_s": 0.3956203850996149,
+      "peak_acc_rad_s2": [
+        2.2225340413567074,
+        2.249820343028486,
+        2.3649116932969534,
+        1.9434393425286403,
+        3.259239793771963,
+        2.051093385462974,
+        2.3265600240061985
+      ],
+      "max_pad_normal_N": 8.77900994203089,
+      "bilateral_frames": [
+        41,
+        168
+      ],
+      "substeps": 7905,
+      "physics_hz": 960,
+      "max_grasp_drift_m": 0.00016942702040974439,
+      "final_pose": [
+        0.5698823933980156,
+        0.21012364032931005,
+        0.016995627991030268
+      ],
+      "initial_axis": [
+        0.0,
+        0.0,
+        1.0000000000000002
+      ],
+      "final_axis": [
+        -1.7074408613834605e-14,
+        1.9966421141644204e-14,
+        1.0
+      ],
+      "terminal_drift_m": 4.1133510227394176e-14,
+      "final_tilt_deg": 0.0,
+      "endpoint_error_m": 2.3612659525865978e-05,
+      "min_z_m": 0.043,
+      "max_radius_m": 0.5912523801384424,
+      "min_radius_m": 0.36866640109945453,
+      "max_fk_error_m": 8.723335752342174e-10,
+      "min_final_support_force_N": 0.6376499999999976,
+      "max_replay_qpos_delta": 4.440892098500626e-16,
+      "max_replay_qvel_delta": 1.0709315378942819e-14,
+      "max_force_delta_N": 0.0,
+      "carry_substeps": 3841,
+      "minimum_carry_pad_N": 8.76572032851465
+    },
+    {
+      "id": "suz_011",
+      "frames": 284,
+      "hz": 30,
+      "source_frames": 76,
+      "passed": true,
+      "joint_hash": "33be98e27f6ed170d31f7dcbe3c49d3ca8a721d90d7f39b8dc3bb919e25ae4ce",
+      "files_sha256": {
+        "scene.xml": "54032f143bab48e0f54fb87e2aa35325027594777ec780657190c4a6dd08be78",
+        "state.npz": "d3e0316753bfc236d796637718cf18b9b05ccc51482af6daebedb6618561b43c",
+        "object_states.json": "1953c7bf0ba432e7a123eabb2585aa6b2f30640f44e67fbb16ba0c6b199d468e",
+        "eef_trajectory.json": "981b59cbc7c8b37916f20945c8519a8937ab7372cda0a9d123c07734bd65b43c",
+        "fit.json": "ad17d44b866254ac662ad48c4ae9c5158432add4d3e35eb1fb7f9001e2c882ff",
+        "gate.json": "c220b7f46be5180207ee4f0ebec312828ce8e1cea05d09bf1c05b823ba82c088",
+        "motion.npz": "01aadbd89d61c5d6fef9fb2f33513c3d685a35503f64f18acd1ced57aced3a24",
+        "eef_trajectory.csv": "35d49dc8177a6431def53213bb215adf46d1af1033e924392cdcc65b856383e1",
+        "task_analysis.json": "adae4d0e4fa5a4400b6158613551976e6a87f606d17f97c7233240fbc9d9422a"
+      },
+      "max_fk_error_rad": 7.240283904387066e-10,
+      "max_substep_overlap_m": 0.0002504479895127332,
+      "max_joint_rad_s": 1.9753460987070233,
+      "max_linear_m_s": 0.25242109999281764,
+      "max_angular_rad_s": 1.217394475643713,
+      "peak_acc_rad_s2": [
+        3.938067209123111,
+        2.6150243598633836,
+        3.6636121685945797,
+        1.7796265150993502,
+        6.519196572939291,
+        2.6457754939841265,
+        4.951999282454982
+      ],
+      "max_pad_normal_N": 8.573765795648155,
+      "bilateral_frames": [
+        41,
+        204
+      ],
+      "substeps": 9057,
+      "physics_hz": 960,
+      "max_grasp_drift_m": 0.0009963342451340517,
+      "final_pose": [
+        0.3366236791459729,
+        -0.0700937408037689,
+        -4.372008969736281e-06
+      ],
+      "initial_axis": [
+        0.7704405282748558,
+        0.637511876274914,
+        5.551115123125783e-17
+      ],
+      "final_axis": [
+        1.8887988634111166e-15,
+        -5.959513576335522e-15,
+        1.0000000000000004
+      ],
+      "terminal_drift_m": 4.3368229024886863e-14,
+      "final_tilt_deg": 0.0,
+      "endpoint_error_m": 0.0005526488846398341,
+      "min_z_m": 0.030500000000000024,
+      "max_radius_m": 0.525375288154324,
+      "min_radius_m": 0.34195690588908223,
+      "max_fk_error_m": 9.210993360485622e-10,
+      "min_final_support_force_N": 0.4708799999977479,
+      "max_replay_qpos_delta": 4.440892098500626e-16,
+      "max_replay_qvel_delta": 1.0709423799160067e-14,
+      "max_force_delta_N": 0.0,
+      "carry_substeps": 4993,
+      "minimum_carry_pad_N": 8.48582250302962
+    }
+  ]
+}

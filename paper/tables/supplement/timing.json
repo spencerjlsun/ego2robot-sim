@@ -1,0 +1,39 @@
+{
+  "total_tokens": 93211,
+  "uncached_input_tokens": 6464,
+  "cached_input_tokens": 47691,
+  "output_tokens": 39056,
+  "attempts": 5,
+  "metered": 5,
+  "est_cost_usd": 1.6330284,
+  "inference_wall_s": 157.604,
+  "final_simulation_render_wall_s": 21.587,
+  "production_wall_s": 568.25,
+  "by_episode": [
+    {
+      "id": "block-27082",
+      "simulation_s": 3.621636152267456,
+      "render_s": 14.782442808151245
+    },
+    {
+      "id": "dice-15494",
+      "simulation_s": 3.6778740882873535,
+      "render_s": 15.381868839263916
+    },
+    {
+      "id": "stapler-8135",
+      "simulation_s": 3.510658025741577,
+      "render_s": 14.127675771713257
+    },
+    {
+      "id": "tape_measure-15517",
+      "simulation_s": 3.6108551025390625,
+      "render_s": 15.16755485534668
+    },
+    {
+      "id": "suz_011",
+      "simulation_s": 3.828404188156128,
+      "render_s": 17.757283926010132
+    }
+  ]
+}

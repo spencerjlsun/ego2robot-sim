@@ -1,0 +1,57 @@
+{
+  "id": "stapler-8135",
+  "source_sha256": "77bbc9914527eba098bff8ba8b38ac87de8d801b3eb88585861a53323792d69e",
+  "indices": [
+    0,
+    9,
+    19,
+    28,
+    37,
+    47,
+    56,
+    66,
+    75,
+    84,
+    94,
+    103
+  ],
+  "hz": 30.0,
+  "program": {
+    "object": "black stapler, low rectangular",
+    "geometry": "box",
+    "mode": "place",
+    "grasp_cell": 4,
+    "lift_cell": 7,
+    "release_cell": 10,
+    "goal": "Stapler lies flat inside the open box.",
+    "orientation_change": "No visible rotation; preserve its long-axis direction relative to the worktop.",
+    "keep": [
+      "open cardboard box",
+      "multicolor pop-it toy",
+      "colored block stack",
+      "small metal tool",
+      "red and yellow scissors",
+      "smartphone"
+    ],
+    "landmarks": {
+      "start_xy": [
+        0.58,
+        0.86
+      ],
+      "destination_xy": [
+        0.68,
+        0.67
+      ],
+      "end_xy": [
+        0.73,
+        0.6
+      ]
+    },
+    "risk": "Hand partly occludes the stapler during insertion; its final alignment is approximate.",
+    "robot_plan": "Approach from above and pinch opposing side faces near the stapler midpoint, with jaws across its short width. Lift vertically clear of the nearby scissors, move above the box while keeping the long axis fixed, lower flat into the box, release, then verify it rests inside."
+  },
+  "call_ids": [
+    "57fec36fcd1c40fd9d555388e7e86ce2"
+  ],
+  "elapsed_s": 84.59906721115112
+}

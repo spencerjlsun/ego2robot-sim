@@ -1,0 +1,55 @@
+{
+  "id": "block-27082",
+  "source_sha256": "f4c7a4bb7fbfd33bf0af4630fb6fc1d0cc3421503c683c670171b6e69d421bdd",
+  "indices": [
+    0,
+    6,
+    12,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49,
+    56,
+    62,
+    68
+  ],
+  "hz": 30.0,
+  "program": {
+    "object": "blue four-stud toy brick",
+    "geometry": "box, short square brick",
+    "mode": "place",
+    "goal": "Brick rests stably near the bowl center with studs facing up.",
+    "grasp_cell": 3,
+    "lift_cell": 5,
+    "release_cell": 9,
+    "keep": [
+      "bowl",
+      "yellow figurine",
+      "small yellow brick",
+      "yellow oblong toy"
+    ],
+    "landmarks": {
+      "start_xy": [
+        0.75,
+        0.67
+      ],
+      "destination_xy": [
+        0.59,
+        0.82
+      ],
+      "end_xy": [
+        0.57,
+        0.83
+      ]
+    },
+    "orientation_change": "Studded face stays up; apparent in-plane rotation of about 25\u201335\u00b0 during placement, with exact yaw uncertain.",
+    "risk": "The bowl rim limits clearance; the hand obscures the exact release and final yaw.",
+    "robot_plan": "Approach from above, pinch opposing sides of the brick, and lift clear of the table. Move over the bowl while clearing the nearby yellow oblong toy, lower inside the rim, open the gripper, and verify the brick is stable."
+  },
+  "call_ids": [
+    "c68cf5db6a0a48aeb5ebbc2255610c22"
+  ],
+  "elapsed_s": 82.87289595603943
+}

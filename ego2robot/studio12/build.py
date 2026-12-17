@@ -14,6 +14,11 @@ def build():
  out=dict(studies=[dict(title=a,copy=b,caption=d)for a,b,d in tasks],cost=[f"The conversion batch used {usage['conversion']['total_tokens']:,} Astra Max tokens for 61 object programs, at an estimated USD {usage['conversion']['est_cost_usd']:.2f}. Data production took {usage['production_wall_s']/60:.1f} minutes with concurrent workers.",f"The matched experiment generated 90 additional programs for USD {usage['matched']['est_cost_usd']:.2f}. Together the two batches used {int(usage['combined']['total_tokens']):,} metered tokens, estimated at USD {usage['combined']['est_cost_usd']:.2f}. Reused requests count once."])
  out['photo']={r['id']:round(float(r['source_pct']),1) for r in csvread(T/'scale/photographic_area.csv')}
  assert len(out['photo'])==48
+ if 'supplement' in usage:
+  for row in csvread(T/'supplement/supplement.csv'):
+   out['photo'][row['id']]=round(float(row['unmasked_source_pct']),1)
+  a=usage['supplement']; c=usage['combined']; seconds=round(a['production_wall_s'])
+  out['cost'][1:]=[f"The matched inference experiment used {int(usage['matched']['total_tokens']):,} tokens for USD {usage['matched']['est_cost_usd']:.2f}. The five additional Astra Max programs used {a['total_tokens']:,} tokens for USD {a['est_cost_usd']:.2f}. The new conversions took {seconds//60} min {seconds%60} s including review, with {a['inference_wall_s']:.2f} s for inference and {a['final_simulation_render_wall_s']:.2f} s for the final simulation and rendering pass.",f"Combined generation usage was {int(c['total_tokens']):,} metered tokens, estimated at USD {c['est_cost_usd']:.2f}. Each shared model request counts once."]
  js(D/'results.js','results',out)
  if (src/'Ego2Robot_Paper.tex').exists():
   with (L/'latex.log').open('w')as out:subprocess.run(['tectonic','--keep-logs','Ego2Robot_Paper.tex'],cwd=src,stdout=out,stderr=out,check=True)

@@ -1,0 +1,55 @@
+{
+  "id": "suz_011",
+  "source_sha256": "b91105db16e79a3bf24d3fae520ea0aa5306cfd1003ab8e7ee331a6e419f6819",
+  "indices": [
+    0,
+    7,
+    14,
+    20,
+    27,
+    34,
+    41,
+    48,
+    55,
+    61,
+    68,
+    75
+  ],
+  "hz": 15.0,
+  "program": {
+    "object": "green capped plastic bottle",
+    "geometry": "compound: cylindrical body, tapered shoulder, narrow capped neck",
+    "mode": "upright",
+    "goal": "Bottle stands stably on its base at the demonstrated spot, cap up.",
+    "grasp_cell": 2,
+    "lift_cell": 6,
+    "release_cell": 10,
+    "keep": [
+      "lettuce bowl",
+      "two water glasses",
+      "plate",
+      "pink item"
+    ],
+    "landmarks": {
+      "start_xy": [
+        0.53,
+        0.39
+      ],
+      "destination_xy": [
+        0.7,
+        0.44
+      ],
+      "end_xy": [
+        0.7,
+        0.44
+      ]
+    },
+    "orientation_change": "From lying diagonally on its side to upright, cap up.",
+    "risk": "Final spot is close to a water glass; the bottle base is partly obscured during release.",
+    "robot_plan": "Pinch opposite sides of the bottle body near mid-height. Lift clear, move slightly right and toward the near side of the worktop while rotating cap-up, keeping clear of the glasses. Lower onto the base, release, withdraw, and verify it stands upright."
+  },
+  "call_ids": [
+    "d62ceaa690f0496bb74a486257fdd4d7"
+  ],
+  "elapsed_s": 88.75870990753174
+}

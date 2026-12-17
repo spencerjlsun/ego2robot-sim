@@ -1,0 +1,6 @@
+call_id,episode_id,stage,embodiment,model,requested_effort,response_model,response_effort,start,end,elapsed_s,http_status,parsed,uncached_input_tokens,cached_input_tokens,output_tokens,total_tokens,est_cost_usd,error_type
+c68cf5db6a0a48aeb5ebbc2255610c22,block-27082,interaction_program_generation,,gpt-6.3-astra,max,gpt-6.3-astra,max,2026-12-17T02:28:19.243069+00:00,2026-12-17T02:29:42.109371+00:00,82.8602,200,True,1294,9537,8416,19247,0.3508068,
+57fec36fcd1c40fd9d555388e7e86ce2,stapler-8135,interaction_program_generation,,gpt-6.3-astra,max,gpt-6.3-astra,max,2026-12-17T02:28:19.318856+00:00,2026-12-17T02:29:43.915186+00:00,84.5934,200,True,1290,9541,7991,18822,0.3337764,
+f1e895af769b40f4a1afa425f246daea,dice-15494,interaction_program_generation,,gpt-6.3-astra,max,gpt-6.3-astra,max,2026-12-17T02:28:19.355221+00:00,2026-12-17T02:29:27.939620+00:00,68.5821,200,True,1295,9536,6434,17265,0.2715344,
+bb826bfc46d842e0ade7f10221a3a582,tape_measure-15517,interaction_program_generation,,gpt-6.3-astra,max,gpt-6.3-astra,max,2026-12-17T02:28:19.529358+00:00,2026-12-17T02:29:29.327258+00:00,69.7956,200,True,1290,9541,6794,17625,0.2858964,
+d62ceaa690f0496bb74a486257fdd4d7,suz_011,interaction_program_generation,,gpt-6.3-astra,max,gpt-6.3-astra,max,2026-12-17T02:29:28.091260+00:00,2026-12-17T02:30:56.846671+00:00,88.7525,200,True,1295,9536,9421,20252,0.3910144,

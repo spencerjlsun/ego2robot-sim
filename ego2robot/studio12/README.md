@@ -71,6 +71,8 @@ The physical sweep uses 24 episodes, 720 fixed trials and 120 paired shifts. The
 
 With a working MuJoCo rendering backend, run `python studio12/wide.py preview` for stills or `python studio12/wide.py` for all wide-view videos under `lab12/wide`. After E2, run `python studio12/transfer/wide_iiwa.py --preview` for the iiwa view.
 
-## Project film
+## Previous project film
+
+The current [142-second film recipe](../studio13/film/README.md) includes the board contact and five new episodes. The following command rebuilds the earlier cut.
 
 After extracting the motion archive, run `python studio12/film/cut.py` from `ego2robot`. The script reads the repository videos and tables, generates the soundtrack and renders the project film to `docs/film.mp4`. The published version uses the macOS fonts. Linux rendering uses DejaVu.

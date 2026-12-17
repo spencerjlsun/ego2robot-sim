@@ -3,66 +3,236 @@
     "title": "Ego2Robot",
     "frame": 0,
     "episode": "hoyer_reorient-03060",
-    "at": 0.0
+    "at": 0.0,
+    "speed": 1.0,
+    "first_frame": 55,
+    "last_frame": 234,
+    "cameras": [
+      "human",
+      "ego"
+    ]
   },
   {
-    "title": "Two objects, two releases",
+    "title": "From a video to a robot program",
     "frame": 180,
-    "episode": "hoyer_pick-03810",
-    "at": 6.0
-  },
-  {
-    "title": "A drawer follows one axis",
-    "frame": 480,
-    "episode": "drawer",
-    "at": 16.0
-  },
-  {
-    "title": "One trajectory, two cameras",
-    "frame": 690,
-    "episode": "drawer",
-    "at": 23.0
-  },
-  {
-    "title": "Carry the tray as one load",
-    "frame": 900,
-    "episode": "hoyer_tray-03300",
-    "at": 30.0
-  },
-  {
-    "title": "Brace, regrasp, lift",
-    "frame": 1140,
-    "episode": "tallcap",
-    "at": 38.0
-  },
-  {
-    "title": "Follow the inner wall",
-    "frame": 1350,
-    "episode": "polish",
-    "at": 45.0
-  },
-  {
-    "title": "From cooking video to tool motion",
-    "frame": 1560,
-    "episode": "batter_out",
-    "at": 52.0
-  },
-  {
-    "title": "Where the robot stands matters",
-    "frame": 1770,
-    "episode": "hoyer_reorient-03060",
-    "at": 59.0
-  },
-  {
-    "title": "Measure what moved",
-    "frame": 2010,
-    "episode": "hoyer_pick-02340",
-    "at": 67.0
-  },
-  {
-    "title": "Ego2Robot",
-    "frame": 2250,
     "episode": "hoyer_tray-03690",
-    "at": 75.0
+    "at": 6.0,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 239,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ]
+  },
+  {
+    "title": "Export the motion and contact states",
+    "frame": 420,
+    "episode": "hoyer_tray-03300",
+    "at": 14.0,
+    "speed": 1.0,
+    "first_frame": 15,
+    "last_frame": 224,
+    "cameras": [
+      "ego",
+      "wide"
+    ]
+  },
+  {
+    "title": "Two objects, two release times",
+    "frame": 630,
+    "episode": "hoyer_pick-03810",
+    "at": 21.0,
+    "speed": 1.0,
+    "first_frame": 34,
+    "last_frame": 363,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Wipe the board",
+    "frame": 960,
+    "episode": "erase",
+    "at": 32.0,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 296,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "How hard does the eraser press?",
+    "frame": 1260,
+    "episode": "erase",
+    "at": 42.0,
+    "speed": 0.25,
+    "first_frame": 137,
+    "last_frame": 181,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Open the drawer and stow the block",
+    "frame": 1440,
+    "episode": "drawer",
+    "at": 48.0,
+    "speed": 1.0,
+    "first_frame": 14,
+    "last_frame": 313,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Brace the bottle and turn the cap",
+    "frame": 1740,
+    "episode": "tallcap",
+    "at": 58.0,
+    "speed": 1.0,
+    "first_frame": 364,
+    "last_frame": 573,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Guide the tool along the bore",
+    "frame": 1950,
+    "episode": "polish",
+    "at": 65.0,
+    "speed": 1.0,
+    "first_frame": 275,
+    "last_frame": 364,
+    "cameras": [
+      "human",
+      "wide"
+    ]
+  },
+  {
+    "title": "Recover a stirring motion",
+    "frame": 2130,
+    "episode": "batter_out",
+    "at": 71.0,
+    "speed": 1.0,
+    "first_frame": 103,
+    "last_frame": 282,
+    "cameras": [
+      "ego",
+      "wide"
+    ]
+  },
+  {
+    "title": "Transfer the task to another arm",
+    "frame": 2310,
+    "episode": "hoyer_reorient-03060",
+    "at": 77.0,
+    "speed": 1.0,
+    "first_frame": 26,
+    "last_frame": 265,
+    "cameras": [
+      "wide",
+      "iiwa"
+    ]
+  },
+  {
+    "title": "Measure the replay",
+    "frame": 2550,
+    "episode": "hoyer_pick-02340",
+    "at": 85.0,
+    "speed": 1.0,
+    "first_frame": 97,
+    "last_frame": 336,
+    "cameras": [
+      "ego",
+      "wide"
+    ]
+  },
+  {
+    "title": "Place the studded block in the bowl",
+    "frame": 2790,
+    "episode": "block-27082",
+    "at": 93.0,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 247,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Select the large green die",
+    "frame": 3038,
+    "episode": "dice-15494",
+    "at": 101.267,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 247,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Put the stapler in the organizer",
+    "frame": 3286,
+    "episode": "stapler-8135",
+    "at": 109.533,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 247,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Return the tape measure to its case",
+    "frame": 3534,
+    "episode": "tape_measure-15517",
+    "at": 117.8,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 247,
+    "cameras": [
+      "human",
+      "ego"
+    ]
+  },
+  {
+    "title": "Stand the green bottle upright",
+    "frame": 3782,
+    "episode": "suz_011",
+    "at": 126.067,
+    "speed": 1.0,
+    "first_frame": 0,
+    "last_frame": 283,
+    "cameras": [
+      "human",
+      "ego",
+      "wide"
+    ]
+  },
+  {
+    "title": "Data and code",
+    "frame": 4066,
+    "episode": "hoyer_tray-03690",
+    "at": 135.533,
+    "speed": 1.0,
+    "first_frame": 36,
+    "last_frame": 229,
+    "cameras": [
+      "ego",
+      "wide"
+    ]
   }
 ]

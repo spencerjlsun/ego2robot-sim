@@ -1,0 +1,17 @@
+{
+  "sha256": "10245f0afbe46ac1b220c925e25ffbf8bf0701195abd6d11bcc45b7a5d6bfceb",
+  "duration_s": 142.0,
+  "decoded": 4260,
+  "fps": 30,
+  "width": 1600,
+  "height": 900,
+  "chapters": 18,
+  "extra_ids": [
+    "block-27082",
+    "dice-15494",
+    "stapler-8135",
+    "tape_measure-15517",
+    "suz_011"
+  ],
+  "sampled_frame_std_min": 24.71
+}

@@ -92,7 +92,21 @@ $('rate').onchange=()=>human.playbackRate=vid.playbackRate=+$('rate').value
 $('expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('viewer').requestFullscreen)$('viewer').requestFullscreen();else vid.webkitEnterFullscreen?.()}
 $('contact').onclick=()=>{pause();const p=active.phase.find(a=>a[3].some(Boolean));go((p[0]+.1)/active.hz)}
 $('sourceView').onclick=()=>mode('ego');$('wideView').onclick=()=>mode('wide');$('other').onclick=()=>mode('iiwa')
-$('watch').onclick=()=>{pause();$('movie').showModal();$('film').play().catch(()=>{})};$('close').onclick=()=>$('movie').close();$('movie').onclose=()=>$('film').pause()
+function showFilm(t){
+ pause()
+ document.querySelectorAll('#archive video').forEach(v=>v.pause())
+ const v=$('film');$('movie').showModal()
+ v.currentTime=t;v.play().catch(()=>{})
+}
+$('watch').onclick=()=>showFilm(0)
+for(const b of document.querySelectorAll('[data-clip]'))b.onclick=()=>showFilm(+b.dataset.clip)
+for(const id of ['block-27082','dice-15494','stapler-8135','tape_measure-15517','suz_011']){
+ const t=cases.find(c=>c.id===id),b=document.createElement('button')
+ b.className='button';b.textContent=t.title+' ↗'
+ b.onclick=()=>{chosen='All';$('search').value='';limit=9;find();select(t,true)}
+ $('quick').append(b)
+}
+$('close').onclick=()=>$('movie').close();$('movie').onclose=()=>$('film').pause()
 if('requestVideoFrameCallback'in vid){const tick=()=>{report();vid.requestVideoFrameCallback(tick)};vid.requestVideoFrameCallback(tick)}
 function study(i){
  const s=results.studies[i];$('plot').src='assets/plot'+(i+1)+'.png';$('plot').alt=s.title;put('legend',s.caption)
@@ -151,4 +165,5 @@ $('mobile').ontoggle=()=>{
 }
 const key=new URL(location.href).searchParams.get('task')
 select(cases.find(t=>t.id===key||t.sourceId===key)||cases[0]);find();study(0)
+if(new URL(location.href).searchParams.has('chapter'))showFilm(Math.min(141,Math.max(0,Number(new URL(location.href).searchParams.get('chapter'))||0)))
 if(key==='nav'||key==='pick'){$('mobile').open=true;$('mobile').scrollIntoView()}

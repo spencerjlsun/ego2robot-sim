@@ -1,0 +1,87 @@
+{
+  "synchronized_panels": [
+    {
+      "episode": "erase",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.308146797381247
+    },
+    {
+      "episode": "erase",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.2525615001691557
+    },
+    {
+      "episode": "block-27082",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.0684051948724422
+    },
+    {
+      "episode": "block-27082",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 0.9854486181634989
+    },
+    {
+      "episode": "dice-15494",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.3271520435473483
+    },
+    {
+      "episode": "dice-15494",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.1121273022068174
+    },
+    {
+      "episode": "stapler-8135",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.251333615968224
+    },
+    {
+      "episode": "stapler-8135",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.064911094066717
+    },
+    {
+      "episode": "tape_measure-15517",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.3054118109021555
+    },
+    {
+      "episode": "tape_measure-15517",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.0210012826445996
+    },
+    {
+      "episode": "suz_011",
+      "view": "human",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.807564330079858
+    },
+    {
+      "episode": "suz_011",
+      "view": "ego",
+      "samples": 5,
+      "max_frame_rgb_mae": 1.651358695652174
+    },
+    {
+      "episode": "suz_011",
+      "view": "wide",
+      "samples": 5,
+      "max_frame_rgb_mae": 0.8484268707482994
+    }
+  ],
+  "total_panel_samples": 65,
+  "audio_peak_dbfs": -6.2855978386257005,
+  "board_contact_samples": 38,
+  "board_in_plane_travel_mm": 103.00000000660991,
+  "board_peak_normal_force_N": 3.619048527572887
+}

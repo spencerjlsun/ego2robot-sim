@@ -23,15 +23,34 @@
     "attempts": 92
   },
   "combined": {
-    "total_tokens": 913125.0,
-    "uncached_input_tokens": 727266.0,
-    "cached_input_tokens": 50126.0,
-    "output_tokens": 135733.0,
-    "est_cost_usd": 11.2674984
+    "total_tokens": 1006336.0,
+    "uncached_input_tokens": 733730.0,
+    "cached_input_tokens": 97817.0,
+    "output_tokens": 174789.0,
+    "est_cost_usd": 12.9005268
   },
   "production_wall_s": 1222.6,
   "study_wall_s": 956.19,
   "study_start_utc": "2026-12-16T11:47:57+00:00",
   "last_simulation_utc": "2026-12-16T12:03:53.193431+00:00",
-  "scope": "The conversion batch includes reviewed proposals for skipped clips. Eight replays retain archived RGB. The inference study adds three new programs per matched clip. Alternative routing rows reuse these calls. Totals include every metered response. No usage was returned for 75 conversion attempts and one matched attempt. Cost estimates use recorded token categories. Clocks for conversion and study are separate. Study time starts at experiment setup and ends at the final scheduled evaluation batch."
+  "scope": "The conversion batch includes reviewed proposals for skipped clips. Eight replays retain archived RGB. The inference study adds three new programs per matched clip. Alternative routing rows reuse these calls. Totals include every metered response. No usage was returned for 75 conversion attempts and one matched attempt. Cost estimates use recorded token categories. Clocks for conversion and study are separate. Study time starts at experiment setup and ends at the final scheduled evaluation batch. The supplement covers five new Astra Max programs. Its production interval runs from the first model call to the final render, including review and corrections. The inference and final-pass clocks are subsets of that interval.",
+  "supplement": {
+    "total_tokens": 93211,
+    "uncached_input_tokens": 6464,
+    "cached_input_tokens": 47691,
+    "output_tokens": 39056,
+    "attempts": 5,
+    "metered": 5,
+    "est_cost_usd": 1.6330284,
+    "inference_wall_s": 157.604,
+    "final_simulation_render_wall_s": 21.587,
+    "production_wall_s": 568.25
+  },
+  "initial_combined": {
+    "total_tokens": 913125.0,
+    "uncached_input_tokens": 727266.0,
+    "cached_input_tokens": 50126.0,
+    "output_tokens": 135733.0,
+    "est_cost_usd": 11.2674984
+  }
 }

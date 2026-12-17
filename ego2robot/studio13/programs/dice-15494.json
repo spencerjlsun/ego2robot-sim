@@ -1,0 +1,57 @@
+{
+  "id": "dice-15494",
+  "source_sha256": "ebe042c08ec33b5bb75f576e214917b03598980999fd6b74b5b0ba9cc67a2566",
+  "indices": [
+    0,
+    12,
+    24,
+    36,
+    48,
+    60,
+    71,
+    83,
+    95,
+    107,
+    119,
+    131
+  ],
+  "hz": 30.0,
+  "program": {
+    "object": "green perforated rectangular block",
+    "geometry": "box",
+    "mode": "place",
+    "goal": "Block rests near the center of the yellow plate with its perforated face up.",
+    "grasp_cell": 3,
+    "lift_cell": 7,
+    "release_cell": 11,
+    "orientation_change": "None observed; perforated face remains up.",
+    "keep": [
+      "yellow plate",
+      "small green cube",
+      "blue star",
+      "gray round piece",
+      "yellow pieces",
+      "orange piece"
+    ],
+    "landmarks": {
+      "start_xy": [
+        0.64,
+        0.7
+      ],
+      "destination_xy": [
+        0.54,
+        0.52
+      ],
+      "end_xy": [
+        0.56,
+        0.5
+      ]
+    },
+    "risk": "The hand partly obscures the grasp and release timing.",
+    "robot_plan": "Pinch opposing solid side faces, avoiding the holes. Lift clear of the nearby yellow and orange pieces, move above the plate, lower near its center, release, and verify the block is stable."
+  },
+  "call_ids": [
+    "f1e895af769b40f4a1afa425f246daea"
+  ],
+  "elapsed_s": 68.58819603919983
+}

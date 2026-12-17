@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.933
+Object-centric robot replay from human video. A bottle turns upright and lands in a basket.
+
+2
+00:00:06.000 --> 00:00:13.933
+From a video to a robot program. The tray and its contents travel together. Both wrists follow the same tray rotation.
+
+3
+00:00:14.000 --> 00:00:20.933
+Export the motion and contact states. Independent wrists lost contact in 3 of 14 trials. Coupled rotation kept contact in all 14.
+
+4
+00:00:21.000 --> 00:00:31.933
+Two objects, two release times. The right hand places the tube first. The left hand turns the sponge onto its edge.
+
+5
+00:00:32.000 --> 00:00:41.933
+Wipe the board. Pick up the eraser, press the felt against the board, sweep once and put the tool down.
+
+6
+00:00:42.000 --> 00:00:47.933
+How hard does the eraser press? Quarter-speed close-up. The trace measures simulated force normal to the board.
+
+7
+00:00:48.000 --> 00:00:57.933
+Open the drawer and stow the block. The gripper pulls along the rail, releases the handle and returns for the block.
+
+8
+00:00:58.000 --> 00:01:04.933
+Brace the bottle and turn the cap. One arm holds the bottle while the other releases, regrips and lifts the cap.
+
+9
+00:01:05.000 --> 00:01:10.933
+Guide the tool along the bore. Six industrial clips describe a continuous operation with two loaded passes.
+
+10
+00:01:11.000 --> 00:01:16.933
+Recover a stirring motion. A YouCook2 excerpt supplies the motion. The whisk moves simulated particles around the bowl.
+
+11
+00:01:17.000 --> 00:01:24.933
+Transfer the task to another arm. Moving the iiwa mount back 200 mm raised strict passes from 4 to 15 across 16 bottle trials.
+
+12
+00:01:25.000 --> 00:01:32.933
+Measure the replay. Median sponge-center error fell from 11.09% to 4.72% of the image diagonal.
+
+13
+00:01:33.000 --> 00:01:41.200
+Place the studded block in the bowl. Grasp opposite faces of the block, clear the rim and release it inside the bowl.
+
+14
+00:01:41.267 --> 00:01:49.467
+Select the large green die. The yellow plate marks the destination among several nearby dice.
+
+15
+00:01:49.533 --> 00:01:57.733
+Put the stapler in the organizer. Carry the black stapler clear of the desktop and lower it into the tray.
+
+16
+00:01:57.800 --> 00:02:06.000
+Return the tape measure to its case. Lift the tape measure over the front edge and set it down inside the open case.
+
+17
+00:02:06.067 --> 00:02:15.467
+Stand the green bottle upright. Rotate the bottle onto its base before opening the gripper.
+
+18
+00:02:15.533 --> 00:02:21.933
+Ego2Robot. Browse the paired videos, robot trajectories and evaluation data at spencerjlsun.github.io/ego2robot-sim.

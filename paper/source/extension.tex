@@ -1,0 +1,15 @@
+\pagefig{extension}{\textbf{Five new egocentric conversions.} Each column follows a different object. The top two rows show the same event on the human and robot clocks. The bottom row shows the final state from the workcell camera.}
+\section{Additional conversions}
+We select four clips at 30 Hz from the \href{https://huggingface.co/datasets/Kavin60606/ego-data-by-object}{Kavin60606 collection} and one at 15 Hz from the \href{https://huggingface.co/datasets/suz22/egocentric_adjust_bottle}{suz22 bottle collection}. The expanded gallery contains 64 trajectories and 23,056 frames. The five studies retain their original samples.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Goal & Frames & Drift & Offset\\\midrule
+Block inside bowl & 248 & 0.21 & 0.15\\
+Die on plate & 248 & 0.33 & 0.32\\
+Stapler in tray & 248 & 0.19 & 0.19\\
+Tape measure in case & 248 & 0.17 & 0.02\\
+Bottle upright & 284 & 1.00 & 0.55\\\bottomrule
+\end{tabular*}}{\textbf{Additional trials.} Drift is peak object displacement in the gripper frame during transport. Offset is distance to the fitted simulation target at rest. Both are in millimeters.}
+All five replays use a Panda with its 80 mm gripper. Rotating the tape measure about the vertical axis clears the case lid. The bottle approach uses a $13^\circ$ wrist pitch. We log 1,276 frames at 30 Hz and check contact at 960 Hz. All five maintain opposed pad contact and settle within 9 mm of the fitted goal. Peak modeled overlap is 0.34 mm. Peak TCP, angular and joint speeds are 0.355 m/s, 1.217 rad/s and 1.975 rad/s.
+\lead{Camera and mobile protocols}An earlier audit covered 15 cases, 39 views, 26,395 frames and 9,906 arm samples. Mobile paths span 6.910 m of navigation and 0.852 m under load.
+\lead{Generation cost}The 61 initial proposals used 584,155 tokens (USD 8.53). Matched inference used 328,970 (USD 2.74) and five new programs used 93,211 (USD 1.63). In total, 1,006,336 metered tokens cost an estimated USD 12.90. Rates per million tokens are USD 8 for uncached input, 0.40 for cached input and 40 for output. Initial production took 20 min 23 s and evaluation took 15 min 56 s. The five additions took 568 s including review, with 157.60 s for inference and 21.59 s for the final simulation and rendering pass.
